@@ -55,7 +55,15 @@ Keep the current page's feature sections, restyled as ad frames (flat colour blo
 - **The house rule** (Never speaks as you, Never uses your account, Nothing goes out until you say yes).
 Keep their copy from `sticks-landing-config.ts`. Only the look changes. The crowd picture may go.
 
+## Portfolio showcase (CORTEX): keep it working (Ray 2026-12-08)
+This site is also shown in the studio portfolio (Cortex). That depends on:
+- `.rokct/showcase.json`: update its `tagline` to the new hero line ("AI team members for your business.") and keep `features` true to what the page shows. Keep `name`, `url`, `repo`, `rank`, `shots` and `apps`.
+- `.github/workflows/site-shots.yml`: on every push to main it photographs the first screen at 1440 and 390 wide, light and dark, and publishes to the `site-shots` branch only if a health gate passes. The new page must pass it: HTTP 200, no console errors, a `<main>` landmark, a hero heading in the first screen, and **a first screen that holds still** (every CSS animation settled). So no looping or late animation above the fold. The hero may slide in once and settle quickly.
+- `.rokct/features/*.png` (the feature shots, e.g. the ask cards): re-shoot them in the new style if the sections they show changed.
+- The first screen is what the portfolio shows, so the hero must look like the render: the big line, the downloads and the Stick, all above the fold at 1440 wide.
+
 ## Done means
 - Desktop and phone screenshots of the built page match the renders. Put them on the PR.
 - `npm run build` passes in sticks-web with the new pin.
 - No ROKCT credit and no direct GitHub download link anywhere on the page.
+- The Site shots workflow goes green on main, and the new desktop and phone shots appear on `site-shots`.
