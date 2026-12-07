@@ -14,24 +14,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { auth } from "@/app/(auth)/auth";
-import { deleteAllChatsByUserId } from "@/db/queries";
+// /link-workspace: see components/custom/link-workspace-handoff.tsx.
 
-export const revalidate = 0;
+"use client";
 
-export async function POST(request: Request) {
-  const session = await auth();
+import React, { useEffect, useState } from "react";
 
-  if (!session || !session.user || !session.user.id) {
-    return new Response("Unauthorized", { status: 401 });
-  }
+import { LinkWorkspaceHandoff, appLinkFor } from "@/components/custom/link-workspace-handoff";
 
-  try {
-    await deleteAllChatsByUserId({ userId: session.user.id });
-    return new Response(null, { status: 204 }); // 204 No Content for successful deletion
-  } catch (error) {
-    return new Response("An error occurred while processing your request", {
-      status: 500,
-    });
-  }
+export default function LinkWorkspacePage() {
+  const [link, setLink] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setLink(appLinkFor(window.location.search));
+    setReady(true);
+  }, []);
+  return ready ? <LinkWorkspaceHandoff link={link} /> : null;
 }

@@ -79,6 +79,7 @@ next-env.d.ts
 /app/admin/system/translations/page.tsx
 /app/admin/system/update/page.tsx
 /app/brand-icon/route.tsx
+/app/download/\[platform\]/route.ts
 /app/icon.svg
 /app/indexnow-key.txt/route.ts
 /app/landing/page.tsx
@@ -88,6 +89,7 @@ next-env.d.ts
 /app/lib/i18n/sdk/sticks.json
 /app/lib/i18n/sdk/telemetry.json
 /app/lib/site-metadata.ts
+/app/link-workspace/page.tsx
 /app/llms.txt/route.ts
 /app/manager/layout.tsx
 /app/manager/page.tsx
@@ -156,6 +158,7 @@ next-env.d.ts
 /components/custom/landing/sticks-sources.ts
 /components/custom/landing/testimonials-marquee.tsx
 /components/custom/language-toggle.tsx
+/components/custom/link-workspace-handoff.tsx
 /components/custom/menu-label.tsx
 /components/custom/nav/admin-nav.tsx
 /components/custom/nav/client-nav.tsx

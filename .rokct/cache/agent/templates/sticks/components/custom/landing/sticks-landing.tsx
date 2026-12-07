@@ -149,15 +149,16 @@ const RULE_ICONS = { "user-forbid": RiUserForbidLine, key: RiKey2Line, "hand-hea
 const LINE_ICONS = { swap: RiArrowLeftRightLine, inbox: RiInboxArchiveLine, spy: RiSpyLine } as const;
 const STEP_ICONS = { download: RiDownloadCloud2Line, "user-add": RiUserAddLine, answer: RiQuestionAnswerLine } as const;
 
-function downloadHref(downloads: Downloads, link: Downloads["android"]): string | null {
-  return link ? link.url : downloads.state === "unknown" ? downloads.releaseUrl : null;
+/** Our own /download/<platform> route (app/download), never the GitHub URL. */
+function downloadHref(downloads: Downloads, platform: "android" | "windows"): string | null {
+  return downloads[platform] ? `/download/${platform}` : downloads.state === "unknown" ? downloads.releaseUrl : null;
 }
 
 function DownloadRow({ downloads }: { downloads: Downloads }) {
   const soon = downloads.state === "none";
   const platforms = [
-    { key: "android", label: STICKS_DOWNLOAD.android, icon: <RiAndroidFill />, href: downloadHref(downloads, downloads.android), primary: true },
-    { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <RiWindowsFill />, href: downloadHref(downloads, downloads.windows), primary: false },
+    { key: "android", label: STICKS_DOWNLOAD.android, icon: <RiAndroidFill />, href: downloadHref(downloads, "android"), primary: true },
+    { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <RiWindowsFill />, href: downloadHref(downloads, "windows"), primary: false },
   ];
   const note = soon
     ? STICKS_DOWNLOAD.soonNote
@@ -207,7 +208,7 @@ function DownloadRow({ downloads }: { downloads: Downloads }) {
 
 /** The Android button on the last How it works card, as the concept puts it there. */
 function AndroidButton({ downloads }: { downloads: Downloads }) {
-  const href = downloadHref(downloads, downloads.android);
+  const href = downloadHref(downloads, "android");
   return href ? (
     <a className="btn" href={href} rel="noopener" data-download="android">
       <I>
@@ -233,7 +234,10 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
 
   return (
     <div className={`stx ${fontClassName}`}>
-      <SticksHeader />
+      <SticksHeader
+        android={downloads.android ? "/download/android" : null}
+        windows={downloads.windows ? "/download/windows" : null}
+      />
 
       <main id="top">
         {/* HERO */}
