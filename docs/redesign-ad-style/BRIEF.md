@@ -1,0 +1,55 @@
+# Brief: usesticks.com home page in the WhatsApp-ad style
+
+Ray approved the look of this design on 2026-12-08: the renders in this folder are the target, in light mode.
+Build it as the real Sticks landing page.
+
+## Where the code lives
+- The page is not written in this repo. It comes from the agent SDK template in **RokctAI/agent**:
+  `agent/nextjs/templates/sticks/components/custom/landing/`
+  (`sticks-landing.tsx`, `sticks-landing-config.ts` for every word, `sticks-landing.client.tsx`, `sticks-landing.css`, `sticks-art.tsx`).
+- This repo (sticks-web) pins that SDK (`agent_sdk`, see the last commit "re-pin agent_sdk 1.34.0").
+  So: change the template in RokctAI/agent, bump the agent_sdk version and its CHANGELOG, then re-pin it here.
+- Read every `AGENTS.md` from the folder you edit up to the repo root first.
+
+## Look (copy from the renders, not from memory)
+- `home-desktop-light.png` (1440 wide) and `home-phone-light.png` (390 wide).
+- `web_landing.dart` is the Flutter widget the renders were drawn from. Use it as the exact spec for sizes, spacing, colours and copy.
+- Each section is one ad frame: a full-width flat colour block, one big line, one small line and a real Stick.
+- Colours: paper `#F6F5F2`, ink `#1C1C1C`, ink2 `#45423C`, working green `#3A8F5C`, waiting yellow `#E0A21B`, alert red `#D6453D`.
+- Type: headlines in Montserrat Black (900, tight, letter-spacing about -1px). Body text in Nunito Bold. Both are already in the template's fonts.
+- Sticks: the line-art Stick figures (`sticks-art.tsx` / the app's stick_figure). Never a photo, never a mascot drawing of another kind.
+
+## Sections, in order
+1. **Header (paper):** "Sticks" wordmark. Nav: What a Stick does, Asks, How it works. Black "Get the app" pill.
+2. **Hero (paper):** "AI team members for your business." Small line: "They do the work. They ask you first." Buttons: Download for Android (green), Download for Windows (outlined). Under them: "Free on Android phones and Windows PCs." A Stick holding a tender folder on the right.
+3. **Pain (red):** "Still doing it all yourself?" Small line: "Invoices at midnight. Tenders on Sunday. Missed calls all week." A worried Stick with a laptop.
+4. **Asks (green):** "Your Stick asks first." Small line: "A new tender, an email, a call. Nothing goes out until you say yes." A white card: NEW TENDER / Office cleaning services / Gauteng · Closes 15 January / Decline / Accept.
+5. **Roles (yellow):** "Hire for the job." Small line: "Pick a role, give it a name. It starts its shift." Six white cards, each with its own Stick: Secretary, Tenders officer, Accounts clerk, Sales rep, Marketing, Operations (one-line duties as in the render).
+6. **How it works (paper):** "Three steps." 1 Get the app, 2 Hire a Stick, 3 Answer the asks.
+7. **End card (ink):** "Wait... what else can a Stick do?" big and centred, with the stickers pasted on top of it (the list and colours are in `web_landing.dart` / `_stickers`), "And more..." last and in red. Then "One plan. As many Sticks as you need." and the two download buttons again.
+8. **Footer (ink):** "© 2026 Sticks" on the left, "usesticks.com" on the right.
+
+## Behaviour that must not change
+- Every download goes through this site's own `/download/android` and `/download/windows` routes. Never link GitHub directly.
+- The header "Get the app" picks the right download for the visitor's device: Android gets the APK, Windows gets the installer (agent #1015, sticks-web #27).
+- When there is no release yet, keep today's "Coming soon" handling.
+- Keep the i18n `tx()` wrapping on every visible string, and keep all copy in `sticks-landing-config.ts`.
+- Keep a working dark theme, but the light theme is the one approved.
+
+## Animation
+- End card: when it scrolls into view, the question shows alone first. Then the stickers pop on one by one (scale 1.6 down to 1, slight random tilt) into fixed spots, in a shuffled order with "And more..." last. Then the line and the buttons fade in. It plays once.
+- With `prefers-reduced-motion`, show the finished card straight away.
+- Section text can slide in lightly on scroll, like the ads. Nothing loops.
+
+## Brand rules (hard)
+- Never "by ROKCT", "made by ROKCT" or "Sticks OS" anywhere, including the footer. The old footer said "Built with ♥ by ROKCT". Remove that.
+- A Stick is never called a bot. Never name the AI engine behind it.
+- Never price "per Stick". One plan gives as many Sticks as you need, sharing one credit pool.
+
+## Dropped for now
+The crowd picture, the live feed, the "try an ask" demo and the app screen gallery are not in this design. Leave their code out of the page (don't delete the shared art files other pages may use). Ray may ask for some of them back.
+
+## Done means
+- Desktop and phone screenshots of the built page match the renders. Put them on the PR.
+- `npm run build` passes in sticks-web with the new pin.
+- No ROKCT credit and no direct GitHub download link anywhere on the page.
