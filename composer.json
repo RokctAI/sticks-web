@@ -36,7 +36,7 @@
       "source": "git",
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
-      "ref": "claude/sticks-ad-style-home",
+      "ref": "main",
       "sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
       "version": "1.25.0",
       "home_sdk": true,
