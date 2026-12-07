@@ -20,7 +20,7 @@ Build it as the real Sticks landing page.
 - Sticks: the line-art Stick figures (`sticks-art.tsx` / the app's stick_figure). Never a photo, never a mascot drawing of another kind.
 
 ## Sections, in order
-1. **Header (paper):** "Sticks" wordmark. Nav: What a Stick does, Asks, How it works. Black "Get the app" pill.
+1. **Header (paper):** "Sticks" wordmark. Nav: What a Stick does, Asks, How it works. A language toggle (Ray 2026-12-08: required) next to a black "Get the app" pill. Reuse the site's existing language switch and its default-language behaviour (see the "Fix Sticks landing app link and language default" work, agent #1015 / zones #220). On phone, the toggle stays in the header beside Get the app. It is not drawn in the renders yet.
 2. **Hero (paper):** "AI team members for your business." Small line: "They do the work. They ask you first." Buttons: Download for Android (green), Download for Windows (outlined). Under them: "Free on Android phones and Windows PCs." A Stick holding a tender folder on the right.
 3. **Pain (red):** "Still doing it all yourself?" Small line: "Invoices at midnight. Tenders on Sunday. Missed calls all week." A worried Stick with a laptop.
 4. **Asks (green):** "Your Stick asks first." Small line: "A new tender, an email, a call. Nothing goes out until you say yes." A white card: NEW TENDER / Office cleaning services / Gauteng · Closes 15 January / Decline / Accept.
