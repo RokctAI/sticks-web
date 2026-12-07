@@ -42,11 +42,11 @@
       "cache": ".rokct/cache/agent",
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
-      "ref": "main",
-      "commit": "3974a1027c006db637b2d5efff8b2968c21f1603",
-      "version": "1.34.0",
+      "ref": "claude/sticks-ad-style-home",
+      "commit": "bffe7a86660dd8b1562a70d5c36fc73b82366769",
+      "version": "1.35.0",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "85aa232dd1185bf45c7b5cc9af58148065702d2b278c7cc356506406a836a67a"
+      "content_sha256": "2b8fc015ffbe529a1da337ad588ff03011169116fcbd6a5e37dea6d64aef012a"
     }
   ]
 }

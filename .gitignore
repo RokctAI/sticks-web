@@ -187,8 +187,6 @@ next-env.d.ts
 /public/brand/marks/google-play.svg
 /public/brand/marks/windows.svg
 /public/sticks-icon.svg
-/public/sticks/crowd-dark.webp
-/public/sticks/crowd-light.webp
 # @rokct-composed-end
 
 # Written by scripts/compose.sh on every compose (SDK copy registry).
