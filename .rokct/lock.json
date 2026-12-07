@@ -4,7 +4,7 @@
   "app_type": "sticks",
   "protocol": {
     "git": "https://github.com/RokctAI/The-Rokct-Protocol",
-    "ref": "a6542481972ba31f54cc1ac684dedf6e77b7aa11",
+    "ref": "9f4c62ec5ea3481878ca2fa77594c36362019f7d",
     "vendored": ".rokct/cache/_composer",
     "files": {
       "sdk_composer.py": "b437f486a72eed54418ee56bc464e3c016d83a0175d35f28adfd2a9fc37ca943",
@@ -19,7 +19,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/telemetry/nextjs",
       "ref": "main",
-      "commit": "9c2b3051447a3fd9384c59ce220b46ffc68462e3",
+      "commit": "50711466d6dbc84ad16dadb07031263235249e2d",
       "version": "1.3.0",
       "install_py_sha256": "318d20eb7123ffaa549618d06b4530dfce5df9ba0b07df2328c0c6e1738e36c4",
       "content_sha256": "a991e6740bd03c5a0a7845631520308bceba62e4bf064806a37812c131cd94cc"
@@ -31,10 +31,10 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/base/nextjs",
       "ref": "main",
-      "commit": "9c2b3051447a3fd9384c59ce220b46ffc68462e3",
-      "version": "1.70.0",
+      "commit": "50711466d6dbc84ad16dadb07031263235249e2d",
+      "version": "1.71.0",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
-      "content_sha256": "dc73869c862427798f766b19198f04a83b21c899a9c792a2d3d9201c2ec70d15"
+      "content_sha256": "84eac80bd28f5f399c651645889d035ccc232ed254f4afd36f3691114df53a1b"
     },
     {
       "name": "agent_sdk",
@@ -43,10 +43,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "527d2da9b339137e9eb5356668730a683e1634d1",
-      "version": "1.32.0",
+      "commit": "3974a1027c006db637b2d5efff8b2968c21f1603",
+      "version": "1.34.0",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "231bb24a5c4557124e59959dafa07a3f8298a662ba2452b7a6dd0a32c4ed58bf"
+      "content_sha256": "85aa232dd1185bf45c7b5cc9af58148065702d2b278c7cc356506406a836a67a"
     }
   ]
 }

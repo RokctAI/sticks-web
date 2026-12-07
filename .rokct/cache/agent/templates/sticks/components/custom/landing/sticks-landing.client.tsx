@@ -60,8 +60,33 @@ import {
 } from "./sticks-landing-config";
 
 import { tx } from "@/app/lib/i18n/phrases";
-export function SticksHeader() {
+/**
+ * Get the app downloads for the visitor's device (Ray, 2026-12-07): an Android
+ * phone gets the APK, a Windows PC the installer, anything else (or no file
+ * in the release) scrolls to the download section.
+ */
+export function deviceDownload(
+  userAgent: string,
+  links: { android: string | null; windows: string | null },
+): string | null {
+  if (/android/i.test(userAgent)) return links.android;
+  if (/windows/i.test(userAgent) && !/windows phone/i.test(userAgent)) return links.windows;
+  return null;
+}
+
+export function SticksHeader({
+  android = null,
+  windows = null,
+}: {
+  android?: string | null;
+  windows?: string | null;
+}) {
   const [scrolled, setScrolled] = useState(false);
+  const [getHref, setGetHref] = useState("#get");
+
+  useEffect(() => {
+    setGetHref(deviceDownload(navigator.userAgent, { android, windows }) ?? "#get");
+  }, [android, windows]);
   const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
@@ -96,7 +121,7 @@ export function SticksHeader() {
               <RiContrast2Line />
             </i>
           </button>
-          <a className="btn btn-dl btn-sm" href="#get">
+          <a className="btn btn-dl btn-sm" href={getHref} rel={getHref === "#get" ? undefined : "noopener"}>
             <i aria-hidden="true">
               <RiDownload2Line />
             </i>
