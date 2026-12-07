@@ -46,8 +46,14 @@ Build it as the real Sticks landing page.
 - A Stick is never called a bot. Never name the AI engine behind it.
 - Never price "per Stick". One plan gives as many Sticks as you need, sharing one credit pool.
 
-## Dropped for now
-The crowd picture, the live feed, the "try an ask" demo and the app screen gallery are not in this design. Leave their code out of the page (don't delete the shared art files other pages may use). Ray may ask for some of them back.
+## Feature show-off: keep it (Ray 2026-12-08)
+Keep the current page's feature sections, restyled as ad frames (flat colour block, big line, small line, Stick), placed between "Hire for the job" and "Three steps":
+- **The live feed** (ticker of what each Stick is doing, Waiting on you / Message for you / Stick to Stick pills). Keep it live and animated.
+- **Try an ask** (the Send / Edit / Don't send card with its outcomes). Keep it interactive.
+- **Between Sticks** (Stick to Stick, Stick to you, never Stick as you).
+- **Inside the app** (the real app screen gallery, light and dark captures, swipeable).
+- **The house rule** (Never speaks as you, Never uses your account, Nothing goes out until you say yes).
+Keep their copy from `sticks-landing-config.ts`. Only the look changes. The crowd picture may go.
 
 ## Done means
 - Desktop and phone screenshots of the built page match the renders. Put them on the PR.
