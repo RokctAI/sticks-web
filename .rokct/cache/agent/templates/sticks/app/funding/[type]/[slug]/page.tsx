@@ -144,13 +144,13 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
           {docs.length > 0 ? (
             <>
               <h2 style={{ marginTop: 36, fontSize: "clamp(24px,3vw,36px)" }}>{tx("Documents")}</h2>
-              <ul className="fund-docs">
+              <ol className="fund-docs">
                 {docs.map((d) => (
                   <li key={d.url}>
                     <a href={d.url} rel="noopener" target="_blank">{d.title}</a>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </>
           ) : null}
           <div className="fund-actions">

@@ -1,3 +1,6 @@
+## 1.39.2
+- Sticks /funding: filters per list (search, province/country, category/stage), kept across Show more/less. Hero Share button with a totals picture (/funding/card).
+
 ## 1.39.1
 - Sticks /funding: offer waits for a scroll or 20s; Accept opens a "What a Stick does" section with Try a Stick (sign-up); back link spacing; tighter hero top so the pills show.
 

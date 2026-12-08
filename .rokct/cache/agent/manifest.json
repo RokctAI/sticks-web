@@ -1,6 +1,6 @@
 {
   "name": "agent_sdk",
-  "version": "1.39.1",
+  "version": "1.39.2",
   "_comment_version_1_36_1": "1.36.0 -> 1.36.1 (Ray, 2026-12-08: the site's app screens as true vector): /screens/<step>.svg serves the app repo's marketing/tour/svg/<step>.vector.svg first (real shapes and text, recorded on the emulator by shared-workflows' tour_vector.dart), as is, and falls back to the trimmed <step>.clean.svg picture when there is none.",
   "_comment_version_1_36_0": "1.35.0 -> 1.36.0 (Ray, 2026-12-08): the Sticks hero splash is the app's login_hero.dart timeline ported line by line (splash-scene.client.tsx): real walking steps, the push, the cup flying and spilling; it plays once and rests with the newcomer in the spot. Hero downloads stay on one row; the line under them is gone.",
   "_comment_version_1_35_0": "feat(sticks): the ad-style usesticks.com home page Ray approved on 2026-12-08 (sticks-web docs/redesign-ad-style): flat colour ad frames, whole Stick figures ported from the app, the splash coffee scene in the hero (plays once and settles), the EN | AF toggle in the header (requires base_sdk components/custom/language-toggle.tsx), the end card stickers; no maker credit in the footer; the crowd pictures are gone.",
