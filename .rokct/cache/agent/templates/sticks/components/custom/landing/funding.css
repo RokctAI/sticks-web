@@ -30,7 +30,9 @@
 @keyframes fund-offer-up{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.fund-offer{animation:none}}
 @media(max-width:600px){.fund-offer{left:12px;right:12px;bottom:12px;max-width:none}}
-.fund-back{display:inline-block;margin-bottom:14px;font-weight:700;color:inherit;text-decoration:none}.fund-back:hover{text-decoration:underline}
+.fund-back{display:table;margin-bottom:16px;font-weight:700;color:inherit;text-decoration:none}.fund-back:hover{text-decoration:underline}
 /* Ray 2026-12-08: "don't" underlined in red like a pen stroke. */
 .stx .pen{position:relative;white-space:nowrap}
 .stx .pen::after{content:"";position:absolute;left:-4%;right:-6%;bottom:-.28em;height:.42em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 30 4, 60 3, 118 6 M8 12 C 40 8, 80 8, 112 10' fill='none' stroke='%23D7261E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.fund-help-list{margin:20px 0 28px;padding-left:1.2em;display:grid;gap:12px;font-size:clamp(17px,1.4vw,20px);max-width:60ch}
+#stick-help{scroll-margin-top:110px}

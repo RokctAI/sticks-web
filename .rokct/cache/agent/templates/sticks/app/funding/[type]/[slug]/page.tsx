@@ -24,7 +24,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { FundingOffer } from "@/components/custom/landing/funding-offer.client";
-import { FundingFrame, FundingPitch, FUNDING_WORDS } from "@/components/custom/landing/funding";
+import { FundingFrame, FundingPitch, FundingStickHelp, FUNDING_WORDS } from "@/components/custom/landing/funding";
+import { STICKS_SIGN_UP } from "@/components/custom/landing/sticks-landing-config";
 import { FundingShare } from "@/components/custom/landing/funding-share.client";
 import { tx } from "@/app/lib/i18n/phrases";
 import { OpportunityPublicService } from "@/app/services/public/opportunities";
@@ -171,6 +172,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
         </div>
       </section>
 
+      <FundingStickHelp kind={kind} signUp={STICKS_SIGN_UP} />
       <FundingPitch />
       <FundingOffer ask={OFFER_ASK[kind]} />
     </FundingFrame>

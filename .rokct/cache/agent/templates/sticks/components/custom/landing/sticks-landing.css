@@ -139,7 +139,7 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .fig{display:block;width:auto;height:clamp(200px,26vw,380px);flex:none}
 
 /* ---- hero ---- */
-.stx .hero{padding-top:clamp(24px,4vw,72px);overflow:visible;position:relative;z-index:1}
+.stx .hero{padding-top:clamp(12px,1.6vw,28px);overflow:visible;position:relative;z-index:1}
 .stx .hero-copy{max-width:780px}
 .stx .hero h1{max-width:10ch}
 .stx .lede{margin:clamp(16px,2vw,28px) 0 clamp(24px,2.8vw,40px);font-size:calc(var(--sm) + clamp(2px,.45vw,6px))}
