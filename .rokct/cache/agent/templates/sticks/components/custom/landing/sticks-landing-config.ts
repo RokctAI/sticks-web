@@ -172,7 +172,12 @@ export const STICKS_PRICING = {
   body: "One plan for the whole team. As many Sticks as you need.",
   per: { Month: "a month", Year: "a year", Week: "a week", Day: "a day" } as Record<string, string>,
   trial: "{days}-day free trial",
-  cta: "Get the app",
+  cta: "Start free trial",
+  ctaFree: "Start free",
+  storage: "{gb} GB for photos and files",
+  tenders: "Finds and drafts tenders",
+  seats: "{count} team logins included",
+  shared: "Unlimited Sticks, one shared credit pool",
 };
 
 export const STICKS_FEED = {

@@ -375,6 +375,9 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .plan-price span{color:#45423C;font-size:16px}
 .stx .plan-trial{color:var(--go);font-weight:700}
 .stx .plan .btn{margin-top:auto;align-self:flex-start}
+.stx .plan-facts{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:6px;font-size:15px;color:#45423C}
+.stx .plan-facts li::before{content:"✓";color:var(--go);font-weight:900;margin-right:8px}
+.stx .brand-cc{font-size:.28em;font-weight:300;letter-spacing:0;position:relative;top:-.2em;vertical-align:baseline;margin-left:.05em}
 /* Role cards: each Stick moves its body (Ray 2026-12-08: "raise a hand to wave"). A free arm
    waves, desk Sticks type, clipboard Sticks write, and every head nods. Turns about the shoulder
    or neck in the 200 x 270 drawing; a pause between rounds; each card starts at its own time. */

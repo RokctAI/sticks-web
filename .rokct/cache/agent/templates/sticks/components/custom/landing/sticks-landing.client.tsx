@@ -164,7 +164,26 @@ function GetAppMenu({ links }: { links: AppLinks }) {
   );
 }
 
-export function SticksHeader({ links }: { links: AppLinks }) {
+/** Time zones of the countries the platform serves (rokct.ai's list), for a visitor the edge did not place. */
+const ZONE_CODES: Readonly<Record<string, string>> = {
+  "Africa/Johannesburg": "ZA", "Africa/Gaborone": "BW", "Africa/Harare": "ZW", "Africa/Maputo": "MZ",
+  "Africa/Windhoek": "NA", "Africa/Maseru": "LS", "Africa/Mbabane": "SZ", "Africa/Lusaka": "ZM",
+  "Africa/Blantyre": "MW", "Africa/Lagos": "NG", "Africa/Nairobi": "KE", "Africa/Accra": "GH", "Europe/London": "GB",
+};
+
+export function SticksHeader({ links, country = "" }: { links: AppLinks; country?: string }) {
+  // The country code sits right after the wordmark, small and raised, as
+  // rokct.ai draws it (Ray, 2026-12-08). The edge's code first; else the
+  // visitor's time zone; else nothing rather than a guess.
+  const [code, setCode] = useState(country);
+  useEffect(() => {
+    if (country) return;
+    try {
+      setCode(ZONE_CODES[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? "");
+    } catch {
+      /* no time zone: no code */
+    }
+  }, [country]);
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -180,6 +199,7 @@ export function SticksHeader({ links }: { links: AppLinks }) {
       <div className="wrap bar">
         <a className="brand" href="/" aria-label={STICKS_HEADER.home}>
           {tx(STICKS_SITE_NAME)}
+          {code && <sup className="brand-cc">{code}</sup>}
         </a>
         <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
           {STICKS_NAV.map((item) => (

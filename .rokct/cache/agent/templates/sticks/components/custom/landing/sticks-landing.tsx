@@ -69,8 +69,8 @@ import {
   STICKS_RULES,
 } from "./sticks-landing-config";
 import { CardsReveal, FooterApps, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
-import { loadDownloads, loadSticksPlans, loadTourScreens } from "./sticks-sources.server";
+import { STICKS_SIGNUP, downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { loadDownloads, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
@@ -182,7 +182,8 @@ function Words({ id, title, body }: { id: string; title: string; body: string })
 const joined = (p: { before: string; mark: string; after: string }) => `${p.before}${p.mark}${p.after}`;
 
 export async function SticksLanding({ fontClassName }: { fontClassName: string }) {
-  const [downloads, tour, plans] = await Promise.all([loadDownloads(), loadTourScreens(), loadSticksPlans()]);
+  const country = await visitorCountry();
+  const [downloads, tour, plans] = await Promise.all([loadDownloads(), loadTourScreens(), loadSticksPlans(country)]);
   const screen = (step: string) => tourScreen(step, tour);
   // A step the app's tour no longer captures (its listing is known and does
   // not name it) is left out of the gallery, rather than drawn as a broken
@@ -196,7 +197,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
 
   return (
     <div className={`stx ${fontClassName}`}>
-      <SticksHeader links={appLinks} />
+      <SticksHeader links={appLinks} country={country} />
       <CardsReveal />
 
       <main id="top">
@@ -430,8 +431,14 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                     <span>{tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)}</span>
                   </p>
                   {p.trialDays > 0 && <p className="plan-trial">{tx(fill(STICKS_PRICING.trial, { days: String(p.trialDays) }))}</p>}
-                  <a className="btn btn-ink" href="#get">
-                    {tx(STICKS_PRICING.cta)}
+                  <ul className="plan-facts">
+                    {!p.free && <li>{tx(STICKS_PRICING.shared)}</li>}
+                    {p.storageGb !== null && <li>{tx(fill(STICKS_PRICING.storage, { gb: String(p.storageGb) }))}</li>}
+                    {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
+                    {p.seats !== null && <li>{tx(fill(STICKS_PRICING.seats, { count: String(p.seats) }))}</li>}
+                  </ul>
+                  <a className="btn btn-ink" href={`${STICKS_SIGNUP}?plan=${encodeURIComponent(p.name)}`}>
+                    {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
                   </a>
                 </li>
               ))}

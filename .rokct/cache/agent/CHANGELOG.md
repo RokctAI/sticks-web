@@ -1,3 +1,6 @@
+## 1.38.0
+- Sticks landing pricing (Ray 2026-12-08, render approved): the hub's own monthly plans via control:get_subscription_plans (category rokct), converted with control:get_pricing_metadata for the visitor's country (rand in South Africa, USD otherwise); cards list storage, tenders and team logins; buttons go to platform.usesticks.com/signup?plan=. Country code superscript on the Sticks wordmark, as rokct.ai draws it. No new files.
+
 ## 1.37.6
 - Sticks /funding: "Show less" beside "Show more"; hero "don't." underlined in red pen (Ray).
 
