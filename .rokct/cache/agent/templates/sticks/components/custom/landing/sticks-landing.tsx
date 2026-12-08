@@ -49,6 +49,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { LOOKS, StickFigure, StickHead } from "./sticks-art";
 import { SplashScene } from "./splash-scene.client";
+import { GalleryScroll } from "./gallery-scroll.client";
 import "@/app/styles/rokct-marquee.css";
 import { SiteCredit } from "@/components/custom/site-credit";
 import {
@@ -264,7 +265,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                     <div className="role-flip">
                       <div className="role-front">
                         <span className="role-badge">{tx(STICKS_MEET.badge)}</span>
-                        <StickFigure look={LOOKS[r.look]} id={`st-${r.look}-${copy}`} className="fig" />
+                        <StickFigure look={LOOKS[r.look]} id={`st-${r.look}-${copy}`} className="fig" gesture />
                         <div className="role-foot">
                           <h3>{tx(r.role)}</h3>
                           <p>{tx(r.duty)}</p>
@@ -374,7 +375,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
           <div className="wrap">
             <Words id="gal-h" title={STICKS_GALLERY.title} body={STICKS_GALLERY.body} />
           </div>
-          <div className="gal" tabIndex={0} role="region" aria-label={STICKS_GALLERY.label}>
+          <GalleryScroll label={STICKS_GALLERY.label}>
             {STICKS_GALLERY.screens.filter((s) => listed(s.step)).map((s) => (
               <figure key={s.step}>
                 <Phone shot={screen(s.step)} alt={`${s.title}: ${s.body}`} eager />
@@ -384,7 +385,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </GalleryScroll>
         </section>
 
         {/* THE HOUSE RULE */}
