@@ -23,6 +23,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { FundingOffer } from "@/components/custom/landing/funding-offer.client";
 import { FundingFrame, FundingPitch, FUNDING_WORDS } from "@/components/custom/landing/funding";
 import { FundingShare } from "@/components/custom/landing/funding-share.client";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -169,6 +170,13 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
       </section>
 
       <FundingPitch />
+      <FundingOffer ask={OFFER_ASK[kind]} />
     </FundingFrame>
   );
 }
+
+const OFFER_ASK: Record<string, string> = {
+  tenders: "Want me to get the documents ready for you?",
+  grants: "Want me to check if you qualify and start the application?",
+  equity: "Want me to prepare your pitch for this funder?",
+};

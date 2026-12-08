@@ -56,7 +56,7 @@ env:
 jobs:
   shots:
     name: Build, photograph, gate, publish
-    runs-on: ubuntu-24.04  # Playwright has no chromium for ubuntu-26.04 yet (2026-12-08)
+    runs-on: ubuntu-22.04  # Playwright has no chromium for ubuntu-26.04 yet; the fleet actionlint rejects ubuntu-24.04 (failed Build (Smart), so deploys were skipped)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

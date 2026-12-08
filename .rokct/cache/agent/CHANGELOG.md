@@ -1,3 +1,6 @@
+## 1.37.3
+- Sticks /funding: a Stick offers help on each opportunity page after the visitor reaches the documents or reads for 20s; Accept goes to the app download.
+
 ## 1.37.2
 
 * fix(funding): no link to where an opportunity was found (Ray, 2026-12-08). A tender page links only to its documents; the "Open the source" button is gone. A grant shows "Apply for this grant" (its application link), and an equity funder shows "Visit the funder" (its website). A funder's LinkedIn is no longer a link, and a briefing's Teams link shows as text.
