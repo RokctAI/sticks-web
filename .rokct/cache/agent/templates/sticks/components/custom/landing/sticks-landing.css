@@ -263,7 +263,8 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 
 /* ---- inside the app ---- */
 .stx .gallery .words h2{max-width:18ch}
-.stx .gal{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:clamp(28px,3.4vw,48px) var(--gut) 8px;scrollbar-width:thin;max-width:1440px;margin:0 auto}
+.stx .gal{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-padding-inline:var(--gut);padding:clamp(28px,3.4vw,48px) var(--gut) 8px;scrollbar-width:none;max-width:1440px;margin:0 auto}
+.stx .gal::-webkit-scrollbar{display:none}
 .stx .gal figure{flex:0 0 clamp(200px,20vw,260px);scroll-snap-align:start}
 .stx .gal .phone{border-color:#45423C}
 .stx .gal figcaption b{display:block;font:900 18px var(--display)}
@@ -349,6 +350,32 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .plan-price span{color:#45423C;font-size:16px}
 .stx .plan-trial{color:var(--go);font-weight:700}
 .stx .plan .btn{margin-top:auto;align-self:flex-start}
-/* Role cards: the Stick moves on hover; a tap or click flips the card */
-@keyframes stx-hop{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}25%{transform:translateX(-50%) translateY(-10px) rotate(-4deg)}50%{transform:translateX(-50%) translateY(0) rotate(0)}75%{transform:translateX(-50%) translateY(-6px) rotate(4deg)}}
-@media (prefers-reduced-motion:no-preference){.stx .role-card:hover .role-front .fig{animation:stx-hop .9s ease-in-out 2}}
+/* Role cards: each Stick moves its body (Ray 2026-12-08: "raise a hand to wave"). A free arm
+   waves, desk Sticks type, clipboard Sticks write, and every head nods. Turns about the shoulder
+   or neck in the 200 x 270 drawing; a pause between rounds; each card starts at its own time. */
+.stx .sx-g{transform-box:view-box}
+.stx .sx-up{opacity:0}
+.stx .sx-fore-l{transform-origin:36px 150px}
+.stx .sx-fore-r{transform-origin:164px 150px}
+.stx .sx-write{transform-origin:124px 132px}
+.stx .sx-type{transform-origin:100px 150px}
+.stx .sx-head{transform-origin:100px 132px}
+@keyframes sx-down{0%,9%,47%,100%{opacity:1}10%,46%{opacity:0}}
+@keyframes sx-up{0%,9%,47%,100%{opacity:0}10%,46%{opacity:1}}
+@keyframes sx-fore-l{0%,12%,44%,100%{transform:rotate(0)}17%,27%,37%{transform:rotate(-16deg)}22%,32%,42%{transform:rotate(12deg)}}
+@keyframes sx-fore-r{0%,12%,44%,100%{transform:rotate(0)}17%,27%,37%{transform:rotate(16deg)}22%,32%,42%{transform:rotate(-12deg)}}
+@keyframes sx-write{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-7deg) translate(2px,2px)}20%,40%{transform:rotate(5deg)}}
+@keyframes sx-type{0%,60%,100%{transform:translateY(0)}8%,24%,40%{transform:translateY(-4px)}16%,32%,48%{transform:translateY(2px)}}
+@keyframes sx-nod{0%,56%,100%{transform:rotate(0)}14%{transform:rotate(-6deg)}28%{transform:rotate(4deg)}42%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:no-preference){
+  .stx .role-card .sx-down{animation:sx-down 4.2s step-end infinite}
+  .stx .role-card .sx-up{animation:sx-up 4.2s step-end infinite}
+  .stx .role-card .sx-fore-l{animation:sx-fore-l 4.2s ease-in-out infinite}
+  .stx .role-card .sx-fore-r{animation:sx-fore-r 4.2s ease-in-out infinite}
+  .stx .role-card .sx-write{animation:sx-write 2.4s ease-in-out infinite}
+  .stx .role-card .sx-type{animation:sx-type 2s ease-in-out infinite}
+  .stx .role-card .sx-head{animation:sx-nod 4.2s ease-in-out infinite}
+  .stx .role-card.k1 .sx-g{animation-delay:-.7s}.stx .role-card.k2 .sx-g{animation-delay:-1.4s}
+  .stx .role-card.k3 .sx-g{animation-delay:-2.1s}.stx .role-card.k4 .sx-g{animation-delay:-2.8s}
+  .stx .role-card.k5 .sx-g{animation-delay:-3.5s}
+}
