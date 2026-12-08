@@ -1,3 +1,15 @@
+## 1.36.4
+
+* Close TenderAccept: the closing brace was lost when #1038 merged, so sticks-landing.client.tsx did not parse and sticks-web could not build.
+
+## 1.36.3
+
+* Install gallery-scroll.client.tsx (added in #1034 but missing from the manifest), so sticks-landing.tsx's import resolves and composed sites build.
+
+## 1.36.2
+
+* The site credit's heart is base's red breathing heart (Ray, 2026-12-08: all sites use base's Built with ♥ by CORTEX). The footer no longer passes its own heartClassName or tints the heart. Needs base_sdk >= 1.72.0.
+
 ## 1.36.0
 
 * Sticks hero splash: the app's login_hero.dart scene, ported line by line (real steps, the push, the cup flying and spilling). Plays once, rests with the newcomer in the spot and the pusher beside it.

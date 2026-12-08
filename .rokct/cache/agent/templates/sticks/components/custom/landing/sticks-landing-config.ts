@@ -94,6 +94,25 @@ export const STICKS_ASK_AD = {
     meta: ["Gauteng", "Closes 15 January"],
     decline: "Decline",
     accept: "Accept",
+    /** After Accept: the Stick at work, as in the tenders ad. */
+    working: "Working on: Office cleaning",
+    steps: [
+      "Bid or no bid: worth it",
+      "Compliance documents checked",
+      "Scoring matrix read",
+      "SBD and MBD forms filled",
+      "Price and points checked",
+      "Answers written to score",
+    ],
+    /** Index of the step where the Stick asks to call the supplier. */
+    callStep: 4,
+    call: {
+      ask: "Can I call Mokoena Supplies to confirm the price?",
+      no: "Not now",
+      yes: "Call",
+      calling: "Calling Mokoena Supplies...",
+      done: "Price confirmed: R18 400 a month.",
+    },
   },
 };
 

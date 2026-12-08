@@ -68,7 +68,7 @@ import {
   fill,
   STICKS_RULES,
 } from "./sticks-landing-config";
-import { FooterApps, SticksAsk, SticksEndCard, SticksFeed, SticksHeader } from "./sticks-landing.client";
+import { CardsReveal, FooterApps, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
 import { tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadSticksPlans, loadTourScreens } from "./sticks-sources.server";
 
@@ -195,7 +195,6 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
   // not name it) is left out of the gallery, rather than drawn as a broken
   // picture.
   const listed = (step: string) => Object.keys(tour.light).length === 0 || step in tour.light;
-  const ad = STICKS_ASK_AD.card;
   const appLinks = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
@@ -205,6 +204,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
   return (
     <div className={`stx ${fontClassName}`}>
       <SticksHeader links={appLinks} />
+      <CardsReveal />
 
       <main id="top">
         {/* HERO: the big line, the downloads and the splash coffee scene. */}
@@ -233,19 +233,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         <Frame id="asks" tone="green" labelledBy="asks-h">
           <div className="split mid">
             <Words id="asks-h" title={STICKS_ASK_AD.title} body={STICKS_ASK_AD.body} />
-            <div className="match rise" aria-label={ad.label}>
-              <span className="kind">{tx(ad.kind)}</span>
-              <b>{tx(ad.title)}</b>
-              <span className="meta">
-                {tx(ad.meta[0])}
-                <span aria-hidden="true"> · </span>
-                {tx(ad.meta[1])}
-              </span>
-              <span className="match-btns" aria-hidden="true">
-                <span className="m-no">{tx(ad.decline)}</span>
-                <span className="m-yes">{tx(ad.accept)}</span>
-              </span>
-            </div>
+            <TenderAccept />
           </div>
         </Frame>
 
@@ -470,7 +458,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
 
       <footer className="foot">
         <div className="wrap">
-          <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} heartClassName="heart" className="credit" />
+          <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} className="credit" />
           <FooterApps links={appLinks} />
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>
