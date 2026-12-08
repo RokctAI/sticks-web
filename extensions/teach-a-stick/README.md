@@ -12,17 +12,17 @@ does a supervised trial run.
 - **Replay order** for the Stick: `locator.byLabel` (role + name), then `testId`, then
   `byFormPosition`, then `css`, then the image crop.
 
-## Stick contract (server side, not built yet)
-The Sticks app shows a teach link per Stick: `https://<server>/teach/<stickId>?t=<token>`.
+## Stick contract (server side: RokctAI/sticks-server#199)
+The Sticks app shows a teach link per Stick: `https://<engine>/teach/<stickId>?t=<token>` (the engine may sit under a path such as `/sticks-engine`).
 - `GET  /teach/<stickId>` with `Authorization: Bearer <token>` answers `{ "name": "Thandi" }`.
 - `POST /teach/<stickId>/lessons` takes `{ version: 1, startedAt, endedAt, steps: [...] }`.
 The token is the Stick's own; the extension never sends the person's login.
 
 ## Status
 - Teaching (recording, privacy filters, delivery): built.
-- Popup screens: proposal, waiting on Ray's yes (`/mnt/project-files/teach-a-stick/popup-light-render.png`).
+- Popup screens: approved by Ray (2026-12-04).
 - Acting in the user's signed-in browser: a later step, not decided.
-- Download entry on the Sticks site: proposal, lives in agent_sdk's sticks landing, not built.
+- Download entry on the Sticks site: RokctAI/agent#918 (shows Coming soon until the Web Store link is set).
 
 ## Try it
 `chrome://extensions` → Developer mode → Load unpacked → this folder.

@@ -29,10 +29,11 @@ async function crop(windowId, rect) {
 function parseLink(raw) {
   try {
     const u = new URL(raw);
-    const m = u.pathname.match(/^\/teach\/([\w-]+)\/?$/);
+    // The engine may sit under a path, e.g. https://abc.usesticks.com/sticks-engine/teach/<id>.
+    const m = u.pathname.match(/^((?:\/[\w.-]+)*)\/teach\/([\w-]+)\/?$/);
     const token = u.searchParams.get('t');
     if (u.protocol !== 'https:' || !m || !token) return null;
-    return { base: `${u.origin}/teach/${m[1]}`, token };
+    return { base: `${u.origin}${m[1]}/teach/${m[2]}`, token };
   } catch (_) { return null; }
 }
 
