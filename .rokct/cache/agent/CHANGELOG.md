@@ -1,3 +1,6 @@
+## 1.37.5
+- Sticks /funding item pages: "← All funding" back link at the top and under Share (Ray: no way back from #share).
+
 ## 1.37.4
 - Sticks site header: Funding link, Sign in and Sign up (hub); Stick offer Accept goes to Sign up. Ray approved render 2026-12-08.
 
