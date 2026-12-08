@@ -80,6 +80,12 @@ next-env.d.ts
 /app/admin/system/update/page.tsx
 /app/brand-icon/route.tsx
 /app/download/\[platform\]/route.ts
+/app/funding/\[type\]/\[slug\]/card/Montserrat-Black.ttf
+/app/funding/\[type\]/\[slug\]/card/OFL-Montserrat.txt
+/app/funding/\[type\]/\[slug\]/card/route.tsx
+/app/funding/\[type\]/\[slug\]/card/tenders-officer.svg
+/app/funding/\[type\]/\[slug\]/page.tsx
+/app/funding/page.tsx
 /app/icon.svg
 /app/indexnow-key.txt/route.ts
 /app/landing/page.tsx
@@ -104,6 +110,7 @@ next-env.d.ts
 /app/services/base/telemetry.ts
 /app/services/base/tenant-host-control.ts
 /app/services/base/tenant-hosts.ts
+/app/services/public/opportunities.ts
 /app/site-shots/\[file\]/route.ts
 /app/styles/rokct-marquee.css
 /app/styles/rokct-rise.css
@@ -128,6 +135,9 @@ next-env.d.ts
 /components/custom/landing/brand-marks.ts
 /components/custom/landing/download-platform.ts
 /components/custom/landing/footer-chrome-config.ts
+/components/custom/landing/funding-share.client.tsx
+/components/custom/landing/funding.css
+/components/custom/landing/funding.tsx
 /components/custom/landing/gallery-scroll.client.tsx
 /components/custom/landing/header-auth.ts
 /components/custom/landing/header-menu.ts
@@ -176,6 +186,7 @@ next-env.d.ts
 /components/custom/theme-provider.tsx
 /components/ui/date-range-picker.tsx
 /hooks/use-mobile.tsx
+/lib/agent-opportunity-cards.ts
 /lib/site-data/generate.mjs
 /lib/site-data/generated.ts
 /lib/site-data/kinds.ts

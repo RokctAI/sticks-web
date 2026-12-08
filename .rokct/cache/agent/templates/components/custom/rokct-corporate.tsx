@@ -65,7 +65,8 @@ export const RC_PRODUCTS = [
 
 export const RC_OPPORTUNITY_KINDS = ["grants", "tenders", "equity"] as const;
 
-export const OPPORTUNITIES_HREF = "/opportunities";
+// Ray 2026-12-08: the opportunities pages moved to usesticks.com/funding.
+export const OPPORTUNITIES_HREF = `${STICKS_WEB_URL}/funding`;
 export const INVESTORS_HREF = "/about";
 
 function Head({ index, label, title, lede }: { index: string; label: string; title: string; lede?: string }) {
