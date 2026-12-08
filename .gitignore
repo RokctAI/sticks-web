@@ -96,6 +96,7 @@ next-env.d.ts
 /app/manager/reports/page.tsx
 /app/opengraph-image.tsx
 /app/page.tsx
+/app/screens/\[file\]/route.ts
 /app/services/base/gateway-constants.ts
 /app/services/base/index.ts
 /app/services/base/platform-gateway.ts
@@ -146,6 +147,7 @@ next-env.d.ts
 /components/custom/landing/site-frame.ts
 /components/custom/landing/site-metadata.ts
 /components/custom/landing/site-shots.ts
+/components/custom/landing/splash-scene.client.tsx
 /components/custom/landing/sticks-art.tsx
 /components/custom/landing/sticks-back-to-top.ts
 /components/custom/landing/sticks-fonts.ts
