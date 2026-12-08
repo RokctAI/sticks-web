@@ -62,6 +62,8 @@ import {
   STICKS_FEED,
   STICKS_HEADER,
   STICKS_NAV,
+  STICKS_SIGN_IN,
+  STICKS_SIGN_UP,
   STICKS_SITE_NAME,
   feedTime,
 } from "./sticks-landing-config";
@@ -198,9 +200,20 @@ export function SticksHeader({ links }: { links: AppLinks }) {
             </i>
           </button>
           <LanguageToggle className="lang" />
+          <a className="sign-in" href={STICKS_SIGN_IN}>
+            {tx("Sign in")}
+          </a>
+          <a className="sign-in sign-up" href={STICKS_SIGN_UP}>
+            {tx("Sign up")}
+          </a>
           <GetAppMenu links={links} />
         </div>
       </div>
+      <nav className="wrap mob-links" aria-label={STICKS_HEADER.sections}>
+        <a href="/funding">{tx("Funding")}</a>
+        <a href={STICKS_SIGN_IN}>{tx("Sign in")}</a>
+        <a href={STICKS_SIGN_UP}>{tx("Sign up")}</a>
+      </nav>
     </header>
   );
 }

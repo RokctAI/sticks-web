@@ -1,3 +1,6 @@
+## 1.37.4
+- Sticks site header: Funding link, Sign in and Sign up (hub); Stick offer Accept goes to Sign up. Ray approved render 2026-12-08.
+
 ## 1.37.3
 - Sticks /funding: a Stick offers help on each opportunity page after the visitor reaches the documents or reads for 20s; Accept goes to the app download.
 
