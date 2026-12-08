@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repo": "RokctAI/sticks-web",
-  "commit": "101ba7f2594e67a291e7475d4574d30e20d68d8b",
-  "taken_at": "2026-12-08T13:11:35Z",
-  "dir": "shots/101ba7f2594e67a291e7475d4574d30e20d68d8b",
+  "commit": "ff40784b21874fa09a2bd1f675d6a31a3dfd34d7",
+  "taken_at": "2026-12-08T13:17:27Z",
+  "dir": "shots/ff40784b21874fa09a2bd1f675d6a31a3dfd34d7",
   "files": {
     "desktop-light.webp": {
       "width": 1200,
