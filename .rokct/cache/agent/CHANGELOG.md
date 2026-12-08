@@ -1,3 +1,6 @@
+## 1.37.6
+- Sticks /funding: "Show less" beside "Show more"; hero "don't." underlined in red pen (Ray).
+
 ## 1.37.5
 - Sticks /funding item pages: "← All funding" back link at the top and under Share (Ray: no way back from #share).
 

@@ -63,6 +63,13 @@ export default async function FundingPage({
     for (const l of lists) if (counts[l.kind] > FIRST || l.kind === kind) q.set(l.kind, String(l.kind === kind ? counts[l.kind] + STEP : counts[l.kind]));
     return `/funding?${q.toString()}#${kind}`;
   };
+  // Back to the first six of this list (Ray 2026-12-08: "more but not less").
+  const lessHref = (kind: OpportunityKind) => {
+    const q = new URLSearchParams();
+    for (const l of lists) if (l.kind !== kind && counts[l.kind] > FIRST) q.set(l.kind, String(counts[l.kind]));
+    const qs = q.toString();
+    return `/funding${qs ? `?${qs}` : ""}#${kind}`;
+  };
 
   return (
     <FundingFrame>
@@ -70,7 +77,8 @@ export default async function FundingPage({
         <div className="wrap">
           <h1 id="fund-h">{tx("Every open tender, grant and funder.")}</h1>
           <p className="lede">
-            {total} {tx("open right now. Free to browse. Check back every day, or don't.")}
+            {total} {tx("open right now. Free to browse. Check back every day, or")}{" "}
+            <span className="pen">{tx("don't.")}</span>
           </p>
           <div className="chips">
             {lists.map(({ kind, items }) => (
@@ -100,11 +108,18 @@ export default async function FundingPage({
                   ))}
                 </div>
               )}
-              {left > 0 ? (
+              {left > 0 || n > FIRST ? (
                 <div className="fund-more">
-                  <Link className="btn btn-line btn-sm" href={moreHref(kind)} scroll={false}>
-                    {tx("Show")} {Math.min(STEP, left)} {tx("more")} · {left} {tx("left")}
-                  </Link>
+                  {left > 0 ? (
+                    <Link className="btn btn-line btn-sm" href={moreHref(kind)} scroll={false}>
+                      {tx("Show")} {Math.min(STEP, left)} {tx("more")} · {left} {tx("left")}
+                    </Link>
+                  ) : null}
+                  {n > FIRST ? (
+                    <Link className="btn btn-line btn-sm" href={lessHref(kind)} scroll={false}>
+                      {tx("Show less")}
+                    </Link>
+                  ) : null}
                 </div>
               ) : null}
             </div>
