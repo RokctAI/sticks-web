@@ -43,9 +43,10 @@ export const STICKS_META = {
 // frame - a flat colour block, one big line, one small line and a real
 // Stick. The words below are the renders' (web_landing.dart).
 export const STICKS_NAV = [
-  { href: "#does", label: "What a Stick does" },
-  { href: "#asks", label: "Asks" },
-  { href: "#how", label: "How it works" },
+  { href: "/#does", label: "What a Stick does" },
+  { href: "/#asks", label: "Asks" },
+  { href: "/#how", label: "How it works" },
+  { href: "/funding", label: "Funding" },
 ] as const;
 
 export const STICKS_HEADER = {
@@ -348,3 +349,7 @@ export function feedTime(minutes: number): string {
 export function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (whole, key: string) => (key in values ? values[key] : whole));
 }
+
+/** Header Sign in (Ray 2026-12-08: "give sticks web sign in buttons"): the hub's sign-in. */
+export const STICKS_SIGN_IN = "https://platform.usesticks.com/login";
+export const STICKS_SIGN_UP = "https://platform.usesticks.com/signup";

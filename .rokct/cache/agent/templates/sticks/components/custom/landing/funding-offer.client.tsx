@@ -20,13 +20,14 @@
  * A Stick offers help on an opportunity page (Ray 2026-12-08). It never shows
  * on load: it slides up once the visitor reaches the documents, or after 20
  * seconds of reading. Decline hides it for the rest of the visit. Accept goes
- * to the app download (signup).
+ * to sign-up (Ray 2026-12-08).
  */
 
 import { useEffect, useState } from "react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
+import { STICKS_SIGN_UP } from "./sticks-landing-config";
 import { StickHead } from "./sticks-art";
 
 const SEEN = "sticks-funding-offer";
@@ -67,7 +68,7 @@ export function FundingOffer({ ask }: { ask: string }) {
           >
             {tx("Decline")}
           </button>
-          <a className="btn btn-ink btn-sm" href="/#get">{tx("Accept")}</a>
+          <a className="btn btn-ink btn-sm" href={STICKS_SIGN_UP}>{tx("Accept")}</a>
         </div>
       </div>
     </aside>

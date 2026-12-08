@@ -404,3 +404,11 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
   .stx .role-card.k3 .sx-g{animation-delay:-2.1s}.stx .role-card.k4 .sx-g{animation-delay:-2.8s}
   .stx .role-card.k5 .sx-g{animation-delay:-3.5s}
 }
+.stx .sign-in{font:700 15px var(--body);color:var(--ink);text-decoration:none;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;white-space:nowrap}
+.stx .sign-up{background:var(--ink);color:var(--paper,#fff)}@media(max-width:600px){.stx .sign-in:not(.sign-up){display:none}}
+.stx .nav-links a{white-space:nowrap}
+@media(min-width:900px){.stx .nav-links{gap:24px}}
+.stx .mob-links{display:flex;gap:22px;padding-top:4px;padding-bottom:10px;font:700 15px var(--body)}
+.stx .mob-links a{color:var(--ink);text-decoration:none}
+@media(min-width:900px){.stx .mob-links{display:none}}
+@media(max-width:899px){.stx .sign-in{display:none}}
