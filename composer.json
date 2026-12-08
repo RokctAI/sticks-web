@@ -25,7 +25,7 @@
       "path": "../core/base/nextjs",
       "ref": "main",
       "sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
-      "version": "1.60.0",
+      "version": "1.72.0",
       "home_sdk": false,
       "_sha256_comment": "SHA-256 of base/nextjs/install.py at core@7bb8d65f (1074 bytes), computed at spawn by the factory's seed_composer.py; required by the composer's unpinned-installer gate. `scripts/compose.sh refresh` re-pins from the registry.",
       "_comment": "The platform kernel: app/services/base, the landing host and its registries, the admin and manager shells. Every other Next.js SDK 'requires' files it installs."
@@ -38,7 +38,7 @@
       "path": "../agent/agent/nextjs",
       "ref": "main",
       "sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "version": "1.25.0",
+      "version": "1.36.0",
       "home_sdk": true,
       "_sha256_comment": "SHA-256 of agent/nextjs/install.py (the generic installer with sdk_name 'agent_sdk'; the digest the consumers index pins).",
       "_comment": "Home SDK through app_type.sticks (agent_sdk 1.25.0): app/page.tsx is the Sticks landing (concept artifact PDm9514Z16ypx8dk3oQQtq) in the concept's colours, with its crowd picture under public/sticks/ and the site metadata and the Back to top style registered in base_sdk's registries. Pinned to RokctAI/agent main, which includes agent#567 (agent_sdk 1.25.0)."
