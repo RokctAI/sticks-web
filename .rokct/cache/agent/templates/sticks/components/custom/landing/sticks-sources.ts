@@ -241,3 +241,11 @@ export function tourScreen(
 export function missingDarkScreens(steps: readonly string[], files: TourFiles): string[] {
   return steps.filter((step) => !files.dark[step]);
 }
+
+/** Where a download button goes: our /download route, or null when the release has no such file. */
+export function downloadHref(downloads: Downloads, platform: "android" | "windows" | "chrome"): string | null {
+  if (downloads[platform]) return `/download/${platform}`;
+  // GitHub could not be asked: the route still answers (it re-reads the
+  // release and falls back to the releases page itself).
+  return downloads.state === "unknown" ? `/download/${platform}` : null;
+}

@@ -758,7 +758,6 @@ DOTTED_CONTROL_CMD = re.compile(r"\.call\(\s*[\"'`]control\.(?:control\.)?api\."
 CONTROL_CMDS = {}
 CONTROL_CMDS_OF_OTHER_MODULES = {
     "control:log_frontend_error": "core telemetry/frappe manifest",
-    "control:get_public_opportunities": "corporate tender/frappe manifest",
     "control:provision_service_subscription": "control/hooks.py override_whitelisted_methods",
     "control:provision_new_tenant": "control/hooks.py override_whitelisted_methods",
     "control:get_pricing_metadata": "control/hooks.py override_whitelisted_methods (allow_guest)",

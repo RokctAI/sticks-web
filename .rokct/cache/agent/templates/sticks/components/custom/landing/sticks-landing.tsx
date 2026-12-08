@@ -69,7 +69,7 @@ import {
   STICKS_RULES,
 } from "./sticks-landing-config";
 import { CardsReveal, FooterApps, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadSticksPlans, loadTourScreens } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
@@ -113,13 +113,6 @@ function WindowsMark() {
 }
 
 /** Our own /download/<platform> route (app/download), never the GitHub URL. */
-function downloadHref(downloads: Downloads, platform: "android" | "windows" | "chrome"): string | null {
-  if (downloads[platform]) return `/download/${platform}`;
-  // GitHub could not be asked: the route still answers (it re-reads the
-  // release and falls back to the releases page itself).
-  return downloads.state === "unknown" ? `/download/${platform}` : null;
-}
-
 function DownloadRow({ downloads, onInk = false }: { downloads: Downloads; onInk?: boolean }) {
   const soon = downloads.state === "none";
   const platforms = [

@@ -1,3 +1,16 @@
+## 1.37.1
+
+* fix(opportunities): /funding and rokct.ai's landing search read the public RokctAI/opportunities feed (published/api) straight from GitHub. The backend read (control:get_public_opportunities) is removed with no fallback: it lived only in the frozen Frappe module, and its sync is down, so /funding showed 6 tenders instead of about 1,950. tenders.json is over Next's 2 MB fetch cache, so each kind is kept in server memory for an hour. search() filters the feed by title, so the /api/opportunities/search fallback is no longer called from here.
+
+## 1.37.0
+
+* feat(sticks): usesticks.com/funding, the public opportunities pages (Ray, 2026-12-08: moved from rokct.ai to the Sticks site; renders approved the same day). Every open tender, grant and equity funder, free to browse, with the green "Hours of checking. Or none." pitch. Each list shows 6 cards, then "Show 12 more · N left" through the address (?tenders=18), so the page stays short and needs no script.
+* Cards lead with what the opportunity is about (the feed's `about`, else a title that says something, else category and place), never the bare tender number; the number sits beside "Tender" in the card's top row. Equity cards show stage, industry and country.
+* /funding/<kind>/<slug>: one opportunity with its facts (closing, briefing and Teams link, where, contact, how to submit, e-submission, validity), every document, the source link and the share card.
+* /funding/<kind>/<slug>/card: a 1080x1080 share picture in the app's share card look (Montserrat Black, the tender Stick holding a folder that says TENDER, GRANT or FUNDING). It is also the page's Open Graph image. Share opens the device's own share list with the picture; else the link; else it copies the link.
+* rokct.ai no longer has opportunity pages: app/opportunities is removed, and its landing search and corporate links go to usesticks.com/funding. lib/agent-opportunity-cards.ts: opportunityHref is /funding/..., new FUNDING_SITE, fundingUrl, aboutOf and isReferenceOnly; summaries carry about and reference; bidHref is removed (it only served the removed tender page).
+* downloadHref moves from sticks-landing.tsx to sticks-sources.ts so the funding pages share it.
+
 ## 1.36.4
 
 * Close TenderAccept: the closing brace was lost when #1038 merged, so sticks-landing.client.tsx did not parse and sticks-web could not build.
