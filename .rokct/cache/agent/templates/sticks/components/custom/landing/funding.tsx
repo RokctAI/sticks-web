@@ -111,3 +111,52 @@ export function FundingPitch() {
     </section>
   );
 }
+
+/* Where the Stick's Accept leads (Ray 2026-12-08): what a Stick does for a
+ * tenderer or entrepreneur, then an offer to try one (sign-up). */
+const STICK_HELP: Record<string, { h: string; points: string[] }> = {
+  tenders: {
+    h: "What a Stick does when you bid",
+    points: [
+      "Tells you bid or no-bid first: missed briefings, requirements you can't meet, work that won't pay.",
+      "Checks every compliance document on day one: tax clearance, CSD, B-BBEE, COIDA.",
+      "Reads the scoring matrix and writes your answers in the buyer's own words.",
+      "Fills the SBD forms and checks your pricing, VAT and preference points before you submit.",
+    ],
+  },
+  grants: {
+    h: "What a Stick does for an entrepreneur",
+    points: [
+      "Checks if you qualify before you spend a day on it.",
+      "Gathers the documents the funder asks for.",
+      "Drafts the application from your real numbers.",
+      "Tracks the deadline and the reporting after you win.",
+    ],
+  },
+  equity: {
+    h: "What a Stick does for a founder",
+    points: [
+      "Finds funders that back your stage and industry.",
+      "Prepares your pitch and the numbers they will ask for.",
+      "Drafts the first email to the funder.",
+      "Keeps track of who replied and what comes next.",
+    ],
+  },
+};
+
+export function FundingStickHelp({ kind, signUp }: { kind: string; signUp: string }) {
+  const help = STICK_HELP[kind] ?? STICK_HELP.tenders;
+  return (
+    <section id="stick-help" className="frame t-paper fund-help" aria-labelledby="stick-help-h">
+      <div className="wrap">
+        <h2 id="stick-help-h" style={{ fontSize: "clamp(28px,3.4vw,44px)" }}>{tx(help.h)}</h2>
+        <ul className="fund-help-list">
+          {help.points.map((p) => (
+            <li key={p}>{tx(p)}</li>
+          ))}
+        </ul>
+        <a className="btn btn-ink" href={signUp}>{tx("Try a Stick")}</a>
+      </div>
+    </section>
+  );
+}

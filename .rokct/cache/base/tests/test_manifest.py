@@ -1061,7 +1061,8 @@ class TestManifest(unittest.TestCase):
         self.assertTrue(slot.lstrip().startswith("/*"))
         self.assertIn('"use client";', slot)
         self.assertIn("HEADER_AUTH.length === 0\n    ? NoHeaderAuth\n    : dynamic<HeaderAuthProps>(", slot)
-        self.assertIn("loadHeaderAuth().then((Pair) => ({ default: Pair ?? NoHeaderAuth }))", slot)
+        self.assertIn("Promise.all([loadHeaderAuth(), loadHeaderMenu()]).then(([Pair, menu]) => ({", slot)
+        self.assertIn("default: menu?.auth === false ? NoHeaderAuth : (Pair ?? NoHeaderAuth),", slot)
         installs = {e["to"]: e["from"] for e in load_manifest()["installs"]}
         self.assertEqual(installs["components/custom/header-auth-slot.tsx"],
                          "templates/components/custom/header-auth-slot.tsx")

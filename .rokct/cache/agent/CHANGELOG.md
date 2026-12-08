@@ -1,3 +1,9 @@
+## 1.39.1
+- Sticks /funding: offer waits for a scroll or 20s; Accept opens a "What a Stick does" section with Try a Stick (sign-up); back link spacing; tighter hero top so the pills show.
+
+## 1.39.0
+- rokct.ai is a corporate site (Ray 2026-12-08): the header loses "Start with ROKCT" and, through base_sdk 1.73.0's `auth: false`, the Log in / Sign up pair. The corporate page loses its Opportunities band and header anchor (the pages live at usesticks.com/funding); Investors is now 04. The unused corp_opps_* strings are gone.
+
 ## 1.38.0
 - Sticks landing pricing (Ray 2026-12-08, render approved): the hub's own monthly plans via control:get_subscription_plans (category rokct), converted with control:get_pricing_metadata for the visitor's country (rand in South Africa, USD otherwise); cards list storage, tenders and team logins; buttons go to platform.usesticks.com/signup?plan=. Country code superscript on the Sticks wordmark, as rokct.ai draws it. No new files.
 
