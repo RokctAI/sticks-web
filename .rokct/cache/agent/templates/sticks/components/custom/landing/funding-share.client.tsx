@@ -19,7 +19,7 @@
 // The share card for one opportunity (agent_sdk 1.37.0): the same green
 // square as the app's "All done" card, drawn by /funding/<kind>/<slug>/card.
 // Share opens the device's own share list with the picture and the page's
-// address (Ray: Share never names WhatsApp). Where a browser cannot share
+// address on usesticks.com together (Ray 2026-12-08; Share never names WhatsApp). Where a browser cannot share
 // files, it shares the address; where it cannot share at all, it copies it.
 
 import { RiShareLine } from "@remixicon/react";
@@ -36,7 +36,7 @@ export function FundingShare({ card, page, title }: { card: string; page: string
       const blob = await (await fetch(card)).blob();
       const file = new File([blob], "sticks-funding.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title, text: `${title}\n${url}` });
+        await navigator.share({ files: [file], title, text: `${title}\n${url}`, url });
         return;
       }
       if (navigator.share) {
