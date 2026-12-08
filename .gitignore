@@ -85,6 +85,7 @@ next-env.d.ts
 /app/funding/\[type\]/\[slug\]/card/route.tsx
 /app/funding/\[type\]/\[slug\]/card/tenders-officer.svg
 /app/funding/\[type\]/\[slug\]/page.tsx
+/app/funding/card/route.tsx
 /app/funding/page.tsx
 /app/icon.svg
 /app/indexnow-key.txt/route.ts
