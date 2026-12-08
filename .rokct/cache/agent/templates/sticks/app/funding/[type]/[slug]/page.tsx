@@ -72,7 +72,6 @@ function facts(kind: OpportunityKind, row: Record<string, any>): { label: string
       { label: "Where", value: val(row.territory) || val(row.country) },
       { label: "Type", value: val(row.funder_type) },
       { label: "Contact", value: val(row.contact_person) },
-      { label: "LinkedIn", value: val(row.linkedin), href: val(row.linkedin) },
     ].filter((f) => f.value);
   }
   const briefing = val(row.is_there_a_briefing_session) === "Yes"
@@ -87,13 +86,23 @@ function facts(kind: OpportunityKind, row: Record<string, any>): { label: string
     { label: "Province", value: val(row.province) },
     { label: "Where", value: val(row.place_required) },
     { label: "Briefing", value: briefing },
-    { label: "Briefing venue", value: teams ? "Online (Teams)" : val(row.briefing_venue), href: teams || undefined },
+    { label: "Briefing venue", value: teams ? `Online (Teams): ${teams}` : val(row.briefing_venue) },
     { label: "Submit online", value: val(row.esubmission) },
     { label: "How to submit", value: val(row.conditions) },
     { label: "Bid valid for", value: val(row.validity_days) ? `${val(row.validity_days)} days` : "" },
     { label: "Contact", value: [val(row.contact_person), val(row.email), val(row.telephone)].filter(Boolean).join(" · ") },
     { label: "Grant amount", value: val(row.amount) || val(row.funding_amount) },
   ].filter((f) => f.value);
+}
+
+// Ray 2026-12-08: we never link to where we found an opportunity (eTenders,
+// a municipality's site). The only outside links are the documents, a
+// grant's application link and an equity funder's website.
+function outsideLink(kind: OpportunityKind, row: Record<string, any>): { label: string; url: string } | null {
+  const url = (v: unknown) => (/^https?:\/\//.test(val(v)) ? val(v) : "");
+  if (kind === "grants" && url(row.applying_link)) return { label: "Apply for this grant", url: url(row.applying_link) };
+  if (kind === "equity" && url(row.website)) return { label: "Visit the funder", url: url(row.website) };
+  return null;
 }
 
 function documents(row: Record<string, any>): { title: string; url: string }[] {
@@ -110,6 +119,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
   const { kind, row, card, about, reference } = hit;
   const closed = isClosed(card.deadline);
   const docs = documents(row);
+  const outside = outsideLink(kind, row);
   const lines = facts(kind, row);
   const href = opportunityHref(kind, card.slug);
 
@@ -141,9 +151,9 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
             </>
           ) : null}
           <div className="fund-actions">
-            {card.applyUrl ? (
-              <a className="btn btn-ink btn-sm" href={card.applyUrl} rel="noopener" target="_blank">
-                {kind === "equity" ? tx("Visit the funder") : tx("Open the source")}
+            {outside ? (
+              <a className="btn btn-ink btn-sm" href={outside.url} rel="noopener" target="_blank">
+                {tx(outside.label)}
               </a>
             ) : null}
             <a className="btn btn-line btn-sm" href="/funding">{tx("All funding")}</a>
