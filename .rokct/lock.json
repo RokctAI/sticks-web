@@ -4,7 +4,7 @@
   "app_type": "sticks",
   "protocol": {
     "git": "https://github.com/RokctAI/The-Rokct-Protocol",
-    "ref": "ce6b9b8782fd1217a9c3d8afeb67345aadd67794",
+    "ref": "4c76ddfc5cbcc6d1b4aebcd8bf12b2b3cde9f7a6",
     "vendored": ".rokct/cache/_composer",
     "files": {
       "sdk_composer.py": "b437f486a72eed54418ee56bc464e3c016d83a0175d35f28adfd2a9fc37ca943",
@@ -43,10 +43,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "281122147e21665cca7a3f61e6bcbdc956d6fdcc",
-      "version": "1.37.5",
+      "commit": "30a28cd9ccf02e75922d3ebfac307b892c610633",
+      "version": "1.37.6",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "97bec5bc29695c51ddd45ecc65c67669b5a4dd328f453d77eeb565635871da6c"
+      "content_sha256": "ffbdddf371f8a42fe2fa6d2b77738338c10a6c823aa2b5267da44a814c0a8518"
     }
   ]
 }
