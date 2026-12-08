@@ -128,6 +128,7 @@ next-env.d.ts
 /components/custom/landing/brand-marks.ts
 /components/custom/landing/download-platform.ts
 /components/custom/landing/footer-chrome-config.ts
+/components/custom/landing/gallery-scroll.client.tsx
 /components/custom/landing/header-auth.ts
 /components/custom/landing/header-menu.ts
 /components/custom/landing/hero-config.ts

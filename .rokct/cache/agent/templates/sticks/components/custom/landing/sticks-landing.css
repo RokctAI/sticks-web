@@ -131,6 +131,8 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
   .stx .split{flex-direction:row;align-items:flex-end;gap:48px}
   .stx .split>:first-child{flex:1 1 auto;min-width:0}
   .stx .split.mid{align-items:center}
+  /* Ray 2026-12-08: the Between Sticks phones rise into the empty space beside the heading. */
+  .stx .split>.bw-phones{align-self:flex-start}
 }
 .stx .words h2{max-width:14ch}
 .stx .words p{margin-top:clamp(14px,1.8vw,24px);font-size:var(--sm);max-width:36ch}
@@ -157,7 +159,28 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .match-btns{display:flex;gap:12px;margin-top:14px}
 .stx .match-btns span{font:900 clamp(14px,1.4vw,20px)/1 var(--display);border-radius:999px;padding:.6em 1.3em}
 .stx .m-no{border:2px solid #E2DED5}
-.stx .m-yes{background:#2E6B47;color:#FFFFFF}
+.stx .m-yes{background:#2E6B47;color:#FFFFFF;transition:transform .15s ease,background .15s ease}
+/* Ray 2026-12-08: the card presses Accept, then shows the Stick at work (TenderAccept). */
+.stx .match.is-press .m-yes{transform:scale(.94);background:#22543A}
+.stx .match .work{animation:sx-fade .35s ease both}
+.stx .match .work-h{display:flex;align-items:center;gap:10px;font-size:clamp(18px,1.9vw,26px)}
+.stx .match .work-h .dot{width:12px;height:12px;border-radius:50%;background:var(--go);flex:none}
+.stx .match .work ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.stx .match .work li{display:flex;align-items:center;gap:10px;font-size:clamp(14px,1.3vw,18px);color:#1C1C1C;transition:color .3s ease}
+.stx .match .work li.todo{color:#9A958C}
+.stx .match .work li i{display:flex;font-size:1.25em}
+.stx .match .work li.done i{color:var(--go)}
+.stx .match .work li.now i{color:#E0A21B}
+.stx .match .work li.todo i{color:#D4D0C8}
+.stx .match .work li.now i svg{animation:sx-spin 1s linear infinite}
+.stx .match .call-ask{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#FFF6E0;border-radius:16px;padding:12px 14px;font-size:clamp(14px,1.3vw,17px);animation:sx-fade .3s ease both}
+.stx .match .call-ask>i{display:flex;font-size:1.2em;color:#E0A21B}
+.stx .match .call-ask>span:first-of-type{flex:1 1 200px}
+.stx .match .call-ask .match-btns{margin-top:0}
+.stx .match .call-ask.is-press .m-yes{transform:scale(.94);background:#22543A}
+.stx .match .call-ask.is-done{background:#EAF4EE}
+.stx .match .call-ask.is-done>i{color:var(--go)}
+@keyframes sx-spin{to{transform:rotate(360deg)}}
 
 /* ---- roles ---- */
 /* Hire for the job: one row of tall cards that scrolls by itself (Ray, 2026-12-08: supacharge's tutor cards) */
@@ -311,6 +334,9 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
     .stx .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
   }
 }
+/* Ray 2026-12-08: cards come in one by one, like lazy load (CardsReveal). */
+.stx.cards-armed .line,.stx.cards-armed .rule{opacity:0;transition:opacity .6s ease}
+.stx.cards-armed .line.in,.stx.cards-armed .rule.in{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -339,7 +365,6 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .foot-app{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);color:#FFFFFF;font-size:20px}
 .stx .foot-app:hover,.stx .foot-app:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
 @media(max-width:560px){.stx .foot .wrap{flex-wrap:wrap}}
-.stx .foot .heart{color:#D6453D}
 .stx .foot .credit{font-size:calc(var(--sm) * .7);color:rgba(255,255,255,.7)}
 .stx .foot .credit a{color:#FFFFFF;font-weight:800}
 /* Pricing (live plans) */
