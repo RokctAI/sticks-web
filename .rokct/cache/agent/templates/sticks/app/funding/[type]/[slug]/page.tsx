@@ -128,6 +128,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
     <FundingFrame>
       <section className="frame t-paper hero" aria-labelledby="item-h">
         <div className="wrap">
+          <a className="fund-back" href="/funding">← {tx("All funding")}</a>
           <span className="chip">{tx(FUNDING_WORDS[kind].one)}{closed ? ` · ${tx("Closed")}` : ""}</span>
           <h1 id="item-h" style={{ marginTop: 16 }}>{about}</h1>
           {reference ? <p className="lede">{reference}</p> : null}
@@ -166,6 +167,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
         <div className="wrap">
           <h2 id="share-h" style={{ fontSize: "clamp(24px,3vw,36px)" }}>{tx("Share this")} {tx(FUNDING_WORDS[kind].one.toLowerCase())}</h2>
           <FundingShare card={`${href}/card`} page={href} title={about} />
+          <p style={{ marginTop: 20 }}><a className="fund-back" href="/funding">← {tx("All funding")}</a></p>
         </div>
       </section>
 
