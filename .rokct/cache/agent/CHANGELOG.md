@@ -1,3 +1,6 @@
+## 1.39.3
+- Sticks landing (Ray 2026-12-09): Musina replaced with Johannesburg in every language; missing Afrikaans strings added (tender card steps and call, header Funding/Sign in/Sign up, pricing lines); ask card's To/Subject labels no longer collide and its buttons wrap instead of overflowing.
+
 ## 1.39.2
 - Sticks /funding: filters per list (search, province/country, category/stage), kept across Show more/less. Hero Share button with a totals picture (/funding/card).
 

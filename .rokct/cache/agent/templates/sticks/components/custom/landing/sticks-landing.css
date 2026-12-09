@@ -254,13 +254,15 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .you{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:18px}
 .stx .ask-why{font-size:16px}
 .stx .mail{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin:12px 0;font-size:15px}
-.stx .mail .row{display:grid;grid-template-columns:74px 1fr;padding:3px 0}
+.stx .mail{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:14px;row-gap:6px}
+.stx .mail .row{display:contents}
+.stx .mail .row b{overflow-wrap:anywhere}
 .stx .mail .row span{color:var(--ink2)}
-.stx .mail .body{padding-top:8px;margin-top:6px;border-top:1px solid var(--line)}
+.stx .mail .body{grid-column:1/-1;padding-top:8px;margin-top:6px;border-top:1px solid var(--line)}
 .stx .attach{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;font-size:14px}
 .stx .guard{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink2)}
-.stx .ask-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.stx .ask-btns button{font:900 clamp(15px,1.4vw,17px) var(--display);white-space:nowrap;border-radius:999px;padding:13px;border:2.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;justify-content:center;align-items:center}
+.stx .ask-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:10px;margin-top:14px}
+.stx .ask-btns button{font:900 clamp(15px,1.4vw,17px) var(--display);min-width:0;text-align:center;border-radius:999px;padding:13px;border:2.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;justify-content:center;align-items:center}
 .stx .ask-btns button.yes{grid-column:1/-1;background:var(--go);border-color:var(--go);color:#FFFFFF}
 .stx .outcome:empty{display:none}
 .stx .outcome{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:16px;font-size:16px}
