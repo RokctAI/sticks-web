@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.39.2",
+      "version": "1.39.3",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "e0aa437d2f305277df6e72df410879c22d9470d677124268cb1021da3bdc3a73",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
