@@ -226,7 +226,7 @@
     "agent_sdk": {
       "version": "1.39.3",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "e0aa437d2f305277df6e72df410879c22d9470d677124268cb1021da3bdc3a73",
+        "app/lib/i18n/sdk/sticks.json": "93ca3f2e606d98a6045c2d415dd3fe635cded19df8a2b630b8edcc0bb7c3afa9",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "aff4763c16490f1fd1e789ee754c352446783eb05e1ca4fcf1a446ec2d6e47e4",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
@@ -234,8 +234,8 @@
         "public/sticks-icon.svg": "1e10022cb8587f8d9aed3e33bd61b908a318bc52f430440955a4cec8f7dc51f4",
         "components/custom/landing/sticks-landing.tsx": "72ec9101692f8d594dcc5788efb3e95bd76287eca17c4dc87bdbff02345f5af3",
         "components/custom/landing/sticks-landing.client.tsx": "e363651726b9e01fe64c9f9ca2057618819a15d232306ec8b0b69ad79e510f74",
-        "components/custom/landing/sticks-landing.css": "ba6445966858c3eb30b48f627fb24701ba432a003ab7561238abdc8eec9f204f",
-        "components/custom/landing/sticks-landing-config.ts": "a5913fdadb46585ba4cfbbc126993cb27d013b89eaa0ac94cc7a07eb5ec69b04",
+        "components/custom/landing/sticks-landing.css": "5f1156a5ab185e813100eb9ef7f33017a80bb6ac438bb6a3a12a97c2bbe09f8b",
+        "components/custom/landing/sticks-landing-config.ts": "c789e311660e6583437c617fdeb43e39157c1daaba8f942a44eebcb71cafc92b",
         "components/custom/landing/sticks-sources.ts": "0b8ada7a1578734530a6fef370eaa54460538e57ed3653bf6815a7fa63ddc5b5",
         "components/custom/landing/sticks-sources.server.ts": "22f430446ad2ab5b61921b1a00f20cf9a1398934f8a16ce90c44a5bfa9038f25",
         "components/custom/landing/sticks-art.tsx": "df308efa4b9efcc486bc08715f4efc72681127459057a0187aa794b54e6e91bc",
