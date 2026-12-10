@@ -136,6 +136,7 @@ next-env.d.ts
 /components/custom/landing/brand-marks.ts
 /components/custom/landing/download-platform.ts
 /components/custom/landing/footer-chrome-config.ts
+/components/custom/landing/funding-filter.client.tsx
 /components/custom/landing/funding-offer.client.tsx
 /components/custom/landing/funding-share.client.tsx
 /components/custom/landing/funding.css
