@@ -1,3 +1,6 @@
+## 1.40.3
+- Sticks /funding cards (Ray 2026-12-10): closing date on its own line on every card, as "Closes 10 Dec" (year only when not this year).
+
 ## 1.40.2
 - Sticks /funding (Ray 2026-12-10): tenders and grants without a closing date are no longer listed; only ones whose closing date has not passed show. Equity (no closing dates) unchanged.
 

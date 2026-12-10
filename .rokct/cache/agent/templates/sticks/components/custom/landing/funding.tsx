@@ -99,11 +99,21 @@ export function splitLead(raw: string): { lead: string; rest: string } {
   return { lead: amp(low.charAt(0).toUpperCase() + low.slice(1)), rest: amp(rest) };
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Ray 2026-12-10: "Closes 10 Dec"; the year shows only when it is not this year.
+export function shortDate(iso: string, now: Date = new Date()): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const day = `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`;
+  return Number(m[1]) === now.getFullYear() ? day : `${day} ${m[1]}`;
+}
+
 export function FundingCard({ item }: { item: OpportunitySummary }) {
   const href = opportunityHref(item.kind, item.slug);
-  const meta = item.kind === "equity"
-    ? [item.reference]
-    : [item.organization, item.deadline ? `${tx("Closes")} ${item.deadline}` : null];
+  // Ray 2026-12-10 "not consistent": the closing date always gets its own line.
+  const meta = item.kind === "equity" ? [item.reference] : [item.organization];
+  const closes = item.kind !== "equity" && item.deadline ? `${tx("Closes")} ${shortDate(item.deadline)}` : null;
   // Ray 2026-12-08: the tender number sits in the kind row, beside "Tender".
   const number = item.kind === "equity" ? "" : item.reference;
   const { lead, rest } = splitLead(item.about);
@@ -127,6 +137,7 @@ export function FundingCard({ item }: { item: OpportunitySummary }) {
         </label>
       ) : null}
       <span className="meta">{meta.filter(Boolean).join(" · ")}</span>
+      {closes ? <span className="meta fund-closes">{closes}</span> : null}
       <Link href={`${href}#share`} className="fund-share" aria-label={tx("Share")}>
         <RiShareLine aria-hidden="true" />
       </Link>
