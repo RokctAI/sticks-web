@@ -24,6 +24,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FundingCard, FundingFrame, FundingPitch, FUNDING_WORDS } from "@/components/custom/landing/funding";
+import { FundingFilterForm } from "@/components/custom/landing/funding-filter.client";
 import { FundingShare } from "@/components/custom/landing/funding-share.client";
 import { tx } from "@/app/lib/i18n/phrases";
 import { OpportunityPublicService } from "@/app/services/public/opportunities";
@@ -133,6 +134,12 @@ export default async function FundingPage({
     return `/funding${qs ? `?${qs}` : ""}#${kind}`;
   };
   // Ray 2026-12-08: what was picked shows beside Filter as small chips, each with × to drop it.
+  const clearHref = (kind: OpportunityKind) => {
+    const q = keepFilters();
+    for (const key of ["q", "place", "type"]) q.delete(`${kind}_${key}`);
+    const qs = q.toString();
+    return `/funding${qs ? `?${qs}` : ""}#${kind}`;
+  };
   const dropHref = (kind: OpportunityKind, key: string) => {
     const q = keepFilters();
     q.delete(`${kind}_${key}`);
@@ -178,14 +185,14 @@ export default async function FundingPage({
                   {([["q", filters.q], ["place", filters.place], ["type", filters.type]] as const)
                     .filter(([, v]) => v)
                     .map(([key, v]) => (
-                      <a key={key} className="fund-pick" href={dropHref(kind, key)} aria-label={`${tx("Remove")} ${v}`}>
+                      <Link key={key} className="fund-pick" href={dropHref(kind, key)} scroll={false} aria-label={`${tx("Remove")} ${v}`}>
                         <b>{key === "q" ? `“${v}”` : v}</b> <span aria-hidden="true">×</span>
-                      </a>
+                      </Link>
                     ))}
                   <label htmlFor={`fund-f-${kind}`} className="btn btn-line btn-sm" role="button">{tx("Filter")}</label>
                 </div>
               </div>
-              <form className="fund-filter" method="get" action={`/funding#${kind}`}>
+              <FundingFilterForm key={`${filters.q}|${filters.place}|${filters.type}`} kind={kind}>
                 <input type="search" name={`${kind}_q`} defaultValue={filters.q} placeholder={tx("Search")} aria-label={tx("Search")} />
                 <select name={`${kind}_place`} defaultValue={filters.place} aria-label={tx(kind === "tenders" ? "Province" : "Country")}>
                   <option value="">{tx(kind === "tenders" ? "All provinces" : "All countries")}</option>
@@ -198,8 +205,8 @@ export default async function FundingPage({
                   </select>
                 ) : null}
                 <button className="btn btn-ink btn-sm" type="submit">{tx("Apply")}</button>
-                {filters.on ? <a className="fund-clear" href={`/funding#${kind}`}>{tx("Clear")}</a> : null}
-              </form>
+                {filters.on ? <Link className="fund-clear" href={clearHref(kind)} scroll={false}>{tx("Clear")}</Link> : null}
+              </FundingFilterForm>
               {items.length === 0 ? (
                 <p className="fund-empty">{tx("Nothing open right now. A Stick would tell you the day one opens.")}</p>
               ) : (

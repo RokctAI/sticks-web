@@ -102,7 +102,8 @@ function facts(kind: OpportunityKind, row: Record<string, any>): { label: string
 // grant's application link and an equity funder's website.
 function outsideLink(kind: OpportunityKind, row: Record<string, any>): { label: string; url: string } | null {
   const url = (v: unknown) => (/^https?:\/\//.test(val(v)) ? val(v) : "");
-  if (kind === "grants" && url(row.applying_link)) return { label: "Apply for this grant", url: url(row.applying_link) };
+  // Ray 2026-12-10: never send people to where we found it; an apply link that is the source page is no link.
+  if (kind === "grants" && url(row.applying_link) && url(row.applying_link) !== url(row.source)) return { label: "Apply for this grant", url: url(row.applying_link) };
   if (kind === "equity" && url(row.website)) return { label: "Visit the funder", url: url(row.website) };
   return null;
 }

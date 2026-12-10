@@ -1,3 +1,18 @@
+## 1.40.4
+- Sticks /funding cards (Ray 2026-12-10): tender number stays on one line and ends with … when too long (full number on the tender page).
+
+## 1.40.3
+- Sticks /funding cards (Ray 2026-12-10): closing date on its own line on every card, as "Closes 10 Dec" (year only when not this year).
+
+## 1.40.2
+- Sticks /funding (Ray 2026-12-10): tenders and grants without a closing date are no longer listed; only ones whose closing date has not passed show. Equity (no closing dates) unchanged.
+
+## 1.40.1
+- Sticks /funding (Ray 2026-12-10): filter fields readable in dark mode; Apply, chips and Clear update the page in place (no full reload, scroll kept, other lists' filters kept); stock tender openings ("Appointment of a service provider for the") shown small above the headline so the card says what it is for.
+
+## 1.40.0
+- Web sign-up asks business or life first (two cards, Ray's render 2026-12-10). Life hides industry and company name; the account is named after the person, industry Personal, and profile_type goes to the hub (control#314). Needs auth_sdk >= 1.18.0.
+
 ## 1.39.3
 - Sticks landing (Ray 2026-12-09): Musina replaced with Johannesburg in every language; missing Afrikaans strings added (tender card steps and call, header Funding/Sign in/Sign up, pricing lines); ask card's To/Subject labels no longer collide and its buttons wrap instead of overflowing.
 

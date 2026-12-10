@@ -24,7 +24,7 @@
 import "./sticks-landing.css";
 import "./funding.css";
 
-import { RiShareLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiShareLine } from "@remixicon/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -70,23 +70,74 @@ export async function FundingFrame({ children }: { children: ReactNode }) {
 }
 
 /** One opportunity: what it is about big, who and when small, a share button. */
+/* Ray 2026-12-10: tenders open with the same stock words ("Appointment of a
+ * service provider for ..."). Those words go small above; what the tender is
+ * actually for stays big, so the card says something in three lines. */
+const LEAD = new RegExp(
+  "^\\s*((?:(?:the\\s+)?(?:appointment|appoint|procurement|provision|supply|supply\\s+and\\s+delivery|delivery|request\\s+for\\s+(?:proposals?|quotations?|bids?|information)|rfq|rfp|invitation\\s+to\\s+bid|term\\s+contract|panel|tender|bid|for|consulting|engineering|professional|services?|service\\s+providers?|suitable|qualified|competent|experienced|accredited|panel\\s+of|a|an|of|to|and|the|for\\s+the|on\\s+an?\\s+as\\s+and\\s+when\\s+required\\s+basis)[\\s,:-]+)+(?:for|of|to)\\s+(?:the\\s+)?)",
+  "i",
+);
+
+/** "and" becomes "&" (Ray 2026-12-10). */
+const amp = (t: string) => t.replace(/\s+and\s+/gi, " & ");
+
+export function splitLead(raw: string): { lead: string; rest: string } {
+  // Ray 2026-12-10: "RFQ50-Service-Provider-for-the-..." reads as words, and a leading RFQ/RFB code goes (the
+  // number already sits beside "Tender").
+  const about = (/\s/.test(raw.trim()) ? raw : raw.replace(/-+/g, " ")).replace(/^(?:RF[QPB]|BID)\s*\d+\s+/i, "").trim();
+  const m = about.match(LEAD);
+  if (!m) return { lead: "", rest: amp(about) };
+  const rest = about.slice(m[0].length).trim();
+  // Keep a sensible headline: never leave less than three words big.
+  if (rest.split(/\s+/).length < 3 || m[1].trim().split(/\s+/).length < 2) return { lead: "", rest: amp(about) };
+  // Ray 2026-12-10: say it short. "Appointment of a service provider for the" -> "Service provider for".
+  const lead = m[1]
+    .trim()
+    .replace(/^(?:the\s+)?appoint(?:ment)?\s+(?:of\s+)?(?:an?\s+)?(?:suitable\s+|qualified\s+|competent\s+|experienced\s+)*/i, "")
+    .replace(/\s+the$/i, "");
+  const low = lead.toLowerCase();
+  return { lead: amp(low.charAt(0).toUpperCase() + low.slice(1)), rest: amp(rest) };
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Ray 2026-12-10: "Closes 10 Dec"; the year shows only when it is not this year.
+export function shortDate(iso: string, now: Date = new Date()): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const day = `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}`;
+  return Number(m[1]) === now.getFullYear() ? day : `${day} ${m[1]}`;
+}
+
 export function FundingCard({ item }: { item: OpportunitySummary }) {
   const href = opportunityHref(item.kind, item.slug);
-  const meta = item.kind === "equity"
-    ? [item.reference]
-    : [item.organization, item.deadline ? `${tx("Closes")} ${item.deadline}` : null];
+  // Ray 2026-12-10 "not consistent": the closing date always gets its own line.
+  const meta = item.kind === "equity" ? [item.reference] : [item.organization];
+  const closes = item.kind !== "equity" && item.deadline ? `${tx("Closes")} ${shortDate(item.deadline)}` : null;
   // Ray 2026-12-08: the tender number sits in the kind row, beside "Tender".
   const number = item.kind === "equity" ? "" : item.reference;
+  const { lead, rest } = splitLead(item.about);
+  // Ray 2026-12-10: the arrow stays for text still too long for three lines.
+  const long = rest.length > 50;
+  const openId = `fund-open-${item.kind}-${item.slug}`.replace(/[^A-Za-z0-9_-]/g, "-");
   return (
     <article className="match fund-card">
+      {long ? <input type="checkbox" id={openId} className="fund-more-toggle" hidden /> : null}
       <span className="kind">
         {tx(FUNDING_WORDS[item.kind].one)}
         {number ? <span className="fund-ref"> · {number}</span> : null}
       </span>
       <Link href={href} className="fund-about">
-        <b>{item.about}</b>
+        {lead ? <small className="fund-lead">{lead}</small> : null}
+        <b lang="en">{rest}</b>
       </Link>
+      {long ? (
+        <label htmlFor={openId} className="fund-expand" role="button" aria-label={tx("Show all")}>
+          <RiArrowDownSLine aria-hidden="true" />
+        </label>
+      ) : null}
       <span className="meta">{meta.filter(Boolean).join(" · ")}</span>
+      {closes ? <span className="meta fund-closes">{closes}</span> : null}
       <Link href={`${href}#share`} className="fund-share" aria-label={tx("Share")}>
         <RiShareLine aria-hidden="true" />
       </Link>

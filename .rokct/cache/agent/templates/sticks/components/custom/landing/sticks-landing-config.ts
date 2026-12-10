@@ -176,7 +176,6 @@ export const STICKS_PRICING = {
   ctaFree: "Start free",
   storage: "{gb} GB for photos and files",
   tenders: "Finds and drafts tenders",
-  seats: "{count} team logins included",
   shared: "Unlimited Sticks, one shared credit pool",
 };
 

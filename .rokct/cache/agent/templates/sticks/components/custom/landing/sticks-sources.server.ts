@@ -86,7 +86,6 @@ export interface SticksPlan {
   trialDays: number;
   storageGb: number | null;
   tenders: boolean;
-  seats: number | null;
   free: boolean;
 }
 
@@ -151,7 +150,6 @@ export async function loadSticksPlans(country: string): Promise<SticksPlan[]> {
           trialDays: Number(r.trial_period_days ?? 0) || 0,
           storageGb: Number(r.storage_quota_gb) > 0 ? Number(r.storage_quota_gb) : null,
           tenders: Number(r.enable_tenders) === 1,
-          seats: Number(r.base_user_count) > 0 ? Number(r.base_user_count) : null,
           free: Number(r.is_free_plan) === 1 || cost === 0,
         };
       })
