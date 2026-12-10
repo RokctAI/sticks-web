@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.40.3",
+      "version": "1.40.4",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "93ca3f2e606d98a6045c2d415dd3fe635cded19df8a2b630b8edcc0bb7c3afa9",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -252,7 +252,7 @@
         "app/funding/[type]/[slug]/card/route.tsx": "70b310d6ed2dc176ac7521512df0e3014542f4cbf8c21faa4607e5eafc8f2ea0",
         "app/funding/card/route.tsx": "b255b7604399c52f7af19b724d1e933d5374109d8b1d51bf28e614f2e259edfc",
         "components/custom/landing/funding.tsx": "625602ddd6f64c90110d94000f7a297010af46b1baa550fc9da1c1b76f54a971",
-        "components/custom/landing/funding.css": "233ac0cdeed2322b91479ba50ca5f9e0906aa3c05ffae2f9c5d48a515acf0ea5",
+        "components/custom/landing/funding.css": "1be4a1943a8f4b50431194de74306a7dcec216d48c55d952d1b8ff41565a97e5",
         "components/custom/landing/funding-share.client.tsx": "c5e140866061c999877fb4dadf4fde7c5a14b550d74cd9beb66d9c9840b945ee",
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",

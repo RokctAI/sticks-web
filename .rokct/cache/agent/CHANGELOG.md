@@ -1,3 +1,6 @@
+## 1.40.4
+- Sticks /funding cards (Ray 2026-12-10): tender number stays on one line and ends with … when too long (full number on the tender page).
+
 ## 1.40.3
 - Sticks /funding cards (Ray 2026-12-10): closing date on its own line on every card, as "Closes 10 Dec" (year only when not this year).
 
