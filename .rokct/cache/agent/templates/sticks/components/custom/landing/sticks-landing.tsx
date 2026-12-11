@@ -53,6 +53,7 @@ import { GalleryScroll } from "./gallery-scroll.client";
 import "@/app/styles/rokct-marquee.css";
 import { SiteCredit } from "@/components/custom/site-credit";
 import {
+  STICKS_APPS,
   STICKS_ASK,
   STICKS_ASK_AD,
   STICKS_BETWEEN,
@@ -158,7 +159,7 @@ function Frame({
   children,
 }: {
   id?: string;
-  tone: "paper" | "red" | "green" | "yellow" | "ink";
+  tone: "paper" | "red" | "green" | "yellow" | "ink" | "blue";
   labelledBy: string;
   className?: string;
   children: ReactNode;
@@ -395,6 +396,22 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               </ul>
             </div>
             <StickFigure look={LOOKS.secretary} mood="happy" id="st-rule" className="fig fig-pain" />
+          </div>
+        </Frame>
+
+        {/* APPS: overlapping real logos, then the count (Ray 2026-12-11, render approved) */}
+        <Frame id="apps" tone="blue" labelledBy="apps-h">
+          <Words id="apps-h" title={STICKS_APPS.title} body={STICKS_APPS.body} />
+          <div className="apps-row rise">
+            <ul className="apps-stack">
+              {STICKS_APPS.apps.map((a) => (
+                <li key={a.key}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/apps/${a.key}.svg`} alt={a.name} width={56} height={56} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+            <span className="apps-more" aria-label={fill(tx(STICKS_APPS.more), { count: STICKS_APPS.count })}>+{STICKS_APPS.count}</span>
           </div>
         </Frame>
 

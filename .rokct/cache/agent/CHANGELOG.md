@@ -1,3 +1,6 @@
+## 1.41.0
+- Sticks landing apps section (Ray 2026-12-11, render approved): "Works with the apps you already use." on blue, the five real logos in overlapping circles, then "+5,689" (integrations.sh total) as plain text. Placed before How it works.
+
 ## 1.40.6
 - Sticks landing ask card: bids@joburg.city in place of bids@joburg.example (Ray 2026-12-11).
 
