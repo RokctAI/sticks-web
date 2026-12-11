@@ -30,6 +30,36 @@ const nextConfig = {
     //
     // ROKCT_TENANT_LINK: "single-tenant",
   },
+
+  // Do not advertise the framework in responses.
+  poweredByHeader: false,
+
+  async headers() {
+    return [
+      {
+        // Report-only for now: violations are logged, nothing is blocked. Same policy shape as the platform ingress.
+        source: "/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value:
+              "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+          },
+        ],
+      },
+      {
+        // The screens route serves remote SVG. Render it as a picture only: no script, no external loads, no framing.
+        source: "/screens/:file",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

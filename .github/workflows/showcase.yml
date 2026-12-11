@@ -17,6 +17,6 @@ permissions:
 
 jobs:
   announce:
-    uses: RokctAI/shared-workflows/.github/workflows/showcase-announce.yml@main
+    uses: RokctAI/shared-workflows/.github/workflows/showcase-announce.yml@0021d9736e1c7b9649a8cb3f2142ba6de781cb42 # shared-workflows main @ 2026-12-11
     secrets:
       MONOREPO_PAT: ${{ secrets.MONOREPO_PAT }}
