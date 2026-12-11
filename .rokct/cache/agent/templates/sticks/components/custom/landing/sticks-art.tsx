@@ -183,14 +183,14 @@ function Dot({ x, y, r = 4.5 }: { x: number; y: number; r?: number }) {
 
 /**
  * An open waving hand (Ray, 2026-12-08: "wave with fingers open"): a palm
- * and five spread fingers, pointing along the arm from (fx,fy) to (x,y).
+ * and three spread fingers (Ray, 2026-12-11: three looks better than five), pointing along the arm from (fx,fy) to (x,y).
  * Only the waving arm gets it; resting hands stay a dot.
  */
 function OpenHand({ x, y, fx, fy }: { x: number; y: number; fx: number; fy: number }) {
   const a = Math.atan2(y - fy, x - fx);
-  const fingers = [-70, -32, -8, 16, 40].map((deg, i) => {
+  const fingers = [-45, -5, 35].map((deg) => {
     const r = a + (deg * Math.PI) / 180;
-    const len = i === 0 ? 10 : 15;
+    const len = 14;
     const sx = x + Math.cos(r) * 5, sy = y + Math.sin(r) * 5;
     return `M${sx.toFixed(1)} ${sy.toFixed(1)} l${(Math.cos(r) * len).toFixed(1)} ${(Math.sin(r) * len).toFixed(1)}`;
   });

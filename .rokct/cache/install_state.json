@@ -224,9 +224,9 @@
       }
     },
     "agent_sdk": {
-      "version": "1.40.4",
+      "version": "1.40.6",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "93ca3f2e606d98a6045c2d415dd3fe635cded19df8a2b630b8edcc0bb7c3afa9",
+        "app/lib/i18n/sdk/sticks.json": "70a0405b798bb14d9fad2b9209603ddb84aaaf007a756634e67ab56829e7d2ba",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "aff4763c16490f1fd1e789ee754c352446783eb05e1ca4fcf1a446ec2d6e47e4",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
@@ -235,10 +235,10 @@
         "components/custom/landing/sticks-landing.tsx": "f6fc848dce68adc125e72f627447edbdb345be7775714091cbf070f893e86af6",
         "components/custom/landing/sticks-landing.client.tsx": "e363651726b9e01fe64c9f9ca2057618819a15d232306ec8b0b69ad79e510f74",
         "components/custom/landing/sticks-landing.css": "5f1156a5ab185e813100eb9ef7f33017a80bb6ac438bb6a3a12a97c2bbe09f8b",
-        "components/custom/landing/sticks-landing-config.ts": "6d6e730fea9cbf2f09a546e6647838f5d39f290fa6dc9b63f8184c5939a377a2",
+        "components/custom/landing/sticks-landing-config.ts": "3c17c6a3d6c504d28814fc9ac2d88e13f0a60c28055fa02c2edcb88fe4cca397",
         "components/custom/landing/sticks-sources.ts": "0b8ada7a1578734530a6fef370eaa54460538e57ed3653bf6815a7fa63ddc5b5",
         "components/custom/landing/sticks-sources.server.ts": "ef5a5a43914788d6d66c34379282d88e3f9361a26d398766719ef9506e217901",
-        "components/custom/landing/sticks-art.tsx": "df308efa4b9efcc486bc08715f4efc72681127459057a0187aa794b54e6e91bc",
+        "components/custom/landing/sticks-art.tsx": "53ceb8441666b58b27bd43b362b1d4a34590fe91d2b7b6e2c640d6b8a0f85df2",
         "components/custom/landing/splash-scene.client.tsx": "41c5eedf05b10cc148a7a6f6cbb763d989151867fd03edb18993e004b5ebf418",
         "components/custom/landing/gallery-scroll.client.tsx": "7f8e3d28436278a0c358854b73c9d04448f316d0eb831111d10f5732b353fd4f",
         "components/custom/landing/sticks-fonts.ts": "1cd0100e5ba92887f83ae8b4be85e5d1863fbbe9dea71524800261d8a23117f2",
@@ -257,7 +257,12 @@
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
-        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210"
+        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
+        "public/apps/gmail.svg": "4e4a8dd4379ec84a286c61c6d1d6eaf7c2bf7d79f3670b821ba4550cc5cd3e76",
+        "public/apps/google-calendar.svg": "2f37f5997954de807c31ead86187e1e51ea0165ff411643fed752e1ff848bde6",
+        "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
+        "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
+        "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
