@@ -167,6 +167,23 @@ export const STICKS_MEET = {
 };
 
 /** Pricing: the plans come live from the hub; only the words live here. */
+/** Apps a Stick works with (Ray 2026-12-08): five real logos, then "plus {count} more".
+ *  Logos are the brands' own marks (gilbarbara/logos, CC0) under public/apps/.
+ *  The section that draws this waits for Ray's yes on the render; `more` is
+ *  filled from the hub's app list once that source is decided. */
+export const STICKS_APPS = {
+  title: "Works with the apps you already use.",
+  body: "Connect an app once. Every Stick on your team can use it, and asks you before anything leaves.",
+  more: "plus {count} more",
+  apps: [
+    { key: "gmail", name: "Gmail" },
+    { key: "google-calendar", name: "Google Calendar" },
+    { key: "xero", name: "Xero" },
+    { key: "whatsapp", name: "WhatsApp" },
+    { key: "slack", name: "Slack" },
+  ] as { key: string; name: string }[],
+};
+
 export const STICKS_PRICING = {
   title: "Pricing.",
   body: "One plan for the whole team. As many Sticks as you need.",
@@ -239,7 +256,7 @@ export const STICKS_ASK = {
     ],
     you: { name: "You", did: "decide" },
     why: "Tumi drafted an email to the municipality with the bid pack, as Kabelo asked. Send it?",
-    to: ["To", "bids@joburg.example"] as [string, string],
+    to: ["To", "bids@joburg.city"] as [string, string],
     subject: ["Subject", "Johannesburg ICT bid pack"] as [string, string],
     body: "Good day, please find our bid pack attached. Regards, Acme",
     attachment: "bid-pack.pdf",

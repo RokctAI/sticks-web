@@ -325,7 +325,10 @@
       "coming soon": "kom binnekort",
       "{count} team logins included": "{count} spanaanmeldings ingesluit",
       "{days}-day free trial": "{days} dae gratis proeftydperk",
-      "{gb} GB for photos and files": "{gb} GB vir foto's en lêers"
+      "{gb} GB for photos and files": "{gb} GB vir foto's en lêers",
+      "Works with the apps you already use.": "Werk met die toepassings wat jy reeds gebruik.",
+      "Connect an app once. Every Stick on your team can use it, and asks you before anything leaves.": "Koppel 'n toepassing een keer. Elke Stick in jou span kan dit gebruik, en vra jou voordat enigiets uitgaan.",
+      "plus {count} more": "plus {count} meer"
     }
   }
 }

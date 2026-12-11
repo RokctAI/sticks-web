@@ -198,6 +198,11 @@ next-env.d.ts
 /lib/site-data/site-theme.ts
 /lib/site-data/validate-site.mjs
 /lib/site-data/validate.mjs
+/public/apps/gmail.svg
+/public/apps/google-calendar.svg
+/public/apps/slack.svg
+/public/apps/whatsapp.svg
+/public/apps/xero.svg
 /public/brand/marks/app-gallery.svg
 /public/brand/marks/app-store.svg
 /public/brand/marks/chrome-web-store.svg

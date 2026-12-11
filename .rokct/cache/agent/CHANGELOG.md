@@ -1,3 +1,9 @@
+## 1.40.6
+- Sticks landing ask card: bids@joburg.city in place of bids@joburg.example (Ray 2026-12-11).
+
+## 1.40.5
+- Sticks landing, apps section groundwork (Ray 2026-12-11: build everything but the screen while the render waits): five real app logos (Gmail, Google Calendar, Xero, WhatsApp, Slack; gilbarbara/logos, CC0) installed to public/apps/, STICKS_APPS copy in the landing config, and its Afrikaans. Nothing draws them yet.
+
 ## 1.40.4
 - Sticks /funding cards (Ray 2026-12-10): tender number stays on one line and ends with … when too long (full number on the tender page).
 
