@@ -169,12 +169,13 @@ export const STICKS_MEET = {
 /** Pricing: the plans come live from the hub; only the words live here. */
 /** Apps a Stick works with (Ray 2026-12-08): five real logos, then "plus {count} more".
  *  Logos are the brands' own marks (gilbarbara/logos, CC0) under public/apps/.
- *  The section that draws this waits for Ray's yes on the render; `more` is
- *  filled from the hub's app list once that source is decided. */
+ *  `count` is the rest of the catalogue shown as "+count" (render approved by
+ *  Ray 2026-12-11): today the integrations.sh total, 5,689. */
 export const STICKS_APPS = {
   title: "Works with the apps you already use.",
   body: "Connect an app once. Every Stick on your team can use it, and asks you before anything leaves.",
   more: "plus {count} more",
+  count: "5,689",
   apps: [
     { key: "gmail", name: "Gmail" },
     { key: "google-calendar", name: "Google Calendar" },
