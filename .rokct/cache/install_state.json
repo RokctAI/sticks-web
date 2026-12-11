@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.41.2",
+      "version": "1.41.3",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "70a0405b798bb14d9fad2b9209603ddb84aaaf007a756634e67ab56829e7d2ba",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -232,6 +232,11 @@
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
         "app/icon.svg": "1e10022cb8587f8d9aed3e33bd61b908a318bc52f430440955a4cec8f7dc51f4",
         "public/sticks-icon.svg": "1e10022cb8587f8d9aed3e33bd61b908a318bc52f430440955a4cec8f7dc51f4",
+        "public/apps/gmail.svg": "4e4a8dd4379ec84a286c61c6d1d6eaf7c2bf7d79f3670b821ba4550cc5cd3e76",
+        "public/apps/google-calendar.svg": "2f37f5997954de807c31ead86187e1e51ea0165ff411643fed752e1ff848bde6",
+        "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
+        "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
+        "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
         "components/custom/landing/sticks-landing.tsx": "edc2706caf1644c75da2a1a7b8ffec447a03090328925f986cf5bb231d3ebe0b",
         "components/custom/landing/sticks-landing.client.tsx": "e363651726b9e01fe64c9f9ca2057618819a15d232306ec8b0b69ad79e510f74",
         "components/custom/landing/sticks-landing.css": "d6e2e1f4a0edc74473f479bbc246eaace99f736c200e4adc14c159a96d28da5a",
@@ -245,24 +250,19 @@
         "components/custom/landing/sticks-site-metadata.ts": "ff0c4e16ea0a1199a9c37ae052895f684b904bfe9efc8ebc3f73c652c3638cc1",
         "components/custom/landing/sticks-back-to-top.ts": "8fe05ea412e556ed161a32ced7a61052a476e5eb46940b1c1713a93de7e53adf",
         "app/funding/page.tsx": "f74092d28c2a3f94e30e24edf638bd154c020d2c89c2a04faac5088d82f2b38f",
-        "app/funding/[type]/[slug]/page.tsx": "cdb81aee578793c2b74e099a962e177c69f0db31ac7b58f443d82dd705ade21b",
+        "app/funding/[type]/[slug]/page.tsx": "4b9242ee4e7564244a080d561db15fc3235b55a522d8e9d260c8ed1ce6b86ef4",
         "app/funding/[type]/[slug]/card/tenders-officer.svg": "eafc858b9ace3cdc6a5b169ce9d1a6af41cb22dc7cf4c2d9ecba826de480149f",
         "app/funding/[type]/[slug]/card/Montserrat-Black.ttf": "0130a08a68975f07adfa07ca5b2e7aa2799af9b46d2b3b108fb90169b77c8d13",
         "app/funding/[type]/[slug]/card/OFL-Montserrat.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
         "app/funding/[type]/[slug]/card/route.tsx": "70b310d6ed2dc176ac7521512df0e3014542f4cbf8c21faa4607e5eafc8f2ea0",
         "app/funding/card/route.tsx": "b255b7604399c52f7af19b724d1e933d5374109d8b1d51bf28e614f2e259edfc",
-        "components/custom/landing/funding.tsx": "625602ddd6f64c90110d94000f7a297010af46b1baa550fc9da1c1b76f54a971",
+        "components/custom/landing/funding.tsx": "90c28c6b41c87f77f8af4c5f233f76756c820b83c861c9e9a29c9f1498cc5ee2",
         "components/custom/landing/funding.css": "1be4a1943a8f4b50431194de74306a7dcec216d48c55d952d1b8ff41565a97e5",
         "components/custom/landing/funding-share.client.tsx": "c5e140866061c999877fb4dadf4fde7c5a14b550d74cd9beb66d9c9840b945ee",
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
-        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
-        "public/apps/gmail.svg": "4e4a8dd4379ec84a286c61c6d1d6eaf7c2bf7d79f3670b821ba4550cc5cd3e76",
-        "public/apps/google-calendar.svg": "2f37f5997954de807c31ead86187e1e51ea0165ff411643fed752e1ff848bde6",
-        "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
-        "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
-        "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2"
+        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",

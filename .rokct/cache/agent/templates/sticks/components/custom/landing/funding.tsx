@@ -146,13 +146,24 @@ export function FundingCard({ item }: { item: OpportunitySummary }) {
 }
 
 /** The pitch: hours of checking by hand, or a Stick that does it for you. */
-export function FundingPitch() {
+const PITCH: Record<string, [string, string]> = {
+  tenders: ["Finding is free. A Stick bids for you.",
+    "Accept a tender you like. Your Stick reads the documents, attaches your compliance files, fills the forms, prices the bid and submits once you approve."],
+  grants: ["Finding is free. A Stick applies for you.",
+    "Accept a grant you like. Your Stick checks you qualify, gathers the documents, drafts the application and sends it once you approve."],
+  equity: ["Hours of checking. Or none.",
+    "A Stick checks these for you every morning and only brings the ones that fit. You tap Approve or Decline."],
+};
+
+export function FundingPitch({ kind = "tenders" }: { kind?: string }) {
+  const [h, p] = PITCH[kind] ?? PITCH.tenders;
   return (
     <section className="frame t-green" aria-labelledby="fund-pitch-h">
       <div className="wrap split mid">
         <div className="words">
-          <h2 id="fund-pitch-h">{tx("Hours of checking. Or none.")}</h2>
-          <p>{tx("A Stick checks these for you every morning and only brings the ones that fit. You tap Approve or Decline.")}</p>
+          {/* Ray 2026-12-11: finding is free; a Stick bids for you once you accept. */}
+          <h2 id="fund-pitch-h">{tx(h)}</h2>
+          <p>{tx(p)}</p>
           <div className="cta-row">
             <Link className="btn btn-line on-ink" href="/#get">{tx("Get a Stick")}</Link>
           </div>
@@ -167,12 +178,12 @@ export function FundingPitch() {
  * tenderer or entrepreneur, then an offer to try one (sign-up). */
 const STICK_HELP: Record<string, { h: string; points: string[] }> = {
   tenders: {
-    h: "What a Stick does when you bid",
+    h: "What your Stick does once you accept",
     points: [
-      "Tells you bid or no-bid first: missed briefings, requirements you can't meet, work that won't pay.",
-      "Checks every compliance document on day one: tax clearance, CSD, B-BBEE, COIDA.",
-      "Reads the scoring matrix and writes your answers in the buyer's own words.",
-      "Fills the SBD forms and checks your pricing, VAT and preference points before you submit.",
+      "Reads every document and tells you bid or no-bid: missed briefings, requirements you can't meet, work that won't pay.",
+      "Attaches your tax clearance, CSD and B-BBEE files, and flags any that expire before the closing date.",
+      "Writes your answers in the buyer's own words and fills the SBD forms.",
+      "Prices the bid, checks VAT and preference points, and submits once you approve.",
     ],
   },
   grants: {

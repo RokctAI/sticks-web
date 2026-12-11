@@ -1,3 +1,6 @@
+## 1.41.3
+- Sticks /funding (Ray 2026-12-11): the offer is now "Finding is free. A Stick bids for you." (grants: applies for you); the help list says what your Stick does once you accept.
+
 ## 1.41.2
 - Sticks apps row: the five logos load eagerly (no lazy loading), so they show with the section instead of popping in late (Ray 2026-12-11: "loads slow").
 

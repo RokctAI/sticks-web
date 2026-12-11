@@ -174,7 +174,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
       </section>
 
       <FundingStickHelp kind={kind} signUp={STICKS_SIGN_UP} />
-      <FundingPitch />
+      <FundingPitch kind={kind} />
       <FundingOffer ask={OFFER_ASK[kind]} />
     </FundingFrame>
   );
