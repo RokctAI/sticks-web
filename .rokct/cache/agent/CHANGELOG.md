@@ -1,3 +1,9 @@
+## 1.41.2
+- Sticks apps row: the five logos load eagerly (no lazy loading), so they show with the section instead of popping in late (Ray 2026-12-11: "loads slow").
+
+## 1.41.1
+- Sticks role cards: every waving hand is now drawn like the HR card's (Ray 2026-12-11: "this is the right hand"): the hand dot with three short fingers fanned straight up, mirrored on the left arm, in place of fingers spread along the forearm (which read as a V on the Sales rep card).
+
 ## 1.41.0
 - Sticks landing apps section (Ray 2026-12-11, render approved): "Works with the apps you already use." on blue, the five real logos in overlapping circles, then "+5,689" (integrations.sh total) as plain text. Placed before How it works.
 

@@ -407,7 +407,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               {STICKS_APPS.apps.map((a) => (
                 <li key={a.key}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/apps/${a.key}.svg`} alt={a.name} width={56} height={56} loading="lazy" />
+                  <img src={`/apps/${a.key}.svg`} alt={a.name} width={56} height={56} loading="eager" decoding="sync" />
                 </li>
               ))}
             </ul>
