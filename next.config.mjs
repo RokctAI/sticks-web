@@ -37,13 +37,14 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // Report-only for now: violations are logged, nothing is blocked. Same policy shape as the platform ingress.
+        // Enforced. Same policy as the platform ingress, which sends it on every host. Checked against the public
+        // pages in a browser with zero violations. Inline scripts stay allowed because the framework bootstraps with them.
         source: "/:path*",
         headers: [
           {
-            key: "Content-Security-Policy-Report-Only",
+            key: "Content-Security-Policy",
             value:
-              "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: blob:; frame-src 'self' https:; worker-src 'self' blob:; form-action 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
           },
         ],
       },
