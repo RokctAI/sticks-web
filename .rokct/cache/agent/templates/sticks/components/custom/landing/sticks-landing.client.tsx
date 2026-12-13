@@ -231,6 +231,7 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
       </div>
       <nav className="wrap mob-links" aria-label={STICKS_HEADER.sections}>
         <a href="/funding">{tx("Funding")}</a>
+        <a href="/blog">{tx("Blog")}</a>
         <a href={STICKS_SIGN_IN}>{tx("Sign in")}</a>
         <a href={STICKS_SIGN_UP}>{tx("Sign up")}</a>
       </nav>

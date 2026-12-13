@@ -1,3 +1,9 @@
+## 1.43.0
+- Sticks /blog now uses the blog SDK (Ray 2026-12-13): posts are Blog rows on the hub (title, short description, cover image, body), read through api.blog.get_blogs and api.blog.get_blog_details. The Markdown-files reader and blog-markdown.tsx are gone.
+
+## 1.42.0
+- Sticks site blog (Ray 2026-12-12): usesticks.com/blog lists posts newest first and /blog/<slug> shows one. Posts are Markdown files in RokctAI/sticks-web blog/ (front matter: title, date, summary, author, optional cover image; draft: true or a future date hides one), picked up within the hour with no deploy. "Blog" sits after Funding in the header (desktop and phone).
+
 ## 1.41.3
 - Sticks /funding (Ray 2026-12-11): the offer is now "Finding is free. A Stick bids for you." (grants: applies for you); the help list says what your Stick does once you accept.
 

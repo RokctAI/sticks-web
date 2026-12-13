@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.41.3",
+      "version": "1.43.0",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "70a0405b798bb14d9fad2b9209603ddb84aaaf007a756634e67ab56829e7d2ba",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -238,9 +238,9 @@
         "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
         "components/custom/landing/sticks-landing.tsx": "edc2706caf1644c75da2a1a7b8ffec447a03090328925f986cf5bb231d3ebe0b",
-        "components/custom/landing/sticks-landing.client.tsx": "e363651726b9e01fe64c9f9ca2057618819a15d232306ec8b0b69ad79e510f74",
+        "components/custom/landing/sticks-landing.client.tsx": "0ee2d14f6d9be1b41cffe7a8d8c37539b4c81acc1671433ec2bff19c0edbccde",
         "components/custom/landing/sticks-landing.css": "d6e2e1f4a0edc74473f479bbc246eaace99f736c200e4adc14c159a96d28da5a",
-        "components/custom/landing/sticks-landing-config.ts": "51470134ff27765fea720b1f37e1a78d7217e6d8125054aa210d43e270c1de27",
+        "components/custom/landing/sticks-landing-config.ts": "a977bbcbd8065994946a122dd8c14575e97aa4a1354daf094ce800e896048023",
         "components/custom/landing/sticks-sources.ts": "0b8ada7a1578734530a6fef370eaa54460538e57ed3653bf6815a7fa63ddc5b5",
         "components/custom/landing/sticks-sources.server.ts": "ef5a5a43914788d6d66c34379282d88e3f9361a26d398766719ef9506e217901",
         "components/custom/landing/sticks-art.tsx": "ff16c69c1bca63b67f92d8cb86144edd5779f138275e8872264ff6dbb5f24290",
@@ -262,7 +262,12 @@
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
-        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210"
+        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
+        "app/blog/page.tsx": "df00b4c19f206495c28d6b43b4244dbe05f750cb622b279f5b559e25322ec570",
+        "app/blog/[slug]/page.tsx": "e8bf6566cd38b36d97525f5e49b326ad1abe4afa1031803bb711f0102187f9ce",
+        "components/custom/landing/blog.server.ts": "96eeeeaeaf2ed7a419b017aa6b0ccb9129d3b02e8eb2f7921de68b0ef83afd8c",
+        "components/custom/landing/blog-body.tsx": "53f2dfd81d24b6c808bd381be4b0cb432c3d53c1d54c3f91853a4e8d5b37acba",
+        "components/custom/landing/blog.css": "178eb8341883433c6ee10e989e4d0f1c6fa295a5f84df1734ba406fa5b33b626"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
