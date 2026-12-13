@@ -78,6 +78,8 @@ next-env.d.ts
 /app/admin/system/languages/page.tsx
 /app/admin/system/translations/page.tsx
 /app/admin/system/update/page.tsx
+/app/blog/\[slug\]/page.tsx
+/app/blog/page.tsx
 /app/brand-icon/route.tsx
 /app/download/\[platform\]/route.ts
 /app/funding/\[type\]/\[slug\]/card/Montserrat-Black.ttf
@@ -86,8 +88,6 @@ next-env.d.ts
 /app/funding/\[type\]/\[slug\]/card/tenders-officer.svg
 /app/funding/\[type\]/\[slug\]/page.tsx
 /app/funding/card/route.tsx
-/app/blog/\[slug\]/page.tsx
-/app/blog/page.tsx
 /app/funding/page.tsx
 /app/icon.svg
 /app/indexnow-key.txt/route.ts
@@ -135,12 +135,12 @@ next-env.d.ts
 /components/custom/landing-content.tsx
 /components/custom/landing/back-to-top-style.ts
 /components/custom/landing/back-to-top.ts
-/components/custom/landing/brand-marks.ts
-/components/custom/landing/download-platform.ts
-/components/custom/landing/footer-chrome-config.ts
 /components/custom/landing/blog-body.tsx
 /components/custom/landing/blog.css
 /components/custom/landing/blog.server.ts
+/components/custom/landing/brand-marks.ts
+/components/custom/landing/download-platform.ts
+/components/custom/landing/footer-chrome-config.ts
 /components/custom/landing/funding-filter.client.tsx
 /components/custom/landing/funding-offer.client.tsx
 /components/custom/landing/funding-share.client.tsx
@@ -208,13 +208,13 @@ next-env.d.ts
 /public/apps/slack.svg
 /public/apps/whatsapp.svg
 /public/apps/xero.svg
+/public/blog-covers/built-on-rakazo.png
 /public/brand/marks/app-gallery.svg
 /public/brand/marks/app-store.svg
 /public/brand/marks/chrome-web-store.svg
 /public/brand/marks/google-play.svg
 /public/brand/marks/windows.svg
 /public/sticks-icon.svg
-/public/blog-covers/built-on-rakazo.png
 # @rokct-composed-end
 
 # Written by scripts/compose.sh on every compose (SDK copy registry).

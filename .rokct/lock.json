@@ -4,7 +4,7 @@
   "app_type": "sticks",
   "protocol": {
     "git": "https://github.com/RokctAI/The-Rokct-Protocol",
-    "ref": "0141892b6552c9d03a62bbf7a817379497864258",
+    "ref": "b5db79497085303279f1bf561acc84eff11cdf62",
     "vendored": ".rokct/cache/_composer",
     "files": {
       "sdk_composer.py": "b437f486a72eed54418ee56bc464e3c016d83a0175d35f28adfd2a9fc37ca943",
@@ -19,7 +19,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/telemetry/nextjs",
       "ref": "main",
-      "commit": "a8a9e844ca949245550fb04dc20106f1e7e1cbf9",
+      "commit": "083346d48b1cd09b2c92527579637f38faf48eed",
       "version": "1.3.0",
       "install_py_sha256": "318d20eb7123ffaa549618d06b4530dfce5df9ba0b07df2328c0c6e1738e36c4",
       "content_sha256": "a991e6740bd03c5a0a7845631520308bceba62e4bf064806a37812c131cd94cc"
@@ -31,10 +31,10 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/base/nextjs",
       "ref": "main",
-      "commit": "a8a9e844ca949245550fb04dc20106f1e7e1cbf9",
+      "commit": "083346d48b1cd09b2c92527579637f38faf48eed",
       "version": "1.73.1",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
-      "content_sha256": "1c79964032cc9459a6d9eefc08590fd8f3821490b45c130ed9545a884372640a"
+      "content_sha256": "0aaebb36baf70c1d2fd46a9b483dae207beac19162e2dae8317833de1ed85bbe"
     },
     {
       "name": "agent_sdk",
@@ -43,10 +43,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "5a95eb1825f34d38c750379f21e91489866f0634",
-      "version": "1.43.1",
+      "commit": "c594a335410df762edc33cac025215816cc9cc8c",
+      "version": "1.43.3",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "b6da4f227002534d0c636e0fb14fd1d16939bb8b450002a89fccc5a321f5e374"
+      "content_sha256": "4d04cf8b246f00b62187910de22bd68a784743683c4e9f3ef8f05aad38fe6579"
     }
   ]
 }
