@@ -1,6 +1,8 @@
 {
   "name": "agent_sdk",
-  "version": "1.41.3",
+  "version": "1.43.0",
+  "_comment_version_1_43_0": "1.42.0 -> 1.43.0 (Ray 2026-12-13: \"use the blog SDK\"): usesticks.com/blog reads base's Blog doctype on the hub through the blog SDK's guest cmds (api.blog.get_blogs, api.blog.get_blog_details; core base/pulsar cmds.py) instead of Markdown files in sticks-web. blog-markdown.tsx is deleted; blog-body.tsx draws the Text Editor HTML through a small allow-list. Cover = the Blog's img, made absolute against ROKCT_BASE_URL.",
+  "_comment_version_1_42_0": "1.41.3 -> 1.42.0 (Ray 2026-12-12): usesticks.com/blog. app/blog (list) and app/blog/[slug] (one post) in the site header and footer; posts are Markdown files in RokctAI/sticks-web blog/ read from GitHub hourly (blog.server.ts), drawn by a small safe Markdown reader (blog-markdown.tsx, React elements only), styled by blog.css. No header link yet (waits on Ray's render yes).",
   "_comment_version_1_40_0": "1.39.3 -> 1.40.0 (Ray 2026-12-10, two cards render approved): the web register form asks business or life first (profile_type cards). Life hides industry and company name; the provisioner names the account after the person, industry Personal, and sends profile_type to control:provision_new_tenant (control#314). Needs auth_sdk >= 1.18.0 (cards field, hiddenWhen).",
   "_comment_version_1_36_1": "1.36.0 -> 1.36.1 (Ray, 2026-12-08: the site's app screens as true vector): /screens/<step>.svg serves the app repo's marketing/tour/svg/<step>.vector.svg first (real shapes and text, recorded on the emulator by shared-workflows' tour_vector.dart), as is, and falls back to the trimmed <step>.clean.svg picture when there is none.",
   "_comment_version_1_36_0": "1.35.0 -> 1.36.0 (Ray, 2026-12-08): the Sticks hero splash is the app's login_hero.dart timeline ported line by line (splash-scene.client.tsx): real walking steps, the push, the cup flying and spilling; it plays once and rests with the newcomer in the spot. Hero downloads stay on one row; the line under them is gone.",
@@ -599,6 +601,22 @@
         {
           "from": "templates/sticks/app/funding",
           "to": "app/funding"
+        },
+        {
+          "from": "templates/sticks/app/blog",
+          "to": "app/blog"
+        },
+        {
+          "from": "templates/sticks/components/custom/landing/blog.server.ts",
+          "to": "components/custom/landing/blog.server.ts"
+        },
+        {
+          "from": "templates/sticks/components/custom/landing/blog-body.tsx",
+          "to": "components/custom/landing/blog-body.tsx"
+        },
+        {
+          "from": "templates/sticks/components/custom/landing/blog.css",
+          "to": "components/custom/landing/blog.css"
         },
         {
           "from": "templates/sticks/components/custom/landing/funding.tsx",

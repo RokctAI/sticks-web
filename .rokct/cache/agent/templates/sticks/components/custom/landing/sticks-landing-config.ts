@@ -47,6 +47,7 @@ export const STICKS_NAV = [
   { href: "/#asks", label: "Asks" },
   { href: "/#how", label: "How it works" },
   { href: "/funding", label: "Funding" },
+  { href: "/blog", label: "Blog" },
 ] as const;
 
 export const STICKS_HEADER = {
