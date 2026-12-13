@@ -1,3 +1,7 @@
+## 1.43.6
+- Sticks header: a Pricing link (to #pricing) on desktop and the phone row (af: Pryse).
+- Sticks download row on phones: Android (the phone's own) is the full button; Windows and Chrome are footer-style icons on the same row. Desktop unchanged.
+
 ## 1.43.5
 - Sticks pricing converts plan prices in the browser from the same visitor country as the wordmark's code (edge code, else time zone), with hub rates for every placed country. A cached page no longer shows dollars to South African visitors.
 
