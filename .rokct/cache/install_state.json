@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.43.0",
+      "version": "1.43.1",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "1f4c2c8ae41a4d5f642e5a2a782f1c3fa26233315291cb58e1de6b89a4f5116a",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -267,7 +267,8 @@
         "app/blog/[slug]/page.tsx": "e8bf6566cd38b36d97525f5e49b326ad1abe4afa1031803bb711f0102187f9ce",
         "components/custom/landing/blog.server.ts": "96eeeeaeaf2ed7a419b017aa6b0ccb9129d3b02e8eb2f7921de68b0ef83afd8c",
         "components/custom/landing/blog-body.tsx": "53f2dfd81d24b6c808bd381be4b0cb432c3d53c1d54c3f91853a4e8d5b37acba",
-        "components/custom/landing/blog.css": "178eb8341883433c6ee10e989e4d0f1c6fa295a5f84df1734ba406fa5b33b626"
+        "components/custom/landing/blog.css": "178eb8341883433c6ee10e989e4d0f1c6fa295a5f84df1734ba406fa5b33b626",
+        "public/blog-covers/built-on-rakazo.png": "3ebe63172daf1851c516385056f412cd0b00947c3d4048a0ca1035b0598b7e56"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
