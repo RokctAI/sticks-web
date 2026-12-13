@@ -226,7 +226,7 @@
     "agent_sdk": {
       "version": "1.43.0",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "70a0405b798bb14d9fad2b9209603ddb84aaaf007a756634e67ab56829e7d2ba",
+        "app/lib/i18n/sdk/sticks.json": "1f4c2c8ae41a4d5f642e5a2a782f1c3fa26233315291cb58e1de6b89a4f5116a",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "aff4763c16490f1fd1e789ee754c352446783eb05e1ca4fcf1a446ec2d6e47e4",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
