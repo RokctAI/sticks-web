@@ -1,3 +1,9 @@
+## 1.43.3
+- Sticks pricing: type the hub's base_currency field (1.43.2 failed the site type check).
+
+## 1.43.2
+- Sticks pricing: the hub's rates run from ZAR, so USD plan amounts are now turned into the visitor's currency through the hub's USD rate (a $20 plan shows about R349 in South Africa, not R20).
+
 ## 1.43.0
 - Sticks /blog now uses the blog SDK (Ray 2026-12-13): posts are Blog rows on the hub (title, short description, cover image, body), read through api.blog.get_blogs and api.blog.get_blog_details. The Markdown-files reader and blog-markdown.tsx are gone.
 

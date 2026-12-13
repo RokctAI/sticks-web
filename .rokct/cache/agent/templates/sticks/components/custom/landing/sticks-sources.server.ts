@@ -105,18 +105,19 @@ export async function visitorCountry(): Promise<string> {
  * pricing asks (control:get_pricing_metadata). USD at 1.0 when the hub
  * does not answer: the plans' own amounts, never a guessed rate.
  */
-async function priceLocale(country: string): Promise<{ currency: string; rate: number }> {
-  if (!country) return { currency: "USD", rate: 1 };
+async function priceLocale(country: string): Promise<{ currency: string; rate: number; base: string }> {
+  if (!country) return { currency: "USD", rate: 1, base: "" };
   try {
     const answer = await platformCall<unknown>("control:get_pricing_metadata", { country_code: country }, { requireAuth: false });
     const m = (Array.isArray(answer) ? null : ((answer as { message?: unknown } | null)?.message ?? answer)) as
-      | { currency?: unknown; exchange_rate?: unknown }
+      | { currency?: unknown; exchange_rate?: unknown; base_currency?: unknown }
       | null;
     const currency = typeof m?.currency === "string" && m.currency ? m.currency : "USD";
+    const base = typeof m?.base_currency === "string" ? m.base_currency : "";
     const rate = Number(m?.exchange_rate);
-    return Number.isFinite(rate) && rate > 0 ? { currency, rate } : { currency: "USD", rate: 1 };
+    return Number.isFinite(rate) && rate > 0 ? { currency, rate, base } : { currency: "USD", rate: 1, base: "" };
   } catch {
-    return { currency: "USD", rate: 1 };
+    return { currency: "USD", rate: 1, base: "" };
   }
 }
 
@@ -129,12 +130,16 @@ async function priceLocale(country: string): Promise<{ currency: string; rate: n
  */
 export async function loadSticksPlans(country: string): Promise<SticksPlan[]> {
   try {
-    const [response, locale] = await Promise.all([
+    const [response, locale, usd] = await Promise.all([
       // The hub's guest plans command (control:get_subscription_plans), as
       // rokct.ai reads them; the hub refuses a guest frappe.client.get_list.
       platformCall<unknown>("control:get_subscription_plans", { category: STICKS_PLAN_CATEGORY }, { requireAuth: false }),
       priceLocale(country),
+      // The hub's rates run from its base currency (ZAR); the plans are
+      // priced in USD, so the USD rate turns them back into the base first.
+      priceLocale("US"),
     ]);
+    const usdToLocal = locale.base && usd.base === locale.base && usd.currency === "USD" ? locale.rate / usd.rate : 1;
     const rows = Array.isArray(response) ? response : (response as { message?: unknown } | null)?.message;
     if (!Array.isArray(rows)) return [];
     return rows
@@ -144,8 +149,8 @@ export async function loadSticksPlans(country: string): Promise<SticksPlan[]> {
         const cost = Number(r.cost);
         return {
           name: String(r.plan_name ?? r.item ?? "").replace(/\s*\((Monthly|Yearly)\)\s*$/, ""),
-          cost: usd ? Math.round(cost * locale.rate) : cost,
-          currency: usd ? locale.currency : String(r.currency),
+          cost: usd && usdToLocal !== 1 ? Math.round(cost * usdToLocal) : cost,
+          currency: usd && usdToLocal !== 1 ? locale.currency : String(r.currency ?? "USD"),
           interval: "Month",
           trialDays: Number(r.trial_period_days ?? 0) || 0,
           storageGb: Number(r.storage_quota_gb) > 0 ? Number(r.storage_quota_gb) : null,
