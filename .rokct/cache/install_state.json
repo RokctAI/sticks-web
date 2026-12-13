@@ -224,9 +224,9 @@
       }
     },
     "agent_sdk": {
-      "version": "1.43.5",
+      "version": "1.43.6",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "1f4c2c8ae41a4d5f642e5a2a782f1c3fa26233315291cb58e1de6b89a4f5116a",
+        "app/lib/i18n/sdk/sticks.json": "6d11ff4f6940f7b07b8be38356baaab567e450af184d62cc1ec14d8beb2af056",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "aff4763c16490f1fd1e789ee754c352446783eb05e1ca4fcf1a446ec2d6e47e4",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
@@ -239,10 +239,10 @@
         "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
         "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
-        "components/custom/landing/sticks-landing.tsx": "bbc7a7d66203fe5bf3255112eec15ea1cc1dd3691d42f32ce982c5ee7d200cf4",
-        "components/custom/landing/sticks-landing.client.tsx": "1c0853f68be553da76f5e1ac0b3fece61a2febcd1b7a4ce567010e11e94fd7a5",
-        "components/custom/landing/sticks-landing.css": "d6e2e1f4a0edc74473f479bbc246eaace99f736c200e4adc14c159a96d28da5a",
-        "components/custom/landing/sticks-landing-config.ts": "a977bbcbd8065994946a122dd8c14575e97aa4a1354daf094ce800e896048023",
+        "components/custom/landing/sticks-landing.tsx": "2d78d53de25d036a49f8a3e17bde24319e92f7a3a2595cf8fb3d593f006691a6",
+        "components/custom/landing/sticks-landing.client.tsx": "b246300ce6934607f755a61285fd6ed879c4056f29cc60c0729d352d187305db",
+        "components/custom/landing/sticks-landing.css": "0ef52fe07b82a4762a200b9f85977b506a7ce38c9975623e4fd99c0bac526d6e",
+        "components/custom/landing/sticks-landing-config.ts": "02dafcc772dbc77f984e39c74a5ef5f1218b679a2d8db4bdf53c2ffce1842474",
         "components/custom/landing/sticks-sources.ts": "40574748a09a980b16ca86e2213a93867674026137f9f3e2ff9de6b50d07b549",
         "components/custom/landing/sticks-sources.server.ts": "ed63a08b0ac56ae6bc49728ae561729cd5e37cb2ab71599541c9c93341a34ed5",
         "components/custom/landing/sticks-art.tsx": "ff16c69c1bca63b67f92d8cb86144edd5779f138275e8872264ff6dbb5f24290",

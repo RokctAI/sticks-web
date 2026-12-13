@@ -121,22 +121,35 @@ function DownloadRow({ downloads, onInk = false }: { downloads: Downloads; onInk
     { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <WindowsMark />, href: downloadHref(downloads, "windows"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
     { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: downloadHref(downloads, "chrome"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
   ];
+  const button = (p: (typeof platforms)[number], extra: string) =>
+    p.href ? (
+      <a key={p.key} className={p.cls + extra} href={p.href} rel="noopener" data-download={p.key}>
+        <I>{p.icon}</I>
+        {tx(p.label)}
+      </a>
+    ) : (
+      <span key={p.key} className={`${p.cls}${extra} is-soon`} aria-disabled="true" data-download={p.key}>
+        <I>{p.icon}</I>
+        {tx(p.label)}
+      </span>
+    );
   return (
     <div className="dl">
       <div className="cta-row">
-        {platforms.map((p) =>
-          p.href ? (
-            <a key={p.key} className={p.cls} href={p.href} rel="noopener" data-download={p.key}>
-              <I>{p.icon}</I>
-              {tx(p.label)}
+        {platforms.map((p) => button(p, p.key === "android" ? "" : " wide-only"))}
+        {/* Phones (Ray, 2026-12-13): every platform is an icon like the footer; the phone's own (Android) is the one opened out. */}
+        {platforms.filter((p) => p.key !== "android").map((p) => {
+          const cls = onInk ? "dl-logo on-ink narrow-only" : "dl-logo narrow-only";
+          return p.href ? (
+            <a key={`${p.key}-logo`} className={cls} href={p.href} rel="noopener" data-download={p.key} aria-label={tx(p.label)} title={tx(p.label)}>
+              {p.icon}
             </a>
           ) : (
-            <span key={p.key} className={`${p.cls} is-soon`} aria-disabled="true" data-download={p.key}>
-              <I>{p.icon}</I>
-              {tx(p.label)}
+            <span key={`${p.key}-logo`} className={`${cls} is-soon`} aria-disabled="true" data-download={p.key} aria-label={tx(p.label)} title={tx(p.label)}>
+              {p.icon}
             </span>
-          ),
-        )}
+          );
+        })}
       </div>
       {soon ? (
         <p className="dl-note">

@@ -424,3 +424,11 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .apps-stack li+li{margin-left:calc(clamp(58px,8.4vw,120px) * -.28)}
 .stx .apps-stack img{width:48%;height:48%}
 .stx .apps-more{font:900 clamp(26px,3.9vw,56px)/1 var(--display);letter-spacing:-.03em;color:#FFFFFF}
+
+/* Phones show only their own button; the other platforms are just logos, like the footer (Ray, 2026-12-13). */
+.stx .dl-logo{flex:none;align-self:center;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);font-size:20px}
+.stx .dl-logo.is-soon{opacity:.6;cursor:not-allowed}
+.stx .dl-logo.on-ink{border-color:rgba(255,255,255,.3);color:#FFFFFF}
+@media(max-width:899px){.stx .wide-only{display:none!important}}
+@media(min-width:900px){.stx .narrow-only{display:none!important}}
+@media(max-width:899px){.stx .cta-row:has(.dl-logo){flex-wrap:nowrap;align-items:center;gap:8px}.stx .cta-row:has(.dl-logo) .btn{padding-inline:18px;white-space:nowrap;min-width:0}.stx .cta-row .dl-logo{width:40px;height:40px;font-size:18px}}

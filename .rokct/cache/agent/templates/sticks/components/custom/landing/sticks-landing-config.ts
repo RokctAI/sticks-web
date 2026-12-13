@@ -46,6 +46,7 @@ export const STICKS_NAV = [
   { href: "/#does", label: "What a Stick does" },
   { href: "/#asks", label: "Asks" },
   { href: "/#how", label: "How it works" },
+  { href: "/#pricing", label: "Pricing" },
   { href: "/funding", label: "Funding" },
   { href: "/blog", label: "Blog" },
 ] as const;

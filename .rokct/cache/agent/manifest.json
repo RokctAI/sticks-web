@@ -1,6 +1,6 @@
 {
   "name": "agent_sdk",
-  "version": "1.43.5",
+  "version": "1.43.6",
   "_comment_version_1_43_4": "1.43.3 -> 1.43.4: a blog post's link previews (og:image, twitter:image) use the Blog's share_img (core base_pulsar 0.2.1), else its cover; the page keeps the cover. Ships public/blog-covers/built-on-rakazo-share.png (Ray 2026-12-13: Sticks name shows when shared, not on the site).",
   "_comment_version_1_43_1": "1.43.0 -> 1.43.1: the Sticks site serves blog cover pictures from public/blog-covers/ (first: built-on-rakazo.png, the cover of the Rakazo article that control hub_pulsar seeds as a Blog row). Hub file uploads are not served publicly yet, so seeded posts point at these.",
   "_comment_version_1_43_0": "1.42.0 -> 1.43.0 (Ray 2026-12-13: \"use the blog SDK\"): usesticks.com/blog reads base's Blog doctype on the hub through the blog SDK's guest cmds (api.blog.get_blogs, api.blog.get_blog_details; core base/pulsar cmds.py) instead of Markdown files in sticks-web. blog-markdown.tsx is deleted; blog-body.tsx draws the Text Editor HTML through a small allow-list. Cover = the Blog's img, made absolute against ROKCT_BASE_URL.",
