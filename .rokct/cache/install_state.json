@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.43.4",
+      "version": "1.43.5",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "1f4c2c8ae41a4d5f642e5a2a782f1c3fa26233315291cb58e1de6b89a4f5116a",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -239,12 +239,12 @@
         "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
         "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
-        "components/custom/landing/sticks-landing.tsx": "edc2706caf1644c75da2a1a7b8ffec447a03090328925f986cf5bb231d3ebe0b",
-        "components/custom/landing/sticks-landing.client.tsx": "0ee2d14f6d9be1b41cffe7a8d8c37539b4c81acc1671433ec2bff19c0edbccde",
+        "components/custom/landing/sticks-landing.tsx": "bbc7a7d66203fe5bf3255112eec15ea1cc1dd3691d42f32ce982c5ee7d200cf4",
+        "components/custom/landing/sticks-landing.client.tsx": "1c0853f68be553da76f5e1ac0b3fece61a2febcd1b7a4ce567010e11e94fd7a5",
         "components/custom/landing/sticks-landing.css": "d6e2e1f4a0edc74473f479bbc246eaace99f736c200e4adc14c159a96d28da5a",
         "components/custom/landing/sticks-landing-config.ts": "a977bbcbd8065994946a122dd8c14575e97aa4a1354daf094ce800e896048023",
-        "components/custom/landing/sticks-sources.ts": "0b8ada7a1578734530a6fef370eaa54460538e57ed3653bf6815a7fa63ddc5b5",
-        "components/custom/landing/sticks-sources.server.ts": "4e9bf73006cc7abfa22b2b36fa919efc37cc9f3bc4cbb17d33d421a1ca630cc7",
+        "components/custom/landing/sticks-sources.ts": "40574748a09a980b16ca86e2213a93867674026137f9f3e2ff9de6b50d07b549",
+        "components/custom/landing/sticks-sources.server.ts": "ed63a08b0ac56ae6bc49728ae561729cd5e37cb2ab71599541c9c93341a34ed5",
         "components/custom/landing/sticks-art.tsx": "ff16c69c1bca63b67f92d8cb86144edd5779f138275e8872264ff6dbb5f24290",
         "components/custom/landing/splash-scene.client.tsx": "41c5eedf05b10cc148a7a6f6cbb763d989151867fd03edb18993e004b5ebf418",
         "components/custom/landing/gallery-scroll.client.tsx": "7f8e3d28436278a0c358854b73c9d04448f316d0eb831111d10f5732b353fd4f",

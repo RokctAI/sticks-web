@@ -69,9 +69,9 @@ import {
   fill,
   STICKS_RULES,
 } from "./sticks-landing-config";
-import { CardsReveal, FooterApps, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
+import { CardsReveal, FooterApps, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
 import { STICKS_SIGNUP, downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
-import { loadDownloads, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
+import { loadDownloads, loadPriceRates, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
@@ -184,7 +184,7 @@ const joined = (p: { before: string; mark: string; after: string }) => `${p.befo
 
 export async function SticksLanding({ fontClassName }: { fontClassName: string }) {
   const country = await visitorCountry();
-  const [downloads, tour, plans] = await Promise.all([loadDownloads(), loadTourScreens(), loadSticksPlans(country)]);
+  const [downloads, tour, plans, rates] = await Promise.all([loadDownloads(), loadTourScreens(), loadSticksPlans(), loadPriceRates(country)]);
   const screen = (step: string) => tourScreen(step, tour);
   // A step the app's tour no longer captures (its listing is known and does
   // not name it) is left out of the gallery, rather than drawn as a broken
@@ -443,10 +443,8 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               {plans.map((p) => (
                 <li className="plan rise" key={p.name}>
                   <h3>{tx(p.name)}</h3>
-                  <p className="plan-price">
-                    <b>{new Intl.NumberFormat("en-ZA", { style: "currency", currency: p.currency, maximumFractionDigits: 0 }).format(p.cost)}</b>{" "}
-                    <span>{tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)}</span>
-                  </p>
+                  <PlanPrice cost={p.cost} currency={p.currency} rates={rates} country={country}
+                    per={tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)} />
                   {p.trialDays > 0 && <p className="plan-trial">{tx(fill(STICKS_PRICING.trial, { days: String(p.trialDays) }))}</p>}
                   <ul className="plan-facts">
                     {!p.free && <li>{tx(STICKS_PRICING.shared)}</li>}
