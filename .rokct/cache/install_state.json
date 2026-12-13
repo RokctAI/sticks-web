@@ -233,6 +233,7 @@
         "app/icon.svg": "1e10022cb8587f8d9aed3e33bd61b908a318bc52f430440955a4cec8f7dc51f4",
         "public/sticks-icon.svg": "1e10022cb8587f8d9aed3e33bd61b908a318bc52f430440955a4cec8f7dc51f4",
         "public/blog-covers/built-on-rakazo.png": "3ebe63172daf1851c516385056f412cd0b00947c3d4048a0ca1035b0598b7e56",
+        "public/blog-covers/built-on-rakazo-share.png": "65446ea0624dae3e452c2e82ce88a08d2eb016693a6ecf1e7b808a5728056885",
         "public/apps/gmail.svg": "4e4a8dd4379ec84a286c61c6d1d6eaf7c2bf7d79f3670b821ba4550cc5cd3e76",
         "public/apps/google-calendar.svg": "2f37f5997954de807c31ead86187e1e51ea0165ff411643fed752e1ff848bde6",
         "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
@@ -243,7 +244,7 @@
         "components/custom/landing/sticks-landing.css": "d6e2e1f4a0edc74473f479bbc246eaace99f736c200e4adc14c159a96d28da5a",
         "components/custom/landing/sticks-landing-config.ts": "a977bbcbd8065994946a122dd8c14575e97aa4a1354daf094ce800e896048023",
         "components/custom/landing/sticks-sources.ts": "0b8ada7a1578734530a6fef370eaa54460538e57ed3653bf6815a7fa63ddc5b5",
-        "components/custom/landing/sticks-sources.server.ts": "a2b1859a7b40abe8bbe36a4330c4433c6203f56ec2a20df18081ee1a1672a722",
+        "components/custom/landing/sticks-sources.server.ts": "4e9bf73006cc7abfa22b2b36fa919efc37cc9f3bc4cbb17d33d421a1ca630cc7",
         "components/custom/landing/sticks-art.tsx": "ff16c69c1bca63b67f92d8cb86144edd5779f138275e8872264ff6dbb5f24290",
         "components/custom/landing/splash-scene.client.tsx": "41c5eedf05b10cc148a7a6f6cbb763d989151867fd03edb18993e004b5ebf418",
         "components/custom/landing/gallery-scroll.client.tsx": "7f8e3d28436278a0c358854b73c9d04448f316d0eb831111d10f5732b353fd4f",
@@ -268,8 +269,7 @@
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
-        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
-        "public/blog-covers/built-on-rakazo-share.png": "65446ea0624dae3e452c2e82ce88a08d2eb016693a6ecf1e7b808a5728056885"
+        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
