@@ -54,6 +54,7 @@ import {
 } from "@remixicon/react";
 
 import { StickHead } from "./sticks-art";
+import { ZONE_CODES, type PriceRates } from "./sticks-sources";
 import {
   FEED_START_MINUTES,
   STICKS_ASK,
@@ -164,26 +165,12 @@ function GetAppMenu({ links }: { links: AppLinks }) {
   );
 }
 
-/** Time zones of the countries the platform serves (rokct.ai's list), for a visitor the edge did not place. */
-const ZONE_CODES: Readonly<Record<string, string>> = {
-  "Africa/Johannesburg": "ZA", "Africa/Gaborone": "BW", "Africa/Harare": "ZW", "Africa/Maputo": "MZ",
-  "Africa/Windhoek": "NA", "Africa/Maseru": "LS", "Africa/Mbabane": "SZ", "Africa/Lusaka": "ZM",
-  "Africa/Blantyre": "MW", "Africa/Lagos": "NG", "Africa/Nairobi": "KE", "Africa/Accra": "GH", "Europe/London": "GB",
-};
 
 export function SticksHeader({ links, country = "" }: { links: AppLinks; country?: string }) {
   // The country code sits right after the wordmark, small and raised, as
   // rokct.ai draws it (Ray, 2026-12-08). The edge's code first; else the
   // visitor's time zone; else nothing rather than a guess.
-  const [code, setCode] = useState(country);
-  useEffect(() => {
-    if (country) return;
-    try {
-      setCode(ZONE_CODES[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? "");
-    } catch {
-      /* no time zone: no code */
-    }
-  }, [country]);
+  const code = useVisitorCountry(country);
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -687,4 +674,38 @@ export function CardsReveal() {
     return () => io.disconnect();
   }, []);
   return null;
+}
+
+/**
+ * The visitor's country code: the edge's code first; else the visitor's time
+ * zone; else "" rather than a guess. The header's code and the plan prices
+ * both read it, so the wordmark's country and the price currency always agree.
+ */
+export function useVisitorCountry(country = ""): string {
+  const [code, setCode] = useState(country);
+  useEffect(() => {
+    if (country) return;
+    try {
+      setCode(ZONE_CODES[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? "");
+    } catch {
+      /* no time zone: no code */
+    }
+  }, [country]);
+  return code;
+}
+
+/** One plan's price in the visitor's currency (hub rates per country; the plan's own amount when there is none). */
+export function PlanPrice({ cost, currency, per, rates, country = "" }: {
+  cost: number; currency: string; per: string; rates: PriceRates; country?: string;
+}) {
+  const code = useVisitorCountry(country);
+  const local = currency === "USD" ? rates[code] : undefined;
+  const amount = local ? Math.round(cost * local.fromUsd) : cost;
+  const shown = local ? local.currency : currency;
+  return (
+    <p className="plan-price">
+      <b>{new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(amount)}</b>{" "}
+      <span>{per}</span>
+    </p>
+  );
 }

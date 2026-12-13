@@ -1,3 +1,6 @@
+## 1.43.5
+- Sticks pricing converts plan prices in the browser from the same visitor country as the wordmark's code (edge code, else time zone), with hub rates for every placed country. A cached page no longer shows dollars to South African visitors.
+
 ## 1.43.4
 - Sticks pricing keeps the last good plan list when the hub is restarting (fetch fails or comes back empty), so a hub deploy no longer hides the section until the next hourly refresh.
 

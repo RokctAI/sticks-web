@@ -36,6 +36,8 @@ import {
   type ReleasePayload,
   type TourFiles,
   STICKS_PLAN_CATEGORY,
+  ZONE_CODES,
+  type PriceRates,
 } from "./sticks-sources";
 
 import { headers } from "next/headers";
@@ -79,7 +81,7 @@ export async function loadTourScreens(): Promise<TourFiles> {
 /** One Sticks plan from the hub's Subscription Plan catalogue, priced for the visitor. */
 export interface SticksPlan {
   name: string;
-  /** The hub's own amount, times the hub's exchange rate for the visitor's country. */
+  /** The hub's own amount, in the plan's own currency (PlanPrice converts it in the browser). */
   cost: number;
   currency: string;
   interval: string;
@@ -124,45 +126,35 @@ async function priceLocale(country: string): Promise<{ currency: string; rate: n
 /**
  * The Sticks plans: the hub's own plans and amounts (Ray, 2026-12-08:
  * "same amounts from hub, converted to rand if you in south africa"),
- * monthly rows only, converted with the hub's rate for the visitor's
- * country. No price is written in this repo. Empty on any failure: the
- * pricing section then hides itself.
+ * monthly rows only, in the plan's own currency. The page is cached for
+ * every visitor, so the conversion to the visitor's currency happens in the
+ * browser (PlanPrice) from loadPriceRates. No price is written in this repo.
+ * A failed or empty answer (hub restarting) keeps the last good list; empty
+ * only when there never was one, and the pricing section then hides itself.
  */
-/** The last non-empty plan list per country: a hub restart (fetch fails or comes back empty) keeps showing it. */
-const lastGoodPlans = new Map<string, SticksPlan[]>();
+let lastGoodPlans: SticksPlan[] = [];
 
-export async function loadSticksPlans(country: string): Promise<SticksPlan[]> {
-  const plans = await fetchSticksPlans(country);
-  if (plans.length > 0) {
-    lastGoodPlans.set(country, plans);
-    return plans;
-  }
-  return lastGoodPlans.get(country) ?? [];
+export async function loadSticksPlans(): Promise<SticksPlan[]> {
+  const plans = await fetchSticksPlans();
+  if (plans.length > 0) lastGoodPlans = plans;
+  return lastGoodPlans;
 }
 
-async function fetchSticksPlans(country: string): Promise<SticksPlan[]> {
+async function fetchSticksPlans(): Promise<SticksPlan[]> {
   try {
-    const [response, locale, usd] = await Promise.all([
-      // The hub's guest plans command (control:get_subscription_plans), as
-      // rokct.ai reads them; the hub refuses a guest frappe.client.get_list.
-      platformCall<unknown>("control:get_subscription_plans", { category: STICKS_PLAN_CATEGORY }, { requireAuth: false }),
-      priceLocale(country),
-      // The hub's rates run from its base currency (ZAR); the plans are
-      // priced in USD, so the USD rate turns them back into the base first.
-      priceLocale("US"),
-    ]);
-    const usdToLocal = locale.base && usd.base === locale.base && usd.currency === "USD" ? locale.rate / usd.rate : 1;
+    // The hub's guest plans command (control:get_subscription_plans), as
+    // rokct.ai reads them; the hub refuses a guest frappe.client.get_list.
+    const response = await platformCall<unknown>("control:get_subscription_plans", { category: STICKS_PLAN_CATEGORY }, { requireAuth: false });
     const rows = Array.isArray(response) ? response : (response as { message?: unknown } | null)?.message;
     if (!Array.isArray(rows)) return [];
     return rows
       .filter((r: Record<string, unknown>) => String(r.billing_cycle ?? "Monthly") === "Monthly" && Number(r.allow_self_subscription ?? 1) === 1)
       .map((r: Record<string, unknown>) => {
-        const usd = String(r.currency ?? "USD") === "USD";
         const cost = Number(r.cost);
         return {
           name: String(r.plan_name ?? r.item ?? "").replace(/\s*\((Monthly|Yearly)\)\s*$/, ""),
-          cost: usd && usdToLocal !== 1 ? Math.round(cost * usdToLocal) : cost,
-          currency: usd && usdToLocal !== 1 ? locale.currency : String(r.currency ?? "USD"),
+          cost,
+          currency: String(r.currency ?? "USD"),
           interval: "Month",
           trialDays: Number(r.trial_period_days ?? 0) || 0,
           storageGb: Number(r.storage_quota_gb) > 0 ? Number(r.storage_quota_gb) : null,
@@ -174,4 +166,25 @@ async function fetchSticksPlans(country: string): Promise<SticksPlan[]> {
   } catch {
     return [];
   }
+}
+
+let lastGoodRates: PriceRates = {};
+
+/**
+ * The hub's currency and rate for every country the site places (the edge's
+ * code and ZONE_CODES), as dollars -> local: the hub's rates run from its base
+ * currency (ZAR), so local = rate(country) / rate(US). A country the hub does
+ * not answer for is left out, and its visitors see the plan's own amount.
+ */
+export async function loadPriceRates(edgeCountry = ""): Promise<PriceRates> {
+  const codes = [...new Set([...Object.values(ZONE_CODES), ...(edgeCountry ? [edgeCountry] : [])])];
+  const [usd, ...locales] = await Promise.all([priceLocale("US"), ...codes.map((c) => priceLocale(c))]);
+  if (usd.currency !== "USD" || !usd.base) return lastGoodRates;
+  const rates: Record<string, { currency: string; fromUsd: number }> = { US: { currency: "USD", fromUsd: 1 } };
+  codes.forEach((code, i) => {
+    const l = locales[i];
+    if (l.base === usd.base && l.rate > 0 && l.currency !== "USD") rates[code] = { currency: l.currency, fromUsd: l.rate / usd.rate };
+  });
+  lastGoodRates = rates;
+  return rates;
 }

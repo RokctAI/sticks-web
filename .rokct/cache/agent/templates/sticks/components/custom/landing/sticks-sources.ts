@@ -255,3 +255,13 @@ export function downloadHref(downloads: Downloads, platform: "android" | "window
   // release and falls back to the releases page itself).
   return downloads.state === "unknown" ? `/download/${platform}` : null;
 }
+
+/** Time zones of the countries the platform serves (rokct.ai's list), for a visitor the edge did not place. */
+export const ZONE_CODES: Readonly<Record<string, string>> = {
+  "Africa/Johannesburg": "ZA", "Africa/Gaborone": "BW", "Africa/Harare": "ZW", "Africa/Maputo": "MZ",
+  "Africa/Windhoek": "NA", "Africa/Maseru": "LS", "Africa/Mbabane": "SZ", "Africa/Lusaka": "ZM",
+  "Africa/Blantyre": "MW", "Africa/Lagos": "NG", "Africa/Nairobi": "KE", "Africa/Accra": "GH", "Europe/London": "GB",
+};
+
+/** Country code -> the hub's currency there and how many of it one US dollar buys (hub rates). */
+export type PriceRates = Readonly<Record<string, { currency: string; fromUsd: number }>>;
