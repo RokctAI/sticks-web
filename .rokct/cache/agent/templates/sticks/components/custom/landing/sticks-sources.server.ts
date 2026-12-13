@@ -128,7 +128,19 @@ async function priceLocale(country: string): Promise<{ currency: string; rate: n
  * country. No price is written in this repo. Empty on any failure: the
  * pricing section then hides itself.
  */
+/** The last non-empty plan list per country: a hub restart (fetch fails or comes back empty) keeps showing it. */
+const lastGoodPlans = new Map<string, SticksPlan[]>();
+
 export async function loadSticksPlans(country: string): Promise<SticksPlan[]> {
+  const plans = await fetchSticksPlans(country);
+  if (plans.length > 0) {
+    lastGoodPlans.set(country, plans);
+    return plans;
+  }
+  return lastGoodPlans.get(country) ?? [];
+}
+
+async function fetchSticksPlans(country: string): Promise<SticksPlan[]> {
   try {
     const [response, locale, usd] = await Promise.all([
       // The hub's guest plans command (control:get_subscription_plans), as

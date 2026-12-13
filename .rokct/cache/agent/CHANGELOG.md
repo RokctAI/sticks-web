@@ -1,3 +1,6 @@
+## 1.43.4
+- Sticks pricing keeps the last good plan list when the hub is restarting (fetch fails or comes back empty), so a hub deploy no longer hides the section until the next hourly refresh.
+
 ## 1.43.3
 - Sticks pricing: type the hub's base_currency field (1.43.2 failed the site type check).
 
