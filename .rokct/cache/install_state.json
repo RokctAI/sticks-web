@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.43.3",
+      "version": "1.43.4",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "1f4c2c8ae41a4d5f642e5a2a782f1c3fa26233315291cb58e1de6b89a4f5116a",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -258,8 +258,8 @@
         "app/funding/[type]/[slug]/card/route.tsx": "70b310d6ed2dc176ac7521512df0e3014542f4cbf8c21faa4607e5eafc8f2ea0",
         "app/funding/card/route.tsx": "b255b7604399c52f7af19b724d1e933d5374109d8b1d51bf28e614f2e259edfc",
         "app/blog/page.tsx": "df00b4c19f206495c28d6b43b4244dbe05f750cb622b279f5b559e25322ec570",
-        "app/blog/[slug]/page.tsx": "e8bf6566cd38b36d97525f5e49b326ad1abe4afa1031803bb711f0102187f9ce",
-        "components/custom/landing/blog.server.ts": "96eeeeaeaf2ed7a419b017aa6b0ccb9129d3b02e8eb2f7921de68b0ef83afd8c",
+        "app/blog/[slug]/page.tsx": "b6a016d6e37c2eaa4f1f058ec0de865426ef7d998600fb59abf8053311eaa33e",
+        "components/custom/landing/blog.server.ts": "7c8c697d6e46bc8eb716a38a739f5c56d0f3239db8ff8e37c2ad6c7d6883f073",
         "components/custom/landing/blog-body.tsx": "53f2dfd81d24b6c808bd381be4b0cb432c3d53c1d54c3f91853a4e8d5b37acba",
         "components/custom/landing/blog.css": "178eb8341883433c6ee10e989e4d0f1c6fa295a5f84df1734ba406fa5b33b626",
         "components/custom/landing/funding.tsx": "90c28c6b41c87f77f8af4c5f233f76756c820b83c861c9e9a29c9f1498cc5ee2",
@@ -268,7 +268,8 @@
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
-        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210"
+        "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
+        "public/blog-covers/built-on-rakazo-share.png": "65446ea0624dae3e452c2e82ce88a08d2eb016693a6ecf1e7b808a5728056885"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
