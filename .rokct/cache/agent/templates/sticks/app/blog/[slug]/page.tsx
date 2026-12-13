@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${post.title} | Sticks`,
     description: post.summary || undefined,
-    openGraph: { type: "article", title: post.title, description: post.summary || undefined, ...(post.image ? { images: [post.image] } : {}) },
-    ...(post.image ? { twitter: { card: "summary_large_image", images: [post.image] } } : {}),
+    openGraph: { type: "article", title: post.title, description: post.summary || undefined, ...(post.shareImage ? { images: [post.shareImage] } : {}) },
+    ...(post.shareImage ? { twitter: { card: "summary_large_image", images: [post.shareImage] } } : {}),
   };
 }
 

@@ -36,6 +36,8 @@ export interface BlogPost {
   author: string;
   /** Cover picture URL, or "". */
   image: string;
+  /** Link-preview picture (og:image): the Blog's share_img, else the cover. */
+  shareImage: string;
   /** The Text Editor's HTML (only on a single post). */
   html: string;
 }
@@ -66,6 +68,7 @@ function toPost(r: Record<string, unknown>): BlogPost {
     summary: str(r.short_description),
     author: str(r.author),
     image: imageUrl(r.img),
+    shareImage: imageUrl(r.share_img) || imageUrl(r.img),
     html: str(r.description),
   };
 }
