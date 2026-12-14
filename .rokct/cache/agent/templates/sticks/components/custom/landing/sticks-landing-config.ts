@@ -374,6 +374,11 @@ export function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (whole, key: string) => (key in values ? values[key] : whole));
 }
 
-/** Header Sign in (Ray 2026-12-08: "give sticks web sign in buttons"): the hub's sign-in. */
-export const STICKS_SIGN_IN = "https://platform.usesticks.com/login";
-export const STICKS_SIGN_UP = "https://platform.usesticks.com/signup";
+/**
+ * Header Sign in and Sign up (Ray 2026-12-08: "give sticks web sign in buttons").
+ * The hub has no web /login or /signup (both 404), and signing in and signing up
+ * happen in the Sticks app, so both go to the app downloads (queue item 54,
+ * Ray 2026-12-14: "signup and signin currently dont work in site").
+ */
+export const STICKS_SIGN_IN = "/#get";
+export const STICKS_SIGN_UP = "/#get";

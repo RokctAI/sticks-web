@@ -464,7 +464,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                     {p.storageGb !== null && <li>{tx(fill(STICKS_PRICING.storage, { gb: String(p.storageGb) }))}</li>}
                     {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
                   </ul>
-                  <a className="btn btn-ink" href={`${STICKS_SIGNUP}?plan=${encodeURIComponent(p.name)}`}>
+                  <a className="btn btn-ink" href={STICKS_SIGNUP}>
                     {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
                   </a>
                 </li>
