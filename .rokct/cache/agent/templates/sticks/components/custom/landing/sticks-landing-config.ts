@@ -48,8 +48,10 @@ export const STICKS_NAV = [
   { href: "/#how", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/funding", label: "Funding" },
-  { href: "/blog", label: "Blog" },
 ] as const;
+
+/** Blog lives in the footer, not the header (Ray 2026-12-14, queue 55: more header buttons cut things off). */
+export const STICKS_FOOTER_LINKS = [{ href: "/blog", label: "Blog" }] as const;
 
 export const STICKS_HEADER = {
   home: "Sticks home",
@@ -68,6 +70,8 @@ export const STICKS_HEADER = {
 
 export const STICKS_DOWNLOAD = {
   android: "Download for Android",
+  /** The phone label (queue 56): the full one ran off the button at phone width. */
+  androidShort: "Android",
   windows: "Download for Windows",
   chrome: "Add to Chrome",
   soon: "Coming soon",

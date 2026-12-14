@@ -60,6 +60,7 @@ import {
   STICKS_DOWNLOAD,
   STICKS_FEED,
   STICKS_FOOTER,
+  STICKS_FOOTER_LINKS,
   STICKS_GALLERY,
   STICKS_HERO,
   STICKS_HOW,
@@ -121,16 +122,26 @@ function DownloadRow({ downloads, onInk = false }: { downloads: Downloads; onInk
     { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <WindowsMark />, href: downloadHref(downloads, "windows"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
     { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: downloadHref(downloads, "chrome"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
   ];
+  // Android on a phone shows the short label; the full one ran off the button (queue 56).
+  const label = (p: (typeof platforms)[number]) =>
+    p.key === "android" ? (
+      <>
+        <span className="wide-only">{tx(p.label)}</span>
+        <span className="narrow-only">{tx(STICKS_DOWNLOAD.androidShort)}</span>
+      </>
+    ) : (
+      tx(p.label)
+    );
   const button = (p: (typeof platforms)[number], extra: string) =>
     p.href ? (
-      <a key={p.key} className={p.cls + extra} href={p.href} rel="noopener" data-download={p.key}>
+      <a key={p.key} className={p.cls + extra} href={p.href} rel="noopener" data-download={p.key} aria-label={tx(p.label)}>
         <I>{p.icon}</I>
-        {tx(p.label)}
+        {label(p)}
       </a>
     ) : (
       <span key={p.key} className={`${p.cls}${extra} is-soon`} aria-disabled="true" data-download={p.key}>
         <I>{p.icon}</I>
-        {tx(p.label)}
+        {label(p)}
       </span>
     );
   return (
@@ -487,6 +498,13 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         <div className="wrap">
           <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} className="credit" />
           <FooterApps links={appLinks} />
+          <nav className="foot-links" aria-label={tx(STICKS_FOOTER.siteName)}>
+            {STICKS_FOOTER_LINKS.map((l) => (
+              <a key={l.href} href={l.href}>
+                {tx(l.label)}
+              </a>
+            ))}
+          </nav>
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>
       </footer>
