@@ -32,6 +32,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   RiAndroidFill,
   RiArrowDownSLine,
+  RiUserLine,
   RiArrowLeftRightLine,
   RiChromeFill,
   RiArrowRightLine,
@@ -63,6 +64,7 @@ import {
   STICKS_FEED,
   STICKS_HEADER,
   STICKS_NAV,
+  STICKS_PRODUCT,
   STICKS_SIGN_IN,
   STICKS_SIGN_UP,
   STICKS_SITE_NAME,
@@ -127,7 +129,8 @@ function GetAppMenu({ links }: { links: AppLinks }) {
   return (
     <div className="getapp" ref={box}>
       <button type="button" className="btn btn-ink btn-sm" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
-        {tx(STICKS_HEADER.getApp)}
+        <span className="wide-only">{tx(STICKS_HEADER.getApp)}</span>
+        <span className="narrow-only">{tx(STICKS_HEADER.getAppShort)}</span>
         <i aria-hidden="true" className="caret">
           <RiArrowDownSLine />
         </i>
@@ -166,6 +169,129 @@ function GetAppMenu({ links }: { links: AppLinks }) {
 }
 
 
+/** The Product menu on computers: What a Stick does, Asks, How it works (queue 65). */
+function ProductMenu() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  return (
+    <div className="menu-pop" ref={box}>
+      <button type="button" className="menu-btn" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+        {tx(STICKS_PRODUCT.label)}
+        <i aria-hidden="true" className="caret">
+          <RiArrowDownSLine />
+        </i>
+      </button>
+      {open && (
+        <div className="getapp-menu menu-list">
+          {STICKS_PRODUCT.items.map((item) => (
+            <a key={item.href} className="menu-item" href={item.href} onClick={() => setOpen(false)}>
+              {tx(item.label)}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Phones (queue 64): one account button opens Sign in and Sign up, with a
+ * "Start here" hint that shows by itself until the button is used.
+ */
+function AccountMenu() {
+  const [open, setOpen] = useState(false);
+  const [hint, setHint] = useState(true);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  return (
+    <div className="menu-pop account narrow-only" ref={box}>
+      <button
+        type="button"
+        className="icon-btn account-btn"
+        aria-label={tx(STICKS_HEADER.account)}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => {
+          setHint(false);
+          setOpen((o) => !o);
+        }}
+      >
+        <i aria-hidden="true">
+          <RiUserLine />
+        </i>
+      </button>
+      {hint && !open && <span className="account-hint">{tx(STICKS_HEADER.startHere)}</span>}
+      {open && (
+        <div className="getapp-menu menu-list account-list">
+          <a className="menu-item" href={STICKS_SIGN_IN}>
+            {tx("Sign in")}
+          </a>
+          <a className="menu-item menu-cta" href={STICKS_SIGN_UP}>
+            {tx("Sign up")}
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Phones (queue 63): the EN | AF switch shows whole for a moment, then folds
+ * to the current language; a tap on it changes to the other language. The
+ * switch itself is shared, so this wraps it and clicks its other button.
+ */
+function FoldingLanguage() {
+  const [folded, setFolded] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const t = window.setTimeout(() => setFolded(true), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
+  return (
+    <div
+      ref={box}
+      className={folded ? "lang-fold folded" : "lang-fold"}
+      onClickCapture={(e) => {
+        if (!folded || !window.matchMedia("(max-width:899px)").matches) return;
+        const other = box.current?.querySelector<HTMLButtonElement>('button[aria-pressed="false"]');
+        // The click we send to the other language passes through here again: let it through.
+        if (other && !other.contains(e.target as Node)) {
+          e.preventDefault();
+          e.stopPropagation();
+          other.click();
+        }
+      }}
+    >
+      <LanguageToggle className="lang" />
+    </div>
+  );
+}
+
 export function SticksHeader({ links, country = "" }: { links: AppLinks; country?: string }) {
   // The country code sits right after the wordmark, small and raised, as
   // rokct.ai draws it (Ray, 2026-12-08). The edge's code first; else the
@@ -189,6 +315,7 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
           {code && <sup className="brand-cc">{code}</sup>}
         </a>
         <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
+          <ProductMenu />
           {STICKS_NAV.map((item) => (
             <a key={item.href} href={item.href}>
               {tx(item.label)}
@@ -206,7 +333,8 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
               <RiContrast2Line />
             </i>
           </button>
-          <LanguageToggle className="lang" />
+          <AccountMenu />
+          <FoldingLanguage />
           <a className="sign-in" href={STICKS_SIGN_IN}>
             {tx("Sign in")}
           </a>
@@ -219,8 +347,6 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
       <nav className="wrap mob-links" aria-label={STICKS_HEADER.sections}>
         <a href="/#pricing">{tx("Pricing")}</a>
         <a href="/funding">{tx("Funding")}</a>
-        <a href={STICKS_SIGN_IN}>{tx("Sign in")}</a>
-        <a href={STICKS_SIGN_UP}>{tx("Sign up")}</a>
       </nav>
     </header>
   );

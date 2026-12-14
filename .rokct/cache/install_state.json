@@ -226,7 +226,7 @@
     "agent_sdk": {
       "version": "1.43.6",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "6d11ff4f6940f7b07b8be38356baaab567e450af184d62cc1ec14d8beb2af056",
+        "app/lib/i18n/sdk/sticks.json": "acce3ca2760c76d14aa264c719c47e5a11815a147e186ad37c02e26a9c33d0b7",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "aff4763c16490f1fd1e789ee754c352446783eb05e1ca4fcf1a446ec2d6e47e4",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
@@ -240,9 +240,9 @@
         "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
         "components/custom/landing/sticks-landing.tsx": "a33fddc4dc806c63f9c8e4138af2490804962e8fe0e6c23d3e5e35041c1e19df",
-        "components/custom/landing/sticks-landing.client.tsx": "4ed6e7866b22ab8c48c07c9835c06b99a55ccff231e8abb59f14ef3f27fc7c3f",
-        "components/custom/landing/sticks-landing.css": "2655c06ed5568447ef35cb81b0ad5f35d1dcfb0e7b7ea0d022473c07f0d100da",
-        "components/custom/landing/sticks-landing-config.ts": "f2c2a63c951894a8e507340b8b99828956c231608b0495d74be25cfc779e9c08",
+        "components/custom/landing/sticks-landing.client.tsx": "48f102964f9c02ce3a5df21049c01ee241835281c041c4c501eb9dcd7c1da43b",
+        "components/custom/landing/sticks-landing.css": "3a2628841e3525bff4675c89fc81ff7ba1fb075225ce418458ca7180654e6da7",
+        "components/custom/landing/sticks-landing-config.ts": "41fdbf413fde81bd13a43a6c66023d94bb62c78231be6e94c0707b6dc6af4370",
         "components/custom/landing/sticks-sources.ts": "63dc0535284418bd50d134928fa489424e34806965903de35303addbb861756d",
         "components/custom/landing/sticks-sources.server.ts": "ed63a08b0ac56ae6bc49728ae561729cd5e37cb2ab71599541c9c93341a34ed5",
         "components/custom/landing/sticks-art.tsx": "ff16c69c1bca63b67f92d8cb86144edd5779f138275e8872264ff6dbb5f24290",
