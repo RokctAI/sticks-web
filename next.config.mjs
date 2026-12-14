@@ -26,9 +26,9 @@ const nextConfig = {
     // "single-tenant" selects app/(auth)/tenant-link-single.ts, which imports
     // neither @/db nor drizzle nor postgres, so login and register open no
     // database connection and POSTGRES_URL is not a variable the project
-    // needs. Uncomment when auth_sdk joins this shell's composition:
-    //
-    // ROKCT_TENANT_LINK: "single-tenant",
+    // needs. auth_sdk joined this shell's composition for sign-in and
+    // sign-up (queue item 54), so it is set:
+    ROKCT_TENANT_LINK: "single-tenant",
   },
 
   // Do not advertise the framework in responses.
