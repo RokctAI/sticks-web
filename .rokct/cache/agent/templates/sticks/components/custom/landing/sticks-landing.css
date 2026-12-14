@@ -434,3 +434,22 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 @media(max-width:899px){.stx .wide-only{display:none!important}}
 @media(min-width:900px){.stx .narrow-only{display:none!important}}
 @media(max-width:899px){.stx .cta-row:has(.dl-logo){flex-wrap:nowrap;align-items:center;gap:8px}.stx .cta-row:has(.dl-logo) .btn{padding-inline:18px;white-space:nowrap;min-width:0}.stx .cta-row .dl-logo{width:40px;height:40px;font-size:18px}}
+
+/* The Product menu, the phone account button and the folding language switch (Ray 2026-12-14, queue 63 to 65). */
+.stx .menu-pop{position:relative;display:inline-block}
+.stx .menu-btn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.stx .menu-list{position:absolute;top:calc(100% + 12px);left:-12px;right:auto;min-width:220px;padding:6px}
+.stx .menu-item{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font:700 16px var(--body);white-space:nowrap}
+.stx .menu-item:hover,.stx .menu-item:focus-visible{background:rgba(0,0,0,.06)}
+.stx .menu-cta{background:var(--ink);color:var(--paper,#fff);text-align:center;margin-top:4px}
+.stx .menu-cta:hover{background:var(--ink);opacity:.9}
+.stx .account-list{left:0;right:auto;min-width:200px}
+.stx .account-hint{position:absolute;top:calc(100% + 6px);right:-4px;background:#FF6600;color:#fff;font:700 12px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none}
+@media(min-width:900px){.stx .account{display:none}}
+@media(max-width:899px){
+  .stx .lang-fold.folded .lang>span{display:none}
+  .stx .lang-fold.folded .lang button[aria-pressed="false"]{display:none}
+  .stx .lang-fold.folded .lang{width:auto}
+}
+.stx .account-btn{display:inline-flex;align-items:center;justify-content:center}
+.stx .menu-list{width:max-content}

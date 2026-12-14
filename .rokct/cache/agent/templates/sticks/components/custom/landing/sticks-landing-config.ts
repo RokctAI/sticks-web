@@ -42,10 +42,20 @@ export const STICKS_META = {
 // 2026-12-08, sticks-web docs/redesign-ad-style): every section is an ad
 // frame - a flat colour block, one big line, one small line and a real
 // Stick. The words below are the renders' (web_landing.dart).
+/**
+ * The header menu (Ray 2026-12-14, queue 65): "What a Stick does", "Asks" and
+ * "How it works" sit under one "Product" menu so the top row stays short.
+ */
+export const STICKS_PRODUCT = {
+  label: "Product",
+  items: [
+    { href: "/#does", label: "What a Stick does" },
+    { href: "/#asks", label: "Asks" },
+    { href: "/#how", label: "How it works" },
+  ],
+} as const;
+
 export const STICKS_NAV = [
-  { href: "/#does", label: "What a Stick does" },
-  { href: "/#asks", label: "Asks" },
-  { href: "/#how", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/funding", label: "Funding" },
 ] as const;
@@ -58,6 +68,11 @@ export const STICKS_HEADER = {
   sections: "Sections",
   theme: "Switch light or dark",
   getApp: "Get the app",
+  /** Phones (queue 64): the shorter label. */
+  getAppShort: "Get app",
+  /** Phones (queue 64): the account button, and the hint shown by itself until it is used. */
+  account: "Account",
+  startHere: "Start here",
   /** The Get the app menu (Ray, 2026-12-08 proposal render). */
   menu: [
     { key: "android", title: "Android", sub: "The Sticks app for your phone" },
