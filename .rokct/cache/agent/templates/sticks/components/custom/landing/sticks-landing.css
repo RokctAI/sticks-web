@@ -415,7 +415,9 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .nav-links a{white-space:nowrap}
 @media(min-width:900px){.stx .nav-links{gap:24px}}
 .stx .mob-links{display:flex;gap:22px;padding-top:4px;padding-bottom:10px;font:700 15px var(--body)}
-.stx .mob-links a{color:var(--ink);text-decoration:none}
+.stx .mob-links a{color:var(--ink);text-decoration:none;white-space:nowrap}
+.stx .foot-links{display:flex;gap:18px;font:700 15px var(--body)}
+.stx .foot-links a{color:inherit;text-decoration:none}
 @media(min-width:900px){.stx .mob-links{display:none}}
 @media(max-width:899px){.stx .sign-in{display:none}}
 .stx .apps-row{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin-top:clamp(24px,3vw,44px)}
