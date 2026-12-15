@@ -272,8 +272,8 @@
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
         "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
         "components/custom/site-shell.tsx": "f8717c1d2b105062e6bfc4eeaa813bfd2d433de7c622dac875d82c98c98ce05a",
-        "components/custom/sticks-auth.css": "b2aeaf88474e95ea14a77da2514584f69e3cf2c5ca8a39113046c4954ced3aff",
-        "components/custom/auth/sticks-register-config.ts": "fbf694dfb5d6f94847785abfd1d532657d94ac8a3fcc4534737cfd855158b700",
+        "components/custom/sticks-auth.css": "5be4408ea5db52d5910e9f9320b53e418f1a9b9250bf8f0e895ed5df2ed3807b",
+        "components/custom/auth/sticks-register-config.ts": "1001e8c2caec9f2a0bb0359b13e240a2adccd98b734ea8f2c538941d382f7859",
         "app/(auth)/sticks-register-actions.ts": "c8b68bff1f2ae7935b8a6b1617849994b487a99a090ced85192fae74d4cffaf3",
         "app/(auth)/sticks-register-provision.ts": "0d455e66e439d4bfcb76aacf8faeebfba86f35ed0c3c615f30a819451fbcb64f",
         "app/(auth)/agent-register-provision.ts": "1c80706eec0b8302f56f67e9a84ae99801a78b8abea5442212f9c2b6d5c13379",
@@ -287,8 +287,8 @@
         "components/custom/auth/agent-paid-signup.tsx": "23c9ba73f77fdf0d412ee276ca52166ef5332d8fb5bfb2daf2a92d1d88577fb2",
         "components/custom/hub/hub-theme.tsx": "7935883fa944764d0a11a33817fb6d53292b798fb2ed90f32c6a60aab2216481",
         "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
-        "app/(auth)/login/login-view.tsx": "56c79f4bd5f0015b71325d69fd258f0dfde3af9794856168d3defe8a6736d888",
-        "app/(auth)/register/register-view.tsx": "69fc258054aa5d682906b90407b6b281d30f1ac3a3500ede0186f3bd8b908771",
+        "app/(auth)/login/login-view.tsx": "e1af42e75bd7d759ed924cd930bff4ebced7a844a0f7fe901d42f1f14d47e8f1",
+        "app/(auth)/register/register-view.tsx": "9fbcbffb9738f34db2ce5d74885bdb4b7e61b0b5c458959b34cacc982eadaadb",
         "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d"
       },
       "dependencies": {

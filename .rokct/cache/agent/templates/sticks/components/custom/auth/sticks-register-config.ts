@@ -60,7 +60,7 @@ const STICKS_REGISTER_CONFIG: RegisterConfig = {
       name: "plan",
       label: "Plan",
       type: "select",
-      placeholder: "Choose a plan",
+      placeholder: "Your plan",
       fromQuery: "plan",
       required: true,
       loadOptions: planOptions,
