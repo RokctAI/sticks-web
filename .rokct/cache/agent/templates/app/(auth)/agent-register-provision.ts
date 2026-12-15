@@ -68,7 +68,7 @@ import {
 const agentRegisterProvisioner: RegisterProvisioner = {
   async provision(submission: RegisterSubmission): Promise<RegisterOutcome> {
     const { email, password, firstName, lastName, values } = submission;
-    const profileType = values.profile_type === "life" ? "life" : "business";
+    const profileType: "business" | "life" = values.profile_type === "life" ? "life" : "business";
     const life = profileType === "life";
     const companyName = life
       ? `${firstName} ${lastName}`.trim()

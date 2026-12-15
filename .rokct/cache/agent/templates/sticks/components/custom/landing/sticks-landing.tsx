@@ -68,10 +68,11 @@ import {
   STICKS_PAIN,
   STICKS_PRICING,
   fill,
+  planSignUpHref,
   STICKS_RULES,
 } from "./sticks-landing-config";
 import { CardsReveal, FooterApps, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { STICKS_SIGNUP, downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadPriceRates, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
@@ -475,7 +476,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                     {p.storageGb !== null && <li>{tx(fill(STICKS_PRICING.storage, { gb: String(p.storageGb) }))}</li>}
                     {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
                   </ul>
-                  <a className="btn btn-ink" href={STICKS_SIGNUP}>
+                  <a className="btn btn-ink" href={planSignUpHref(p.name)}>
                     {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
                   </a>
                 </li>

@@ -1,0 +1,10 @@
+/* usesticks.com sign-in and sign-up (agent_sdk Sticks block, site-shell.tsx). Scoped to .sx-auth. */
+.stx.sx-auth{min-height:100vh;display:flex;flex-direction:column}
+.stx .sx-auth-main{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:120px 20px 64px}
+.stx .sx-auth-card{width:100%;max-width:480px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:28px 24px}
+.stx .sx-auth-card h1,.stx .sx-auth-card h2,.stx .sx-auth-card h3{font-family:var(--display);color:var(--ink)}
+.stx .sx-auth-card input,.stx .sx-auth-card select,.stx .sx-auth-card button[role="combobox"]{border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink)}
+.stx .sx-auth-card button[type="submit"]{background:var(--ink);color:var(--paper);border-radius:999px;font-weight:800}
+.stx .sx-auth-card a{color:var(--ink);font-weight:700;text-decoration:underline}
+.stx .sx-auth-mark{display:block;margin:0 auto 12px}
+@media (max-width:480px){.stx .sx-auth-main{padding-top:96px}.stx .sx-auth-card{padding:22px 16px}}
