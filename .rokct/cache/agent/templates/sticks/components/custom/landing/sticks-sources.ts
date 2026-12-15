@@ -58,9 +58,6 @@ export const STICKS_TOUR_DARK_RAW = `https://raw.githubusercontent.com/${STICKS_
  */
 export const STICKS_PLAN_CATEGORY = "rokct";
 
-/** Where a plan button goes: the app downloads, since sign-up happens in the app (the hub's /signup is a 404; queue item 54). */
-export const STICKS_SIGNUP = "/#get";
-
 /** The release APK: `app-v1.2.12.apk`, never `app-debug-v1.2.12.apk`. */
 export const ANDROID_ASSET = /^app-v\d+(?:\.\d+)*\.apk$/;
 /** The Windows installer: `sticks-windows-setup-v1.2.12.exe`. */

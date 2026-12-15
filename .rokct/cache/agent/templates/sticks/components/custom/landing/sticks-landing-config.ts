@@ -395,9 +395,14 @@ export function fill(template: string, values: Record<string, string>): string {
 
 /**
  * Header Sign in and Sign up (Ray 2026-12-08: "give sticks web sign in buttons").
- * The hub has no web /login or /signup (both 404), and signing in and signing up
- * happen in the Sticks app, so both go to the app downloads (queue item 54,
- * Ray 2026-12-14: "signup and signin currently dont work in site").
+ * Real pages since queue item 54 (Ray 2026-12-14: Sign in goes to a sign-in
+ * page, Sign up and every plan button to sign-up with the plan preselected):
+ * auth_sdk's /login and /register in the Sticks frame (site-shell.tsx).
  */
-export const STICKS_SIGN_IN = "/#get";
-export const STICKS_SIGN_UP = "/#get";
+export const STICKS_SIGN_IN = "/login";
+export const STICKS_SIGN_UP = "/register";
+
+/** Sign-up with a plan preselected (the register config's plan field reads ?plan=). */
+export function planSignUpHref(plan: string): string {
+  return `${STICKS_SIGN_UP}?plan=${encodeURIComponent(plan)}`;
+}

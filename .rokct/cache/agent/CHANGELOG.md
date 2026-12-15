@@ -1,3 +1,16 @@
+## 1.44.0
+
+usesticks.com sign-in and sign-up (queue item 54; Ray 2026-12-14, renders
+`site-register-business.png` and `site-register-personal.png` approved).
+Header Sign in goes to `/login`, Sign up to `/register`, and each plan button
+to `/register?plan=<plan>`, which starts with that plan selected. The Sticks
+block installs its own `site-shell.tsx` (Sticks header and look around
+auth_sdk's card), `sticks-register-config.ts` (Business or Personal, Business
+selected; Personal hides the company name and names the workspace after the
+person; the plan as a dropdown; the email code step) and
+`sticks-register-provision.ts`, plus the rokct.ai register files it reuses.
+Needs auth_sdk >= 1.18.0 composed in sticks-web.
+
 ## 1.43.6
 - Sticks header: a Pricing link (to #pricing) on desktop and the phone row (af: Pryse).
 - Sticks download row on phones: Android (the phone's own) is the full button; Windows and Chrome are footer-style icons on the same row. Desktop unchanged.
