@@ -1,3 +1,7 @@
+## 1.45.5
+
+usesticks.com: the hub's plans and price rates are cached in the site (stale-while-revalidate, an hour), so pages no longer wait on the hub each view.
+
 ## 1.45.4
 
 usesticks.com sign-up on desktop: hero-size Sign up on the left, the form on the right; phone unchanged.
