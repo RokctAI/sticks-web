@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.45.0",
+  "version": "1.45.1",
+  "_comment_version_1_45_1": "1.45.0 -> 1.45.1 (Ray 2026-12-15: the plan dropdown \"showed as loading\"): the Sticks block installs its own app/(auth)/register/page.tsx over auth_sdk's, which reads the Sticks plans with prices on the server (sticksPlanChoices, the landing pricing's hub call) and hands them to the view, so the dropdown is filled in the first HTML; the browser asks again only if the server got none.",
   "_comment_version_1_45_0": "1.44.2 -> 1.45.0 (Ray 2026-12-15: \"its not what i approved\", \"plan had price in dropdown\"): usesticks.com /login and /register are drawn as the approved renders (site-login-page.png, site-register-business.png, site-register-personal.png). The Sticks block installs its own app/(auth)/login/login-view.tsx and app/(auth)/register/register-view.tsx over auth_sdk's: no card or logo, a page-title-size heading (the landing's 120px --h1 no longer reaches it), the Business | Personal pill, Plan as a dropdown labelled with each plan's price (Pro · $20 a month, sticks-register-actions.ts sticksPlanChoices), one Name field (split into first and last for the register action), Create account, and the render's copy. auth_sdk's pages, actions and session are untouched.",
   "_comment_version_1_44_2": "1.44.1 -> 1.44.2: the Sticks Product menu opens on mouse hover (Ray 2026-12-15), 150 ms close delay; touch and keyboard keep click.",
   "_comment_version_1_44_1": "1.44.0 -> 1.44.1: agent-register-provision.ts types profileType as \"business\" | \"life\", which ProvisionInput needs; the sticks-web build stopped on it (queue item 54).",
@@ -727,6 +728,10 @@
         {
           "from": "templates/sticks/app/(auth)/register/register-view.tsx",
           "to": "app/(auth)/register/register-view.tsx"
+        },
+        {
+          "from": "templates/sticks/app/(auth)/register/page.tsx",
+          "to": "app/(auth)/register/page.tsx"
         }
       ],
       "dependencies": {
@@ -773,7 +778,8 @@
         "app/(auth)/tenant-link.ts",
         "app/(auth)/actions.ts",
         "lib/actions/getSubscriptionPlans.ts",
-        "app/(auth)/return-to.ts"
+        "app/(auth)/return-to.ts",
+        "app/(auth)/tenant-host.ts"
       ]
     }
   },

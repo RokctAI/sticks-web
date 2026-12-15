@@ -49,6 +49,8 @@ export interface RegisterViewProps {
   fields: RegisterField[];
   hasSteps: boolean;
   prefilled: Record<string, string | null>;
+  /** The Sticks plans with prices, read on the server by this block's page.tsx. */
+  plans?: SticksPlanChoice[];
   next?: string | null;
 }
 
@@ -60,21 +62,26 @@ export function splitName(full: string): { first: string; last: string } {
   return { first: parts[0], last: parts.slice(1).join(" ") };
 }
 
-export function RegisterView({ copy, prefilled, next = null }: RegisterViewProps) {
+export function RegisterView({ copy, prefilled, plans: initialPlans = [], next = null }: RegisterViewProps) {
   const router = useRouter();
   const [kind, setKind] = useState<"business" | "life">("business");
-  const [plans, setPlans] = useState<SticksPlanChoice[]>([]);
-  const [plan, setPlan] = useState(prefilled.plan ?? "");
+  const [plans, setPlans] = useState<SticksPlanChoice[]>(initialPlans);
+  const [plan, setPlan] = useState(() => {
+    const asked = prefilled.plan ?? "";
+    return asked && initialPlans.some((c) => c.name === asked) ? asked : (initialPlans[0]?.name ?? asked);
+  });
   const [email, setEmail] = useState("");
   const [Step, setStep] = useState<ComponentType<RegisterStepProps> | null>(null);
   const [state, formAction, pending] = useActionState<ActionState, FormData>(register, { status: "idle" });
 
+  // Only when the server could not read the hub: ask once more from here.
   useEffect(() => {
+    if (initialPlans.length > 0) return;
     sticksPlanChoices().then((list) => {
       setPlans(list);
       setPlan((p) => (p && list.some((c) => c.name === p) ? p : (list[0]?.name ?? "")));
     });
-  }, []);
+  }, [initialPlans.length]);
 
   const done = state.status === "success";
   useEffect(() => {
