@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.45.4",
+  "version": "1.45.5",
+  "_comment_version_1_45_5": "1.45.4 -> 1.45.5 (Ray 2026-12-15: the site was slow; homepage 6-12 s): sticks-sources.server.ts keeps the hub's Sticks plans and price rates in a per-process stale-while-revalidate cache (an hour fresh, then served at once while one background refresh runs). platformCall is a POST, so Next's fetch cache never held them and every view of / and /register waited on a dozen hub calls. An empty hub answer is not kept.",
   "_comment_version_1_45_4": "1.45.3 -> 1.45.4 (Ray 2026-12-15: \"big text like hero on left and form on right\", render site-register-split-desktop.png approved \"Yes\"): from 900px /register is two columns, the hero-size Sign up and its line on the left (sticky), the form on the right; phone stays stacked.",
   "_comment_version_1_45_3": "1.45.2 -> 1.45.3 (Ray 2026-12-15: a usesticks.com sign-up must get a Sticks tenant, never a Supacharge one): app/(auth)/sticks-register-provision.ts refuses a plan that is not one of the Sticks plans (loadSticksPlans, the hub's Sticks category the dropdown lists) before the hub is called, so a hand-edited form cannot provision another product's plan. No install or floor change.",
   "_comment_version_1_45_2": "1.45.1 -> 1.45.2 (Ray 2026-12-15: \"price is not in the currency we see in home\"): the /register plan dropdown prices each plan as the landing's PlanPrice does: a USD plan in the visitor's currency through the same rates (loadPriceRates, read by register/page.tsx) and country (edge code, else time zone), whole units, en-ZA format.",
