@@ -240,6 +240,7 @@ next-env.d.ts
 /db/schema.ts
 /drizzle.config.ts
 /hooks/use-mobile.tsx
+/instrumentation.ts
 /lib/actions/getSubscriptionPlans.ts
 /lib/agent-opportunity-cards.ts
 /lib/drizzle/0000_faulty_black_crow.sql
