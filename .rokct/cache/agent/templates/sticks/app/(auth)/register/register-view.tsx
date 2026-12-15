@@ -141,8 +141,11 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
 
   return (
     <SiteShell>
-      <h1 className="sx-auth-h">{tx("Sign up")}</h1>
-      <p className="sx-auth-sub">{tx("Pick a plan, make an account. You can change plan later.")}</p>
+      <div className="sx-split">
+      <div className="sx-split-copy">
+        <h1 className="sx-auth-h">{tx("Sign up")}</h1>
+        <p className="sx-auth-sub">{tx("Pick a plan, make an account. You can change plan later.")}</p>
+      </div>
       <form
         className="sx-auth-form"
         action={(fd) => {
@@ -209,6 +212,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
           {tx(copy.signInPrompt)} <a href={withReturnPath("/login", next)}>{tx(copy.signInLabel)}</a>
         </p>
       </form>
+      </div>
     </SiteShell>
   );
 }
