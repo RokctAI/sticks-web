@@ -1,3 +1,7 @@
+## 1.45.4
+
+usesticks.com sign-up on desktop: hero-size Sign up on the left, the form on the right; phone unchanged.
+
 ## 1.45.3
 
 usesticks.com sign-up only accepts a Sticks plan: any other plan name sent to the form is refused on the server before the hub is asked to make a tenant.

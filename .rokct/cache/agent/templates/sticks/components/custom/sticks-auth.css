@@ -23,3 +23,12 @@
 .stx .sx-auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 17px var(--body)}
 .stx .sx-auth-alt{margin:0;font:600 17px var(--body)}
 .stx .sx-auth-form a{font-weight:800;text-decoration:underline;color:var(--ink)}
+
+/* Sign up on desktop (Ray 2026-12-15: "big text like hero on left and form on right"; phone unchanged). */
+@media(min-width:900px){
+  .stx .sx-auth-col:has(.sx-split){max-width:1280px}
+  .stx .sx-split{display:grid;grid-template-columns:1fr minmax(420px,520px);gap:64px;align-items:start}
+  .stx .sx-split-copy{position:sticky;top:120px;padding-top:8px}
+  .stx .sx-split .sx-auth-h{font-size:var(--h1)}
+  .stx .sx-split .sx-auth-sub{font-size:var(--sm);max-width:18ch;margin-bottom:0}
+}
