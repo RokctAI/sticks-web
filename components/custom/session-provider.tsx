@@ -1,26 +1,44 @@
-"use client";
-
-/**
- * Host-owned session provider - the NEUTRAL copy.
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
  *
- * Named in base_sdk's manifest `requires`: its app-sidebar.tsx and
- * nav/team-switcher.tsx read `useSession()` from next-auth/react, which only
- * works under the provider this file mounts, so a shell composing base_sdk
- * WITHOUT auth_sdk must still mount one or /manager 500s (the manifest's
- * note on this path). Mounting NextAuth's provider with `session={null}`
- * gives those readers a settled "unauthenticated" status and makes no
- * request to /api/auth/session - a route that only exists once auth_sdk is
- * composed.
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
  *
- * Composing auth_sdk overwrites this file with its own provider (same
- * export) at compose time; scripts/compose.sh refresh restores this host
- * copy afterwards and records it, so the tree keeps the neutral seam and
- * the build gets the SDK's.
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+
+"use client";
+// ==========================================
+// [GENERATED TEMPLATE FILE]
+// This file was installed from: auth_sdk
+// Feel free to modify and customize this code.
+// Note: If you edit this file, the SDK installer will detect your changes
+// and automatically skip overwriting it during future upgrades.
+// ==========================================
+
+import { useEffect } from "react";
 import { SessionProvider as NextAuthSessionProvider } from "next-auth/react";
 
+import {
+  SIGNUP_SOURCE_COOKIE,
+  sourceCookie,
+  sourceFromRequest,
+} from "@/app/(auth)/signup-source";
+
 export function SessionProvider({ children }: { children: React.ReactNode }) {
-  return (
-    <NextAuthSessionProvider session={null}>{children}</NextAuthSessionProvider>
-  );
+  // Where the visitor came from, saved once on their first page (1.17.0).
+  // Written here rather than in middleware so signed-out pages stay cacheable.
+  useEffect(() => {
+    if (document.cookie.split("; ").some((c) => c.startsWith(SIGNUP_SOURCE_COOKIE + "="))) return;
+    const src = sourceFromRequest(new URL(window.location.href), document.referrer || null);
+    document.cookie = sourceCookie(src, window.location.protocol === "https:");
+  }, []);
+  return <NextAuthSessionProvider>{children}</NextAuthSessionProvider>;
 }
