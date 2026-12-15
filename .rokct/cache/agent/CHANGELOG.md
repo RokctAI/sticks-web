@@ -1,3 +1,11 @@
+## 1.45.1
+
+usesticks.com `/register` reads the plans with prices on the server, so the Plan dropdown is filled when the page arrives instead of sitting on "Loading plans…".
+
+## 1.45.0
+
+usesticks.com `/login` and `/register` match Ray's approved renders: the Sticks block's own login and register views (no card, page-title heading, Business | Personal pill, Plan dropdown with prices, one Name field, Create account).
+
 ## 1.44.2
 
 - Sticks header: the Product menu opens on mouse hover (Ray 2026-12-15); touch and keyboard still open it by click.
