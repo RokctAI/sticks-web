@@ -24,6 +24,7 @@
 import agentRegisterProvisioner from "@/app/(auth)/agent-register-provision";
 import type { RegisterOutcome, RegisterProvisioner, RegisterSubmission } from "@/app/(auth)/register-provision";
 import { getSubscriptionPlans } from "@/lib/actions/getSubscriptionPlans";
+import { loadSticksPlans } from "@/components/custom/landing/sticks-sources.server";
 
 const SUFFIX = /\s*\((Monthly|Yearly)\)\s*$/;
 
@@ -38,7 +39,15 @@ export async function hubPlanName(shown: string): Promise<string> {
 
 const sticksRegisterProvisioner: RegisterProvisioner = {
   async provision(submission: RegisterSubmission): Promise<RegisterOutcome> {
-    const plan = await hubPlanName(submission.values.plan ?? "");
+    // Only a Sticks plan makes a tenant here (Ray 2026-12-15: a usesticks.com sign-up must never make a
+    // Supacharge or other product's tenant). The form's plan is the browser's word, so it is checked on the
+    // server against the Sticks plans the dropdown lists (the hub's Sticks category) before the hub is called.
+    const shown = (submission.values.plan ?? "").trim();
+    const sticksPlans = (await loadSticksPlans()).map((p) => p.name);
+    if (!shown || !sticksPlans.includes(shown.replace(SUFFIX, ""))) {
+      return { status: "invalid_data", error: "Please choose a Sticks plan." };
+    }
+    const plan = await hubPlanName(shown);
     return agentRegisterProvisioner.provision({ ...submission, values: { ...submission.values, plan } });
   },
 };

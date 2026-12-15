@@ -1,3 +1,7 @@
+## 1.45.3
+
+usesticks.com sign-up only accepts a Sticks plan: any other plan name sent to the form is refused on the server before the hub is asked to make a tenant.
+
 ## 1.45.2
 
 The usesticks.com sign-up plan dropdown shows prices in the same currency as the homepage Pricing (same rates and conversion).
