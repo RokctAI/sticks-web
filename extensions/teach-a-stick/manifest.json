@@ -7,10 +7,12 @@
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "action": { "default_popup": "popup/popup.html" },
-  "content_scripts": [{
-    "matches": ["<all_urls>"],
-    "js": ["lib/describe.js", "content/recorder.js"],
-    "run_at": "document_idle",
-    "all_frames": false
-  }]
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib/describe.js", "content/recorder.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
 }
