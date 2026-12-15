@@ -1,0 +1,27 @@
+name: Deploy to VPS
+
+# A green build of main redeploys this site on the Master VPS (PlatformStack deploy-site.yml, Ray 2026-12-08).
+# It follows the build run, not the push: auto-merged PRs are merged with GITHUB_TOKEN, which starts no push
+# run, but the merge bot dispatches the build, and workflow_run fires for that too. Only green builds deploy.
+on:
+  workflow_run:
+    workflows: ["Build (Smart)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask PlatformStack to deploy this site
+        env:
+          GH_TOKEN: ${{ secrets.MONOREPO_PAT }}
+        run: |
+          gh api repos/RokctAI/PlatformStack/dispatches -f event_type=site-deploy -f "client_payload[repo]=${{ github.repository }}"

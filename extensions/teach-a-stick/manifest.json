@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Teach a Stick",
+  "version": "0.1.0",
+  "description": "Show your Stick a task once. It records your steps as text and turns them into a skill.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup/popup.html" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["lib/describe.js", "content/recorder.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }]
+}

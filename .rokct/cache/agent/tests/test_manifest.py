@@ -377,12 +377,12 @@ class TestRegisterInjection(unittest.TestCase):
         code = re.sub(r"^\s*//.*$", "", src, flags=re.M)
         for gone in ("CHROME_WEB_STORE_MARK", "add-extension", "chromewebstore", "/brand/marks/", "Chrome"):
             self.assertNotIn(gone, code)
-        start = src.index('id: "start",')
-        end = src.index("}", start)
-        self.assertIn('label: word("header.start_with_rokct", "Start with ROKCT"),', src[start:end])
-        self.assertIn('href: "/register",', src[start:end])
-        self.assertIn('variant: "primary",', src[start:end])
-        self.assertEqual(code.count('id: "'), 1, "one action, and no link or group")
+        # 1.39.0 (Ray, 2026-12-08): rokct.ai is a corporate site, so no
+        # sign-up action and base's Log in / Sign up pair is turned off.
+        self.assertIn("  actions: [],", src)
+        self.assertIn("  auth: false,", src)
+        self.assertNotIn("/register", code)
+        self.assertEqual(code.count('id: "'), 0, "no action, link or group")
         self.assertTrue(os.path.isfile(os.path.join(PUBLIC, "landing", "agent", "rk-mark.svg")))
 
     def test_marks_are_base_sdks_not_this_sdks(self):
@@ -460,7 +460,7 @@ class TestRegisterInjection(unittest.TestCase):
         self.assertIn("collapse: { delayMs: 1500, code: brandingCode },", brand)
         self.assertNotIn("badge: true", brand)
         # 1.29.0: the corporate home's anchors (rokct-corporate.tsx RC_ANCHORS).
-        self.assertIn('export const RK_HEADER_ANCHORS = ["divisions", "platform", "products", "opportunities", "investors"] as const;', src)
+        self.assertIn('export const RK_HEADER_ANCHORS = ["divisions", "platform", "products", "investors"] as const;', src)
         # The code comes from the shell's branding cache, as the old header
         # read it, then the visitor's time zone; never a network call.
         self.assertIn("getBrandingSync,", src)
@@ -477,7 +477,7 @@ class TestRegisterInjection(unittest.TestCase):
         self.assertIn("top: BRANDING_COUNTRY_Y_OFFSET,", src)
         # Each anchor is a section this SDK registers, with the header label.
         corp = read(os.path.join(CUSTOM, "rokct-corporate.tsx"))
-        for key in ("divisions", "platform", "products", "opportunities", "investors"):
+        for key in ("divisions", "platform", "products", "investors"):
             self.assertRegex(corp, rf'\b{key}: "{key}"', key)
             self.assertIn(f"{{ id: RC_ANCHORS.{key}, label:", corp)
 
@@ -698,7 +698,6 @@ class TestRegisterInjection(unittest.TestCase):
         self.assertIn("## 1.19.1", latest)
         for word in ('"juvo platforms"', "use caps in logos", "`uppercase`"):
             self.assertIn(word, latest)
-        self.assertEqual(load_manifest()["version"], "1.31.0")
 
     def test_behaviour_under_node(self):
         node = shutil.which("node")
@@ -758,10 +757,10 @@ DOTTED_CONTROL_CMD = re.compile(r"\.call\(\s*[\"'`]control\.(?:control\.)?api\."
 CONTROL_CMDS = {}
 CONTROL_CMDS_OF_OTHER_MODULES = {
     "control:log_frontend_error": "core telemetry/frappe manifest",
-    "control:get_public_opportunities": "corporate tender/frappe manifest",
     "control:provision_service_subscription": "control/hooks.py override_whitelisted_methods",
     "control:provision_new_tenant": "control/hooks.py override_whitelisted_methods",
     "control:get_pricing_metadata": "control/hooks.py override_whitelisted_methods (allow_guest)",
+    "control:get_subscription_plans": "control/hooks.py override_whitelisted_methods (allow_guest)",
     "control:onboarding_state": "control onboarding/pulsar cmds_ported.py (guest)",
     "control:payfast_signup_status": "control fleet/pulsar cmds_ported.py (guest)",
     "control:onboarding_verify_pin": "control onboarding/pulsar cmds_ported.py (guest, control#272)",
@@ -1118,11 +1117,10 @@ class TestNavLinks(unittest.TestCase):
         self.assertEqual(len(re.findall(r"^export\b", root, re.M)), 1, "the root page exports more than its default; forward it")
 
     def test_every_header_href_is_an_anchor_an_https_url_or_an_installed_route(self):
-        # 1.24.0: the one href is the call to action, sign-up; the five
-        # in-page links are `anchors`, resolved by base against the page.
+        # 1.39.0: no href at all (rokct.ai is corporate, no sign-up); the
+        # four in-page links are `anchors`, resolved by base against the page.
         hrefs = authored_hrefs(HEADER_MENU)
-        self.assertEqual(hrefs, ["/register"])
-        self.assertIn("/register", self.routes)
+        self.assertEqual(hrefs, [])
         dead = self.dead_hrefs(hrefs)
         self.assertEqual(
             dead, set(KNOWN_DEAD_HREFS),
@@ -1166,22 +1164,16 @@ class TestChatIdPage(unittest.TestCase):
         self.assertNotIn("= params;", self.page)
         self.assertNotIn("params: any", self.page)
 
-    def test_session_is_known_before_the_read(self):
-        # No static import of the query: the only mention of getChatById
-        # is the guarded read, and it follows `await auth()`.
-        self.assertNotIn("import { getChatById }", self.page)
-        self.assertLess(self.page.index("await auth()"), self.page.index("getChatById"))
-        self.assertIn('await import("@/db/queries")', self.page)
-
-    def test_read_is_guarded_and_a_failure_is_a_404(self):
-        guard = re.search(r"\n  try \{\n(.*?)\n  \} catch \(\w+\) \{\n(.*?)\n  \}\n", self.page, re.S)
-        self.assertIsNotNone(guard, "the page has no try/catch")
-        self.assertIn("chatFromDb = await getChatById({ id });", guard.group(1))
-        self.assertIn("console.error(", guard.group(2))
-        self.assertIn("notFound();", guard.group(2))
+    def test_no_chat_is_read_from_the_shell_database(self):
+        # 1.33.0 (Ray 2026-12-07): no shell stores chats; the page reads
+        # nothing from Postgres and opens empty, behind the session check.
+        self.assertNotIn("db/queries", self.page)
+        self.assertNotIn("getChatById", self.page)
         self.assertIn("if (!session || !session.user) {\n    return notFound();", self.page)
-        # 1.20.0: someone else's chat is still a 404, but an id with no row
-        # yet is the new chat the root page redirected to: it renders empty.
-        self.assertIn("if (chatFromDb && session.user.id !== chatFromDb.userId) {\n    return notFound();", self.page)
-        self.assertNotIn("if (!chatFromDb) {\n    notFound();", self.page)
-        self.assertIn("chatFromDb ? storedToUIMessages(chatFromDb.messages) : []", self.page)
+        self.assertIn("const initialMessages: never[] = [];", self.page)
+
+    def test_chat_route_saves_nothing(self):
+        route = read(os.path.join(TEMPLATES, "app", "(chat)", "api", "chat", "route.ts"))
+        for gone in ("saveChat", "getChatById", "deleteChatById", "db/queries", "export async function DELETE"):
+            self.assertNotIn(gone, route)
+        self.assertFalse(os.path.exists(os.path.join(TEMPLATES, "app", "(chat)", "api", "history")))

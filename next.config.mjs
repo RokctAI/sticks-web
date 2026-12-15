@@ -26,9 +26,40 @@ const nextConfig = {
     // "single-tenant" selects app/(auth)/tenant-link-single.ts, which imports
     // neither @/db nor drizzle nor postgres, so login and register open no
     // database connection and POSTGRES_URL is not a variable the project
-    // needs. Uncomment when auth_sdk joins this shell's composition:
-    //
-    // ROKCT_TENANT_LINK: "single-tenant",
+    // needs. auth_sdk joined this shell's composition for sign-in and
+    // sign-up (queue item 54), so it is set:
+    ROKCT_TENANT_LINK: "single-tenant",
+  },
+
+  // Do not advertise the framework in responses.
+  poweredByHeader: false,
+
+  async headers() {
+    return [
+      {
+        // Enforced. Same policy as the platform ingress, which sends it on every host. Checked against the public
+        // pages in a browser with zero violations. Inline scripts stay allowed because the framework bootstraps with them.
+        source: "/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: blob:; frame-src 'self' https:; worker-src 'self' blob:; form-action 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
+          },
+        ],
+      },
+      {
+        // The screens route serves remote SVG. Render it as a picture only: no script, no external loads, no framing.
+        source: "/screens/:file",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+          },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+    ];
   },
 };
 

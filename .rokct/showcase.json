@@ -1,7 +1,7 @@
 {
   "name": "Sticks",
   "kind": "AI employees",
-  "tagline": "A team that asks before it acts.",
+  "tagline": "AI team members for your business.",
   "url": "https://usesticks.com",
   "repo": "RokctAI/sticks-web",
   "rank": 9,
@@ -20,8 +20,18 @@
     }
   ],
   "features": [
-    "Live feed of what each AI employee is doing",
-    "Approval flow before anything is sent",
-    "App downloads for Android and Windows"
+    "Live feed of what each AI team member is doing",
+    "Ask before it acts: every change is a card you approve",
+    "Hire for the job: tenders, accounts, sales, marketing and more",
+    "App downloads for Android and Windows",
+    "English and Afrikaans"
+  ],
+  "feature_shots": [
+    [],
+    [
+      ".rokct/features/ask-invoice.png",
+      ".rokct/features/ask-contact.png",
+      ".rokct/features/ask-plugin.png"
+    ]
   ]
 }

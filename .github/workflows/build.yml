@@ -328,7 +328,7 @@ jobs:
   # rokctai_frontend shell passes 'pnpm' for its pnpm-lock.yaml).
   pipeline:
     needs: [detect]
-    uses: RokctAI/shared-workflows/.github/workflows/universal-pipeline.yml@main
+    uses: RokctAI/shared-workflows/.github/workflows/universal-pipeline.yml@0021d9736e1c7b9649a8cb3f2142ba6de781cb42 # shared-workflows main @ 2026-12-11
     with:
       backfill_ai_notes_cutoff_version: ${{ inputs.backfill_ai_notes_cutoff_version }}
       project_type: ${{ needs.detect.outputs.is_flutter == 'true' && 'flutter' || (needs.detect.outputs.is_node == 'true' && 'node' || 'frappe') }}
@@ -343,4 +343,8 @@ jobs:
       version_format: ${{ inputs.version_format || '##.##.##' }}
       # This repo ships package-lock.json, not pnpm-lock.yaml.
       package-manager: 'npm'
-    secrets: inherit
+    secrets:
+      APP_ID: ${{ secrets.APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+      MONOREPO_PAT: ${{ secrets.MONOREPO_PAT }}
+      GROQ_API: ${{ secrets.GROQ_API }}

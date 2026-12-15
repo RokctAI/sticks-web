@@ -31,33 +31,64 @@ import type { TourStep } from "./sticks-sources";
 export const STICKS_SITE_NAME = "Sticks";
 
 export const STICKS_META = {
-  title: "Sticks · AI employees that ask first",
-  tagline: "AI employees that ask first.",
+  title: "Sticks · AI team members for your business",
+  tagline: "AI team members for your business.",
   description:
-    "Sticks are AI employees for your business. Each one has a job and a shift, and asks you before anything leaves the company. Get the app for Android and Windows.",
-  keywords: ["AI employees", "AI assistant for small business", "Sticks app", "Android", "Windows"],
+    "Sticks are AI team members for your business. They do the work and ask you first. Get the app for Android and Windows.",
+  keywords: ["AI team members", "AI employees", "AI assistant for small business", "Sticks app", "Android", "Windows"],
 };
 
+// The ad-style page (agent_sdk 1.35.0; Ray approved the renders on
+// 2026-12-08, sticks-web docs/redesign-ad-style): every section is an ad
+// frame - a flat colour block, one big line, one small line and a real
+// Stick. The words below are the renders' (web_landing.dart).
+/**
+ * The header menu (Ray 2026-12-14, queue 65): "What a Stick does", "Asks" and
+ * "How it works" sit under one "Product" menu so the top row stays short.
+ */
+export const STICKS_PRODUCT = {
+  label: "Product",
+  items: [
+    { href: "/#does", label: "What a Stick does" },
+    { href: "/#asks", label: "Asks" },
+    { href: "/#how", label: "How it works" },
+  ],
+} as const;
+
 export const STICKS_NAV = [
-  { href: "#meet", label: "Meet your Sticks" },
-  { href: "#feed", label: "The feed" },
-  { href: "#asks", label: "Asks" },
-  { href: "#how", label: "How it works" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/funding", label: "Funding" },
 ] as const;
+
+/** Blog lives in the footer, not the header (Ray 2026-12-14, queue 55: more header buttons cut things off). */
+export const STICKS_FOOTER_LINKS = [{ href: "/blog", label: "Blog" }] as const;
 
 export const STICKS_HEADER = {
   home: "Sticks home",
   sections: "Sections",
   theme: "Switch light or dark",
   getApp: "Get the app",
+  /** Phones (queue 64): the shorter label. */
+  getAppShort: "Get app",
+  /** Phones (queue 64): the account button, and the hint shown by itself until it is used. */
+  account: "Account",
+  startHere: "Start here",
+  /** The Get the app menu (Ray, 2026-12-08 proposal render). */
+  menu: [
+    { key: "android", title: "Android", sub: "The Sticks app for your phone" },
+    { key: "windows", title: "Windows", sub: "The Sticks app for your PC" },
+    { key: "chrome", title: "Teach a Stick", sub: "Chrome extension" },
+  ],
+  soon: "coming soon",
+  footerGet: "Get the app on",
 };
 
 export const STICKS_DOWNLOAD = {
   android: "Download for Android",
+  /** The phone label (queue 56): the full one ran off the button at phone width. */
+  androidShort: "Android",
   windows: "Download for Windows",
-  note: "Free from GitHub",
-  noteUnknown: "Free from GitHub",
-  platforms: "Android phones and Windows PCs",
+  chrome: "Add to Chrome",
   soon: "Coming soon",
   soonNote: "The first release is on its way. Watch the releases page to hear when it lands.",
   watch: "Watch for the release",
@@ -65,14 +96,46 @@ export const STICKS_DOWNLOAD = {
 };
 
 export const STICKS_HERO = {
-  eyebrow: "An app for your phone and PC",
-  before: "A team that ",
-  mark: "asks",
-  after: " before it acts.",
-  lede:
-    "Sticks are AI employees for your business. Each one has a job, a shift and a day's work. You run them from your phone and they check with you before anything leaves the company.",
-  crowdLabel: "A crowd of Sticks seen from above. Only one is looking up.",
-  tag: "Only one is looking at you. That one works for you.",
+  title: "AI team members for your business.",
+  lede: "They do the work. They ask you first.",
+  sceneLabel: "Sticks jostle for the spot in front of the city. One wins it; a knocked coffee drips down the page.",
+};
+
+export const STICKS_PAIN = {
+  title: "Still doing it all yourself?",
+  body: "Invoices at midnight. Tenders on Sunday. Missed calls all week.",
+};
+
+export const STICKS_ASK_AD = {
+  title: "Your Stick asks first.",
+  body: "A new tender, an email, a call. Nothing goes out until you say yes.",
+  card: {
+    label: "An example ask: a new tender",
+    kind: "New tender",
+    title: "Office cleaning services",
+    meta: ["Gauteng", "Closes 15 January"],
+    decline: "Decline",
+    accept: "Accept",
+    /** After Accept: the Stick at work, as in the tenders ad. */
+    working: "Working on: Office cleaning",
+    steps: [
+      "Bid or no bid: worth it",
+      "Compliance documents checked",
+      "Scoring matrix read",
+      "SBD and MBD forms filled",
+      "Price and points checked",
+      "Answers written to score",
+    ],
+    /** Index of the step where the Stick asks to call the supplier. */
+    callStep: 4,
+    call: {
+      ask: "Can I call Mokoena Supplies to confirm the price?",
+      no: "Not now",
+      yes: "Call",
+      calling: "Calling Mokoena Supplies...",
+      done: "Price confirmed: R18 400 a month.",
+    },
+  },
 };
 
 export const STICKS_RULES = {
@@ -87,41 +150,72 @@ export const STICKS_RULES = {
 
 export type StickKey = "thandi" | "tumi" | "kabelo" | "naledi" | "lindiwe" | "sipho";
 
+export type RoleLook =
+  | "secretary" | "tendersOfficer" | "accounts" | "sales" | "marketing" | "operations"
+  | "care" | "hr" | "payroll" | "stock" | "books";
+
 export const STICKS_MEET = {
-  eyebrow: "Meet your Sticks",
-  before: "Hire for the job, ",
-  mark: "not",
-  after: " the tool.",
-  body: "Pick a role, give the Stick a name, and it starts its shift. These are the roles in the app today.",
-  startHere: "Start here",
+  title: "Hire for the job.",
+  body: "Pick a role, give it a name. It starts its shift.",
+  badge: "Stick",
+  cta: "Hire this Stick",
+  /** The back of each card (it flips on hover, focus or tap). */
+  weekTitle: "A normal week",
   roles: [
-    { stick: "thandi", role: "Secretary", duty: "Books meetings and sorts email. Holds messages for you and passes them on when you are ready.", featured: true },
-    { stick: "tumi", role: "Tenders Officer", duty: "Finds tenders daily and builds the bid pack." },
-    { stick: "kabelo", role: "Accounts Clerk", duty: "Raises and chases invoices. Captures receipts." },
-    { stick: "naledi", role: "Sales Rep", duty: "Calls back leads and books demos." },
-    { stick: "lindiwe", role: "Marketing", duty: "Plans posts and writes the newsletter." },
-    { stick: "sipho", role: "Operations", duty: "Keeps the checklists and orders supplies." },
-  ] as { stick: StickKey; role: string; duty: string; featured?: boolean }[],
-  screen: { step: "sticks_hire" as TourStep, alt: "The Hire a Stick screen in the Sticks app, listing six roles" },
-  hire: {
-    label: "Example: hiring Sipho as your Operations Stick",
-    title: "New hire",
-    status: "Starting",
-    name: "Sipho",
-    role: "Operations",
-    facts: [
-      ["Reports to", "You"],
-      ["Shift", "Mon to Fri, 08:00 to 17:00"],
-    ] as [string, string][],
-    askLabel: "Asks first",
-    ask: "Orders over R2,000",
-    steps: [
-      { text: "Read your supplier list", done: true },
-      { text: "Set up the Monday stock check", done: true },
-      { text: "Writing the first order for you to approve", done: false },
-    ],
-  },
-  real: "Real screen: Hire a Stick, with an example first day",
+    { look: "secretary", role: "Secretary", duty: "Runs your diary and inbox, so nothing slips.",
+      week: ["Keeps your calendar clear and on time", "Answers routine email in your name, with your yes", "Turns meetings into notes and tasks", "Chases what others owe you"] },
+    { look: "tendersOfficer", role: "Tenders officer", duty: "Finds the tenders you can win and prepares the bid.",
+      week: ["Watches every tender portal daily", "Ranks each one against your business", "Prepares compliant bid documents", "Never lets a closing date pass"] },
+    { look: "accounts", role: "Accounts clerk", duty: "Gets you paid faster.",
+      week: ["Invoices the moment work is done", "Follows up every unpaid invoice", "Reconciles payments as they land", "Shows you who owes what, every week"] },
+    { look: "sales", role: "Sales rep", duty: "Turns enquiries into paying customers.",
+      week: ["Replies to every lead within minutes", "Sends quotes for your approval", "Follows up until there is an answer", "Keeps your pipeline up to date"] },
+    { look: "marketing", role: "Marketing", duty: "Keeps your business in front of customers.",
+      week: ["Runs your social media all week", "Writes campaigns and emails to customers", "Prepares adverts for you to approve", "Reports what brought in business"] },
+    { look: "operations", role: "Operations", duty: "Keeps the business running smoothly.",
+      week: ["Runs checklists so nothing is missed", "Reorders before you run out", "Coordinates suppliers and deliveries", "Flags problems before they cost you"] },
+    { look: "care", role: "Customer care", duty: "Looks after every customer, day and night.",
+      week: ["Answers customers on email and chat", "Solves common problems on the spot", "Hands you only what needs you", "Checks back that every customer is happy"] },
+    { look: "hr", role: "HR", duty: "Looks after your people and your paperwork.",
+      week: ["Manages leave and attendance", "Prepares contracts for your signature", "Onboards new staff properly", "Keeps every staff file complete"] },
+    { look: "payroll", role: "Payroll", duty: "Pays your people right, on time.",
+      week: ["Collects hours and overtime", "Prepares payroll for your approval", "Sends every payslip", "Keeps you ahead of filing deadlines"] },
+    { look: "stock", role: "Stock controller", duty: "Stops stock-outs and dead stock.",
+      week: ["Tracks stock levels daily", "Warns you before anything runs out", "Prepares supplier orders", "Checks every delivery against the order"] },
+    { look: "books", role: "Bookkeeper", duty: "Keeps your books clean and up to date.",
+      week: ["Captures every bank transaction", "Categorises income and expenses", "Prepares month-end reports", "Has everything ready for your accountant"] },
+  ] as { look: RoleLook; role: string; duty: string; week: string[] }[],
+};
+
+/** Pricing: the plans come live from the hub; only the words live here. */
+/** Apps a Stick works with (Ray 2026-12-08): five real logos, then "plus {count} more".
+ *  Logos are the brands' own marks (gilbarbara/logos, CC0) under public/apps/.
+ *  `count` is the rest of the catalogue shown as "+count" (render approved by
+ *  Ray 2026-12-11): today the integrations.sh total, 5,689. */
+export const STICKS_APPS = {
+  title: "Works with the apps you already use.",
+  body: "Connect an app once. Every Stick on your team can use it, and asks you before anything leaves.",
+  more: "plus {count} more",
+  count: "5,689",
+  apps: [
+    { key: "gmail", name: "Gmail" },
+    { key: "google-calendar", name: "Google Calendar" },
+    { key: "xero", name: "Xero" },
+    { key: "whatsapp", name: "WhatsApp" },
+    { key: "slack", name: "Slack" },
+  ] as { key: string; name: string }[],
+};
+
+export const STICKS_PRICING = {
+  title: "Pricing.",
+  body: "One plan for the whole team. As many Sticks as you need.",
+  per: { Month: "a month", Year: "a year", Week: "a week", Day: "a day" } as Record<string, string>,
+  trial: "{days}-day free trial",
+  cta: "Start free trial",
+  ctaFree: "Start free",
+  storage: "{gb} GB for photos and files",
+  tenders: "Finds and drafts tenders",
+  shared: "Unlimited Sticks, one shared credit pool",
 };
 
 export const STICKS_FEED = {
@@ -149,8 +243,8 @@ export const STICKS_FEED = {
     { stick: "naledi", name: "Naledi", state: "off", label: "Off duty" },
   ] as { stick: StickKey; name: string; state: "work" | "wait" | "off"; label: string }[],
   events: [
-    { stick: "tumi", name: "Tumi", role: "Tenders Officer", what: "Drafted the email for the Musina bid pack", pill: "ask" },
-    { stick: "thandi", name: "Thandi", role: "Secretary", what: "Held Wednesday morning for the Musina closing" },
+    { stick: "tumi", name: "Tumi", role: "Tenders Officer", what: "Drafted the email for the Johannesburg bid pack", pill: "ask" },
+    { stick: "thandi", name: "Thandi", role: "Secretary", what: "Held Wednesday morning for the Johannesburg closing" },
     { stick: "kabelo", name: "Kabelo", role: "Accounts Clerk", what: "Asked Thandi for the tender pricing", pill: "hand" },
     { stick: "thandi", name: "Thandi", role: "Secretary", what: "Took a message for you from Tumi: which bank statement to use", pill: "msg" },
     { stick: "kabelo", name: "Kabelo", role: "Accounts Clerk", what: "Wants to call Mokoena Builders about INV-0412", pill: "ask" },
@@ -184,8 +278,8 @@ export const STICKS_ASK = {
     ],
     you: { name: "You", did: "decide" },
     why: "Tumi drafted an email to the municipality with the bid pack, as Kabelo asked. Send it?",
-    to: ["To", "bids@musina.example"] as [string, string],
-    subject: ["Subject", "Musina ICT bid pack"] as [string, string],
+    to: ["To", "bids@joburg.city"] as [string, string],
+    subject: ["Subject", "Johannesburg ICT bid pack"] as [string, string],
     body: "Good day, please find our bid pack attached. Regards, Acme",
     attachment: "bid-pack.pdf",
     guard: "Nothing goes out until you answer. Tumi waits.",
@@ -240,27 +334,50 @@ export const STICKS_GALLERY = {
 };
 
 export const STICKS_HOW = {
-  eyebrow: "How it works",
-  title: "Three steps. The first one is a download.",
-  body: "There is no website to sign up on. Everything happens in the app.",
+  title: "Three steps.",
   steps: [
-    { icon: "download", title: "Get the app", body: "Download the app for your Android phone or Windows PC and open it. Your phone may ask once to allow installs from your browser." },
-    { icon: "user-add", title: "Hire your first Stick", body: "Choose a name, a gender and a role. That is all the setup asks. The Stick is ready for its shift." },
-    { icon: "answer", title: "Answer the asks", body: "Give it a task in plain words. It plans the work, does it, and asks you before anything goes out." },
+    { title: "Get the app", body: "Android or Windows." },
+    { title: "Hire a Stick", body: "A name and a role. Done." },
+    { title: "Answer the asks", body: "It works. You say yes or no." },
   ],
 };
 
-export const STICKS_FINAL = {
-  title: "Your team is waiting in the app.",
-  body: "Download Sticks, hire one Stick, and give it the job you keep putting off.",
+/** The end card: the question, then the stickers pop on, "And more..." last. */
+export const STICKS_END = {
+  title: ["Wait...", "what else can", "a Stick do?"],
+  label: "Some of the other jobs a Stick can do",
+  more: "And more...",
+  stickers: [
+    { text: "Stock", tone: "green" },
+    { text: "Email", tone: "red" },
+    { text: "Projects", tone: "yellow" },
+    { text: "Deliveries", tone: "blue" },
+    { text: "HR", tone: "plum" },
+    { text: "Quotes", tone: "white" },
+    { text: "Calls", tone: "orange" },
+    { text: "Bank statements", tone: "green" },
+    { text: "CRM", tone: "red" },
+    { text: "Reports", tone: "yellow" },
+    { text: "Follow-ups", tone: "blue" },
+    { text: "Scheduling", tone: "plum" },
+    { text: "Payments", tone: "white" },
+    { text: "Admin", tone: "orange" },
+    { text: "Grants", tone: "green" },
+    { text: "Sales", tone: "red" },
+    { text: "Customer care", tone: "yellow" },
+    { text: "Payroll", tone: "blue" },
+    { text: "Cashier", tone: "plum" },
+    { text: "Research", tone: "white" },
+    { text: "Invoicing", tone: "orange" },
+    { text: "Accounting", tone: "green" },
+  ] as { text: string; tone: "green" | "red" | "yellow" | "blue" | "plum" | "white" | "orange" }[],
+  plan: "One plan. As many Sticks as you need.",
 };
 
 export const STICKS_FOOTER = {
-  links: [
-    { href: "#meet", label: "Sticks" },
-    { href: "#asks", label: "Asks" },
-    { href: "#get", label: "Get the app" },
-  ],
+  /** The footer's last line is base's SiteCredit: "© <year> Sticks Platforms · Built with ♥ by CORTEX" (Ray, 2026-12-08). */
+  siteName: "Sticks Platforms",
+  site: "usesticks.com",
 };
 
 /** The feed's clock starts here (minutes after midnight) and steps a few minutes per event. */
@@ -274,4 +391,18 @@ export function feedTime(minutes: number): string {
 /** `{name}` placeholders filled from `values`; an unknown key is left as written. */
 export function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (whole, key: string) => (key in values ? values[key] : whole));
+}
+
+/**
+ * Header Sign in and Sign up (Ray 2026-12-08: "give sticks web sign in buttons").
+ * Real pages since queue item 54 (Ray 2026-12-14: Sign in goes to a sign-in
+ * page, Sign up and every plan button to sign-up with the plan preselected):
+ * auth_sdk's /login and /register in the Sticks frame (site-shell.tsx).
+ */
+export const STICKS_SIGN_IN = "/login";
+export const STICKS_SIGN_UP = "/register";
+
+/** Sign-up with a plan preselected (the register config's plan field reads ?plan=). */
+export function planSignUpHref(plan: string): string {
+  return `${STICKS_SIGN_UP}?plan=${encodeURIComponent(plan)}`;
 }

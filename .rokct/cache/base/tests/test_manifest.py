@@ -1061,7 +1061,8 @@ class TestManifest(unittest.TestCase):
         self.assertTrue(slot.lstrip().startswith("/*"))
         self.assertIn('"use client";', slot)
         self.assertIn("HEADER_AUTH.length === 0\n    ? NoHeaderAuth\n    : dynamic<HeaderAuthProps>(", slot)
-        self.assertIn("loadHeaderAuth().then((Pair) => ({ default: Pair ?? NoHeaderAuth }))", slot)
+        self.assertIn("Promise.all([loadHeaderAuth(), loadHeaderMenu()]).then(([Pair, menu]) => ({", slot)
+        self.assertIn("default: menu?.auth === false ? NoHeaderAuth : (Pair ?? NoHeaderAuth),", slot)
         installs = {e["to"]: e["from"] for e in load_manifest()["installs"]}
         self.assertEqual(installs["components/custom/header-auth-slot.tsx"],
                          "templates/components/custom/header-auth-slot.tsx")
@@ -3999,9 +4000,12 @@ class TestSiteCredit(unittest.TestCase):
             "const copyright = siteCopyright(siteName, year);",
             '{copyright && <span data-site-credit-copyright="">{copyright}</span>}',
             '{copyright && <span aria-hidden="true">{separator}</span>}',
-            '<span role="img" aria-label={words.love} className={heartClassName}>',
+            '<span role="img" aria-label={words.love} className={heartClassName} data-site-credit-heart="">',
+            '<style href="site-credit-heart" precedence="low">',
             "{SITE_CREDIT_HEART}",
-            "{words.by} {SITE_CREDIT_MAKER}",
+            # 1.70.0 made the maker a link to its site.
+            "href={SITE_CREDIT_MAKER_URL}",
+            "{SITE_CREDIT_MAKER}",
             "export default SiteCredit;",
         ):
             self.assertIn(needle, credit, needle)
@@ -4013,6 +4017,9 @@ class TestSiteCredit(unittest.TestCase):
         for needle in (
             'export const SITE_CREDIT_MAKER = "CORTEX";',
             'export const SITE_CREDIT_HEART = "\u2665";',
+            # 1.72.0: red and breathing (Ray, 2026-12-08), still for reduced motion.
+            "animation:site-credit-breathe",
+            "@media (prefers-reduced-motion:reduce){[data-site-credit-heart]{animation:none}}",
             'export const SITE_CREDIT_SEPARATOR = " \u00b7 ";',
             '  builtWith: "Built with",',
             '  love: "love",',

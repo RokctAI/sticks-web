@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.73.1
+
+* `auth: false` is decided in the header auth slot's loader, so the pair is not in the server HTML either (1.73.0 hid it after mount, and rokct.ai's first paint still had Log in).
+
+## 1.73.0
+
+* A home SDK's header menu may say `auth: false` to draw no Log in / Sign up pair (Ray, 2026-12-08: rokct.ai is a corporate site). Absent or `true` keeps the pair, so other shells are unchanged.
+
+## 1.72.0
+
+* The site credit's heart is red and breathes on every site (Ray, 2026-12-08). The colour and keyframes live in components/custom/landing/site-credit.ts; `:where()` keeps them at zero specificity so a footer's heartClassName still wins. Reduced motion keeps it still; site shots pause the loop on its resting frame.
+
+## 1.71.0
+
+* feat(sticks): `/link-workspace` hand-off page (Ray yes on the light render, 2026-12-08). The hub's workspace-link email button lands here and passes `t`/`e` to `usesticks://link-workspace` (base_sdk IncomingLinks), opening Sticks on Android and Windows; with no app it says to type the 6-digit code from the same email. A verified Android App Link on the host skips the page.
+
 ## 1.70.0
 
 * The Cortex Media credit link now defaults to https://cortexagency.co (Ray, 2026-11-21). `NEXT_PUBLIC_CORTEX_MEDIA_URL` still overrides it.
