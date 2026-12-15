@@ -27,7 +27,7 @@
 // to sign in to on the web, and this shell composes no auth_sdk.
 
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import {
   RiAndroidFill,
@@ -186,8 +186,18 @@ function ProductMenu() {
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
+  // Hover opens it on a mouse (Ray 2026-12-15); a short close delay lets the
+  // pointer cross into the menu without flicker. Touch and keys keep the click.
+  const shut = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hover = (e: ReactPointerEvent, on: boolean) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(shut.current);
+    if (on) setOpen(true);
+    else shut.current = setTimeout(() => setOpen(false), 150);
+  };
+  useEffect(() => () => clearTimeout(shut.current), []);
   return (
-    <div className="menu-pop" ref={box}>
+    <div className="menu-pop" ref={box} onPointerEnter={(e) => hover(e, true)} onPointerLeave={(e) => hover(e, false)}>
       <button type="button" className="menu-btn" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
         {tx(STICKS_PRODUCT.label)}
         <i aria-hidden="true" className="caret">

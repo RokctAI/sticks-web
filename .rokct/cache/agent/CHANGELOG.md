@@ -1,3 +1,7 @@
+## 1.44.2
+
+- Sticks header: the Product menu opens on mouse hover (Ray 2026-12-15); touch and keyboard still open it by click.
+
 ## 1.44.1
 
 `agent-register-provision.ts` types `profileType` as `"business" | "life"`, as `ProvisionInput` needs; the sticks-web build stopped on it.
