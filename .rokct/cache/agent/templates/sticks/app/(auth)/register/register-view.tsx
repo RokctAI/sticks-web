@@ -84,7 +84,8 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
   const [plans, setPlans] = useState<SticksPlanChoice[]>(initialPlans);
   const [plan, setPlan] = useState(() => {
     const asked = prefilled.plan ?? "";
-    return asked && initialPlans.some((c) => c.name === asked) ? asked : (initialPlans[0]?.name ?? asked);
+    if (asked && initialPlans.some((c) => c.name === asked)) return asked;
+    return initialPlans.find((c) => c.name === "Pro")?.name ?? (initialPlans[0]?.name ?? asked);
   });
   const [email, setEmail] = useState("");
   const [Step, setStep] = useState<ComponentType<RegisterStepProps> | null>(null);
@@ -143,8 +144,8 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     <SiteShell>
       <div className="sx-split">
       <div className="sx-split-copy">
-        <h1 className="sx-auth-h">{tx("Sign up")}</h1>
-        <p className="sx-auth-sub">{tx("Pick a plan, make an account. You can change plan later.")}</p>
+        <p className="sx-auth-kicker">{tx("Sign up")}</p>
+        <h1 className="sx-auth-h">{tx("Your Sticks start here.")}</h1>
       </div>
       <form
         className="sx-auth-form"
@@ -172,31 +173,35 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
             </button>
           ))}
         </div>
-        <label className="sx-field">
-          <span>{tx("Plan")}</span>
-          <select name="plan" required value={plan} onChange={(e) => setPlan(e.target.value)}>
-            {plans.length === 0 && <option value={plan}>{plan || tx("Loading plans…")}</option>}
-            {plans.map((p) => (
-              <option key={p.name} value={p.name}>
-                {planLabel(p, rates, code)}
-              </option>
-            ))}
-          </select>
-        </label>
-        {kind === "business" && (
+        <div className="sx-row">
           <label className="sx-field">
-            <span>{tx("Company name")}</span>
-            <input name="company_name" autoComplete="organization" required />
+            <span>{tx("Plan")}</span>
+            <select name="plan" required value={plan} onChange={(e) => setPlan(e.target.value)}>
+              {plans.length === 0 && <option value={plan}>{plan || tx("Loading plans…")}</option>}
+              {plans.map((p) => (
+                <option key={p.name} value={p.name}>
+                  {planLabel(p, rates, code)}
+                </option>
+              ))}
+            </select>
           </label>
-        )}
-        <label className="sx-field">
-          <span>{tx("Name")}</span>
-          <input name="full_name" autoComplete="name" required />
-        </label>
-        <label className="sx-field">
-          <span>{tx("Email")}</span>
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
+          {kind === "business" && (
+            <label className="sx-field">
+              <span>{tx("Company name")}</span>
+              <input name="company_name" autoComplete="organization" required />
+            </label>
+          )}
+        </div>
+        <div className="sx-row">
+          <label className="sx-field">
+            <span>{tx("Name")}</span>
+            <input name="full_name" autoComplete="name" required />
+          </label>
+          <label className="sx-field">
+            <span>{tx("Email")}</span>
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+        </div>
         <label className="sx-field">
           <span>{tx("Password")}</span>
           <input name="password" type="password" autoComplete="new-password" required minLength={8} />

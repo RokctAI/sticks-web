@@ -5,8 +5,10 @@
 .stx .sx-auth-main{flex:1;display:flex;justify-content:center;padding:48px 20px 80px}
 .stx .sx-auth-col{width:100%;max-width:540px}
 .stx .sx-auth-h{font:900 clamp(40px,5vw,64px)/1 var(--display);letter-spacing:-.035em;margin:0}
+.stx .sx-auth-kicker{font:800 18px/1.2 var(--body);color:var(--ink2);margin:0 0 14px}
 .stx .sx-auth-sub{margin:12px 0 28px;font:600 clamp(17px,1.6vw,20px)/1.4 var(--body);color:var(--ink2)}
 .stx .sx-auth-form{display:grid;gap:18px}
+.stx .sx-row{display:grid;gap:18px;grid-template-columns:1fr}
 .stx .sx-field{display:grid;gap:8px}
 .stx .sx-field span{font:800 15px/1.2 var(--body)}
 .stx .sx-field input,.stx .sx-field select{width:100%;font:600 18px/1.2 var(--body);color:var(--ink);background:var(--card);
@@ -30,5 +32,9 @@
   .stx .sx-split{display:grid;grid-template-columns:1fr minmax(420px,520px);gap:64px;align-items:start}
   .stx .sx-split-copy{position:sticky;top:120px;padding-top:8px}
   .stx .sx-split .sx-auth-h{font-size:var(--h1)}
+  .stx .sx-row{grid-template-columns:1fr 1fr;transition:grid-template-columns .2s}
+  .stx .sx-row:focus-within{grid-template-columns:3fr 2fr}
+  .stx .sx-row:has(input[name="email"]:focus){grid-template-columns:2fr 3fr}
+  .stx .sx-split .sx-auth-kicker{font-size:var(--sm)}
   .stx .sx-split .sx-auth-sub{font-size:var(--sm);max-width:18ch;margin-bottom:0}
 }
