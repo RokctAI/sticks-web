@@ -141,6 +141,7 @@ async function priceLocale(country: string): Promise<{ currency: string; rate: n
  * refresh runs in the background. Only the very first call waits.
  */
 const HUB_TTL_MS = 60 * 60 * 1000;
+const FAIL_RETRY_MS = 5 * 60 * 1000;
 const swrStore = new Map<string, { value: unknown; at: number; pending: Promise<unknown> | null }>();
 
 function swr<T>(key: string, load: () => Promise<T>): Promise<T> {
@@ -154,7 +155,11 @@ function swr<T>(key: string, load: () => Promise<T>): Promise<T> {
           return value;
         })
         .catch((e) => {
-          entry.pending = null;
+          // A failed refresh keeps the last good answer and waits FAIL_RETRY_MS
+          // before the next try, instead of asking the hub on every view.
+          const prev = swrStore.get(key);
+          if (prev && prev.at > 0) swrStore.set(key, { ...prev, at: Date.now() - HUB_TTL_MS + FAIL_RETRY_MS, pending: null });
+          else entry.pending = null;
           throw e;
         });
       swrStore.set(key, entry);

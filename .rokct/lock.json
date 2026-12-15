@@ -19,7 +19,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/telemetry/nextjs",
       "ref": "main",
-      "commit": "92c758305faf056a31fcf654b3487d99c41d5d55",
+      "commit": "bc12b5181bcfebb53a28ad25b4de687e6dd0f6fa",
       "version": "1.3.0",
       "install_py_sha256": "318d20eb7123ffaa549618d06b4530dfce5df9ba0b07df2328c0c6e1738e36c4",
       "content_sha256": "a991e6740bd03c5a0a7845631520308bceba62e4bf064806a37812c131cd94cc"
@@ -31,7 +31,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/base/nextjs",
       "ref": "main",
-      "commit": "92c758305faf056a31fcf654b3487d99c41d5d55",
+      "commit": "bc12b5181bcfebb53a28ad25b4de687e6dd0f6fa",
       "version": "1.73.1",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
       "content_sha256": "0aaebb36baf70c1d2fd46a9b483dae207beac19162e2dae8317833de1ed85bbe"
@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "aa54f3fbfac41571b9211749834806cb4b7e86d9",
+      "commit": "6c70225a1da8fa3f05a403c2bddf0d2c4be96c22",
       "version": "1.45.6",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "25ac9b9cf10d8c328c1ecb920c27cec9db7e2b413b671e4b382b443e0983a23e"
+      "content_sha256": "2ebed8fa37babf6a54c8cb23b731c9f17fc0ffee5c31e0d19c1181aae56e0ed5"
     }
   ]
 }
