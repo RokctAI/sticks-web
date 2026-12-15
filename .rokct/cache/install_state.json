@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.45.1",
+      "version": "1.45.2",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "acce3ca2760c76d14aa264c719c47e5a11815a147e186ad37c02e26a9c33d0b7",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -272,8 +272,8 @@
         "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
         "components/custom/site-shell.tsx": "f8717c1d2b105062e6bfc4eeaa813bfd2d433de7c622dac875d82c98c98ce05a",
         "components/custom/sticks-auth.css": "d8ce7e54c317dc7ecadfbe5a6b3a5d5ad3728fd9391e16ee86232ef45aa25532",
-        "components/custom/auth/sticks-register-config.ts": "d9607fb3c31b72ae10a6625a10e520a29c9f0cdf22e72453192d204a98049451",
-        "app/(auth)/sticks-register-actions.ts": "ebb64eed92e8b6cb75eeaa5aec4097a778b63c07c12ea04f02c6ed5de932c45a",
+        "components/custom/auth/sticks-register-config.ts": "fbf694dfb5d6f94847785abfd1d532657d94ac8a3fcc4534737cfd855158b700",
+        "app/(auth)/sticks-register-actions.ts": "c8b68bff1f2ae7935b8a6b1617849994b487a99a090ced85192fae74d4cffaf3",
         "app/(auth)/sticks-register-provision.ts": "c15a6879ca7b375f22930df76da33ff9b65e661d1ab9be5a87f2c9b764ae6b67",
         "app/(auth)/agent-register-provision.ts": "1c80706eec0b8302f56f67e9a84ae99801a78b8abea5442212f9c2b6d5c13379",
         "app/(auth)/agent-register-helpers.ts": "fda74a0547cfabd8cf6acfd4d9cdfa8e85a9b28333c200aee71d0296601fd39c",
@@ -287,8 +287,8 @@
         "components/custom/hub/hub-theme.tsx": "7935883fa944764d0a11a33817fb6d53292b798fb2ed90f32c6a60aab2216481",
         "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
         "app/(auth)/login/login-view.tsx": "56c79f4bd5f0015b71325d69fd258f0dfde3af9794856168d3defe8a6736d888",
-        "app/(auth)/register/register-view.tsx": "b711e20788d4bee3456113aee797d032066979f55dc143cffe0a29e218723d8a",
-        "app/(auth)/register/page.tsx": "e19633fa913f5cb344d2ec5355f1cab8054a7ccca4224a5275825fa58d189eab"
+        "app/(auth)/register/register-view.tsx": "1e0a8f9c0ae943d750d178aae7a08bb4f537a282f6c9f4b1ae7dd7b74ac328d8",
+        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",

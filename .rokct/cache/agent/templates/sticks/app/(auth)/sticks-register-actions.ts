@@ -25,29 +25,13 @@ import { loadSticksPlans } from "@/components/custom/landing/sticks-sources.serv
 
 export interface SticksPlanChoice {
   name: string;
-  label: string;
+  /** The hub's monthly cost, in `currency`; 0 for a free plan. */
+  cost: number;
+  currency: string;
 }
 
-/** "$20 a month"; a free plan is "Free". */
-export async function planPriceLabel(cost: number, currency: string): Promise<string> {
-  if (!(cost > 0)) return "Free";
-  let money: string;
-  try {
-    money = new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: cost % 1 ? 2 : 0 }).format(cost);
-  } catch {
-    money = `${currency} ${cost}`;
-  }
-  return `${money} a month`;
-}
-
+/** The Sticks plans as the landing's pricing lists them (register/register-view.tsx prices them). */
 export async function sticksPlanChoices(): Promise<SticksPlanChoice[]> {
   const plans = await loadSticksPlans();
-  return Promise.all(
-    plans
-      .filter((p) => p.name)
-      .map(async (p) => {
-        const price = await planPriceLabel(p.free ? 0 : p.cost, p.currency);
-        return { name: p.name, label: price === "Free" && p.name.toLowerCase() === "free" ? p.name : `${p.name} · ${price}` };
-      }),
-  );
+  return plans.filter((p) => p.name).map((p) => ({ name: p.name, cost: p.free ? 0 : p.cost, currency: p.currency }));
 }
