@@ -31,7 +31,7 @@ import { sticksPlanChoices } from "@/app/(auth)/sticks-register-actions";
 
 async function planOptions(): Promise<RegisterFieldOption[]> {
   const plans = await sticksPlanChoices();
-  return plans.map((p) => ({ value: p.name, label: p.label }));
+  return plans.map((p) => ({ value: p.name, label: p.name }));
 }
 
 const STICKS_REGISTER_CONFIG: RegisterConfig = {

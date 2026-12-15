@@ -43,6 +43,18 @@ import {
 import { SiteShell } from "@/components/custom/site-shell";
 import { sticksPlanChoices, type SticksPlanChoice } from "@/app/(auth)/sticks-register-actions";
 import { tx } from "@/app/lib/i18n/phrases";
+import { useVisitorCountry } from "@/components/custom/landing/sticks-landing.client";
+import type { PriceRates } from "@/components/custom/landing/sticks-sources";
+
+/** The price as the landing's PlanPrice shows it: a USD plan in the visitor's currency, whole units. */
+export function planLabel(p: SticksPlanChoice, rates: PriceRates, code: string): string {
+  if (!(p.cost > 0)) return p.name.toLowerCase() === "free" ? p.name : `${p.name} · ${tx("Free")}`;
+  const local = p.currency === "USD" ? rates[code] : undefined;
+  const amount = local ? Math.round(p.cost * local.fromUsd) : p.cost;
+  const shown = local ? local.currency : p.currency;
+  const money = new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(amount);
+  return `${p.name} · ${money} ${tx("a month")}`;
+}
 
 export interface RegisterViewProps {
   copy: Required<RegisterCopy>;
@@ -51,6 +63,9 @@ export interface RegisterViewProps {
   prefilled: Record<string, string | null>;
   /** The Sticks plans with prices, read on the server by this block's page.tsx. */
   plans?: SticksPlanChoice[];
+  /** The landing's price rates and the edge's country, for planLabel. */
+  rates?: PriceRates;
+  country?: string;
   next?: string | null;
 }
 
@@ -62,7 +77,8 @@ export function splitName(full: string): { first: string; last: string } {
   return { first: parts[0], last: parts.slice(1).join(" ") };
 }
 
-export function RegisterView({ copy, prefilled, plans: initialPlans = [], next = null }: RegisterViewProps) {
+export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates = {}, country = "", next = null }: RegisterViewProps) {
+  const code = useVisitorCountry(country);
   const router = useRouter();
   const [kind, setKind] = useState<"business" | "life">("business");
   const [plans, setPlans] = useState<SticksPlanChoice[]>(initialPlans);
@@ -159,7 +175,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], next =
             {plans.length === 0 && <option value={plan}>{plan || tx("Loading plans…")}</option>}
             {plans.map((p) => (
               <option key={p.name} value={p.name}>
-                {p.label}
+                {planLabel(p, rates, code)}
               </option>
             ))}
           </select>

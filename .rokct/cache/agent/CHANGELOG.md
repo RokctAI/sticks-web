@@ -1,3 +1,7 @@
+## 1.45.2
+
+The usesticks.com sign-up plan dropdown shows prices in the same currency as the homepage Pricing (same rates and conversion).
+
 ## 1.45.1
 
 usesticks.com `/register` reads the plans with prices on the server, so the Plan dropdown is filled when the page arrives instead of sitting on "Loading plans…".
