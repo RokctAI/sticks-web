@@ -1,3 +1,7 @@
+## 1.45.6
+
+usesticks.com: the plans and price-rates cache is warmed when the site starts, so the first visitor after a deploy is not slow.
+
 ## 1.45.5
 
 usesticks.com: the hub's plans and price rates are cached in the site (stale-while-revalidate, an hour), so pages no longer wait on the hub each view.
