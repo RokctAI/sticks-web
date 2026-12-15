@@ -18,7 +18,8 @@
 // forgot-password; queue item 54, renders approved by Ray 2026-12-14).
 // auth_sdk >= 1.12.0 wraps those pages in SiteShell from this path; the
 // Sticks block installs this copy over its default. The Sticks header and
-// look (.stx, sticks-landing.css and its faces) around one centred card,
+// look (.stx, sticks-landing.css and its faces) around one centred column
+// on the plain page (no card), as the approved renders draw it,
 // light and dark through the landing's own tokens. Downloads link to the
 // shell's /download/<platform> route, which finds the newest release itself.
 // Presentation only: auth_sdk's views, actions and fields are untouched.
@@ -48,7 +49,7 @@ export function SiteShell({ children }: SiteShellProps) {
     <div className={`stx sx-auth ${sticksFontClassName}`}>
       <SticksHeader links={LINKS} />
       <main id="top" className="sx-auth-main">
-        <div className="sx-auth-card">{children}</div>
+        <div className="sx-auth-col">{children}</div>
       </main>
     </div>
   );

@@ -16,7 +16,8 @@
 
 // The usesticks.com sign-up (queue item 54; Ray 2026-12-14, renders
 // site-register-business.png and site-register-personal.png approved:
-// "fine"). auth_sdk draws the form and runs the flow; this config adds:
+// "fine"). register/register-view.tsx (this block's) draws the page; this
+// config is what auth_sdk's page and register action read:
 //  - Business or Personal first, Business always selected. Business asks a
 //    company name; Personal hides it and the workspace is named after the
 //    person (agent-register-provision.ts names a "life" profile from the
@@ -26,11 +27,11 @@
 // The hub's email code step follows, as on rokct.ai.
 
 import type { RegisterConfig, RegisterFieldOption } from "@/components/custom/auth/register-registry";
-import { sticksPlanNames } from "@/app/(auth)/sticks-register-actions";
+import { sticksPlanChoices } from "@/app/(auth)/sticks-register-actions";
 
 async function planOptions(): Promise<RegisterFieldOption[]> {
-  const names = await sticksPlanNames();
-  return names.map((name) => ({ value: name, label: name }));
+  const plans = await sticksPlanChoices();
+  return plans.map((p) => ({ value: p.name, label: p.label }));
 }
 
 const STICKS_REGISTER_CONFIG: RegisterConfig = {
@@ -39,7 +40,7 @@ const STICKS_REGISTER_CONFIG: RegisterConfig = {
     title: "Create your account",
     subtitle: "Sign up for Sticks",
     cta: "Sign up",
-    signInPrompt: "Already have an account?",
+    signInPrompt: "Have an account?",
     signInLabel: "Sign in",
   },
   fields: [
@@ -51,7 +52,7 @@ const STICKS_REGISTER_CONFIG: RegisterConfig = {
       required: true,
       options: [
         { value: "business", label: "Business" },
-        { value: "life", label: "Personal", description: "Your workspace will be named after you." },
+        { value: "life", label: "Personal" },
       ],
       span: 2,
     },

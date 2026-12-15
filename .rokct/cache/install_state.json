@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.44.2",
+      "version": "1.45.0",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "acce3ca2760c76d14aa264c719c47e5a11815a147e186ad37c02e26a9c33d0b7",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -270,10 +270,10 @@
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
         "lib/agent-opportunity-cards.ts": "e48a0f1c282aa42c0e0ae019b95e384bb850d6907f502b8a99e8169e854fa912",
         "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
-        "components/custom/site-shell.tsx": "5a77f3c29f9e8a29f2a07822b67ca3dd7311b23e14c1291b9f7995d646812a6b",
-        "components/custom/sticks-auth.css": "fb3d76972b384d6b370a40fbb288ab91f757b6b64071245e6a8c065d01633972",
-        "components/custom/auth/sticks-register-config.ts": "edb8ca319562fcc4fd097c9e9658294a78aed087c898cb9c91a77610e18ffe51",
-        "app/(auth)/sticks-register-actions.ts": "2689b65884124879c17abc9bf1e8eb2744cdd7ae0ac245b37c7f5a1210d80096",
+        "components/custom/site-shell.tsx": "f8717c1d2b105062e6bfc4eeaa813bfd2d433de7c622dac875d82c98c98ce05a",
+        "components/custom/sticks-auth.css": "d8ce7e54c317dc7ecadfbe5a6b3a5d5ad3728fd9391e16ee86232ef45aa25532",
+        "components/custom/auth/sticks-register-config.ts": "d9607fb3c31b72ae10a6625a10e520a29c9f0cdf22e72453192d204a98049451",
+        "app/(auth)/sticks-register-actions.ts": "ebb64eed92e8b6cb75eeaa5aec4097a778b63c07c12ea04f02c6ed5de932c45a",
         "app/(auth)/sticks-register-provision.ts": "c15a6879ca7b375f22930df76da33ff9b65e661d1ab9be5a87f2c9b764ae6b67",
         "app/(auth)/agent-register-provision.ts": "1c80706eec0b8302f56f67e9a84ae99801a78b8abea5442212f9c2b6d5c13379",
         "app/(auth)/agent-register-helpers.ts": "fda74a0547cfabd8cf6acfd4d9cdfa8e85a9b28333c200aee71d0296601fd39c",
@@ -285,7 +285,9 @@
         "app/(auth)/register/paid/page.tsx": "a42d05785315b1189e95071cde53ee3e8851f15d87ae3885edc2888eadbd2298",
         "components/custom/auth/agent-paid-signup.tsx": "23c9ba73f77fdf0d412ee276ca52166ef5332d8fb5bfb2daf2a92d1d88577fb2",
         "components/custom/hub/hub-theme.tsx": "7935883fa944764d0a11a33817fb6d53292b798fb2ed90f32c6a60aab2216481",
-        "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f"
+        "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
+        "app/(auth)/login/login-view.tsx": "56c79f4bd5f0015b71325d69fd258f0dfde3af9794856168d3defe8a6736d888",
+        "app/(auth)/register/register-view.tsx": "c4c6c08b2e7621cd3a54a3cf07af481997f7fbb127237f32d22683a71f3d1a39"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
@@ -332,9 +334,7 @@
         "app/(auth)/signup-source.ts": "8eda00814f497a485375fb65e76abff3c5a07e391d6090cf99fc33d3ff888521",
         "app/(auth)/forgot-password/page.tsx": "787282c04c077ab69ee693fe6302c3f0427ee7689acae56db94d55c57fcfc05c",
         "app/(auth)/api/auth/[...nextauth]/route.ts": "a79e50e00edcde2bee371b3a41b4d7bd72e130d76854f5351865c6790df731f4",
-        "app/(auth)/register/register-view.tsx": "e2d963d2245c419ce5a9484a1d0d1a29bc258f883e599716e3c1e818de53d1f5",
         "app/(auth)/register/page.tsx": "8354232b9e1af75ad6a294541a92d20ca25acae2605cf2cb36856a752897be46",
-        "app/(auth)/login/login-view.tsx": "24695bf48c8f68ffdbe855858e0cc07c6f8047cd6beb447df27e520b6cd627d8",
         "app/(auth)/login/brand-heading.ts": "7b739aa647fca7f90b218870d8451fe3b8dc26ec635e8b5aabbee09c8f17da55",
         "app/(auth)/login/page.tsx": "d595d2bf35c6bd79ce47b13732e06dc501bf4c5146e1017258910e88b2f32cd8",
         "app/lib/session.ts": "e8915e85bd4ecea9f60925d549b3e82130ef06be4bbd94f8e5965bddbdc52fc9",

@@ -14,18 +14,40 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The Sticks sign-up's plan dropdown (Ray 2026-12-14, render approved:
-// "plans should not show like that in signup. should be like dropdown").
-// The options are the same Sticks plans the landing's pricing lists, read
-// on the server from the hub, so the plan a visitor tapped there
-// (/register?plan=<name>) is one of them and starts selected.
+// The Sticks sign-up's plan dropdown (Ray 2026-12-14: "should be like
+// dropdown", "plan had price in dropdown"). The same Sticks plans the
+// landing's pricing lists, read on the server from the hub (cached there
+// for an hour), each labelled with its price: "Pro · $20 a month".
 
 "use server";
 
 import { loadSticksPlans } from "@/components/custom/landing/sticks-sources.server";
 
-/** The Sticks plans' names, in the landing's order. */
-export async function sticksPlanNames(): Promise<string[]> {
+export interface SticksPlanChoice {
+  name: string;
+  label: string;
+}
+
+/** "$20 a month"; a free plan is "Free". */
+export async function planPriceLabel(cost: number, currency: string): Promise<string> {
+  if (!(cost > 0)) return "Free";
+  let money: string;
+  try {
+    money = new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: cost % 1 ? 2 : 0 }).format(cost);
+  } catch {
+    money = `${currency} ${cost}`;
+  }
+  return `${money} a month`;
+}
+
+export async function sticksPlanChoices(): Promise<SticksPlanChoice[]> {
   const plans = await loadSticksPlans();
-  return plans.map((p) => p.name).filter(Boolean);
+  return Promise.all(
+    plans
+      .filter((p) => p.name)
+      .map(async (p) => {
+        const price = await planPriceLabel(p.free ? 0 : p.cost, p.currency);
+        return { name: p.name, label: price === "Free" && p.name.toLowerCase() === "free" ? p.name : `${p.name} · ${price}` };
+      }),
+  );
 }

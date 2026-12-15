@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.44.2",
+  "version": "1.45.0",
+  "_comment_version_1_45_0": "1.44.2 -> 1.45.0 (Ray 2026-12-15: \"its not what i approved\", \"plan had price in dropdown\"): usesticks.com /login and /register are drawn as the approved renders (site-login-page.png, site-register-business.png, site-register-personal.png). The Sticks block installs its own app/(auth)/login/login-view.tsx and app/(auth)/register/register-view.tsx over auth_sdk's: no card or logo, a page-title-size heading (the landing's 120px --h1 no longer reaches it), the Business | Personal pill, Plan as a dropdown labelled with each plan's price (Pro · $20 a month, sticks-register-actions.ts sticksPlanChoices), one Name field (split into first and last for the register action), Create account, and the render's copy. auth_sdk's pages, actions and session are untouched.",
   "_comment_version_1_44_2": "1.44.1 -> 1.44.2: the Sticks Product menu opens on mouse hover (Ray 2026-12-15), 150 ms close delay; touch and keyboard keep click.",
   "_comment_version_1_44_1": "1.44.0 -> 1.44.1: agent-register-provision.ts types profileType as \"business\" | \"life\", which ProvisionInput needs; the sticks-web build stopped on it (queue item 54).",
   "_comment_version_1_44_0": "1.43.6 -> 1.44.0 (queue item 54; Ray 2026-12-14, renders site-register-business.png and site-register-personal.png approved): usesticks.com gets real sign-in and sign-up. The Sticks block installs its own components/custom/site-shell.tsx (the Sticks header and look around auth_sdk's card, sticks-auth.css), components/custom/auth/sticks-register-config.ts (Business or Personal first with Business selected, Personal hides the company name and the workspace is named after the person; the plan as one dropdown preselected from ?plan=; the hub's email code step) registered at // @rokct-sdk-register-start, and app/(auth)/sticks-register-provision.ts (rokct.ai's provisioner with the shown plan name turned back into the hub's plan_name) at // @rokct-sdk-register-provision-start, plus the rokct.ai register files it reuses. Header Sign in goes to /login, Sign up to /register, each plan button to /register?plan=<plan>. Needs auth_sdk >= 1.18.0 composed in the shell (cards, hiddenWhen); the shell selects the single-tenant tenant link (no database).",
@@ -718,6 +719,14 @@
         {
           "from": "templates/components/custom/hub",
           "to": "components/custom/hub"
+        },
+        {
+          "from": "templates/sticks/app/(auth)/login/login-view.tsx",
+          "to": "app/(auth)/login/login-view.tsx"
+        },
+        {
+          "from": "templates/sticks/app/(auth)/register/register-view.tsx",
+          "to": "app/(auth)/register/register-view.tsx"
         }
       ],
       "dependencies": {
@@ -763,7 +772,8 @@
         "app/(auth)/register-provision.ts",
         "app/(auth)/tenant-link.ts",
         "app/(auth)/actions.ts",
-        "lib/actions/getSubscriptionPlans.ts"
+        "lib/actions/getSubscriptionPlans.ts",
+        "app/(auth)/return-to.ts"
       ]
     }
   },
