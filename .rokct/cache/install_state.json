@@ -241,7 +241,7 @@
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
         "components/custom/landing/sticks-landing.tsx": "182c208d7e7bc708ef1a59a82a4986e3a09cce3782727686911fed1c7a70af5d",
         "components/custom/landing/sticks-landing.client.tsx": "0c4159e681ddf32fabdb12049656d1980b0400ebb4bee87fb62ba56fdc8294c9",
-        "components/custom/landing/sticks-landing.css": "98baa0da589cbcf438ff6817c671e9a358d8af94cf08e33d5d7db73d36c55233",
+        "components/custom/landing/sticks-landing.css": "7d4a907ea2472d772357f9d5a133fdec4df638e6b957bb898e514f74ab7f569a",
         "components/custom/landing/sticks-landing-config.ts": "acce741cd619d8d040a41b208f4404c3ec637b9180d8d68ddcf5681d3de002c5",
         "components/custom/landing/sticks-sources.ts": "1f110456ef37e23a742a429bf44d9cd3b379ae8909efda20f805d11edf5c9183",
         "components/custom/landing/sticks-sources.server.ts": "0b8351f12c98c09efd3af11e4aa1aa908adca5952db153930f341c59942f09dc",
