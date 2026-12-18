@@ -69,6 +69,7 @@ import {
   STICKS_PRICING,
   fill,
   planSignUpHref,
+  roleSignUpHref,
   STICKS_RULES,
 } from "./sticks-landing-config";
 import { CardsReveal, FooterApps, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
@@ -287,7 +288,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                             <li key={w}>{tx(w)}</li>
                           ))}
                         </ul>
-                        <a className="role-cta" href="#get" tabIndex={copy > 0 ? -1 : undefined}>
+                        <a className="role-cta" href={roleSignUpHref(r.role)} tabIndex={copy > 0 ? -1 : undefined}>
                           {tx(STICKS_MEET.cta)}
                         </a>
                       </div>
@@ -488,9 +489,8 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         {/* THE END CARD */}
         <section id="get" className="frame t-ink end" aria-labelledby="end-h">
           <div className="wrap">
-            <SticksEndCard>
-              <DownloadRow downloads={downloads} onInk />
-            </SticksEndCard>
+            {/* No download row here: at the bottom the downloads are the footer's app icons only (Ray 2026-12-18). */}
+            <SticksEndCard />
           </div>
         </section>
       </main>

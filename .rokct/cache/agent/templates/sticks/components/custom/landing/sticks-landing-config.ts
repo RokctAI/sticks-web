@@ -406,3 +406,11 @@ export const STICKS_SIGN_UP = "/register";
 export function planSignUpHref(plan: string): string {
   return `${STICKS_SIGN_UP}?plan=${encodeURIComponent(plan)}`;
 }
+
+/**
+ * A role card's "Hire this Stick": sign-up with the role noted in ?role= (Ray 2026-12-14 and 2026-12-18: it opens
+ * sign-up, which shows the plans, and only notes the role; it does not make a Stick in that role).
+ */
+export function roleSignUpHref(role: string): string {
+  return `${STICKS_SIGN_UP}?role=${encodeURIComponent(role)}`;
+}

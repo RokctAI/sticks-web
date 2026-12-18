@@ -1,3 +1,11 @@
+## 1.45.8
+
+usesticks.com role cards: "Hire this Stick" opens sign-up with the role noted in the address (`/register?role=Secretary`), instead of jumping to the end card. Sign-up shows the plans. The role is only noted; giving the lead Stick that role is still to come.
+
+## 1.45.7
+
+usesticks.com home page: the end card no longer shows its own download row, so at the bottom of the page the downloads are only the footer's Android and Windows icons (Ray: "Download should be in footer only at bottom"). The hero's download buttons stay.
+
 ## 1.45.6
 
 usesticks.com: the plans and price-rates cache is warmed when the site starts, so the first visitor after a deploy is not slow.
