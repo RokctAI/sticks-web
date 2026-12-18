@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.45.6",
+      "version": "1.45.7",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "43756b5b285d0da180c3e85f401b4492ad086b2cc1f404d81a8c2e54aaaf1288",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -239,8 +239,8 @@
         "public/apps/xero.svg": "82b3e2ee4eba9fc321b0f4cee749e441cd650a16951b7efa9340adec951d72b0",
         "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
-        "components/custom/landing/sticks-landing.tsx": "182c208d7e7bc708ef1a59a82a4986e3a09cce3782727686911fed1c7a70af5d",
-        "components/custom/landing/sticks-landing.client.tsx": "0c4159e681ddf32fabdb12049656d1980b0400ebb4bee87fb62ba56fdc8294c9",
+        "components/custom/landing/sticks-landing.tsx": "3ded354d85c068c87c8afadf92903083ea74564d16bf2253221c44fcecb86d1c",
+        "components/custom/landing/sticks-landing.client.tsx": "0a816a080a77693f5470eeb6d7d52c9af8377afe8277044781e3a96485663ecf",
         "components/custom/landing/sticks-landing.css": "7d4a907ea2472d772357f9d5a133fdec4df638e6b957bb898e514f74ab7f569a",
         "components/custom/landing/sticks-landing-config.ts": "acce741cd619d8d040a41b208f4404c3ec637b9180d8d68ddcf5681d3de002c5",
         "components/custom/landing/sticks-sources.ts": "1f110456ef37e23a742a429bf44d9cd3b379ae8909efda20f805d11edf5c9183",

@@ -1,6 +1,6 @@
 {
   "name": "agent_sdk",
-  "version": "1.45.6",
+  "version": "1.45.7",
   "_comment_version_1_45_6": "1.45.5 -> 1.45.6 (2026-12-15: first homepage hit after a deploy was still slow): the Sticks block installs instrumentation.ts, which warms the plans and price-rates cache at server start.",
   "_comment_version_1_45_5": "1.45.4 -> 1.45.5 (Ray 2026-12-15: the site was slow; homepage 6-12 s): sticks-sources.server.ts keeps the hub's Sticks plans and price rates in a per-process stale-while-revalidate cache (an hour fresh, then served at once while one background refresh runs). platformCall is a POST, so Next's fetch cache never held them and every view of / and /register waited on a dozen hub calls. An empty hub answer is not kept.",
   "_comment_version_1_45_4": "1.45.3 -> 1.45.4 (Ray 2026-12-15: \"big text like hero on left and form on right\", render site-register-split-desktop.png approved \"Yes\"): from 900px /register is two columns, the hero-size Sign up and its line on the left (sticky), the form on the right; phone stays stacked.",
