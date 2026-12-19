@@ -31,6 +31,25 @@ const nextConfig = {
     ROKCT_TENANT_LINK: "single-tenant",
   },
 
+  // usesticks.com /funding split (agent_sdk >= 1.46.0). /funding itself is
+  // the default view, built once and cached by Next. A visit that needs more
+  // is drawn by /funding/filtered instead, with the address in the browser
+  // still /funding?...: an address with a list param (tenders=18,
+  // grants_q=..., equity_place=...) or a visitor who reads another language
+  // (the rk-lang cookie, since the cached page is the English one).
+  // beforeFiles, so it runs ahead of the /funding page itself.
+  async rewrites() {
+    const kinds = ["tenders", "grants", "equity"];
+    const params = kinds.flatMap((k) => [k, `${k}_q`, `${k}_place`, `${k}_type`]);
+    const to = "/funding/filtered";
+    return {
+      beforeFiles: [
+        ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
+        { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
+      ],
+    };
+  },
+
   // Do not advertise the framework in responses.
   poweredByHeader: false,
 
