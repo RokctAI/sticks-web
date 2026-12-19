@@ -41,3 +41,16 @@
   .stx .sx-split .sx-auth-kicker{font-size:var(--sm)}
   .stx .sx-split .sx-auth-sub{font-size:var(--sm);max-width:18ch;margin-bottom:0}
 }
+/* "Have a coupon?" under Password (Ray 2026-12-19): a quiet text button that opens the Coupon code box. */
+.stx .sx-coupon-open{justify-self:start;margin:0;padding:0;border:0;background:none;color:inherit;opacity:.7;
+  font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.stx .sx-coupon-open:hover{opacity:1}
+/* usesticks.com/card (2026-12-19): save a card after a coupon's free time. One column like sign-up. */
+.stx .sx-card-page{display:grid;gap:18px;max-width:540px}
+.stx .sx-card-page .sx-auth-sub{margin:0}
+.stx .sx-card-facts{margin:0;display:grid;border:1.5px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.stx .sx-card-facts > div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px}
+.stx .sx-card-facts > div + div{border-top:1.5px solid var(--line)}
+.stx .sx-card-facts dt{font:800 15px/1.3 var(--body);color:var(--ink2)}
+.stx .sx-card-facts dd{margin:0;font:800 16px/1.3 var(--body);text-align:right}
+.stx .sx-card-note{margin:0;font:600 14px/1.45 var(--body);color:var(--ink2)}

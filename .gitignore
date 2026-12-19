@@ -109,6 +109,10 @@ next-env.d.ts
 /app/blog/\[slug\]/page.tsx
 /app/blog/page.tsx
 /app/brand-icon/route.tsx
+/app/card/card-actions.ts
+/app/card/card-view.tsx
+/app/card/done/page.tsx
+/app/card/page.tsx
 /app/download/\[platform\]/route.ts
 /app/funding/\[type\]/\[slug\]/card/Montserrat-Black.ttf
 /app/funding/\[type\]/\[slug\]/card/OFL-Montserrat.txt

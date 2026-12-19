@@ -1,3 +1,11 @@
+## 1.48.0
+
+usesticks.com/card: someone who signed up with a coupon and saved no card can add one. The hub emails them a link 3 days before their free time ends and on the last day. The page shows their plan, its price and the first charge day; Save my card sends them to PayFast's own payment page, where nothing is charged now and the first charge is the day after the free time. If the free time has already ended, saving the card brings their Sticks back. /card/done thanks them after PayFast.
+
+## 1.47.0
+
+usesticks.com sign-up: an optional Coupon code. Under Password, "Have a coupon?" opens the box, and a `usesticks.com/register?coupon=CODE` link opens it already filled. The hub checks the code: a coupon from the super admin gives free access to its plans for its number of days, and by default asks for no card.
+
 ## 1.46.1
 
 usesticks.com sign-up: the Company name box no longer shrinks while you type in it. On desktop the box you are typing in gets the wider part of its row, on either side. In Business sign-up the Plan dropdown shows the plan's name only, so Company name has room; in Personal sign-up Plan keeps its price and fills the row.

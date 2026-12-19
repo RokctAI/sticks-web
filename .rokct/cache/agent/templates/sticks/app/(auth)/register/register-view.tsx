@@ -25,7 +25,10 @@
 // its row (queue 80),
 // Company name (Business only; Ray 2026-12-15: Personal says nothing more),
 // Name, Email, Password, a full-width "Create account" pill
-// and "Have an account? Sign in". Installed by the Sticks block over
+// and "Have an account? Sign in". Under Password, "Have a coupon?" opens a
+// Coupon code box (Ray 2026-12-19: coupons from the hub's super admin give
+// free access to chosen plans); a ?coupon= link opens it already filled.
+// Installed by the Sticks block over
 // auth_sdk's register view; auth_sdk's page and register action stay, and
 // the config's post-account steps (the hub's email code) run after it.
 
@@ -95,6 +98,8 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     return initialPlans.find((c) => c.name === "Pro")?.name ?? (initialPlans[0]?.name ?? asked);
   });
   const [email, setEmail] = useState("");
+  const [coupon, setCoupon] = useState(() => (prefilled.voucher_code ?? "").toUpperCase());
+  const [couponOpen, setCouponOpen] = useState(() => Boolean(prefilled.voucher_code));
   const [Step, setStep] = useState<ComponentType<RegisterStepProps> | null>(null);
   const [state, formAction, pending] = useActionState<ActionState, FormData>(register, { status: "idle" });
 
@@ -213,6 +218,24 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
           <span>{tx("Password")}</span>
           <input name="password" type="password" autoComplete="new-password" required minLength={8} />
         </label>
+        {couponOpen ? (
+          <label className="sx-field">
+            <span>{tx("Coupon code")}</span>
+            <input
+              name="voucher_code"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              placeholder={tx("Your coupon")}
+              value={coupon}
+              onChange={(e) => setCoupon(e.target.value.toUpperCase())}
+            />
+          </label>
+        ) : (
+          <button type="button" className="sx-coupon-open" onClick={() => setCouponOpen(true)}>
+            {tx("Have a coupon?")}
+          </button>
+        )}
         <button className="sx-submit" type="submit" disabled={pending}>
           {tx("Create account")}
         </button>
