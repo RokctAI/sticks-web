@@ -306,6 +306,11 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .gal figcaption span{display:block;font-size:14px;color:#C2BDB3;margin-top:2px}
 
 /* ---- the house rule ---- */
+/* What's underneath: the house rule's cards, two across from tablet, three on a wide screen */
+.stx .under-grid{margin-top:clamp(20px,2.6vw,36px);display:grid;gap:12px}
+@media(min-width:900px){.stx .under-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){.stx .under-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stx #under .words h2{max-width:16ch}
 .stx .rule-list{margin-top:clamp(20px,2.6vw,36px);display:grid;gap:12px;max-width:620px}
 
 /* ---- three steps ---- */

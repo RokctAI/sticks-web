@@ -76,6 +76,16 @@ const STICKS_REGISTER_CONFIG: RegisterConfig = {
       required: true,
       span: 2,
     },
+    {
+      // A coupon from the hub's super admin (Ray 2026-12-19): free access to its plans for a set time. Optional;
+      // a link can carry it (usesticks.com/register?coupon=CODE), which opens the box already filled.
+      name: "voucher_code",
+      label: "Coupon code",
+      type: "text",
+      placeholder: "Your coupon",
+      fromQuery: "coupon",
+      span: 2,
+    },
   ],
   steps: [
     {
