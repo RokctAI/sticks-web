@@ -224,7 +224,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.45.8",
+      "version": "1.46.0",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "43756b5b285d0da180c3e85f401b4492ad086b2cc1f404d81a8c2e54aaaf1288",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -252,7 +252,7 @@
         "components/custom/landing/sticks-fonts.ts": "1cd0100e5ba92887f83ae8b4be85e5d1863fbbe9dea71524800261d8a23117f2",
         "components/custom/landing/sticks-site-metadata.ts": "ff0c4e16ea0a1199a9c37ae052895f684b904bfe9efc8ebc3f73c652c3638cc1",
         "components/custom/landing/sticks-back-to-top.ts": "8fe05ea412e556ed161a32ced7a61052a476e5eb46940b1c1713a93de7e53adf",
-        "app/funding/page.tsx": "f74092d28c2a3f94e30e24edf638bd154c020d2c89c2a04faac5088d82f2b38f",
+        "app/funding/page.tsx": "a70fbea7e69c6476c2ace0535a93fc9ad3afa576e8f90e2401c9678bc192ecb7",
         "app/funding/[type]/[slug]/page.tsx": "4b9242ee4e7564244a080d561db15fc3235b55a522d8e9d260c8ed1ce6b86ef4",
         "app/funding/[type]/[slug]/card/tenders-officer.svg": "eafc858b9ace3cdc6a5b169ce9d1a6af41cb22dc7cf4c2d9ecba826de480149f",
         "app/funding/[type]/[slug]/card/Montserrat-Black.ttf": "0130a08a68975f07adfa07ca5b2e7aa2799af9b46d2b3b108fb90169b77c8d13",
@@ -289,7 +289,9 @@
         "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
         "app/(auth)/login/login-view.tsx": "e1af42e75bd7d759ed924cd930bff4ebced7a844a0f7fe901d42f1f14d47e8f1",
         "app/(auth)/register/register-view.tsx": "9fbcbffb9738f34db2ce5d74885bdb4b7e61b0b5c458959b34cacc982eadaadb",
-        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d"
+        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d",
+        "app/funding/filtered/page.tsx": "2f4e5a68289831f1a3aaf70d1881741192ca7edebc72c0c370f23cdeb505147d",
+        "components/custom/landing/funding-list.tsx": "5f2094559a9414ecdac885b8f39bc58a25867be90853f7f77701f35baa6187a6"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",

@@ -116,6 +116,7 @@ next-env.d.ts
 /app/funding/\[type\]/\[slug\]/card/tenders-officer.svg
 /app/funding/\[type\]/\[slug\]/page.tsx
 /app/funding/card/route.tsx
+/app/funding/filtered/page.tsx
 /app/funding/page.tsx
 /app/icon.svg
 /app/indexnow-key.txt/route.ts
@@ -180,6 +181,7 @@ next-env.d.ts
 /components/custom/landing/download-platform.ts
 /components/custom/landing/footer-chrome-config.ts
 /components/custom/landing/funding-filter.client.tsx
+/components/custom/landing/funding-list.tsx
 /components/custom/landing/funding-offer.client.tsx
 /components/custom/landing/funding-share.client.tsx
 /components/custom/landing/funding.css

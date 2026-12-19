@@ -1,3 +1,7 @@
+## 1.46.0
+
+usesticks.com /funding: the default view (no filter, first six of each list) is built once and served from Next's cache for an hour, instead of being drawn again on every visit. Filters, "Show more" and Afrikaans visits are drawn by a second route, app/funding/filtered, which the site's next.config.mjs sends /funding to, so the address, the links and the look stay the same. Needs the sticks-web rewrite in the same deploy.
+
 ## 1.45.8
 
 usesticks.com role cards: "Hire this Stick" opens sign-up with the role noted in the address (`/register?role=Secretary`), instead of jumping to the end card. Sign-up shows the plans. The role is only noted; giving the lead Stick that role is still to come.
