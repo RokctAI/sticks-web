@@ -211,7 +211,9 @@ export const STICKS_APPS = {
  * that makes them not want to leave"). Know-how alone a business can find
  * anywhere; these are what a Stick works inside. Each line is checked against
  * the code: the Pulsar areas a Stick reaches (sticks-server pulsar-plugin-docs.ts),
- * its own login and the hiring line (stick-pulsar-accounts.ts, hiring.ts), the
+ * its own login and the hiring line (stick-pulsar-accounts.ts, hiring.ts; Ray 2026-12-19: the chief
+ * of staff takes on an HR Stick and HR hires as told; a Stick is employed like a person but takes no
+ * leave and never calls in sick), the
  * owner's limits (approval-limits.ts), the South African role packs
  * (roles/*.md "## ZA", role-training.ts), the eTenders Submit lock
  * (tender-submit-lock.ts), and each Stick's own computer, jobs kept through a
@@ -222,11 +224,11 @@ export const STICKS_UNDER = {
   body: "Know-how is easy to find. A Stick works inside your company: its books, its team, its limits and its portals.",
   items: [
     { icon: "books", title: "Your books, not a chat", body: "Invoices, payments, stock, projects and customers sit in your own books. Sticks work in them under their own accounts." },
-    { icon: "team", title: "A team with a chain of command", body: "Each Stick has a role, a manager and its own login. The chief of staff hires, and every change shows who made it." },
+    { icon: "team", title: "A team with a chain of command", body: "Each Stick is employed like a person, with a role, a manager and its own login. The chief of staff takes on an HR Stick, and HR hires the rest as told." },
     { icon: "limits", title: "Limits you set once", body: "Choose how much a Stick may spend, refund or discount on its own. Above that, it asks you." },
     { icon: "za", title: "Trained for South Africa", body: "Roles know the SARS and CIPC dates and the rules behind VAT and PAYE, and they say no to what isn't lawful." },
     { icon: "tender", title: "Tenders, start to finish", body: "A Stick finds tenders on eTenders, prepares the bid and uploads the files. Submit opens only after you approve." },
-    { icon: "clock", title: "Keeps going while you're away", body: "Every Stick has its own computer. Its jobs carry on through a restart, and you get a brief each morning." },
+    { icon: "clock", title: "Never on leave", body: "Every Stick has its own computer and never takes leave or calls in sick. Its jobs carry on through a restart, and you get a brief each morning." },
   ],
 } as const;
 

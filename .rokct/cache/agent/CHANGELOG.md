@@ -1,6 +1,14 @@
+## 1.50.1
+
+usesticks.com What's underneath: the team card now says the chief of staff takes on an HR Stick and HR hires the rest as told, and that each Stick is employed like a person. The last card is Never on leave: a Stick never takes leave or calls in sick, keeps its jobs through a restart and briefs you each morning. English and Afrikaans.
+
 ## 1.50.0
 
 usesticks.com/landing no longer shows the old generic page (the STICKS wordmark, "Everything is a chat away" and a Chrome Web Store link). It now sends visitors to the Sticks home page at /. Uses base_sdk 1.75.0's landing-redirect registry (needs base_sdk >= 1.75.0). Built by Claude Duet.
+
+## 1.49.0
+
+usesticks.com: a What's underneath frame after the apps and before How it works. Six cards on what a Stick works inside: the business's own books, its team, the limits the owner sets, South African role rules, tenders on eTenders with Submit locked until the owner approves, and each Stick's own computer. English and Afrikaans.
 
 ## 1.48.0
 
