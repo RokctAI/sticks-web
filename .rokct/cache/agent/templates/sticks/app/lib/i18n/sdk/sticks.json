@@ -384,15 +384,15 @@
       "Your books, not a chat": "Jou boeke, nie 'n klets nie",
       "Invoices, payments, stock, projects and customers sit in your own books. Sticks work in them under their own accounts.": "Fakture, betalings, voorraad, projekte en kliënte is in jou eie boeke. Sticks werk daarin onder hul eie rekeninge.",
       "A team with a chain of command": "'n Span met 'n bevelslyn",
-      "Each Stick has a role, a manager and its own login. The chief of staff hires, and every change shows who made it.": "Elke Stick het 'n rol, 'n bestuurder en sy eie aanmelding. Die stafhoof stel aan, en elke verandering wys wie dit gemaak het.",
+      "Each Stick is employed like a person, with a role, a manager and its own login. The chief of staff takes on an HR Stick, and HR hires the rest as told.": "Elke Stick is aangestel soos 'n mens, met 'n rol, 'n bestuurder en sy eie aanmelding. Die stafhoof stel 'n MH-Stick aan, en MH stel die res aan soos gevra.",
       "Limits you set once": "Perke wat jy een keer stel",
       "Choose how much a Stick may spend, refund or discount on its own. Above that, it asks you.": "Kies hoeveel 'n Stick op sy eie mag spandeer, terugbetaal of afslag gee. Daarbo vra hy jou.",
       "Trained for South Africa": "Opgelei vir Suid-Afrika",
       "Roles know the SARS and CIPC dates and the rules behind VAT and PAYE, and they say no to what isn't lawful.": "Rolle ken die SAID- en CIPC-datums en die reëls agter BTW en LBS, en hulle sê nee vir wat nie wettig is nie.",
       "Tenders, start to finish": "Tenders, van begin tot einde",
       "A Stick finds tenders on eTenders, prepares the bid and uploads the files. Submit opens only after you approve.": "'n Stick vind tenders op eTenders, berei die bod voor en laai die lêers op. Indien gaan eers oop nadat jy goedkeur.",
-      "Keeps going while you're away": "Werk aan terwyl jy weg is",
-      "Every Stick has its own computer. Its jobs carry on through a restart, and you get a brief each morning.": "Elke Stick het sy eie rekenaar. Sy werk gaan voort deur 'n herbegin, en jy kry elke oggend 'n opsomming."
+      "Never on leave": "Nooit met verlof nie",
+      "Every Stick has its own computer and never takes leave or calls in sick. Its jobs carry on through a restart, and you get a brief each morning.": "Elke Stick het sy eie rekenaar en gaan nooit met verlof of bel siek nie. Sy werk gaan voort deur 'n herbegin, en jy kry elke oggend 'n opsomming."
     }
   }
 }
