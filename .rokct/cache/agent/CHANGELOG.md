@@ -1,3 +1,7 @@
+## 1.50.0
+
+usesticks.com/landing no longer shows the old generic page (the STICKS wordmark, "Everything is a chat away" and a Chrome Web Store link). It now sends visitors to the Sticks home page at /. Uses base_sdk 1.75.0's landing-redirect registry (needs base_sdk >= 1.75.0). Built by Claude Duet.
+
 ## 1.48.0
 
 usesticks.com/card: someone who signed up with a coupon and saved no card can add one. The hub emails them a link 3 days before their free time ends and on the last day. The page shows their plan, its price and the first charge day; Save my card sends them to PayFast's own payment page, where nothing is charged now and the first charge is the day after the free time. If the free time has already ended, saving the card brings their Sticks back. /card/done thanks them after PayFast.

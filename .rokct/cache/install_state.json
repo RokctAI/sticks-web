@@ -19,7 +19,7 @@
       }
     },
     "base_sdk": {
-      "version": "1.73.1",
+      "version": "1.75.0",
       "files": {
         "app/services/base/tenant-hosts.ts": "5747aee367894b842945b32baa5f3717245836b417d5bd979878fe1341b9a9aa",
         "app/services/base/index.ts": "d63cf8929c1a0e97915e4ab221150b20611d67942e2185c03195dc23745c1e33",
@@ -28,7 +28,7 @@
         "app/services/base/gateway-constants.ts": "c3a58ef35937769dfc2767a9620d4fa85f8466cffac3caae0f37fe78029386db",
         "app/services/base/platform-gateway.ts": "d9619c8043973a304648f47c2f3fe2b41881e7522673487d414ffa23aa22dbb3",
         "app/services/base/telemetry.ts": "00e6a3b47e2aee78a018efc69589beab8d5340fa9508ce0e1a253268e7b8f83a",
-        "components/custom/app-sidebar.tsx": "7a0714e4b9f553de3085ac973afb54afff72ac4c960c5af819a6c014465b84aa",
+        "components/custom/app-sidebar.tsx": "f674ca0967609ccc78ac891e7e041eb77d15f2cc95577bf787ad587e301f6b98",
         "components/custom/beta-toggle.tsx": "d284bd931ee14a84156f4f9348aa873f7089a217e0231b8148124a6ae23f0706",
         "components/custom/hero.tsx": "7e12a199f89935598bf96d8510dd804743c9823ad101c5c717189fb09af1ea82",
         "components/custom/hero-view.tsx": "baecde41293bfcf563e9ad11fe144192a40b34167db039d25d847ce3a6035dae",
@@ -83,10 +83,11 @@
         "lib/site-data/site-theme.ts": "1515a433951a6a3226626c30ce062b308b448fdd0279930047a25d8a1ff59931",
         "lib/site-data/order-email.ts": "5518fb9736430822ab6d68b34fe34564f2bcfd1ab9d1f650a19ebb763ec3fa8d",
         "components/custom/landing/plans-query.ts": "7fce3f467792d2350046c5681ef0f8ce62366c67e6980765ed9fc78ace48a058",
+        "components/custom/landing/landing-redirect.ts": "cf65d8c4014efcc6f3919b9e4a55ef588317e2f53c1dad03b8cd1dc780fa40b9",
         "components/custom/landing/site-metadata.ts": "a59aa0e6bba4e05f7b49dc26da4ecdb55e53c7ae8705b513c6a2e5b196bed149",
         "components/custom/landing/brand-marks.ts": "b2d631e1c9ba4a9681cb442c5522fbc0530b1e8641e7371c9450950936185a63",
         "components/custom/landing-content.tsx": "1728a320b1b0ee8a40b4a6877b6a783799c827d84e05d5c7b8a7bbc8fd771a10",
-        "app/landing/page.tsx": "dd0a9ca174cdb4a6a97f3e3360c4dab62d604f4cee9773c992e3b17cd2a40d84",
+        "app/landing/page.tsx": "7ea02d20537026eab28dc137ffa9ca6d49b0fc4322cac4850331a7cdd3b58206",
         "app/lib/site-metadata.ts": "55ec8a623ebf0ff9ed7a6dca2f4a07a3480bd87b729be090c46a6580295ca4ae",
         "app/opengraph-image.tsx": "76f675dd804d7b6d12e91f1d6ec2e507caa001a0ea41bbee3e3ef647b93b7107",
         "app/twitter-image.tsx": "5844e0936cef7580261991b2665d2528796e5913303ffce746ae20e6e928994a",
@@ -132,8 +133,9 @@
         "app/admin/system/languages/page.tsx": "ece88e5463e27e5424623de9102b6be30ef373410ba6412094d8b6f39de3f2c9",
         "app/admin/system/translations/page.tsx": "6b0e99dee53870a355f456fd560cf5b7e2259557e95d1fe16abee415533f8e44",
         "app/admin/system/update/page.tsx": "119705cd88fa493a1e780d0f3eca1d43bd1fc3d4101156adc822d70a006b3944",
-        "components/custom/nav/admin-nav.tsx": "c87865800c9e0557c30a9eb0a629a953235ee6c6608cd5045a0efca1b075b726",
-        "components/custom/nav/client-nav.tsx": "08426640cb5f532acf83258176cebdbdf10c73175fbfcda058ee133eba659e96",
+        "components/custom/nav/admin-nav.tsx": "24460e74d30dc6e0e13ac1ba7c9a24a00dd4f8c7acb7d155bea21e1f06f81aed",
+        "components/custom/nav/client-nav.tsx": "8bf4c5210b031ee5ef32f57f35f8a8652dbde514cfb8102bb79aa55ae7dd5b4f",
+        "components/custom/nav/sdk-access.ts": "deca4644c0f12a3366f321d26d14105c64ecc280dc7a0b7ff8f0dc37577f0ca8",
         "app/manager/layout.tsx": "e462fcf573c84407656ee2e3d04f4282e5aa4ed0bc3445391e400bdaa9e667c9",
         "app/manager/page.tsx": "fcce40d45ffb17944557dcbd1811c0a3fce1ee46406ac0529e8d8a31dada72af",
         "components/ui/alert.tsx": "5cffe4d7dbc55643b7155a04ab5292107f658a1501f035f74b97d6fdb5a97ada",
@@ -224,7 +226,7 @@
       }
     },
     "agent_sdk": {
-      "version": "1.49.0",
+      "version": "1.50.0",
       "files": {
         "app/lib/i18n/sdk/sticks.json": "ede0b8eda6ff46d9eceddd67fbd36c8589449f5b6d0eac493a7c6c78a58452fa",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
@@ -259,12 +261,18 @@
         "app/funding/[type]/[slug]/card/OFL-Montserrat.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
         "app/funding/[type]/[slug]/card/route.tsx": "70b310d6ed2dc176ac7521512df0e3014542f4cbf8c21faa4607e5eafc8f2ea0",
         "app/funding/card/route.tsx": "b255b7604399c52f7af19b724d1e933d5374109d8b1d51bf28e614f2e259edfc",
+        "app/funding/filtered/page.tsx": "2f4e5a68289831f1a3aaf70d1881741192ca7edebc72c0c370f23cdeb505147d",
+        "app/card/page.tsx": "68c5588dbe60027fd8d275f1cc11e871e5f1a744dbf3661018096e88dd611e82",
+        "app/card/card-view.tsx": "3823438473fcd005575bdaaffd37bf6f3c1623e74ec5a3ba4bafdfcdd83e2952",
+        "app/card/card-actions.ts": "9a0615d860350e4d7e50f6a861793327c4c9b1dca9fa8720c80a727e03847085",
+        "app/card/done/page.tsx": "e78f06edbeba81b66e2315c52b5768500326f41740236e04c9e836fc4369db49",
         "app/blog/page.tsx": "df00b4c19f206495c28d6b43b4244dbe05f750cb622b279f5b559e25322ec570",
         "app/blog/[slug]/page.tsx": "b6a016d6e37c2eaa4f1f058ec0de865426ef7d998600fb59abf8053311eaa33e",
         "components/custom/landing/blog.server.ts": "7c8c697d6e46bc8eb716a38a739f5c56d0f3239db8ff8e37c2ad6c7d6883f073",
         "components/custom/landing/blog-body.tsx": "53f2dfd81d24b6c808bd381be4b0cb432c3d53c1d54c3f91853a4e8d5b37acba",
         "components/custom/landing/blog.css": "178eb8341883433c6ee10e989e4d0f1c6fa295a5f84df1734ba406fa5b33b626",
         "components/custom/landing/funding.tsx": "90c28c6b41c87f77f8af4c5f233f76756c820b83c861c9e9a29c9f1498cc5ee2",
+        "components/custom/landing/funding-list.tsx": "5f2094559a9414ecdac885b8f39bc58a25867be90853f7f77701f35baa6187a6",
         "components/custom/landing/funding.css": "1be4a1943a8f4b50431194de74306a7dcec216d48c55d952d1b8ff41565a97e5",
         "components/custom/landing/funding-share.client.tsx": "c5e140866061c999877fb4dadf4fde7c5a14b550d74cd9beb66d9c9840b945ee",
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
@@ -289,13 +297,7 @@
         "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
         "app/(auth)/login/login-view.tsx": "e1af42e75bd7d759ed924cd930bff4ebced7a844a0f7fe901d42f1f14d47e8f1",
         "app/(auth)/register/register-view.tsx": "e283f4d5ba740af83e07dca64b260950a669b6cb3965168adfd07f1f2f9fcc83",
-        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d",
-        "app/funding/filtered/page.tsx": "2f4e5a68289831f1a3aaf70d1881741192ca7edebc72c0c370f23cdeb505147d",
-        "components/custom/landing/funding-list.tsx": "5f2094559a9414ecdac885b8f39bc58a25867be90853f7f77701f35baa6187a6",
-        "app/card/page.tsx": "68c5588dbe60027fd8d275f1cc11e871e5f1a744dbf3661018096e88dd611e82",
-        "app/card/card-view.tsx": "3823438473fcd005575bdaaffd37bf6f3c1623e74ec5a3ba4bafdfcdd83e2952",
-        "app/card/card-actions.ts": "9a0615d860350e4d7e50f6a861793327c4c9b1dca9fa8720c80a727e03847085",
-        "app/card/done/page.tsx": "e78f06edbeba81b66e2315c52b5768500326f41740236e04c9e836fc4369db49"
+        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
@@ -322,18 +324,23 @@
           "target": "app/(auth)/register-provision.ts",
           "placeholder": "// @rokct-sdk-register-provision-start",
           "replacement": "  { id: \"sticks-register-provision\", load: () => import(\"@/app/(auth)/sticks-register-provision\") },"
+        },
+        {
+          "target": "components/custom/landing/landing-redirect.ts",
+          "placeholder": "// @rokct-sdk-landing-redirect-start",
+          "replacement": "  { id: \"sticks-landing-redirect\", to: \"/\" },"
         }
       ]
     },
     "auth_sdk": {
-      "version": "1.18.0",
+      "version": "1.19.0",
       "files": {
         "app/(auth)/actions.ts": "57ac20ad08910ee0e76876da2de930353c52c154e8b95180445292a7fe9420f3",
         "app/(auth)/tenant-link-single.ts": "aeb632e28085abab23180c40cf1e958933631922782282669d5da784f57d91d6",
         "app/(auth)/return-to.ts": "05a1dce13bece7d7567307cd705c275587d2894e1994d89d979b1871b129c2be",
         "app/(auth)/tenant-link-database.ts": "a1f47d9d262b9614f6b723d1607f05d1ef18803ea7b4444bda7e8a7af7301d05",
         "app/(auth)/register-provision.ts": "e3440271dbb1cb03102cd2be6fc5546aac13beb64eb72f317f90520f00436fcf",
-        "app/(auth)/auth.ts": "45daf0a78db6db4549437c97fac0f38954ca548bf8cd5bdadde1b129b79ccbfc",
+        "app/(auth)/auth.ts": "0bbde0b420d5d494d947138c4b78830990552a802d6da27c57c4567448c288d7",
         "app/(auth)/register-link.ts": "5b257faca77e1e6edea0b7747b87d37c6e85b748c861ccf2900341f6ada5c620",
         "app/(auth)/register-provision-default.ts": "b71c3bd3316dbd98786e889d2842854d2a6f864cce8b10b926a6d977d4073ee5",
         "app/(auth)/auth.config.ts": "796c777bb6f997e004ed55b27695cbf803c323797aa32988fc106ae9ff59540a",
@@ -365,7 +372,7 @@
         "lib/drizzle/meta/_journal.json": "119927fc760cb92551bd2dc63d7630cc8cbbe6b00d661c6ac6d1bc5bb6881a47",
         "drizzle.config.ts": "fb1c10408be52bf938336da69c9feabf59d23494dc869c7ee200475861e7f2e9",
         "middleware.ts": "e8d01ac0c86df32f4a0343d33885c6ad05b12945a8da121cc9442f5ed3b5df21",
-        "types/next-auth.d.ts": "a357fee4b20a63eab7b439cc86be2533cfaaa115a83bcb95c8a8a086899908f7",
+        "types/next-auth.d.ts": "8fef7b69dae8b5245817b8364153c348dd7aef1ac39de93319d045d1b124b011",
         "app/lib/i18n/sdk/auth.json": "135d5e640e1101138fe581e0c84789454b48ce4ea752c0733d9f9b04f7c8354b"
       },
       "dependencies": {
