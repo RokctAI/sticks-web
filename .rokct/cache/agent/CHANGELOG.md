@@ -1,3 +1,7 @@
+## 1.46.1
+
+usesticks.com sign-up: the Company name box no longer shrinks while you type in it. On desktop the box you are typing in gets the wider part of its row, on either side. In Business sign-up the Plan dropdown shows the plan's name only, so Company name has room; in Personal sign-up Plan keeps its price and fills the row.
+
 ## 1.46.0
 
 usesticks.com /funding: the default view (no filter, first six of each list) is built once and served from Next's cache for an hour, instead of being drawn again on every visit. Filters, "Show more" and Afrikaans visits are drawn by a second route, app/funding/filtered, which the site's next.config.mjs sends /funding to, so the address, the links and the look stay the same. Needs the sticks-web rewrite in the same deploy.

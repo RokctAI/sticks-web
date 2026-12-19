@@ -19,8 +19,10 @@
 // "plans should not show like that in signup. should be like dropdown",
 // "plan had price in dropdown"): the Sticks header, a "Sign up" title and
 // "Pick a plan, make an account. You can change plan later.", then the
-// Business | Personal pill (Business selected), Plan as one dropdown with
-// each plan's price ("Pro · $20 a month", preselected from ?plan=),
+// Business | Personal pill (Business selected), Plan as one dropdown
+// (preselected from ?plan=) with each plan's price ("Pro · $20 a month") on
+// Personal and the plan's name only on Business, where Company name shares
+// its row (queue 80),
 // Company name (Business only; Ray 2026-12-15: Personal says nothing more),
 // Name, Email, Password, a full-width "Create account" pill
 // and "Have an account? Sign in". Installed by the Sticks block over
@@ -46,8 +48,13 @@ import { tx } from "@/app/lib/i18n/phrases";
 import { useVisitorCountry } from "@/components/custom/landing/sticks-landing.client";
 import type { PriceRates } from "@/components/custom/landing/sticks-sources";
 
-/** The price as the landing's PlanPrice shows it: a USD plan in the visitor's currency, whole units. */
-export function planLabel(p: SticksPlanChoice, rates: PriceRates, code: string): string {
+/**
+ * The price as the landing's PlanPrice shows it: a USD plan in the visitor's currency, whole units.
+ * withPrice false (Business sign-up, where Plan shares its row with Company name; Ray 2026-12-15,
+ * queue 80): the plan's name only, so the row has room for the company.
+ */
+export function planLabel(p: SticksPlanChoice, rates: PriceRates, code: string, withPrice = true): string {
+  if (!withPrice) return p.name;
   if (!(p.cost > 0)) return p.name.toLowerCase() === "free" ? p.name : `${p.name} · ${tx("Free")}`;
   const local = p.currency === "USD" ? rates[code] : undefined;
   const amount = local ? Math.round(p.cost * local.fromUsd) : p.cost;
@@ -180,7 +187,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
               {plans.length === 0 && <option value={plan}>{plan || tx("Loading plans…")}</option>}
               {plans.map((p) => (
                 <option key={p.name} value={p.name}>
-                  {planLabel(p, rates, code)}
+                  {planLabel(p, rates, code, kind !== "business")}
                 </option>
               ))}
             </select>

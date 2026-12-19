@@ -33,8 +33,11 @@
   .stx .sx-split-copy{position:sticky;top:120px;padding-top:8px}
   .stx .sx-split .sx-auth-h{font-size:var(--h1)}
   .stx .sx-row{grid-template-columns:1fr 1fr;transition:grid-template-columns .2s}
+  /* The box being typed in gets the wider share. Before 1.46.1 only Email was named for the right-hand
+     share, so typing in Company name (Plan's row) gave Company the narrow one and it shrank (queue 80). */
   .stx .sx-row:focus-within{grid-template-columns:3fr 2fr}
-  .stx .sx-row:has(input[name="email"]:focus){grid-template-columns:2fr 3fr}
+  .stx .sx-row:has(> .sx-field:last-child:focus-within){grid-template-columns:2fr 3fr}
+  .stx .sx-row > .sx-field:only-child{grid-column:1 / -1}
   .stx .sx-split .sx-auth-kicker{font-size:var(--sm)}
   .stx .sx-split .sx-auth-sub{font-size:var(--sm);max-width:18ch;margin-bottom:0}
 }
