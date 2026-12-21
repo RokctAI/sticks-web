@@ -109,6 +109,10 @@ next-env.d.ts
 /app/blog/\[slug\]/page.tsx
 /app/blog/page.tsx
 /app/brand-icon/route.tsx
+/app/card/card-actions.ts
+/app/card/card-view.tsx
+/app/card/done/page.tsx
+/app/card/page.tsx
 /app/download/\[platform\]/route.ts
 /app/funding/\[type\]/\[slug\]/card/Montserrat-Black.ttf
 /app/funding/\[type\]/\[slug\]/card/OFL-Montserrat.txt
@@ -116,6 +120,7 @@ next-env.d.ts
 /app/funding/\[type\]/\[slug\]/card/tenders-officer.svg
 /app/funding/\[type\]/\[slug\]/page.tsx
 /app/funding/card/route.tsx
+/app/funding/filtered/page.tsx
 /app/funding/page.tsx
 /app/icon.svg
 /app/indexnow-key.txt/route.ts
@@ -180,6 +185,7 @@ next-env.d.ts
 /components/custom/landing/download-platform.ts
 /components/custom/landing/footer-chrome-config.ts
 /components/custom/landing/funding-filter.client.tsx
+/components/custom/landing/funding-list.tsx
 /components/custom/landing/funding-offer.client.tsx
 /components/custom/landing/funding-share.client.tsx
 /components/custom/landing/funding.css
@@ -194,6 +200,7 @@ next-env.d.ts
 /components/custom/landing/install-offer.ts
 /components/custom/landing/landing-config.ts
 /components/custom/landing/landing-page.ts
+/components/custom/landing/landing-redirect.ts
 /components/custom/landing/legal-links.ts
 /components/custom/landing/network-sites.ts
 /components/custom/landing/network-strip.ts
@@ -222,6 +229,7 @@ next-env.d.ts
 /components/custom/nav/admin-nav.tsx
 /components/custom/nav/client-nav.tsx
 /components/custom/nav/nav-user.tsx
+/components/custom/nav/sdk-access.ts
 /components/custom/nav/team-switcher.tsx
 /components/custom/network-strip.tsx
 /components/custom/paas-login.tsx
@@ -240,6 +248,7 @@ next-env.d.ts
 /db/schema.ts
 /drizzle.config.ts
 /hooks/use-mobile.tsx
+/instrumentation.ts
 /lib/actions/getSubscriptionPlans.ts
 /lib/agent-opportunity-cards.ts
 /lib/drizzle/0000_faulty_black_crow.sql
