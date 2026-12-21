@@ -36,16 +36,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   // Where the visitor came from, saved once on their first page (1.17.0).
   // Written here rather than in middleware so signed-out pages stay cacheable.
   useEffect(() => {
-    if (
-      document.cookie
-        .split("; ")
-        .some((c) => c.startsWith(SIGNUP_SOURCE_COOKIE + "="))
-    )
-      return;
-    const src = sourceFromRequest(
-      new URL(window.location.href),
-      document.referrer || null,
-    );
+    if (document.cookie.split("; ").some((c) => c.startsWith(SIGNUP_SOURCE_COOKIE + "="))) return;
+    const src = sourceFromRequest(new URL(window.location.href), document.referrer || null);
     document.cookie = sourceCookie(src, window.location.protocol === "https:");
   }, []);
   return <NextAuthSessionProvider>{children}</NextAuthSessionProvider>;
