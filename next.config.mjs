@@ -45,13 +45,26 @@ const nextConfig = {
   // site's own "page not found", like any address that isn't there.
   async rewrites() {
     const kinds = ["tenders", "grants", "equity"];
-    const params = kinds.flatMap((k) => [k, `${k}_q`, `${k}_place`, `${k}_type`]);
+    const params = kinds.flatMap((k) => [
+      k,
+      `${k}_q`,
+      `${k}_place`,
+      `${k}_type`,
+    ]);
     const to = "/funding/filtered";
     return {
       beforeFiles: [
         { source: "/admin/:path*", destination: "/not-a-page" },
-        ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
-        { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
+        ...params.map((key) => ({
+          source: "/funding",
+          has: [{ type: "query", key }],
+          destination: to,
+        })),
+        {
+          source: "/funding",
+          has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }],
+          destination: to,
+        },
       ],
     };
   },
