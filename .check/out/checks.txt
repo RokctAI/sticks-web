@@ -1,0 +1,193 @@
+FAIL chromium phone normal tenders tap 1: stays last old card 277 -> 1118, page 1999 -> 1158, in place, /funding?tenders=18#tenders
+ok   chromium phone normal tenders tap 1: old cards keep their order 
+FAIL chromium phone normal tenders tap 2: stays last old card 277 -> 3684, page 4565 -> 1158, in place, /funding?tenders=30#tenders
+ok   chromium phone normal tenders tap 2: old cards keep their order 
+FAIL chromium phone normal grants tap 1: stays last old card 338 -> 1158, page 3407 -> 2587, in place, /funding?grants=18#grants
+ok   chromium phone normal grants tap 1: old cards keep their order 
+FAIL chromium phone normal grants tap 2: stays last old card 238 -> 3532, page 5881 -> 2587, in place, /funding?grants=30#grants
+ok   chromium phone normal grants tap 2: old cards keep their order 
+FAIL chromium phone normal equity tap 1: stays last old card 502 -> 782, page 4275 -> 3995, in place, /funding?equity=18#equity
+ok   chromium phone normal equity tap 1: old cards keep their order 
+FAIL chromium phone normal equity tap 2: stays last old card 501 -> 2244, page 5738 -> 3995, in place, /funding?equity=30#equity
+ok   chromium phone normal equity tap 2: old cards keep their order 
+ok   chromium phone slow tenders tap 1: stays last old card 277 -> 277, page 1999 -> 1999, in place, /funding?tenders=18#tenders
+ok   chromium phone slow tenders tap 1: old cards keep their order 
+ok   chromium phone slow tenders tap 2: stays last old card 277 -> 277, page 4565 -> 4565, in place, /funding?tenders=30#tenders
+ok   chromium phone slow tenders tap 2: old cards keep their order 
+ok   chromium phone slow grants tap 1: stays last old card 338 -> 338, page 3407 -> 3407, in place, /funding?grants=18#grants
+ok   chromium phone slow grants tap 1: old cards keep their order 
+ok   chromium phone slow grants tap 2: stays last old card 238 -> 238, page 5881 -> 5881, in place, /funding?grants=30#grants
+ok   chromium phone slow grants tap 2: old cards keep their order 
+ok   chromium phone slow equity tap 1: stays last old card 502 -> 502, page 4275 -> 4275, in place, /funding?equity=18#equity
+ok   chromium phone slow equity tap 1: old cards keep their order 
+ok   chromium phone slow equity tap 2: stays last old card 501 -> 501, page 5738 -> 5738, in place, /funding?equity=30#equity
+ok   chromium phone slow equity tap 2: old cards keep their order 
+FAIL chromium phone no script tenders tap 1: stays last old card 277 -> 1118, page 1999 -> 1158, full load, /funding?tenders=18#tenders
+ok   chromium phone no script tenders tap 1: old cards keep their order 
+FAIL chromium phone no script tenders tap 2: stays last old card 277 -> 3684, page 4565 -> 1158, full load, /funding?tenders=30#tenders
+ok   chromium phone no script tenders tap 2: old cards keep their order 
+FAIL chromium phone no script grants tap 1: stays last old card 338 -> 1158, page 3407 -> 2587, full load, /funding?grants=18#grants
+ok   chromium phone no script grants tap 1: old cards keep their order 
+FAIL chromium phone no script grants tap 2: stays last old card 238 -> 3532, page 5881 -> 2587, full load, /funding?grants=30#grants
+ok   chromium phone no script grants tap 2: old cards keep their order 
+FAIL chromium phone no script equity tap 1: stays last old card 502 -> 782, page 4275 -> 3995, full load, /funding?equity=18#equity
+ok   chromium phone no script equity tap 1: old cards keep their order 
+FAIL chromium phone no script equity tap 2: stays last old card 501 -> 2244, page 5738 -> 3995, full load, /funding?equity=30#equity
+ok   chromium phone no script equity tap 2: old cards keep their order 
+FAIL chromium phone data call fails tenders tap 1: stays last old card 277 -> 1118, page 1999 -> 1158, full load, /funding?tenders=18#tenders
+ok   chromium phone data call fails tenders tap 1: old cards keep their order 
+FAIL chromium phone data call fails tenders tap 2: stays last old card 277 -> 3684, page 4565 -> 1158, full load, /funding?tenders=30#tenders
+ok   chromium phone data call fails tenders tap 2: old cards keep their order 
+FAIL chromium phone data call fails grants tap 1: stays last old card 338 -> 1158, page 3407 -> 2587, full load, /funding?grants=18#grants
+ok   chromium phone data call fails grants tap 1: old cards keep their order 
+FAIL chromium phone data call fails grants tap 2: stays last old card 238 -> 3532, page 5881 -> 2587, full load, /funding?grants=30#grants
+ok   chromium phone data call fails grants tap 2: old cards keep their order 
+FAIL chromium phone data call fails equity tap 1: stays last old card 502 -> 782, page 4275 -> 3995, full load, /funding?equity=18#equity
+ok   chromium phone data call fails equity tap 1: old cards keep their order 
+FAIL chromium phone data call fails equity tap 2: stays last old card 501 -> 2244, page 5738 -> 3995, full load, /funding?equity=30#equity
+ok   chromium phone data call fails equity tap 2: old cards keep their order 
+FAIL chromium desktop normal tenders tap 1: stays last old card 235 -> 538, page 1616 -> 1313, in place, /funding?tenders=18#tenders
+ok   chromium desktop normal tenders tap 1: old cards keep their order 
+FAIL chromium desktop normal tenders tap 2: stays last old card 217 -> 1491, page 2587 -> 1313, in place, /funding?tenders=30#tenders
+ok   chromium desktop normal tenders tap 2: old cards keep their order 
+FAIL chromium desktop normal grants tap 1: stays last old card 235 -> 518, page 2598 -> 2315, in place, /funding?grants=18#grants
+ok   chromium desktop normal grants tap 1: old cards keep their order 
+FAIL chromium desktop normal grants tap 2: stays last old card 160 -> 1383, page 3538 -> 2315, in place, /funding?grants=30#grants
+ok   chromium desktop normal grants tap 2: old cards keep their order 
+ok   chromium desktop normal equity tap 1: stays last old card 415 -> 426, page 3308 -> 3297, in place, /funding?equity=18#equity
+ok   chromium desktop normal equity tap 1: old cards keep their order 
+FAIL chromium desktop normal equity tap 2: stays last old card 390 -> 1035, page 3942 -> 3297, in place, /funding?equity=30#equity
+ok   chromium desktop normal equity tap 2: old cards keep their order 
+ok   chromium desktop slow tenders tap 1: stays last old card 235 -> 235, page 1616 -> 1616, in place, /funding?tenders=18#tenders
+ok   chromium desktop slow tenders tap 1: old cards keep their order 
+ok   chromium desktop slow tenders tap 2: stays last old card 217 -> 217, page 2587 -> 2587, in place, /funding?tenders=30#tenders
+ok   chromium desktop slow tenders tap 2: old cards keep their order 
+ok   chromium desktop slow grants tap 1: stays last old card 235 -> 235, page 2598 -> 2598, in place, /funding?grants=18#grants
+ok   chromium desktop slow grants tap 1: old cards keep their order 
+ok   chromium desktop slow grants tap 2: stays last old card 160 -> 160, page 3538 -> 3538, in place, /funding?grants=30#grants
+ok   chromium desktop slow grants tap 2: old cards keep their order 
+ok   chromium desktop slow equity tap 1: stays last old card 415 -> 415, page 3308 -> 3308, in place, /funding?equity=18#equity
+ok   chromium desktop slow equity tap 1: old cards keep their order 
+ok   chromium desktop slow equity tap 2: stays last old card 390 -> 390, page 3942 -> 3942, in place, /funding?equity=30#equity
+ok   chromium desktop slow equity tap 2: old cards keep their order 
+FAIL chromium desktop no script tenders tap 1: stays last old card 235 -> 538, page 1616 -> 1313, full load, /funding?tenders=18#tenders
+ok   chromium desktop no script tenders tap 1: old cards keep their order 
+FAIL chromium desktop no script tenders tap 2: stays last old card 217 -> 1491, page 2587 -> 1313, full load, /funding?tenders=30#tenders
+ok   chromium desktop no script tenders tap 2: old cards keep their order 
+FAIL chromium desktop no script grants tap 1: stays last old card 235 -> 518, page 2598 -> 2315, full load, /funding?grants=18#grants
+ok   chromium desktop no script grants tap 1: old cards keep their order 
+FAIL chromium desktop no script grants tap 2: stays last old card 160 -> 1383, page 3538 -> 2315, full load, /funding?grants=30#grants
+ok   chromium desktop no script grants tap 2: old cards keep their order 
+ok   chromium desktop no script equity tap 1: stays last old card 415 -> 426, page 3308 -> 3297, full load, /funding?equity=18#equity
+ok   chromium desktop no script equity tap 1: old cards keep their order 
+FAIL chromium desktop no script equity tap 2: stays last old card 390 -> 1035, page 3942 -> 3297, full load, /funding?equity=30#equity
+ok   chromium desktop no script equity tap 2: old cards keep their order 
+FAIL chromium desktop data call fails tenders tap 1: stays last old card 235 -> 538, page 1616 -> 1313, full load, /funding?tenders=18#tenders
+ok   chromium desktop data call fails tenders tap 1: old cards keep their order 
+FAIL chromium desktop data call fails tenders tap 2: stays last old card 217 -> 1491, page 2587 -> 1313, full load, /funding?tenders=30#tenders
+ok   chromium desktop data call fails tenders tap 2: old cards keep their order 
+FAIL chromium desktop data call fails grants tap 1: stays last old card 235 -> 518, page 2598 -> 2315, full load, /funding?grants=18#grants
+ok   chromium desktop data call fails grants tap 1: old cards keep their order 
+FAIL chromium desktop data call fails grants tap 2: stays last old card 160 -> 1383, page 3538 -> 2315, full load, /funding?grants=30#grants
+ok   chromium desktop data call fails grants tap 2: old cards keep their order 
+ok   chromium desktop data call fails equity tap 1: stays last old card 415 -> 426, page 3308 -> 3297, full load, /funding?equity=18#equity
+ok   chromium desktop data call fails equity tap 1: old cards keep their order 
+FAIL chromium desktop data call fails equity tap 2: stays last old card 390 -> 1035, page 3942 -> 3297, full load, /funding?equity=30#equity
+ok   chromium desktop data call fails equity tap 2: old cards keep their order 
+FAIL webkit phone normal tenders tap 1: stays last old card 280 -> 1105, page 2011 -> 1186, in place, /funding?tenders=18#tenders
+ok   webkit phone normal tenders tap 1: old cards keep their order 
+FAIL webkit phone normal tenders tap 2: stays last old card 280 -> 3620, page 4526 -> 1186, in place, /funding?tenders=30#tenders
+ok   webkit phone normal tenders tap 2: old cards keep their order 
+FAIL webkit phone normal grants tap 1: stays last old card 340 -> 1147, page 3406 -> 2599, in place, /funding?grants=18#grants
+ok   webkit phone normal grants tap 1: old cards keep their order 
+FAIL webkit phone normal grants tap 2: stays last old card 242 -> 3494, page 5851 -> 2599, in place, /funding?grants=30#grants
+ok   webkit phone normal grants tap 2: old cards keep their order 
+FAIL webkit phone normal equity tap 1: stays last old card 504 -> 776, page 4266 -> 3994, in place, /funding?equity=18#equity
+ok   webkit phone normal equity tap 1: old cards keep their order 
+FAIL webkit phone normal equity tap 2: stays last old card 504 -> 2244, page 5734 -> 3994, in place, /funding?equity=30#equity
+ok   webkit phone normal equity tap 2: old cards keep their order 
+ok   webkit phone slow tenders tap 1: stays last old card 280 -> 280, page 2011 -> 2011, in place, /funding?tenders=18#tenders
+ok   webkit phone slow tenders tap 1: old cards keep their order 
+ok   webkit phone slow tenders tap 2: stays last old card 280 -> 280, page 4526 -> 4526, in place, /funding?tenders=30#tenders
+ok   webkit phone slow tenders tap 2: old cards keep their order 
+ok   webkit phone slow grants tap 1: stays last old card 340 -> 340, page 3406 -> 3406, in place, /funding?grants=18#grants
+ok   webkit phone slow grants tap 1: old cards keep their order 
+ok   webkit phone slow grants tap 2: stays last old card 242 -> 242, page 5851 -> 5851, in place, /funding?grants=30#grants
+ok   webkit phone slow grants tap 2: old cards keep their order 
+ok   webkit phone slow equity tap 1: stays last old card 504 -> 504, page 4266 -> 4266, in place, /funding?equity=18#equity
+ok   webkit phone slow equity tap 1: old cards keep their order 
+ok   webkit phone slow equity tap 2: stays last old card 504 -> 504, page 5734 -> 5734, in place, /funding?equity=30#equity
+ok   webkit phone slow equity tap 2: old cards keep their order 
+FAIL webkit phone no script tenders tap 1: stays last old card 280 -> 1105, page 2011 -> 1186, full load, /funding?tenders=18#tenders
+ok   webkit phone no script tenders tap 1: old cards keep their order 
+FAIL webkit phone no script tenders tap 2: stays last old card 280 -> 3620, page 4526 -> 1186, full load, /funding?tenders=30#tenders
+ok   webkit phone no script tenders tap 2: old cards keep their order 
+FAIL webkit phone no script grants tap 1: stays last old card 340 -> 1147, page 3406 -> 2599, full load, /funding?grants=18#grants
+ok   webkit phone no script grants tap 1: old cards keep their order 
+FAIL webkit phone no script grants tap 2: stays last old card 242 -> 3494, page 5851 -> 2599, full load, /funding?grants=30#grants
+ok   webkit phone no script grants tap 2: old cards keep their order 
+FAIL webkit phone no script equity tap 1: stays last old card 504 -> 776, page 4266 -> 3994, full load, /funding?equity=18#equity
+ok   webkit phone no script equity tap 1: old cards keep their order 
+FAIL webkit phone no script equity tap 2: stays last old card 504 -> 2244, page 5734 -> 3994, full load, /funding?equity=30#equity
+ok   webkit phone no script equity tap 2: old cards keep their order 
+FAIL webkit phone data call fails tenders tap 1: stays last old card 280 -> 1105, page 2011 -> 1186, full load, /funding?tenders=18#tenders
+ok   webkit phone data call fails tenders tap 1: old cards keep their order 
+FAIL webkit phone data call fails tenders tap 2: stays last old card 280 -> 3620, page 4526 -> 1186, full load, /funding?tenders=30#tenders
+ok   webkit phone data call fails tenders tap 2: old cards keep their order 
+FAIL webkit phone data call fails grants tap 1: stays last old card 340 -> 1147, page 3406 -> 2599, full load, /funding?grants=18#grants
+ok   webkit phone data call fails grants tap 1: old cards keep their order 
+FAIL webkit phone data call fails grants tap 2: stays last old card 242 -> 3494, page 5851 -> 2599, full load, /funding?grants=30#grants
+ok   webkit phone data call fails grants tap 2: old cards keep their order 
+FAIL webkit phone data call fails equity tap 1: stays last old card 504 -> 776, page 4266 -> 3994, full load, /funding?equity=18#equity
+ok   webkit phone data call fails equity tap 1: old cards keep their order 
+FAIL webkit phone data call fails equity tap 2: stays last old card 504 -> 2244, page 5734 -> 3994, full load, /funding?equity=30#equity
+ok   webkit phone data call fails equity tap 2: old cards keep their order 
+FAIL webkit desktop normal tenders tap 1: stays last old card 237 -> 535, page 1610 -> 1312, in place, /funding?tenders=18#tenders
+ok   webkit desktop normal tenders tap 1: old cards keep their order 
+FAIL webkit desktop normal tenders tap 2: stays last old card 219 -> 1481, page 2574 -> 1312, in place, /funding?tenders=30#tenders
+ok   webkit desktop normal tenders tap 2: old cards keep their order 
+FAIL webkit desktop normal grants tap 1: stays last old card 238 -> 517, page 2588 -> 2309, in place, /funding?grants=18#grants
+ok   webkit desktop normal grants tap 1: old cards keep their order 
+FAIL webkit desktop normal grants tap 2: stays last old card 163 -> 1377, page 3523 -> 2309, in place, /funding?grants=30#grants
+ok   webkit desktop normal grants tap 2: old cards keep their order 
+ok   webkit desktop normal equity tap 1: stays last old card 443 -> 425, page 3270 -> 3288, in place, /funding?equity=18#equity
+ok   webkit desktop normal equity tap 1: old cards keep their order 
+FAIL webkit desktop normal equity tap 2: stays last old card 393 -> 1006, page 3901 -> 3288, in place, /funding?equity=30#equity
+ok   webkit desktop normal equity tap 2: old cards keep their order 
+ok   webkit desktop slow tenders tap 1: stays last old card 237 -> 237, page 1610 -> 1610, in place, /funding?tenders=18#tenders
+ok   webkit desktop slow tenders tap 1: old cards keep their order 
+ok   webkit desktop slow tenders tap 2: stays last old card 219 -> 219, page 2574 -> 2574, in place, /funding?tenders=30#tenders
+ok   webkit desktop slow tenders tap 2: old cards keep their order 
+ok   webkit desktop slow grants tap 1: stays last old card 238 -> 238, page 2588 -> 2588, in place, /funding?grants=18#grants
+ok   webkit desktop slow grants tap 1: old cards keep their order 
+ok   webkit desktop slow grants tap 2: stays last old card 163 -> 163, page 3523 -> 3523, in place, /funding?grants=30#grants
+ok   webkit desktop slow grants tap 2: old cards keep their order 
+ok   webkit desktop slow equity tap 1: stays last old card 443 -> 443, page 3270 -> 3270, in place, /funding?equity=18#equity
+ok   webkit desktop slow equity tap 1: old cards keep their order 
+ok   webkit desktop slow equity tap 2: stays last old card 393 -> 393, page 3901 -> 3901, in place, /funding?equity=30#equity
+ok   webkit desktop slow equity tap 2: old cards keep their order 
+FAIL webkit desktop no script tenders tap 1: stays last old card 237 -> 535, page 1610 -> 1312, full load, /funding?tenders=18#tenders
+ok   webkit desktop no script tenders tap 1: old cards keep their order 
+FAIL webkit desktop no script tenders tap 2: stays last old card 219 -> 1481, page 2574 -> 1312, full load, /funding?tenders=30#tenders
+ok   webkit desktop no script tenders tap 2: old cards keep their order 
+FAIL webkit desktop no script grants tap 1: stays last old card 238 -> 517, page 2588 -> 2309, full load, /funding?grants=18#grants
+ok   webkit desktop no script grants tap 1: old cards keep their order 
+FAIL webkit desktop no script grants tap 2: stays last old card 163 -> 1377, page 3523 -> 2309, full load, /funding?grants=30#grants
+ok   webkit desktop no script grants tap 2: old cards keep their order 
+ok   webkit desktop no script equity tap 1: stays last old card 443 -> 425, page 3270 -> 3288, full load, /funding?equity=18#equity
+ok   webkit desktop no script equity tap 1: old cards keep their order 
+FAIL webkit desktop no script equity tap 2: stays last old card 393 -> 1006, page 3901 -> 3288, full load, /funding?equity=30#equity
+ok   webkit desktop no script equity tap 2: old cards keep their order 
+FAIL webkit desktop data call fails tenders tap 1: stays last old card 237 -> 535, page 1610 -> 1312, full load, /funding?tenders=18#tenders
+ok   webkit desktop data call fails tenders tap 1: old cards keep their order 
+FAIL webkit desktop data call fails tenders tap 2: stays last old card 219 -> 1481, page 2574 -> 1312, full load, /funding?tenders=30#tenders
+ok   webkit desktop data call fails tenders tap 2: old cards keep their order 
+FAIL webkit desktop data call fails grants tap 1: stays last old card 238 -> 517, page 2588 -> 2309, full load, /funding?grants=18#grants
+ok   webkit desktop data call fails grants tap 1: old cards keep their order 
+FAIL webkit desktop data call fails grants tap 2: stays last old card 163 -> 1377, page 3523 -> 2309, full load, /funding?grants=30#grants
+ok   webkit desktop data call fails grants tap 2: old cards keep their order 
+ok   webkit desktop data call fails equity tap 1: stays last old card 443 -> 425, page 3270 -> 3288, full load, /funding?equity=18#equity
+ok   webkit desktop data call fails equity tap 1: old cards keep their order 
+FAIL webkit desktop data call fails equity tap 2: stays last old card 393 -> 1006, page 3901 -> 3288, full load, /funding?equity=30#equity
+ok   webkit desktop data call fails equity tap 2: old cards keep their order 
+RESULT 66 failed
