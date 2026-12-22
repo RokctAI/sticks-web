@@ -33,7 +33,7 @@ import {
   tourScreenFiles,
   tourScreenUrl,
 } from './sticks-sources.ts';
-import { STICKS_ASK, STICKS_BETWEEN, STICKS_DOWNLOAD, STICKS_GALLERY, STICKS_MEET, feedTime, fill } from './sticks-landing-config.ts';
+import { STICKS_ASK, STICKS_BETWEEN, STICKS_DOWNLOAD, STICKS_GALLERY, STICKS_MEET, STICKS_PRICING, feedTime, fill, pricePer } from './sticks-landing-config.ts';
 
 const DL = 'https://github.com/RokctAI/sticks/releases/download/v1.2.12/';
 const RELEASE = {
@@ -173,5 +173,12 @@ describe('copy helpers', () => {
     assert.equal(fill(STICKS_DOWNLOAD.missing, { platform: 'Windows' }), 'Windows is coming soon');
     assert.ok(!('platforms' in STICKS_DOWNLOAD), 'the buttons name the platforms; no line under them (Ray, 2026-12-08)');
     assert.ok(!/github/i.test(JSON.stringify(STICKS_DOWNLOAD)), 'no GitHub wording by the buttons');
+  });
+});
+
+describe('a price and its period (Ray 2026-12-22: just use "/pm")', () => {
+  it('writes a month as /pm straight after the price, and leaves a year as it was', () => {
+    assert.equal(pricePer('$20', STICKS_PRICING.per.Month), '$20/pm');
+    assert.equal(pricePer('$200', STICKS_PRICING.per.Year), '$200 a year');
   });
 });

@@ -335,6 +335,16 @@ class TestSticksSignUpRows(unittest.TestCase):
     def test_a_row_with_one_box_spans_the_row(self):
         self.assertIn(".stx .sx-row > .sx-field:only-child{grid-column:1 / -1}", self.css())
 
+    def test_a_month_reads_pm_on_the_prices_row(self):
+        # Ray 2026-12-22: "the a month is sometimes two rows. just use "/pm"".
+        for root, _, files in os.walk(STICKS):
+            for name in files:
+                if name.endswith((".ts", ".tsx", ".json")):
+                    self.assertNotIn('"a month"', read(os.path.join(root, name)), name)
+        self.assertIn(".stx .plan-price{white-space:nowrap}", landing("sticks-landing.css"))
+        self.assertIn(".stx .sx-price{white-space:nowrap}", read(os.path.join(STICKS, "components/custom/sticks-auth.css")))
+        self.assertIn('className="sx-price"', read(os.path.join(STICKS, "app/card/card-view.tsx")))
+
     def test_plan_drops_its_price_on_business_only(self):
         view = self.view()
         self.assertIn("if (!withPrice) return p.name;", view)
