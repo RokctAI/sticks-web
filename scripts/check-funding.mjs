@@ -60,15 +60,6 @@ const watch = (p, list, card) => p.evaluate(([l, i]) => {
   requestAnimationFrame(look);
 }, [list, card]);
 
-/** The "New" line: where it stands in the list, its word, how strongly it shows. */
-const newLines = (p, list) => p.locator(`#${list} .fund-new`).evaluateAll((all) => all.map((e) => ({
-  before: [...e.parentElement.querySelectorAll(".fund-card")].filter((c) => e.compareDocumentPosition(c) & 2).length,
-  wide: Math.abs(e.getBoundingClientRect().width - e.parentElement.getBoundingClientRect().width) < 1,
-  word: e.textContent,
-  shows: Number(getComputedStyle(e).opacity),
-})));
-const tops = (p, list) => cards(p, list).evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().left * 10000)).join());
-
 async function open(browser, { width, height, mode = "normal", lang = "en", path = "/funding" }) {
   const context = await browser.newContext({ viewport: { width, height }, locale: "en-ZA", javaScriptEnabled: mode !== "no script" });
   if (lang !== "en") await context.addCookies([{ name: "rk-lang", value: lang, url: SITE }]);
@@ -103,13 +94,6 @@ async function showMore(p, name, list, mode, have) {
     ok(Math.abs(now - was) <= 2, `${tap}: the last old card stays`, `${was} to ${now}`);
     if (mode !== "data call fails") ok(strayed !== null && strayed <= 2, `${tap}: nothing jumps on the way`, `strayed ${strayed}`);
     ok(address(p).endsWith(`#${list}`) && address(p).includes(`${list}=${have + STEP}`), `${tap}: an address to share`, address(p));
-  }
-  if (mode === "no script") ok((await newLines(p, list)).length === 0, `${tap}: no "New" line without a script`);
-  else {
-    const seen = await newLines(p, list);
-    const line = seen.at(-1);
-    ok(line?.before === have && line.wide && line.shows === 1 && seen.slice(0, -1).every((l) => l.shows < 1), `${tap}: "New" stands where the new cards start`, JSON.stringify(seen));
-    ok((await top(cards(p, list).nth(have))) > (await top(p.locator(`#${list} .fund-new`).last())), `${tap}: the new cards start on a row of their own`);
   }
   ok(all.length === have + STEP && old.every((n, i) => n === all[i]), `${tap}: the old cards keep their order, the new ones follow`);
 }
@@ -177,19 +161,12 @@ const jobs = (browser, engine) => [
       // Afrikaans.
       p = await open(browser, { width, height, lang: "af" });
       await showMore(p, `${name}, Afrikaans`, "tenders", "normal", FIRST);
-      ok((await newLines(p, "tenders"))[0]?.word === "Nuut", `${name}, Afrikaans: the line says Nuut`);
-      const places = await tops(p, "tenders");
-      await p.waitForTimeout(7600);
-      ok((await newLines(p, "tenders"))[0]?.shows === 0, `${name}: the line fades`);
-      ok(places === (await tops(p, "tenders")), `${name}: no card moves when the line goes`);
       await showLess(p, `${name}, Afrikaans`, "tenders", "normal");
-      ok((await newLines(p, "tenders")).length === 0, `${name}: Show less takes the line's row away`);
       await p.context().close();
       // A shared address opens at its list, as before.
       p = await open(browser, { width, height, path: "/funding?grants=18#grants" });
       const at = await top(p.locator("#grants"));
       ok(Math.abs(at) < 130, `${name}: a shared address opens at its list`, `${at}`);
-      ok((await newLines(p, "grants")).length === 0, `${name}: a shared address shows no "New" line`);
       await p.context().close();
       // The keyboard goes on at the first new card.
       p = await open(browser, { width, height });

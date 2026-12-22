@@ -30,12 +30,10 @@
 // unchanged.
 
 import Link from "next/link";
-import { Fragment } from "react";
 
 import { FundingCard, FundingFrame, FundingPitch, FUNDING_WORDS } from "@/components/custom/landing/funding";
 import { FundingFilterForm } from "@/components/custom/landing/funding-filter.client";
 import { FundingMore } from "@/components/custom/landing/funding-more.client";
-import { FundingNew } from "@/components/custom/landing/funding-new.client";
 import { cardPart } from "@/components/custom/landing/funding-place";
 import { FundingShare } from "@/components/custom/landing/funding-share.client";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -216,10 +214,7 @@ export async function FundingList({ params }: { params: FundingParams }) {
               ) : (
                 <div className="fund-grid">
                   {items.slice(0, n).map((item, i) => (
-                    <Fragment key={item.slug}>
-                      {n > FIRST && i >= FIRST && (n - i) % STEP === 0 ? <FundingNew list={kind} index={i} word={tx("New")} /> : null}
-                      <FundingCard item={item} id={n > FIRST && i === n - STEP ? cardPart(kind, i) : undefined} />
-                    </Fragment>
+                    <FundingCard key={item.slug} item={item} id={n > FIRST && i === n - STEP ? cardPart(kind, i) : undefined} />
                   ))}
                 </div>
               )}
