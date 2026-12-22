@@ -45,9 +45,30 @@ export function withoutPart(href: string): string {
   return href.split("#")[0];
 }
 
+/*
+ * /funding is drawn by two routes behind one address (see funding-list.tsx).
+ * Next in the browser doesn't know that. Asked for /funding?tenders=18 it
+ * expects the first route, gets the second, asks again and then scrolls
+ * whatever scroll={false} says; in Afrikaans it showed the first six again and
+ * the press did nothing. So a move in place asks for the second route by its
+ * own name, and the address bar gets the address people see.
+ */
+const SEEN = "/funding";
+const DRAWN = "/funding/filtered";
+
+/** The route that draws an address people see. */
+export function drawnBy(address: string): string {
+  return address.replace(/^\/funding(?=\?|$)/, DRAWN);
+}
+
+/** The address people see for a route. */
+export function seenAs(address: string): string {
+  return address.replace(/^\/funding\/filtered(?=\?|$)/, SEEN);
+}
+
 /** The kept place, when this list on this address is what it was kept for. */
 export function placeHere(place: FundingPlace | null, list: string, here: string): FundingPlace | null {
-  return place && place.list === list && sameAddress(place.to, here) ? place : null;
+  return place && place.list === list && sameAddress(place.to, seenAs(here)) ? place : null;
 }
 
 /** Whether a place found again after a full page load is still the answer to that press. */

@@ -20,7 +20,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { arrived, cardPart, fresh, placeHere, withoutPart, type FundingPlace } from './funding-place.ts';
+import { arrived, cardPart, drawnBy, fresh, placeHere, seenAs, withoutPart, type FundingPlace } from './funding-place.ts';
 
 const PLACE: FundingPlace = { list: 'tenders', to: '/funding?tenders=18&grants_q=farm', card: 5, from: 6, y: 240, at: 1000 };
 
@@ -29,6 +29,16 @@ describe('the place in a funding list', () => {
     assert.equal(withoutPart('/funding?tenders=18#tenders-7'), '/funding?tenders=18');
     assert.equal(withoutPart('/funding#tenders'), '/funding');
     assert.equal(withoutPart('/funding?equity=30'), '/funding?equity=30');
+  });
+
+  it('a move in place asks for the route that draws it, and the address stays the one people see', () => {
+    assert.equal(drawnBy('/funding?tenders=18'), '/funding/filtered?tenders=18');
+    assert.equal(drawnBy('/funding'), '/funding/filtered');
+    assert.equal(drawnBy('/funding/tenders/musina-rfq51'), '/funding/tenders/musina-rfq51');
+    assert.equal(seenAs('/funding/filtered?tenders=18'), '/funding?tenders=18');
+    assert.equal(seenAs('/funding/filtered'), '/funding');
+    assert.equal(seenAs('/funding?tenders=18'), '/funding?tenders=18');
+    assert.equal(placeHere(PLACE, 'tenders', '/funding/filtered?tenders=18&grants_q=farm'), PLACE);
   });
 
   it('is found on the page that was asked for, in the list that was pressed', () => {

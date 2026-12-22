@@ -22,14 +22,6 @@
  * finger, with this list's first cards above them (Ray 2026-12-22: "if they
  * come below why it takes me to top of the list?").
  *
- * Why it jumped: /funding is drawn by two routes behind one address (see
- * funding-list.tsx). Next first expects the one it knows, the server answers
- * with the other, and Next then asks again and scrolls to the address's #part
- * or the top of the page, whatever scroll={false} says (its
- * server-patch-reducer, 16.1). So each time this list is drawn after a press,
- * the place is read before Next scrolls and put back right after, before
- * anything is painted.
- *
  * Both are plain links, so they work without a script: that visit lands where
  * the new cards start. If the browser has to load the whole page after all,
  * the place is found again. */
@@ -37,7 +29,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useTransition } from "react";
 
-import { type FundingPlace, arrived, fresh, placeHere, withoutPart } from "@/components/custom/landing/funding-place";
+import { type FundingPlace, arrived, drawnBy, fresh, placeHere, withoutPart } from "@/components/custom/landing/funding-place";
 import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 const KEY = "funding-place";
@@ -83,31 +75,20 @@ export function FundingMore({ list, count, more, less }: { list: string; count: 
   const [waiting, start] = useTransition();
   const pressed = useRef<"more" | "less">("more");
 
-  // Every time the list is drawn, not once: Next draws it a second time when it asks again.
   useLayoutEffect(() => {
-    const reloaded = kept === null;
     const place = placeHere(kept ? kept.place : stored(), list, window.location.pathname + window.location.search);
-    const now = place && held(place);
-    if (!place || !now) return;
-    const first = !kept?.done && arrived(place, count);
-    // The place at the press, where the page itself can't tell any more: after a full load, or with the held row moved up.
-    const y = first && (reloaded || place.card === null) ? place.y : topOf(now);
-    if (first) {
-      kept = { place, done: true };
-      forget();
-    }
-    // Next scrolls later in this same step, so this waits for its end. The browser paints after both.
-    queueMicrotask(() => {
-      const e = held(place);
-      if (!e) return;
-      window.scrollBy({ top: topOf(e) - y, behavior: "instant" });
-      if (!first) return;
-      // The keyboard goes on from here too, not from the top of the page.
-      const next = place.card === null ? rowOf(list) : cardsOf(list)[place.card + 1];
-      next?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
-    });
-    // A shared or reopened address still opens at this list.
-    if (!window.location.hash) window.history.replaceState(window.history.state, "", `${place.to}#${list}`);
+    if (!place) return;
+    // The address people see and can share: it opens at this list.
+    const address = `${place.to}#${list}`;
+    if (window.location.pathname + window.location.search + window.location.hash !== address) window.history.replaceState(window.history.state, "", address);
+    const now = held(place);
+    if (kept?.done || !now || !arrived(place, count)) return;
+    kept = { place, done: true };
+    forget();
+    window.scrollBy({ top: topOf(now) - place.y, behavior: "instant" });
+    // The keyboard goes on from here too, not from the top of the page.
+    const next = place.card === null ? now : cardsOf(list)[place.card + 1];
+    next?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
   });
 
   const move = (to: Move, which: "more" | "less") => (e: { preventDefault: () => void }) => {
@@ -117,13 +98,13 @@ export function FundingMore({ list, count, more, less }: { list: string; count: 
     const now = held(place);
     if (now) keep({ ...place, y: topOf(now) });
     pressed.current = which;
-    start(() => router.push(place.to, { scroll: false }));
+    start(() => router.push(drawnBy(place.to), { scroll: false }));
   };
 
   const button = (to: Move, which: "more" | "less") => {
     const busy = waiting && pressed.current === which;
     return (
-      <Link className="btn btn-line btn-sm fund-move" href={to.href} scroll={false} onNavigate={move(to, which)} aria-busy={busy || undefined}>
+      <Link className="btn btn-line btn-sm fund-move" href={to.href} prefetch={false} scroll={false} onNavigate={move(to, which)} aria-busy={busy || undefined}>
         <span>{to.label}</span>
         {busy ? <ShimmerMark className="fund-wait" /> : null}
       </Link>

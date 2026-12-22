@@ -383,9 +383,9 @@ class TestSticksSignUpRefused(unittest.TestCase):
 
 class TestFundingKeepsThePlace(unittest.TestCase):
     """Ray 2026-12-22, on "Show more" at usesticks.com/funding: "if they come below why it takes me to
-    top of the list?" The two routes behind /funding make Next ask twice, and the second time it scrolls
-    whatever scroll={false} says, so the place is put back in the same step. sticks-web's
-    scripts/check-funding.mjs presses the buttons in a real browser."""
+    top of the list?" Next doesn't know that two routes draw /funding: asked for /funding?tenders=18 it asks
+    twice and the second time scrolls whatever scroll={false} says. So a move in place names the route
+    that draws it. sticks-web's scripts/check-funding.mjs presses the buttons in a real browser."""
 
     def test_show_more_and_less_go_through_the_component_that_keeps_the_place(self):
         page = landing("funding-list.tsx")
@@ -394,15 +394,11 @@ class TestFundingKeepsThePlace(unittest.TestCase):
         more = landing("funding-more.client.tsx")
         self.assertIn("onNavigate={move(to, which)}", more)
         self.assertIn("to: withoutPart(to.href)", more)
-        self.assertIn("router.push(place.to, { scroll: false })", more)
+        self.assertIn("router.push(drawnBy(place.to), { scroll: false })", more)
         self.assertEqual(more.count("router.push("), 1)
 
-    def test_the_place_is_put_back_after_next_scrolls(self):
-        more = landing("funding-more.client.tsx")
-        effect = more[more.index("useLayoutEffect(() => {"):more.index("const move =")]
-        self.assertLess(effect.index("topOf(now)"), effect.index("queueMicrotask("))
-        self.assertLess(effect.index("queueMicrotask("), effect.index("window.scrollBy("))
-        self.assertTrue(effect.rstrip().endswith("});"), "runs each time the list is drawn: no dependency list")
+    def test_the_buttons_are_not_fetched_ahead_under_the_address_people_see(self):
+        self.assertIn("prefetch={false}", landing("funding-more.client.tsx"))
 
     def test_with_no_script_the_link_lands_on_the_first_new_card(self):
         page = landing("funding-list.tsx")
@@ -423,7 +419,7 @@ class TestSticksUnderNode(unittest.TestCase):
         self.run_suite("sticks-landing.test.mts", 12)
 
     def test_the_funding_place_under_node(self):
-        self.run_suite("funding-place.test.mts", 6)
+        self.run_suite("funding-place.test.mts", 7)
 
     def run_suite(self, suite, at_least):
         node = shutil.which("node")

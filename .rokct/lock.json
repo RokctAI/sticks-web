@@ -58,7 +58,7 @@
       "commit": "c510c4e9bf9f9732ee6f6607544ddebe9ea8c5d3",
       "version": "1.50.2",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "0a2fc88cbda69c7509b436d745bc3fcadc1a9dcc20a90b0a8af968a4a288d514"
+      "content_sha256": "5b5952c137a50f117ef34a98331605ceeece18412c57203037ed744b275c9fef"
     },
     {
       "name": "control_sdk",
