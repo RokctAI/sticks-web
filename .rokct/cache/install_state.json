@@ -273,9 +273,9 @@
         "components/custom/landing/blog.server.ts": "7c8c697d6e46bc8eb716a38a739f5c56d0f3239db8ff8e37c2ad6c7d6883f073",
         "components/custom/landing/blog-body.tsx": "53f2dfd81d24b6c808bd381be4b0cb432c3d53c1d54c3f91853a4e8d5b37acba",
         "components/custom/landing/blog.css": "178eb8341883433c6ee10e989e4d0f1c6fa295a5f84df1734ba406fa5b33b626",
-        "components/custom/landing/funding.tsx": "90c28c6b41c87f77f8af4c5f233f76756c820b83c861c9e9a29c9f1498cc5ee2",
-        "components/custom/landing/funding-list.tsx": "5f2094559a9414ecdac885b8f39bc58a25867be90853f7f77701f35baa6187a6",
-        "components/custom/landing/funding.css": "1be4a1943a8f4b50431194de74306a7dcec216d48c55d952d1b8ff41565a97e5",
+        "components/custom/landing/funding.tsx": "6f02b1dd243b89b7a720a5982c03de9984430420e08f1e31c8eb8c1987fcbb57",
+        "components/custom/landing/funding-list.tsx": "92baa735392f80950d1c6b4cfcbadb5b193a0c6a5ed81fafb322846f2a60c6e7",
+        "components/custom/landing/funding.css": "718f47d95fad13965928b4be99205cd2535f4f541f0dce16a9af6c6db74685ac",
         "components/custom/landing/funding-share.client.tsx": "c5e140866061c999877fb4dadf4fde7c5a14b550d74cd9beb66d9c9840b945ee",
         "components/custom/landing/funding-filter.client.tsx": "5f6675a263aaf1b4d3a82ec680d574c52887f2a857bf391439f3dbe72f7e737c",
         "components/custom/landing/funding-offer.client.tsx": "b94559c421d70fd686597dcf5dac0aa288bd4019116721e98ca75ad585aa0b0c",
@@ -311,7 +311,9 @@
         "app/(auth)/agent-hub-call.ts": "684b85782b52a1614224c75a3d749a2bd90084d5a0ea8cc8561ebf1711c87fd5",
         "components/custom/auth/agent-sign-up-refusal.ts": "8a16567263dd6c6332a99579f0216a5952e23398be158850624471f42a5270e9",
         "components/custom/auth/agent-held-form.ts": "31009a4073d69225030aa26f9591a3890d9126c16406ef40136c6944cd277eba",
-        "components/custom/auth/sticks-paid-signup.tsx": "47589f763a7fd0247fe0b060b091e617d385df79d9860e81820b04b34922a97b"
+        "components/custom/auth/sticks-paid-signup.tsx": "47589f763a7fd0247fe0b060b091e617d385df79d9860e81820b04b34922a97b",
+        "components/custom/landing/funding-more.client.tsx": "858c68bd5e22b650507cc09de2ded4f50a41f155e23a32ea41affebab616f9b4",
+        "components/custom/landing/funding-place.ts": "6fd2c620bbd5542846c8945a820d013354b07bf5624e468f421987372f0c7972"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
