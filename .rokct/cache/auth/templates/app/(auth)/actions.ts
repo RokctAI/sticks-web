@@ -31,6 +31,7 @@ import {
   TwoFactorCodeRejected,
   TwoFactorRequired,
 } from "./auth";
+import { cleanEmail } from "./account-email";
 import { linkRegisteredAccount } from "./register-link";
 import { loadRegisterProvisioner } from "./register-provision";
 import { resolveRegisterBaseUrl } from "./register-provision-default";
@@ -219,7 +220,7 @@ export async function register(
     const value = formData.get(name);
     return typeof value === "string" ? value.trim() : "";
   };
-  const email = text("email");
+  const email = cleanEmail(text("email"));
   const password = (formData.get("password") as string | null) ?? "";
   const firstName = text("first_name");
   const lastName = text("last_name");

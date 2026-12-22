@@ -20,7 +20,7 @@ import { clsx } from "clsx";
 import React from "react";
 import { useFormStatus } from "react-dom";
 
-import { LoaderIcon } from "@/components/custom/icons";
+import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 import { Button } from "../ui/button";
 
@@ -41,8 +41,8 @@ export function SubmitButton({
     >
       {children}
       {pending && (
-        <span className="animate-spin absolute right-4">
-          <LoaderIcon />
+        <span className="absolute right-4">
+          <ShimmerMark />
         </span>
       )}
       <span aria-live="polite" className="sr-only" role="status">

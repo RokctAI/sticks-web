@@ -495,7 +495,7 @@ class TestTwoFactorSignIn(unittest.TestCase):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) is needed to run the sign-in")
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("auth.ts", "auth.config.ts", "actions.ts", "two-factor.ts", "return-to.ts",
+            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts",
                          "tenant-link-one-site.ts", "tenant-link-single.ts", "platform-staff.ts"):
                 shutil.copy(os.path.join(AUTH_GROUP, name), os.path.join(tmp, name))
             shutil.copy(os.path.join(HERE, suite), os.path.join(tmp, suite))

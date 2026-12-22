@@ -28,17 +28,42 @@
 // and "Have an account? Sign in". Under Password, "Have a coupon?" opens a
 // Coupon code box (Ray 2026-12-19: coupons from the hub's super admin give
 // free access to chosen plans); a ?coupon= link opens it already filled.
+// A sign-up that did not go through says so above the button, with the reason
+// and what to do next (agent-sign-up-refusal.ts, queue item 396), and keeps
+// what was typed. So does coming back from PayFast without paying: the form
+// is kept in this tab (never the password) while the visitor is there.
 // Installed by the Sticks block over
 // auth_sdk's register view; auth_sdk's page and register action stay, and
 // the config's post-account steps (the hub's email code) run after it.
 
 "use client";
 
-import { useActionState, useEffect, useState, type ComponentType } from "react";
-import { useRouter } from "next/navigation";
+import {
+  startTransition,
+  useActionState,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentType,
+  type FormEvent,
+} from "react";
+import { unstable_rethrow, useRouter } from "next/navigation";
 
 import { register, type ActionState } from "@/app/(auth)/actions";
+import { paidSignupState } from "@/app/(auth)/agent-paid-signup";
 import { withReturnPath } from "@/app/(auth)/return-to";
+import {
+  HAS_ACCOUNT,
+  NO_ANSWER,
+  NO_PLANS,
+  STOPPED,
+  fillIn,
+  signUpRefusal,
+  type SignUpRefusal,
+} from "@/components/custom/auth/agent-sign-up-refusal";
+import { forgetHeldForm, holdForm, readHeldForm } from "@/components/custom/auth/agent-held-form";
 import {
   loadRegisterConfig,
   type RegisterCopy,
@@ -87,6 +112,29 @@ export function splitName(full: string): { first: string; last: string } {
   return { first: parts[0], last: parts.slice(1).join(" ") };
 }
 
+/** register(), but a call that never reached our site is an answer too, not a broken page. */
+async function send(prev: ActionState, fd: FormData): Promise<ActionState> {
+  try {
+    return await register(prev, fd);
+  } catch (e) {
+    unstable_rethrow(e);
+    return { status: "failed", error: NO_ANSWER };
+  }
+}
+
+/** Why it didn't go through and what to do next, brought into view: on a phone the button is at the bottom. */
+function Refusal({ refusal }: { refusal: SignUpRefusal }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => box.current?.scrollIntoView({ block: "center" }), [refusal]);
+  return (
+    <div ref={box} className="sx-refused" role="alert">
+      <strong>{tx(refusal.head)}</strong>
+      <p>{fillIn(tx(refusal.why), refusal.values)}</p>
+      <p>{tx(refusal.next)}</p>
+    </div>
+  );
+}
+
 export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates = {}, country = "", next = null }: RegisterViewProps) {
   const code = useVisitorCountry(country);
   const router = useRouter();
@@ -97,24 +145,61 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     if (asked && initialPlans.some((c) => c.name === asked)) return asked;
     return initialPlans.find((c) => c.name === "Pro")?.name ?? (initialPlans[0]?.name ?? asked);
   });
+  const [company, setCompany] = useState("");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [noPlans, setNoPlans] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const [paid, setPaid] = useState(false);
   const [coupon, setCoupon] = useState(() => (prefilled.voucher_code ?? "").toUpperCase());
   const [couponOpen, setCouponOpen] = useState(() => Boolean(prefilled.voucher_code));
   const [Step, setStep] = useState<ComponentType<RegisterStepProps> | null>(null);
-  const [state, formAction, pending] = useActionState<ActionState, FormData>(register, { status: "idle" });
+  const [state, formAction, pending] = useActionState<ActionState, FormData>(send, { status: "idle" });
 
   // Only when the server could not read the hub: ask once more from here.
   useEffect(() => {
     if (initialPlans.length > 0) return;
-    sticksPlanChoices().then((list) => {
-      setPlans(list);
-      setPlan((p) => (p && list.some((c) => c.name === p) ? p : (list[0]?.name ?? "")));
-    });
+    sticksPlanChoices()
+      .catch((): SticksPlanChoice[] => [])
+      .then((list) => {
+        setPlans(list);
+        setNoPlans(list.length === 0);
+        setPlan((p) => (p && list.some((c) => c.name === p) ? p : (list[0]?.name ?? "")));
+      });
   }, [initialPlans.length]);
 
-  const done = state.status === "success";
+  // Back from PayFast: the form as it was, and whether the payment came.
+  const resume = useCallback(async () => {
+    const held = readHeldForm();
+    if (!held) return;
+    setKind(held.kind);
+    setCompany(held.company);
+    setName(held.name);
+    setEmail(held.email);
+    if (!prefilled.plan && held.plan) setPlan(held.plan);
+    if (!prefilled.voucher_code && held.coupon) {
+      setCoupon(held.coupon);
+      setCouponOpen(true);
+    }
+    const now = await paidSignupState().catch(() => null);
+    if (now?.status === "ready") setPaid(true);
+    else if (now?.status === "failed" || now?.status === "made" || now?.status === "withdrawn" || (now?.status === "waiting" && now.paid)) router.replace("/register/paid");
+    else if (now?.status === "cancelled" || (now?.status === "waiting" && now.paid === false)) setStopped(true);
+  }, [prefilled.plan, prefilled.voucher_code, router]);
+  useEffect(() => {
+    resume();
+    // The browser's Back button can show this page as it was left, without loading it again.
+    const shown = (e: PageTransitionEvent) => {
+      if (e.persisted) resume();
+    };
+    window.addEventListener("pageshow", shown);
+    return () => window.removeEventListener("pageshow", shown);
+  }, [resume]);
+
+  const done = paid || state.status === "success";
   useEffect(() => {
     if (!done) return;
+    forgetHeldForm();
     loadRegisterConfig().then(async (config) => {
       const first = config.steps[0];
       if (first) {
@@ -128,6 +213,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
 
   useEffect(() => {
     if (state.status === "payment" && state.payment) {
+      holdForm({ kind, plan, company, name, email, coupon });
       const f = document.createElement("form");
       f.method = "POST";
       f.action = state.payment.url;
@@ -141,7 +227,31 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
       document.body.appendChild(f);
       f.submit();
     }
+    // Once per answer: what was typed is read as it stands then.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
+
+  const refusal = useMemo(() => {
+    if (stopped) return STOPPED;
+    if (state.status === "user_exists") return signUpRefusal(HAS_ACCOUNT);
+    if (state.status === "failed" || state.status === "invalid_data") return signUpRefusal(state.error, kind === "life");
+    return noPlans ? signUpRefusal(NO_PLANS) : null;
+    // `kind` as it was sent: switching it later must not reword the answer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stopped, state, noPlans]);
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    // Not a form action: React empties the boxes after one, refused or not.
+    e.preventDefault();
+    if (pending) return;
+    const fd = new FormData(e.currentTarget);
+    const { first, last } = splitName(name);
+    fd.delete("full_name");
+    fd.set("first_name", first);
+    fd.set("last_name", last);
+    setStopped(false);
+    startTransition(() => formAction(fd));
+  };
 
   if (done && Step) {
     const finish = () => (next ? router.replace(next) : router.refresh());
@@ -161,14 +271,8 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
       </div>
       <form
         className="sx-auth-form"
-        action={(fd) => {
-          const { first, last } = splitName(String(fd.get("full_name") ?? ""));
-          fd.delete("full_name");
-          fd.set("first_name", first);
-          fd.set("last_name", last);
-          setEmail(String(fd.get("email") ?? ""));
-          formAction(fd);
-        }}
+        method="post"
+        onSubmit={onSubmit}
       >
         <input type="hidden" name="profile_type" value={kind} />
         <div className="sx-pill" role="radiogroup" aria-label={tx("Account type")}>
@@ -189,7 +293,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
           <label className="sx-field">
             <span>{tx("Plan")}</span>
             <select name="plan" required value={plan} onChange={(e) => setPlan(e.target.value)}>
-              {plans.length === 0 && <option value={plan}>{plan || tx("Loading plans…")}</option>}
+              {plans.length === 0 && <option value={plan}>{plan || tx(noPlans ? "No plans" : "Loading plans…")}</option>}
               {plans.map((p) => (
                 <option key={p.name} value={p.name}>
                   {planLabel(p, rates, code, kind !== "business")}
@@ -200,18 +304,31 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
           {kind === "business" && (
             <label className="sx-field">
               <span>{tx("Company name")}</span>
-              <input name="company_name" autoComplete="organization" required />
+              <input
+                name="company_name"
+                autoComplete="organization"
+                required
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+              />
             </label>
           )}
         </div>
         <div className="sx-row">
           <label className="sx-field">
             <span>{tx("Name")}</span>
-            <input name="full_name" autoComplete="name" required />
+            <input name="full_name" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <label className="sx-field">
             <span>{tx("Email")}</span>
-            <input name="email" type="email" autoComplete="email" required />
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
           </label>
         </div>
         <label className="sx-field">
@@ -236,13 +353,10 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
             {tx("Have a coupon?")}
           </button>
         )}
+        {refusal && !pending && <Refusal refusal={refusal} />}
         <button className="sx-submit" type="submit" disabled={pending}>
           {tx("Create account")}
         </button>
-        {(state.status === "failed" || state.status === "invalid_data") && (
-          <p className="sx-error" role="alert">{state.error || tx("Something went wrong.")}</p>
-        )}
-        {state.status === "user_exists" && <p className="sx-error" role="alert">{tx("That email already has an account.")}</p>}
         <p className="sx-auth-alt">
           {tx(copy.signInPrompt)} <a href={withReturnPath("/login", next)}>{tx(copy.signInLabel)}</a>
         </p>

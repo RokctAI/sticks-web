@@ -23,6 +23,11 @@
 .stx .sx-submit{margin-top:10px;width:100%;font:900 clamp(18px,1.6vw,22px)/1 var(--display);padding:20px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);cursor:pointer}
 .stx .sx-submit:disabled{opacity:.6;cursor:progress}
 .stx .sx-error{margin:0;font:700 15px var(--body);color:var(--alert)}
+/* A sign-up that did not go through (queue item 396): the heading in the theme's red, the reason and the next step in ink. */
+.stx .sx-refused{display:grid;gap:6px;padding:16px 18px;border:1.5px solid var(--alert);border-radius:16px;background:var(--card)}
+.stx .sx-refused strong{font:800 17px/1.3 var(--body);color:var(--alert)}
+.stx .sx-refused p{margin:0;font:600 16px/1.45 var(--body);overflow-wrap:anywhere}
+.stx .sx-refused p + p{color:var(--ink2)}
 .stx .sx-auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 17px var(--body)}
 .stx .sx-auth-alt{margin:0;font:600 17px var(--body)}
 .stx .sx-auth-form a{font-weight:800;text-decoration:underline;color:var(--ink)}
@@ -55,6 +60,17 @@
 .stx .sx-card-facts > div + div{border-top:1.5px solid var(--line)}
 .stx .sx-card-facts dt{font:800 15px/1.3 var(--body);color:var(--ink2)}
 .stx .sx-card-facts dd{margin:0;font:800 16px/1.3 var(--body);text-align:right}
+/* usesticks.com/register/paid (queue item 396): what happens next for someone who paid, and the wait before it. */
+.stx .sx-next{margin:0;display:grid;border:1.5px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.stx .sx-next > div{display:grid;gap:4px;padding:16px 20px}
+.stx .sx-next > div + div{border-top:1.5px solid var(--line)}
+.stx .sx-next dt{font:800 17px/1.3 var(--body)}
+.stx .sx-next dd{margin:0;font:600 16px/1.45 var(--body);color:var(--ink2);overflow-wrap:anywhere}
+.stx .sx-shimmers{display:grid;gap:18px}
+.stx .sx-shimmer{height:62px;border-radius:16px;background:linear-gradient(100deg,var(--card) 35%,var(--line) 50%,var(--card) 65%) 0 0/250% 100%;animation:sx-shimmer 1.4s linear infinite}
+.stx .sx-shimmer:last-child{border-radius:999px}
+@keyframes sx-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
+@media (prefers-reduced-motion:reduce){.stx .sx-shimmer{animation:none}}
 .stx .sx-card-note{margin:0;font:600 14px/1.45 var(--body);color:var(--ink2)}
 /* The code after the password (auth_sdk's two-factor step) in the page's own boxes and pill. */
 .stx .sx-code{height:auto;font:800 28px/1 var(--body);letter-spacing:.4em;text-align:center;padding:18px 20px;border:2px solid var(--line);

@@ -37,6 +37,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDK_ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
+TEMPLATES = os.path.join(SDK_ROOT, "templates")
 STICKS = os.path.join(SDK_ROOT, "templates", "sticks")
 LANDING = os.path.join(STICKS, "components", "custom", "landing")
 IMPORT_RE = re.compile(r'(from\s+|import\()\s*"([^"]+)"')
@@ -57,7 +58,34 @@ def landing(name):
     return read(os.path.join(LANDING, name))
 
 
+def package_of(spec):
+    """The npm package an import comes from: next/link is next's own."""
+    return "/".join(spec.split("/")[:2 if spec.startswith("@") else 1])
+
+
+def css_rules(css):
+    """Every (outer @-rules, selector, declarations) of a stylesheet, comments left out."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"@import[^;]*;", "", css)
+    rules, outer, text = [], [], ""
+    for part in re.split(r"([{}])", css):
+        if part == "{":
+            outer.append(text.strip())
+            text = ""
+        elif part == "}":
+            head = outer.pop()
+            if text.strip():
+                rules.append((tuple(outer), head, text.strip()))
+            text = ""
+        else:
+            text = part
+    return rules
+
+
 SHARED_AUTH = {
+    "templates/app/(auth)/agent-hub-call.ts",
+    "templates/components/custom/auth/agent-sign-up-refusal.ts",
+    "templates/components/custom/auth/agent-held-form.ts",
     "templates/app/(auth)/agent-register-provision.ts",
     "templates/app/(auth)/agent-register-helpers.ts",
     "templates/app/(auth)/agent-register-actions.ts",
@@ -65,9 +93,14 @@ SHARED_AUTH = {
     "templates/app/(auth)/agent-onboarding-pin.ts",
     "templates/components/custom/auth/agent-verify-pin-step.tsx",
     "templates/app/(auth)/agent-paid-signup.ts",
-    "templates/app/(auth)/register/paid/page.tsx",
-    "templates/components/custom/auth/agent-paid-signup.tsx",
     "templates/components/custom/hub",
+}
+
+# /funding moved here from rokct.ai (Ray approved the renders 2026-12-08, agent #1041) and still
+# reads the opportunities through the two modules that rokct.ai's landing search uses.
+SHARED_FUNDING = {
+    "templates/lib/agent-opportunity-cards.ts",
+    "templates/app/services/public/opportunities.ts",
 }
 
 
@@ -79,13 +112,21 @@ class TestSticksBlock(unittest.TestCase):
         targets = []
         for entry in block()["installs"]:
             # Sign-up (queue item 54) reuses rokct.ai's register files as they are.
-            self.assertTrue(entry["from"].startswith("templates/sticks/") or entry["from"] in SHARED_AUTH, entry["from"])
+            self.assertTrue(
+                entry["from"].startswith("templates/sticks/") or entry["from"] in SHARED_AUTH | SHARED_FUNDING, entry["from"]
+            )
             self.assertTrue(os.path.exists(os.path.join(SDK_ROOT, entry["from"])), entry["from"])
             targets.append(entry["to"])
         self.assertEqual(len(targets), len(set(targets)))
         self.assertIn("app/page.tsx", targets)
         installed = {os.path.relpath(os.path.join(r, f), STICKS) for r, _, fs in os.walk(STICKS) for f in fs}
-        sources = {e["from"][len("templates/sticks/"):] for e in block()["installs"] if e["from"].startswith("templates/sticks/")}
+        sources = set()
+        for entry in block()["installs"]:
+            if entry["from"].startswith("templates/sticks/"):
+                source = os.path.join(SDK_ROOT, entry["from"])
+                # A folder is installed whole, with everything in it.
+                files = [os.path.join(r, f) for r, _, fs in os.walk(source) for f in fs] if os.path.isdir(source) else [source]
+                sources |= {os.path.relpath(f, STICKS) for f in files}
         self.assertEqual(installed, sources, "every file under templates/sticks is installed")
 
     def test_registry_lines_are_base_one_line_contract(self):
@@ -97,8 +138,12 @@ class TestSticksBlock(unittest.TestCase):
                 "// @rokct-sdk-back-to-top-style-start",
                 "// @rokct-sdk-register-start",
                 "// @rokct-sdk-register-provision-start",
+                "// @rokct-sdk-landing-redirect-start",
             },
         )
+        # base's old landing at /landing sends people home (Ray 2026-12-19: "/landing seem to be
+        # old"). This line is an address, not a file to load.
+        self.assertEqual(lines.pop("// @rokct-sdk-landing-redirect-start"), '  { id: "sticks-landing-redirect", to: "/" },')
         for replacement in lines.values():
             self.assertRegex(
                 replacement,
@@ -117,7 +162,7 @@ class TestSticksBlock(unittest.TestCase):
     def test_imports_resolve_to_installs_requires_or_packages(self):
         targets = {e["to"] for e in block()["installs"]}
         allowed = set(block()["requires"])
-        packages = set(block()["dependencies"]) | {"react", "next", "next/font/google"}
+        packages = set(block()["dependencies"]) | {"react", "next"}
         for name in os.listdir(LANDING):
             for _, spec in IMPORT_RE.findall(landing(name)):
                 if spec.startswith("./"):
@@ -130,7 +175,7 @@ class TestSticksBlock(unittest.TestCase):
                     hits = [t for t in targets | allowed if os.path.splitext(t)[0] == rel]
                     self.assertTrue(hits, f"{name}: {spec}")
                 else:
-                    self.assertIn(spec, packages, f"{name}: {spec}")
+                    self.assertIn(package_of(spec), packages, f"{name}: {spec}")
 
 
 class TestSticksDesignRules(unittest.TestCase):
@@ -148,12 +193,28 @@ class TestSticksDesignRules(unittest.TestCase):
         "#E2DED5", "#141414", "#F3F1EC", "#232220", "#C2BDB3", "#34322E", "#CFCBC2", "#3C3C3C",
         "#4C72B0", "#8A5CC0", "#E8704F", "#B9B4AA", "#EEEBE4", "#2E6B47",
     }
+    # Shades that belong to the tender card alone: Ray asked for the card that presses Accept, works
+    # and calls the supplier (2026-12-08, agent #1038 and #1040). Nothing else may wear them.
+    TENDER_CARD = {
+        ".stx .match.is-press .m-yes": {"#22543A"},  # the green button, held down
+        ".stx .match .call-ask.is-press .m-yes": {"#22543A"},
+        ".stx .match .work li.todo": {"#9A958C"},  # a step still to come
+        ".stx .match .work li.todo i": {"#D4D0C8"},
+        ".stx .match .call-ask": {"#FFF6E0"},  # the question about the call, then its answer
+        ".stx .match .call-ask.is-done": {"#EAF4EE"},
+    }
 
     def test_colours_are_the_ad_palette(self):
         # The colours are in one file, shared with the signed-in pages.
         css = read(os.path.join(STICKS, "components", "custom", "sticks-theme.css")) + landing("sticks-landing.css")
-        for value in HEX.findall(css):
-            self.assertIn(value.upper(), self.ALLOWED, f"{value} is not in the ad-style palette")
+        seen = 0
+        for _, selector, declarations in css_rules(css):
+            for value in HEX.findall(declarations):
+                seen += 1
+                colour = value.upper() if len(value) == 7 else "#" + "".join(c * 2 for c in value[1:].upper())
+                allowed = self.ALLOWED | self.TENDER_CARD.get(selector, set())
+                self.assertIn(colour, allowed, f"{value} on {selector} is not in the ad-style palette")
+        self.assertEqual(seen, len(HEX.findall(re.sub(r"/\*.*?\*/", "", css, flags=re.S))), "every colour was looked at")
         for token, value in self.AD_PALETTE.items():
             self.assertIn(f"{token}:{value}", css)
         for rule in (
@@ -204,7 +265,12 @@ class TestSticksDesignRules(unittest.TestCase):
 
     def test_downloads_only_go_through_the_site_route(self):
         page = landing("sticks-landing.tsx")
-        self.assertIn("`/download/${platform}`", page)
+        # downloadHref gives /download/<platform> or nothing (tested under node below).
+        for platform in ("android", "windows", "chrome"):
+            self.assertIn(f'href: downloadHref(downloads, "{platform}")', page)
+            self.assertIn(f'{platform}: downloadHref(downloads, "{platform}")', page)
+        self.assertEqual(set(re.findall(r'href="(/download[^"]*)"', page)), {"/download/android"})
+        self.assertNotIn("github.com", page)
         self.assertNotIn("releaseUrl", page)
         self.assertNotIn("browser_download_url", page)
 
@@ -215,11 +281,23 @@ class TestSticksDesignRules(unittest.TestCase):
         self.assertIn("components/custom/language-toggle.tsx", block()["requires"])
 
     def test_first_screen_settles(self):
-        # Site shots needs a still first screen: no endless CSS animation, and
-        # the splash scene (the app's login_hero.dart timeline) plays once and
+        # Site shots needs a still first screen: no endless CSS animation there,
+        # and the splash scene (the app's login_hero.dart timeline) plays once and
         # stops at SPLASH_END, with reduced motion going straight there.
-        css = landing("sticks-landing.css")
-        self.assertNotIn("infinite", css)
+        # Only the role cards further down keep moving: they wave, type and turn
+        # over by themselves (Ray approved both: agent #1034 and #1364).
+        endless = [r for r in css_rules(landing("sticks-landing.css")) if "infinite" in r[2]]
+        self.assertTrue(endless)
+        for outer, selector, _ in endless:
+            self.assertEqual(outer, ("@media (prefers-reduced-motion:no-preference)",), selector)
+            for one in selector.split(","):
+                self.assertTrue(one.strip().startswith(".stx .role-card "), one)
+        page = landing("sticks-landing.tsx")
+        first = page[page.index('className="frame t-paper hero"'):]
+        first, below = first.split("</section>", 1)
+        for moving in ("role-card", "rokct-marquee"):
+            self.assertNotIn(moving, first)
+            self.assertIn(moving, below)
         scene = landing("splash-scene.client.tsx")
         self.assertIn("if (v < SPLASH_END) raf = requestAnimationFrame(tick)", scene)
         self.assertIn("prefers-reduced-motion: reduce", scene)
@@ -233,7 +311,9 @@ class TestSticksDesignRules(unittest.TestCase):
             for f in files:
                 if f.endswith((".png", ".webp", ".jpg", ".jpeg")):
                     pictures.add(os.path.relpath(os.path.join(root, f), STICKS))
-        self.assertEqual(pictures, set(), "the Sticks are drawn in code; screens come from the tour")
+        # The first blog post's cover (Ray 2026-12-13: "Cover is fine", agent #1245) and its share picture (#1251).
+        covers = {"public/blog-covers/built-on-rakazo.png", "public/blog-covers/built-on-rakazo-share.png"}
+        self.assertEqual(pictures, covers, "the Sticks are drawn in code; screens come from the tour")
         self.assertIn("raw.githubusercontent.com/${STICKS_APP_REPO}/main/${STICKS_TOUR_DIR}", landing("sticks-sources.ts"))
 
 
@@ -259,6 +339,36 @@ class TestSticksSignUpRows(unittest.TestCase):
         view = self.view()
         self.assertIn("if (!withPrice) return p.name;", view)
         self.assertIn("planLabel(p, rates, code, kind !== \"business\")", view)
+
+
+class TestSticksSignUpRefused(unittest.TestCase):
+    """Queue 396: a sign-up that did not go through says so, in both languages, and keeps what was typed."""
+
+    TX = re.compile(r'tx\(\s*"((?:[^"\\]|\\.)+)"')
+
+    def test_every_word_has_its_afrikaans(self):
+        book = json.loads(read(os.path.join(STICKS, "app/lib/i18n/sdk/sticks.json")))["af"]["__phrases"]
+        refusal = os.path.join(TEMPLATES, "components/custom/auth/agent-sign-up-refusal.ts")
+        out = subprocess.run([shutil.which("node"), "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e",
+                              "console.log(JSON.stringify((await import(process.argv[1])).REFUSAL_PHRASES))", refusal],
+                             capture_output=True, text=True, timeout=60, check=True).stdout
+        shown = json.loads(out)
+        self.assertGreater(len(shown), 30)
+        for path in (os.path.join(STICKS, "app/(auth)/register/register-view.tsx"),
+                     os.path.join(STICKS, "components/custom/auth/sticks-paid-signup.tsx")):
+            shown += self.TX.findall(read(path))
+        page = read(os.path.join(STICKS, "components/custom/auth/sticks-paid-signup.tsx")).split("export default function", 1)[1]
+        shown += [s for s in re.findall(r'"([A-Z][^"]+)"', page)]  # chosen by the state it is in
+        self.assertEqual([p for p in shown if p not in book and p != "Free"], [])  # Free is the plan's name
+        for english in shown:
+            self.assertEqual(set(re.findall(r"\{\w+\}", english)), set(re.findall(r"\{\w+\}", book.get(english, english))))
+
+    def test_the_form_keeps_what_was_typed_and_the_reason_is_above_the_button(self):
+        view = read(os.path.join(STICKS, "app/(auth)/register/register-view.tsx"))
+        self.assertNotIn("action={", view)  # React empties a form after a form action
+        self.assertIn('method="post"', view)  # a press before the page is ready never puts the password in the address
+        self.assertLess(view.index("<Refusal refusal"), view.index('className="sx-submit"'))
+        self.assertNotIn("password", read(os.path.join(TEMPLATES, "components/custom/auth/agent-held-form.ts")).split("*/", 1)[1].split("const KEY", 1)[1])
 
 
 class TestSticksUnderNode(unittest.TestCase):

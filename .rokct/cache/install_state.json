@@ -1,16 +1,16 @@
 {
   "packages": {
     "telemetry_sdk": {
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": {
-        "components/admin/GenericReport.tsx": "4c8909baec5849fc31d346b07f6ad2296b79b7120d81cd7ef30db5eb3572987d",
+        "components/admin/GenericReport.tsx": "9f8852a5d72b28279b68c145510d77b303e2f903ee0a4eba6c9779521019439e",
         "app/actions/telemetry/admin/dashboard.ts": "c47886ea549d4698d28e8530075c1a942e150ed341966f57aeb791c50f55aaee",
         "app/actions/telemetry/admin/reports.ts": "5782046e84d058819f7a0202a8ba8ac05b7d1759974e091c619b2c9f40a70a2d",
         "app/admin/reports/overview/page.tsx": "03e11a4272157b475c20bd7d5b348d44eb665a941a8ca1909834b5d8bed856ad",
         "app/admin/reports/page.tsx": "5de89ba593d4528dcadaaaccb9fca71141c2bfecb7b9f7841a3b2ff3c2c032c5",
         "app/actions/telemetry/dashboard.ts": "7c32eabbf06076f46790becea3fcbbc0c3aaddbc9ebe0261a3b42439f43ee39c",
         "app/actions/telemetry/reports.ts": "540f4bb81dbb505ad1d374cfbdaaf536e04c89c7fdd541315c16e9f5e097caf9",
-        "app/manager/reports/page.tsx": "093f29b829cd9298424c371f6891b22035bc85e27d605142ec9168626cf3b18b",
+        "app/manager/reports/page.tsx": "5bf9a6a25f0bb8319574561a379355b8cca80c5eec78b38a4eaedca4b361698b",
         "app/lib/i18n/sdk/telemetry.json": "848fee19a77d2dec1410b94ee64505173ded5d9fe6496ceec44990b62fcc32e3"
       },
       "dependencies": {
@@ -19,7 +19,7 @@
       }
     },
     "base_sdk": {
-      "version": "1.75.0",
+      "version": "1.77.0",
       "files": {
         "app/services/base/tenant-hosts.ts": "5747aee367894b842945b32baa5f3717245836b417d5bd979878fe1341b9a9aa",
         "app/services/base/index.ts": "d63cf8929c1a0e97915e4ab221150b20611d67942e2185c03195dc23745c1e33",
@@ -164,7 +164,9 @@
         "components/ui/tabs.tsx": "170e9d7503fd558305500f6b3c6c1a817246e19b33fb80256e5bf7f3a5c14574",
         "components/ui/tooltip.tsx": "e9f2255d068c9355bec0dd47772620501b17abd6b138eb0a200094df396baeeb",
         "app/lib/i18n/sdk/base.json": "181616fd64fef28756ecdc79ac9ecf30b982d5140208f0e6b1d199529bf6081d",
-        "app/lib/i18n/phrases.ts": "3e31438be9d7a892a22293b115c2751674a1e78659d4088e15f3e8b8291d19bc"
+        "app/lib/i18n/phrases.ts": "3e31438be9d7a892a22293b115c2751674a1e78659d4088e15f3e8b8291d19bc",
+        "components/ui/skeleton.module.css": "416118c28c68d98b92af64aa81810922e21b45edef9464f4cbf8a74caf2c8346",
+        "components/ui/loading-shapes.tsx": "ed3a4f608e299a171605b0f232abc7ea4e4fcd24f2b600f26fba81eab7bc4192"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
@@ -226,9 +228,9 @@
       }
     },
     "agent_sdk": {
-      "version": "1.50.1",
+      "version": "1.50.2",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "197a3c35fee35a0cd2255231a53eac31446b8507d25b4e919ca9fb0ad767f00e",
+        "app/lib/i18n/sdk/sticks.json": "1fd1264358ebbe42081506edafcd1da6d5f37eeb364a7961f953b8b4818343bf",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "aff4763c16490f1fd1e789ee754c352446783eb05e1ca4fcf1a446ec2d6e47e4",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
@@ -242,8 +244,8 @@
         "public/apps/whatsapp.svg": "074e5ed6bffef226dce92efd9b16038f40a7529de60f7baaaa54c068e580cdd7",
         "public/apps/slack.svg": "cf3c36c4ec98189ac7195410f0b93839b33527a71d023b69960d95129a4532a2",
         "components/custom/landing/sticks-landing.tsx": "1669a2df2a5ddfbfad97365ebd7e24f39ed46e21bdf305dcdfd39937dad56e77",
-        "components/custom/landing/sticks-landing.client.tsx": "33e456252045269f3d5da98436d6c1b4731216bb2a917576bdf28dbecb71b1b6",
-        "components/custom/landing/sticks-landing.css": "cb3bc73ffbc46ccfb957d2042bfee7924b3109807b11ed0e5c4ef3c172392df8",
+        "components/custom/landing/sticks-landing.client.tsx": "0f4a5b1356ca442844d00be8c4983a6981ee7c3124c09e9b201f3a5794f411b3",
+        "components/custom/landing/sticks-landing.css": "0102ad6dcdbd1e863fceec3352da8fea51cbf7b8a41507dc39cc064812fefc57",
         "components/custom/landing/sticks-landing-config.ts": "353b01a41988c9c6128e732cb8d59f1b80adc94bab977d40c41bf834f8cececd",
         "components/custom/landing/sticks-sources.ts": "1f110456ef37e23a742a429bf44d9cd3b379ae8909efda20f805d11edf5c9183",
         "components/custom/landing/sticks-sources.server.ts": "0b8351f12c98c09efd3af11e4aa1aa908adca5952db153930f341c59942f09dc",
@@ -281,18 +283,18 @@
         "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
         "components/custom/site-shell.tsx": "f8717c1d2b105062e6bfc4eeaa813bfd2d433de7c622dac875d82c98c98ce05a",
         "components/custom/sticks-theme.css": "a23dddca409515b4af937b45d61bf640abcb8468ee650fbebaddc1264fd90cd6",
-        "components/custom/sticks-auth.css": "caa75d18d4c8a3afe774579f0fa25cd56bf7326f2184081d2b5c636ae272b443",
+        "components/custom/sticks-auth.css": "d154d2ebf63e515f7727309aa6ecee05267f0f1b1a0b69ae4c2fb411db75e37f",
         "components/custom/auth/sticks-register-config.ts": "137d03aa5866c235e937237349d3fac4fc832b3c49ab0a4cf81b62e6f0f8dc62",
         "app/(auth)/sticks-register-actions.ts": "c8b68bff1f2ae7935b8a6b1617849994b487a99a090ced85192fae74d4cffaf3",
-        "app/(auth)/sticks-register-provision.ts": "0d455e66e439d4bfcb76aacf8faeebfba86f35ed0c3c615f30a819451fbcb64f",
-        "app/(auth)/agent-register-provision.ts": "1c80706eec0b8302f56f67e9a84ae99801a78b8abea5442212f9c2b6d5c13379",
-        "app/(auth)/agent-register-helpers.ts": "fda74a0547cfabd8cf6acfd4d9cdfa8e85a9b28333c200aee71d0296601fd39c",
+        "app/(auth)/sticks-register-provision.ts": "a66c8938a3fa1325cded2223fa8b1f5766382bb570bce8ba1ab0d01db572bc7e",
+        "app/(auth)/agent-register-provision.ts": "65d96722a61d312cd48eed738df7023a5f2d3b8056feaef03770b0674539a1c0",
+        "app/(auth)/agent-register-helpers.ts": "33e5fa69e21ed0a0fa732d640280a111ee1352b66a1760dfe08acd66b8a85e57",
         "app/(auth)/agent-register-actions.ts": "76cd0ab009ebff10278ed33ec874ae69b775bfd11dd8bae63d4ffc78355c013b",
         "app/(auth)/agent-onboarding-session.ts": "9a4a170cfd3f6d202d5d969569df890a9ee44872e5ec36db2791519121fb07f4",
-        "app/(auth)/agent-onboarding-pin.ts": "9fd54f4638cc2ae8dc968f35a7120105e768644e65f421ae1281452d443499e4",
+        "app/(auth)/agent-onboarding-pin.ts": "88d1986e85f3ba668cd577ca3ef0bc089bce80d3b62079b84765df6c403bf119",
         "components/custom/auth/agent-verify-pin-step.tsx": "133c2ce035cc7c7862c1cf09b0cecbe281772c4d0bfab621edf946d684d31377",
-        "app/(auth)/agent-paid-signup.ts": "0a8cd1ac30016fe9745fdf0ed6235c455602efa13cd86780ce98310c80343394",
-        "app/(auth)/register/paid/page.tsx": "a42d05785315b1189e95071cde53ee3e8851f15d87ae3885edc2888eadbd2298",
+        "app/(auth)/agent-paid-signup.ts": "2cda00fd4d5820f2433f3953a6c98da54060f4c462e56e56086a05e014e08973",
+        "app/(auth)/register/paid/page.tsx": "6b38b642ef890943db8d72fa07307dd2384e5b0742f5fadf5c1d4ad39b36dacb",
         "components/custom/auth/agent-paid-signup.tsx": "23c9ba73f77fdf0d412ee276ca52166ef5332d8fb5bfb2daf2a92d1d88577fb2",
         "components/custom/hub/hub-theme.tsx": "7935883fa944764d0a11a33817fb6d53292b798fb2ed90f32c6a60aab2216481",
         "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
@@ -304,8 +306,12 @@
         "app/handson/person.ts": "b47b3d22c7d21f50433a10ea2bb1578593b52fdde2abbf67f35d51ca504aadef",
         "app/handson/sidebar-client.tsx": "07f55ba7559417d6db97af6d06c068c20dbe59a95823fb6d6de25e1683a6cc34",
         "app/(auth)/login/login-view.tsx": "39af61b5c6e5e0fdf45b16c90a652f3bf8be55372b8ed92b8a453c2144379506",
-        "app/(auth)/register/register-view.tsx": "e283f4d5ba740af83e07dca64b260950a669b6cb3965168adfd07f1f2f9fcc83",
-        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d"
+        "app/(auth)/register/register-view.tsx": "6acb3b2eea29cedeec778d74d7f97287612dc925d4f49d462876ee70d72b1a2f",
+        "app/(auth)/register/page.tsx": "8ad223e19beee4ff7bff889cf754aec7f9129399c3ae99a3764ed1606612a91d",
+        "app/(auth)/agent-hub-call.ts": "684b85782b52a1614224c75a3d749a2bd90084d5a0ea8cc8561ebf1711c87fd5",
+        "components/custom/auth/agent-sign-up-refusal.ts": "8a16567263dd6c6332a99579f0216a5952e23398be158850624471f42a5270e9",
+        "components/custom/auth/agent-held-form.ts": "31009a4073d69225030aa26f9591a3890d9126c16406ef40136c6944cd277eba",
+        "components/custom/auth/sticks-paid-signup.tsx": "47589f763a7fd0247fe0b060b091e617d385df79d9860e81820b04b34922a97b"
       },
       "dependencies": {
         "@remixicon/react": "^4.6.0",
@@ -342,16 +348,16 @@
       ]
     },
     "auth_sdk": {
-      "version": "1.19.0",
+      "version": "1.19.1",
       "files": {
-        "app/(auth)/actions.ts": "a6b58da449893b9aae936098792049630683275e76b7769588914aceaa94bb41",
+        "app/(auth)/actions.ts": "d30850737d28020ac3b4f34ae972789cdec32f6e382637abf9c10cb75bb456bd",
         "app/(auth)/tenant-link-single.ts": "aeb632e28085abab23180c40cf1e958933631922782282669d5da784f57d91d6",
         "app/(auth)/tenant-link-one-site.ts": "50fe7bff12d2dfdfd43fb56cfc523fa8ab3869e6807d43a4d10857310f6882fc",
         "app/(auth)/return-to.ts": "05a1dce13bece7d7567307cd705c275587d2894e1994d89d979b1871b129c2be",
-        "app/(auth)/tenant-link-database.ts": "a1f47d9d262b9614f6b723d1607f05d1ef18803ea7b4444bda7e8a7af7301d05",
+        "app/(auth)/tenant-link-database.ts": "2996a0979773a18228767ca5c8c5984a812359905c137655940fe7d7f33e3371",
         "app/(auth)/two-factor.ts": "1c7fec64e52db91dee6f138bed46b4e6d1f8be87c0b3a9429dce8bbf367def53",
         "app/(auth)/register-provision.ts": "e3440271dbb1cb03102cd2be6fc5546aac13beb64eb72f317f90520f00436fcf",
-        "app/(auth)/auth.ts": "560147c6af8a2d987940be1ed60de416d6ae6bbe28d070ec929ea31c4137007f",
+        "app/(auth)/auth.ts": "dd035a7a187643c0f1a839f1f8964ee351d7de96745672e46f7805f052d6802b",
         "app/(auth)/register-link.ts": "5b257faca77e1e6edea0b7747b87d37c6e85b748c861ccf2900341f6ada5c620",
         "app/(auth)/register-provision-default.ts": "b71c3bd3316dbd98786e889d2842854d2a6f864cce8b10b926a6d977d4073ee5",
         "app/(auth)/platform-staff.ts": "aa0a8577a6a9fb68a76b26704a9f48d2f357fdd48a428cb4538507c1ca2356fb",
@@ -370,7 +376,7 @@
         "components/custom/auth-form.tsx": "82fdb7043d3e620d9620a74d2408a9edf455a57d934b9406ec9a3b2fafbfe6d9",
         "components/custom/auth/register-registry.ts": "cf36c55bd5239aec75faeff07d13bf0c8c9f68317aabe48c0fae7db91fa1a05e",
         "components/custom/auth/header-auth-buttons.tsx": "7842d7f3e231c53388d6a4b0c8b8b054157a4d61f570adfd3f2fdc40efd29a64",
-        "components/custom/submit-button.tsx": "f006161c59424e4073e3d3162aa3557d0d131aa52f064462cbb064b149309ad3",
+        "components/custom/submit-button.tsx": "5cc158ad1f45f741f282570b2c3017fae12871ccff3824907d791b97827b0945",
         "components/custom/two-factor-step.tsx": "2ac155e77225b9f68eaa7eee8f426ea720351e2ff5cc47db3ddd0d05deb4f7f3",
         "lib/actions/getSubscriptionPlans.ts": "eab97810e28e2091164df29dba61c6848c9bbdf4e72cf8c26c09d90498e5a686",
         "db/index.ts": "eeed249d0b3c86fd44de560307c112048003e46573f691253b277881b601cf13",
@@ -386,7 +392,8 @@
         "drizzle.config.ts": "fb1c10408be52bf938336da69c9feabf59d23494dc869c7ee200475861e7f2e9",
         "middleware.ts": "e8d01ac0c86df32f4a0343d33885c6ad05b12945a8da121cc9442f5ed3b5df21",
         "types/next-auth.d.ts": "fa3b686702a7e7216419f6d92f2483f24a55cc5758190a9a42f3e1a750ff0484",
-        "app/lib/i18n/sdk/auth.json": "72d2af67ee1dfc80d96c8a8a4cd1d4a65820a798a165da2943818d4c482236ae"
+        "app/lib/i18n/sdk/auth.json": "72d2af67ee1dfc80d96c8a8a4cd1d4a65820a798a165da2943818d4c482236ae",
+        "app/(auth)/account-email.ts": "f704110d9af7a4a511fb87968dd69b5c9482178e05e045ac21e637decab92c0b"
       },
       "dependencies": {
         "next-auth": "5.0.0-beta.30",
