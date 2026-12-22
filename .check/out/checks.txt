@@ -1,0 +1,549 @@
+ok   chromium phone, slow, tenders: shimmers while it waits
+FAIL chromium phone, normal, equity, 6 to 18: the last old card stays (502 to 4772)
+FAIL chromium phone, normal, equity, 6 to 18: nothing jumps on the way (strayed 4275)
+ok   chromium phone, normal, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   chromium phone, normal, equity, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium phone, normal, grants, 6 to 18: the last old card stays (338 to 3745)
+FAIL chromium phone, normal, grants, 6 to 18: nothing jumps on the way (strayed 3407)
+ok   chromium phone, normal, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium phone, normal, grants, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium phone, normal, tenders, 6 to 18: the last old card stays (277 to 2276)
+FAIL chromium phone, normal, tenders, 6 to 18: nothing jumps on the way (strayed 1999)
+ok   chromium phone, normal, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   chromium phone, normal, tenders, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium phone, normal, grants, 18 to 30: the last old card stays (238 to 6119)
+FAIL chromium phone, normal, grants, 18 to 30: nothing jumps on the way (strayed 5881)
+ok   chromium phone, normal, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   chromium phone, normal, grants, 18 to 30: the old cards keep their order, the new ones follow
+FAIL chromium phone, normal, equity, 18 to 30: the last old card stays (501 to 6239)
+FAIL chromium phone, normal, equity, 18 to 30: nothing jumps on the way (strayed 5738)
+ok   chromium phone, normal, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   chromium phone, normal, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, slow, tenders, 6 to 18: the last old card stays (277 to 277)
+ok   chromium phone, slow, tenders, 6 to 18: nothing jumps on the way (strayed 0)
+ok   chromium phone, slow, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   chromium phone, slow, tenders, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium phone, normal, tenders, 18 to 30: the last old card stays (277 to 4842)
+FAIL chromium phone, normal, tenders, 18 to 30: nothing jumps on the way (strayed 4565)
+ok   chromium phone, normal, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   chromium phone, normal, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, normal, equity: Show less stays by the buttons (646 to 646)
+ok   chromium phone, normal, equity: Show less stays in the same list
+ok   chromium phone, normal, equity: no errors on the page
+ok   chromium phone, normal, grants: Show less stays by the buttons (506 to 506)
+ok   chromium phone, normal, grants: Show less stays in the same list
+ok   chromium phone, normal, grants: no errors on the page
+ok   chromium phone, normal, tenders: Show less stays by the buttons (506 to 506)
+ok   chromium phone, normal, tenders: Show less stays in the same list
+ok   chromium phone, normal, tenders: no errors on the page
+ok   chromium phone, slow, tenders, 18 to 30: the last old card stays (277 to 277)
+FAIL chromium phone, slow, tenders, 18 to 30: nothing jumps on the way (strayed 2566)
+ok   chromium phone, slow, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   chromium phone, slow, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, no script, tenders, 6 to 18: lands where the new cards start (last old card at 159, first new one at 380)
+ok   chromium phone, no script, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, slow, grants: shimmers while it waits
+ok   chromium phone, slow, equity: shimmers while it waits
+ok   chromium phone, no script, tenders, 18 to 30: lands where the new cards start (last old card at 159, first new one at 380)
+ok   chromium phone, no script, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, slow, tenders: Show less stays by the buttons (506 to 506)
+ok   chromium phone, slow, tenders: Show less stays in the same list
+ok   chromium phone, slow, tenders: no errors on the page
+ok   chromium phone, slow, grants, 6 to 18: the last old card stays (338 to 338)
+ok   chromium phone, slow, grants, 6 to 18: nothing jumps on the way (strayed 0)
+ok   chromium phone, slow, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium phone, slow, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, slow, equity, 6 to 18: the last old card stays (502 to 502)
+ok   chromium phone, slow, equity, 6 to 18: nothing jumps on the way (strayed 0)
+ok   chromium phone, slow, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   chromium phone, slow, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, no script, tenders: Show less opens at the list (0)
+ok   chromium phone, no script, tenders: Show less stays in the same list
+ok   chromium phone, no script, tenders: no errors on the page
+ok   chromium phone, no script, grants, 6 to 18: lands where the new cards start (last old card at 219, first new one at 380)
+ok   chromium phone, no script, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, no script, equity, 6 to 18: lands where the new cards start (last old card at 243, first new one at 379)
+ok   chromium phone, no script, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, slow, grants, 18 to 30: the last old card stays (238 to 238)
+FAIL chromium phone, slow, grants, 18 to 30: nothing jumps on the way (strayed 2474)
+ok   chromium phone, slow, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   chromium phone, slow, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, slow, equity, 18 to 30: the last old card stays (501 to 501)
+FAIL chromium phone, slow, equity, 18 to 30: nothing jumps on the way (strayed 1463)
+ok   chromium phone, slow, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   chromium phone, slow, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, no script, grants, 18 to 30: lands where the new cards start (last old card at 119, first new one at 379)
+ok   chromium phone, no script, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, no script, equity, 18 to 30: lands where the new cards start (last old card at 243, first new one at 380)
+ok   chromium phone, no script, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, no script, grants: Show less opens at the list (0)
+ok   chromium phone, no script, grants: Show less stays in the same list
+ok   chromium phone, no script, grants: no errors on the page
+ok   chromium phone, no script, equity: Show less opens at the list (0)
+ok   chromium phone, no script, equity: Show less stays in the same list
+ok   chromium phone, no script, equity: no errors on the page
+ok   chromium phone, slow, grants: Show less stays by the buttons (506 to 506)
+ok   chromium phone, slow, grants: Show less stays in the same list
+ok   chromium phone, slow, grants: no errors on the page
+ok   chromium phone, slow, equity: Show less stays by the buttons (646 to 646)
+ok   chromium phone, slow, equity: Show less stays in the same list
+ok   chromium phone, slow, equity: no errors on the page
+ok   chromium phone, data call fails, grants, 6 to 18: the last old card stays (338 to 338)
+ok   chromium phone, data call fails, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium phone, data call fails, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, data call fails, tenders, 6 to 18: the last old card stays (277 to 277)
+ok   chromium phone, data call fails, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   chromium phone, data call fails, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, data call fails, equity, 6 to 18: the last old card stays (502 to 502)
+ok   chromium phone, data call fails, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   chromium phone, data call fails, equity, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium desktop, normal, tenders, 6 to 18: the last old card stays (235 to 1851)
+FAIL chromium desktop, normal, tenders, 6 to 18: nothing jumps on the way (strayed 1616)
+ok   chromium desktop, normal, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   chromium desktop, normal, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, data call fails, grants, 18 to 30: the last old card stays (238 to 238)
+ok   chromium phone, data call fails, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   chromium phone, data call fails, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, data call fails, tenders, 18 to 30: the last old card stays (277 to 277)
+ok   chromium phone, data call fails, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   chromium phone, data call fails, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, data call fails, equity, 18 to 30: the last old card stays (501 to 501)
+ok   chromium phone, data call fails, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   chromium phone, data call fails, equity, 18 to 30: the old cards keep their order, the new ones follow
+FAIL chromium desktop, normal, tenders, 18 to 30: the last old card stays (217 to 2801)
+FAIL chromium desktop, normal, tenders, 18 to 30: nothing jumps on the way (strayed 2587)
+ok   chromium desktop, normal, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   chromium desktop, normal, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium phone, data call fails, grants: Show less stays by the buttons (506 to 506)
+ok   chromium phone, data call fails, grants: Show less stays in the same list
+ok   chromium phone, data call fails, grants: no errors on the page
+ok   chromium phone, data call fails, tenders: Show less stays by the buttons (506 to 506)
+ok   chromium phone, data call fails, tenders: Show less stays in the same list
+ok   chromium phone, data call fails, tenders: no errors on the page
+ok   chromium desktop, normal, tenders: Show less stays by the buttons (540 to 540)
+ok   chromium desktop, normal, tenders: Show less stays in the same list
+ok   chromium desktop, normal, tenders: no errors on the page
+ok   chromium phone, data call fails, equity: Show less stays by the buttons (646 to 646)
+ok   chromium phone, data call fails, equity: Show less stays in the same list
+ok   chromium phone, data call fails, equity: no errors on the page
+ok   chromium desktop, slow, tenders: shimmers while it waits
+ok   chromium desktop, slow, grants: shimmers while it waits
+FAIL chromium desktop, normal, grants, 6 to 18: the last old card stays (235 to 2833)
+FAIL chromium desktop, normal, grants, 6 to 18: nothing jumps on the way (strayed 2598)
+ok   chromium desktop, normal, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium desktop, normal, grants, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium desktop, normal, equity, 6 to 18: the last old card stays (415 to 3723)
+FAIL chromium desktop, normal, equity, 6 to 18: nothing jumps on the way (strayed 3308)
+ok   chromium desktop, normal, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   chromium desktop, normal, equity, 6 to 18: the old cards keep their order, the new ones follow
+FAIL chromium desktop, normal, grants, 18 to 30: the last old card stays (160 to 3698)
+FAIL chromium desktop, normal, grants, 18 to 30: nothing jumps on the way (strayed 3538)
+ok   chromium desktop, normal, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   chromium desktop, normal, grants, 18 to 30: the old cards keep their order, the new ones follow
+FAIL chromium desktop, normal, equity, 18 to 30: the last old card stays (390 to 4332)
+FAIL chromium desktop, normal, equity, 18 to 30: nothing jumps on the way (strayed 3942)
+ok   chromium desktop, normal, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   chromium desktop, normal, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, tenders, 6 to 18: the last old card stays (235 to 235)
+ok   chromium desktop, slow, tenders, 6 to 18: nothing jumps on the way (strayed 0)
+ok   chromium desktop, slow, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   chromium desktop, slow, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, grants, 6 to 18: the last old card stays (235 to 235)
+ok   chromium desktop, slow, grants, 6 to 18: nothing jumps on the way (strayed 0)
+ok   chromium desktop, slow, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium desktop, slow, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, normal, grants: Show less stays by the buttons (540 to 540)
+ok   chromium desktop, normal, grants: Show less stays in the same list
+ok   chromium desktop, normal, grants: no errors on the page
+ok   chromium desktop, normal, equity: Show less stays by the buttons (627 to 627)
+ok   chromium desktop, normal, equity: Show less stays in the same list
+ok   chromium desktop, normal, equity: no errors on the page
+ok   chromium desktop, slow, equity: shimmers while it waits
+ok   chromium desktop, no script, tenders, 6 to 18: lands where the new cards start (last old card at 405, first new one at 405)
+ok   chromium desktop, no script, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, tenders, 18 to 30: the last old card stays (217 to 217)
+FAIL chromium desktop, slow, tenders, 18 to 30: nothing jumps on the way (strayed 971)
+ok   chromium desktop, slow, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   chromium desktop, slow, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, grants, 18 to 30: the last old card stays (160 to 160)
+FAIL chromium desktop, slow, grants, 18 to 30: nothing jumps on the way (strayed 940)
+ok   chromium desktop, slow, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   chromium desktop, slow, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, no script, tenders, 18 to 30: lands where the new cards start (last old card at 405, first new one at 405)
+ok   chromium desktop, no script, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, equity, 6 to 18: the last old card stays (415 to 415)
+ok   chromium desktop, slow, equity, 6 to 18: nothing jumps on the way (strayed 0)
+ok   chromium desktop, slow, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   chromium desktop, slow, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, no script, tenders: Show less opens at the list (0)
+ok   chromium desktop, no script, tenders: Show less stays in the same list
+ok   chromium desktop, no script, tenders: no errors on the page
+ok   chromium desktop, slow, tenders: Show less stays by the buttons (540 to 540)
+ok   chromium desktop, slow, tenders: Show less stays in the same list
+ok   chromium desktop, slow, tenders: no errors on the page
+ok   chromium desktop, slow, grants: Show less stays by the buttons (540 to 540)
+ok   chromium desktop, slow, grants: Show less stays in the same list
+ok   chromium desktop, slow, grants: no errors on the page
+ok   chromium desktop, no script, grants, 6 to 18: lands where the new cards start (last old card at 405, first new one at 405)
+ok   chromium desktop, no script, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, no script, equity, 6 to 18: lands where the new cards start (last old card at 405, first new one at 405)
+ok   chromium desktop, no script, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, equity, 18 to 30: the last old card stays (390 to 390)
+FAIL chromium desktop, slow, equity, 18 to 30: nothing jumps on the way (strayed 634)
+ok   chromium desktop, slow, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   chromium desktop, slow, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, no script, grants, 18 to 30: lands where the new cards start (last old card at 405, first new one at 405)
+ok   chromium desktop, no script, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, data call fails, tenders, 6 to 18: the last old card stays (235 to 235)
+ok   chromium desktop, data call fails, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   chromium desktop, data call fails, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, no script, equity, 18 to 30: lands where the new cards start (last old card at 405, first new one at 405)
+ok   chromium desktop, no script, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, no script, grants: Show less opens at the list (0)
+ok   chromium desktop, no script, grants: Show less stays in the same list
+ok   chromium desktop, no script, grants: no errors on the page
+ok   chromium desktop, no script, equity: Show less opens at the list (0)
+ok   chromium desktop, no script, equity: Show less stays in the same list
+ok   chromium desktop, no script, equity: no errors on the page
+ok   chromium desktop, data call fails, tenders, 18 to 30: the last old card stays (217 to 217)
+ok   chromium desktop, data call fails, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   chromium desktop, data call fails, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, slow, equity: Show less stays by the buttons (627 to 627)
+ok   chromium desktop, slow, equity: Show less stays in the same list
+ok   chromium desktop, slow, equity: no errors on the page
+ok   chromium desktop, data call fails, tenders: Show less stays by the buttons (540 to 540)
+ok   chromium desktop, data call fails, tenders: Show less stays in the same list
+ok   chromium desktop, data call fails, tenders: no errors on the page
+ok   chromium desktop, data call fails, grants, 6 to 18: the last old card stays (235 to 235)
+ok   chromium desktop, data call fails, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium desktop, data call fails, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, data call fails, equity, 6 to 18: the last old card stays (415 to 415)
+ok   chromium desktop, data call fails, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   chromium desktop, data call fails, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, data call fails, grants, 18 to 30: the last old card stays (160 to 160)
+ok   chromium desktop, data call fails, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   chromium desktop, data call fails, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   chromium desktop, data call fails, equity, 18 to 30: the last old card stays (390 to 390)
+ok   chromium desktop, data call fails, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   chromium desktop, data call fails, equity, 18 to 30: the old cards keep their order, the new ones follow
+FAIL chromium phone, filtered, 6 to 18: the last old card stays (277 to 2418)
+FAIL chromium phone, filtered, 6 to 18: nothing jumps on the way (strayed 2143)
+ok   chromium phone, filtered, 6 to 18: an address to share (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+ok   chromium phone, filtered, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone, filtered: the chip and its filter stay (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+FAIL chromium desktop, filtered, 6 to 18: the last old card stays (235 to 1851)
+FAIL chromium desktop, filtered, 6 to 18: nothing jumps on the way (strayed 1616)
+ok   chromium desktop, filtered, 6 to 18: an address to share (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+ok   chromium desktop, filtered, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop, filtered: the chip and its filter stay (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+ok   chromium desktop, data call fails, grants: Show less stays by the buttons (540 to 540)
+ok   chromium desktop, data call fails, grants: Show less stays in the same list
+ok   chromium desktop, data call fails, grants: no errors on the page
+FAIL chromium phone, filtered: Show less stays by the buttons (507 to 2649)
+FAIL chromium phone, filtered: Show less stays in the same list
+ok   chromium phone, filtered: Show less keeps the filter
+ok   chromium desktop, data call fails, equity: Show less stays by the buttons (627 to 627)
+ok   chromium desktop, data call fails, equity: Show less stays in the same list
+ok   chromium desktop, data call fails, equity: no errors on the page
+FAIL chromium desktop, filtered: Show less stays by the buttons (540 to 2156)
+FAIL chromium desktop, filtered: Show less stays in the same list
+ok   chromium desktop, filtered: Show less keeps the filter
+FAIL chromium phone, then Back, 6 to 18: the last old card stays (338 to 3745)
+FAIL chromium phone, then Back, 6 to 18: nothing jumps on the way (strayed 3407)
+ok   chromium phone, then Back, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium phone, then Back, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone: Back shows the first six where you were (buttons at 507, /funding)
+FAIL chromium desktop, then Back, 6 to 18: the last old card stays (235 to 2833)
+FAIL chromium desktop, then Back, 6 to 18: nothing jumps on the way (strayed 2598)
+ok   chromium desktop, then Back, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   chromium desktop, then Back, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone: Forward shows all eighteen again (/funding?grants=18#grants)
+ok   chromium desktop: Back shows the first six where you were (buttons at 540, /funding)
+ok   chromium desktop: Forward shows all eighteen again (/funding?grants=18#grants)
+FAIL chromium phone, grants open too, 6 to 18: the last old card stays (277 to 2276)
+FAIL chromium phone, grants open too, 6 to 18: nothing jumps on the way (strayed 5973.078125)
+ok   chromium phone, grants open too, 6 to 18: an address to share (/funding?tenders=18&grants=18#tenders)
+ok   chromium phone, grants open too, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium phone: the other list stays open
+FAIL chromium desktop, grants open too, 6 to 18: the last old card stays (235 to 1851)
+FAIL chromium desktop, grants open too, 6 to 18: nothing jumps on the way (strayed 3569.640625)
+ok   chromium desktop, grants open too, 6 to 18: an address to share (/funding?tenders=18&grants=18#tenders)
+ok   chromium desktop, grants open too, 6 to 18: the old cards keep their order, the new ones follow
+ok   chromium desktop: the other list stays open
+FAIL chromium phone: stopped (page.waitForFunction: Timeout 20000ms exceeded.)
+FAIL chromium desktop: stopped (page.waitForFunction: Timeout 20000ms exceeded.)
+ok   webkit phone, slow, tenders: shimmers while it waits
+FAIL webkit phone, normal, equity, 6 to 18: the last old card stays (504 to 4770)
+FAIL webkit phone, normal, equity, 6 to 18: nothing jumps on the way (strayed 4266)
+ok   webkit phone, normal, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   webkit phone, normal, equity, 6 to 18: the old cards keep their order, the new ones follow
+FAIL webkit phone, normal, tenders, 6 to 18: the last old card stays (280 to 2291)
+FAIL webkit phone, normal, tenders, 6 to 18: nothing jumps on the way (strayed 2011)
+ok   webkit phone, normal, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   webkit phone, normal, tenders, 6 to 18: the old cards keep their order, the new ones follow
+FAIL webkit phone, normal, grants, 6 to 18: the last old card stays (340 to 3746)
+FAIL webkit phone, normal, grants, 6 to 18: nothing jumps on the way (strayed 3406)
+ok   webkit phone, normal, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit phone, normal, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, tenders, 6 to 18: the last old card stays (280 to 280)
+ok   webkit phone, slow, tenders, 6 to 18: nothing jumps on the way (strayed 0)
+ok   webkit phone, slow, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   webkit phone, slow, tenders, 6 to 18: the old cards keep their order, the new ones follow
+FAIL webkit phone, normal, tenders, 18 to 30: the last old card stays (280 to 4806)
+FAIL webkit phone, normal, tenders, 18 to 30: nothing jumps on the way (strayed 4526)
+ok   webkit phone, normal, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   webkit phone, normal, tenders, 18 to 30: the old cards keep their order, the new ones follow
+FAIL webkit phone, normal, equity, 18 to 30: the last old card stays (504 to 6238)
+FAIL webkit phone, normal, equity, 18 to 30: nothing jumps on the way (strayed 5734)
+ok   webkit phone, normal, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   webkit phone, normal, equity, 18 to 30: the old cards keep their order, the new ones follow
+FAIL webkit phone, normal, grants, 18 to 30: the last old card stays (242 to 6093)
+FAIL webkit phone, normal, grants, 18 to 30: nothing jumps on the way (strayed 5851)
+ok   webkit phone, normal, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   webkit phone, normal, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, normal, tenders: Show less stays by the buttons (507 to 507)
+ok   webkit phone, normal, tenders: Show less stays in the same list
+ok   webkit phone, normal, tenders: no errors on the page
+ok   webkit phone, normal, equity: Show less stays by the buttons (647 to 647)
+ok   webkit phone, normal, equity: Show less stays in the same list
+ok   webkit phone, normal, equity: no errors on the page
+ok   webkit phone, normal, grants: Show less stays by the buttons (507 to 507)
+ok   webkit phone, normal, grants: Show less stays in the same list
+ok   webkit phone, normal, grants: no errors on the page
+ok   webkit phone, slow, tenders, 18 to 30: the last old card stays (280 to 280)
+FAIL webkit phone, slow, tenders, 18 to 30: nothing jumps on the way (strayed 2515)
+ok   webkit phone, slow, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   webkit phone, slow, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, grants: shimmers while it waits
+ok   webkit phone, no script, tenders, 6 to 18: lands where the new cards start (last old card at 161, first new one at 380)
+ok   webkit phone, no script, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, equity: shimmers while it waits
+ok   webkit phone, slow, tenders: Show less stays by the buttons (507 to 507)
+ok   webkit phone, slow, tenders: Show less stays in the same list
+ok   webkit phone, slow, tenders: no errors on the page
+ok   webkit phone, no script, tenders, 18 to 30: lands where the new cards start (last old card at 161, first new one at 380)
+ok   webkit phone, no script, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, grants, 6 to 18: the last old card stays (340 to 340)
+ok   webkit phone, slow, grants, 6 to 18: nothing jumps on the way (strayed 0)
+ok   webkit phone, slow, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit phone, slow, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, equity, 6 to 18: the last old card stays (504 to 504)
+ok   webkit phone, slow, equity, 6 to 18: nothing jumps on the way (strayed 0)
+ok   webkit phone, slow, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   webkit phone, slow, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, no script, tenders: Show less opens at the list (0)
+ok   webkit phone, no script, tenders: Show less stays in the same list
+ok   webkit phone, no script, tenders: no errors on the page
+ok   webkit phone, no script, grants, 6 to 18: lands where the new cards start (last old card at 221, first new one at 380)
+ok   webkit phone, no script, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, no script, grants, 18 to 30: lands where the new cards start (last old card at 123, first new one at 380)
+ok   webkit phone, no script, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, grants, 18 to 30: the last old card stays (242 to 242)
+FAIL webkit phone, slow, grants, 18 to 30: nothing jumps on the way (strayed 2445)
+ok   webkit phone, slow, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   webkit phone, slow, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, no script, equity, 6 to 18: lands where the new cards start (last old card at 245, first new one at 380)
+ok   webkit phone, no script, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, equity, 18 to 30: the last old card stays (504 to 504)
+FAIL webkit phone, slow, equity, 18 to 30: nothing jumps on the way (strayed 1468)
+ok   webkit phone, slow, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   webkit phone, slow, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, no script, grants: Show less opens at the list (0)
+ok   webkit phone, no script, grants: Show less stays in the same list
+ok   webkit phone, no script, grants: no errors on the page
+ok   webkit phone, no script, equity, 18 to 30: lands where the new cards start (last old card at 245, first new one at 380)
+ok   webkit phone, no script, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, slow, grants: Show less stays by the buttons (507 to 507)
+ok   webkit phone, slow, grants: Show less stays in the same list
+ok   webkit phone, slow, grants: no errors on the page
+ok   webkit phone, slow, equity: Show less stays by the buttons (647 to 647)
+ok   webkit phone, slow, equity: Show less stays in the same list
+ok   webkit phone, slow, equity: no errors on the page
+ok   webkit phone, no script, equity: Show less opens at the list (0)
+ok   webkit phone, no script, equity: Show less stays in the same list
+ok   webkit phone, no script, equity: no errors on the page
+ok   webkit phone, data call fails, tenders, 6 to 18: the last old card stays (280 to 280)
+ok   webkit phone, data call fails, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   webkit phone, data call fails, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, grants, 6 to 18: the last old card stays (340 to 340)
+ok   webkit phone, data call fails, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit phone, data call fails, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, equity, 6 to 18: the last old card stays (504 to 504)
+ok   webkit phone, data call fails, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   webkit phone, data call fails, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, tenders, 18 to 30: the last old card stays (280 to 280)
+ok   webkit phone, data call fails, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   webkit phone, data call fails, tenders, 18 to 30: the old cards keep their order, the new ones follow
+FAIL webkit desktop, normal, tenders, 6 to 18: the last old card stays (237 to 1847)
+FAIL webkit desktop, normal, tenders, 6 to 18: nothing jumps on the way (strayed 1610)
+ok   webkit desktop, normal, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   webkit desktop, normal, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, grants, 18 to 30: the last old card stays (242 to 242)
+ok   webkit phone, data call fails, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   webkit phone, data call fails, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, equity, 18 to 30: the last old card stays (504 to 504)
+ok   webkit phone, data call fails, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   webkit phone, data call fails, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, tenders: Show less stays by the buttons (507 to 507)
+ok   webkit phone, data call fails, tenders: Show less stays in the same list
+ok   webkit phone, data call fails, tenders: no errors on the page
+FAIL webkit desktop, normal, tenders, 18 to 30: the last old card stays (219 to 2793)
+FAIL webkit desktop, normal, tenders, 18 to 30: nothing jumps on the way (strayed 2574)
+ok   webkit desktop, normal, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   webkit desktop, normal, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit phone, data call fails, grants: Show less stays by the buttons (507 to 507)
+ok   webkit phone, data call fails, grants: Show less stays in the same list
+ok   webkit phone, data call fails, grants: no errors on the page
+ok   webkit phone, data call fails, equity: Show less stays by the buttons (647 to 647)
+ok   webkit phone, data call fails, equity: Show less stays in the same list
+ok   webkit phone, data call fails, equity: no errors on the page
+ok   webkit desktop, normal, tenders: Show less stays by the buttons (540 to 540)
+ok   webkit desktop, normal, tenders: Show less stays in the same list
+ok   webkit desktop, normal, tenders: no errors on the page
+FAIL webkit desktop, normal, grants, 6 to 18: the last old card stays (238 to 2826)
+FAIL webkit desktop, normal, grants, 6 to 18: nothing jumps on the way (strayed 2588)
+ok   webkit desktop, normal, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit desktop, normal, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, tenders: shimmers while it waits
+FAIL webkit desktop, normal, equity, 6 to 18: the last old card stays (443 to 3713)
+FAIL webkit desktop, normal, equity, 6 to 18: nothing jumps on the way (strayed 3270)
+ok   webkit desktop, normal, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   webkit desktop, normal, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, grants: shimmers while it waits
+FAIL webkit desktop, normal, grants, 18 to 30: the last old card stays (163 to 3686)
+FAIL webkit desktop, normal, grants, 18 to 30: nothing jumps on the way (strayed 3523)
+ok   webkit desktop, normal, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   webkit desktop, normal, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, tenders, 6 to 18: the last old card stays (237 to 237)
+ok   webkit desktop, slow, tenders, 6 to 18: nothing jumps on the way (strayed 0)
+ok   webkit desktop, slow, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   webkit desktop, slow, tenders, 6 to 18: the old cards keep their order, the new ones follow
+FAIL webkit desktop, normal, equity, 18 to 30: the last old card stays (393 to 4294)
+FAIL webkit desktop, normal, equity, 18 to 30: nothing jumps on the way (strayed 3901)
+ok   webkit desktop, normal, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   webkit desktop, normal, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, grants, 6 to 18: the last old card stays (238 to 238)
+ok   webkit desktop, slow, grants, 6 to 18: nothing jumps on the way (strayed 0)
+ok   webkit desktop, slow, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit desktop, slow, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, normal, grants: Show less stays by the buttons (541 to 541)
+ok   webkit desktop, normal, grants: Show less stays in the same list
+ok   webkit desktop, normal, grants: no errors on the page
+ok   webkit desktop, normal, equity: Show less stays by the buttons (629 to 629)
+ok   webkit desktop, normal, equity: Show less stays in the same list
+ok   webkit desktop, normal, equity: no errors on the page
+ok   webkit desktop, slow, tenders, 18 to 30: the last old card stays (219 to 219)
+FAIL webkit desktop, slow, tenders, 18 to 30: nothing jumps on the way (strayed 964)
+ok   webkit desktop, slow, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   webkit desktop, slow, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, grants, 18 to 30: the last old card stays (163 to 163)
+FAIL webkit desktop, slow, grants, 18 to 30: nothing jumps on the way (strayed 935)
+ok   webkit desktop, slow, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   webkit desktop, slow, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, equity: shimmers while it waits
+ok   webkit desktop, no script, tenders, 6 to 18: lands where the new cards start (last old card at 405, first new one at 405)
+ok   webkit desktop, no script, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, tenders: Show less stays by the buttons (540 to 540)
+ok   webkit desktop, slow, tenders: Show less stays in the same list
+ok   webkit desktop, slow, tenders: no errors on the page
+ok   webkit desktop, no script, tenders, 18 to 30: lands where the new cards start (last old card at 405, first new one at 405)
+ok   webkit desktop, no script, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, grants: Show less stays by the buttons (541 to 541)
+ok   webkit desktop, slow, grants: Show less stays in the same list
+ok   webkit desktop, slow, grants: no errors on the page
+ok   webkit desktop, slow, equity, 6 to 18: the last old card stays (443 to 443)
+ok   webkit desktop, slow, equity, 6 to 18: nothing jumps on the way (strayed 0)
+ok   webkit desktop, slow, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   webkit desktop, slow, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, no script, tenders: Show less opens at the list (0)
+ok   webkit desktop, no script, tenders: Show less stays in the same list
+ok   webkit desktop, no script, tenders: no errors on the page
+ok   webkit desktop, no script, grants, 6 to 18: lands where the new cards start (last old card at 405, first new one at 405)
+ok   webkit desktop, no script, grants, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, no script, equity, 6 to 18: lands where the new cards start (last old card at 405, first new one at 405)
+ok   webkit desktop, no script, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, slow, equity, 18 to 30: the last old card stays (393 to 393)
+FAIL webkit desktop, slow, equity, 18 to 30: nothing jumps on the way (strayed 631)
+ok   webkit desktop, slow, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   webkit desktop, slow, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, no script, grants, 18 to 30: lands where the new cards start (last old card at 405, first new one at 405)
+ok   webkit desktop, no script, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, no script, equity, 18 to 30: lands where the new cards start (last old card at 405, first new one at 405)
+ok   webkit desktop, no script, equity, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, no script, grants: Show less opens at the list (0)
+ok   webkit desktop, no script, grants: Show less stays in the same list
+ok   webkit desktop, no script, grants: no errors on the page
+ok   webkit desktop, slow, equity: Show less stays by the buttons (629 to 629)
+ok   webkit desktop, slow, equity: Show less stays in the same list
+ok   webkit desktop, slow, equity: no errors on the page
+ok   webkit desktop, no script, equity: Show less opens at the list (18)
+ok   webkit desktop, no script, equity: Show less stays in the same list
+ok   webkit desktop, no script, equity: no errors on the page
+ok   webkit desktop, data call fails, tenders, 6 to 18: the last old card stays (237 to 237)
+ok   webkit desktop, data call fails, tenders, 6 to 18: an address to share (/funding?tenders=18#tenders)
+ok   webkit desktop, data call fails, tenders, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, data call fails, tenders, 18 to 30: the last old card stays (219 to 219)
+ok   webkit desktop, data call fails, tenders, 18 to 30: an address to share (/funding?tenders=30#tenders)
+ok   webkit desktop, data call fails, tenders, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, data call fails, tenders: Show less stays by the buttons (540 to 540)
+ok   webkit desktop, data call fails, tenders: Show less stays in the same list
+ok   webkit desktop, data call fails, tenders: no errors on the page
+ok   webkit desktop, data call fails, equity, 6 to 18: the last old card stays (443 to 443)
+ok   webkit desktop, data call fails, equity, 6 to 18: an address to share (/funding?equity=18#equity)
+ok   webkit desktop, data call fails, equity, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, data call fails, grants, 6 to 18: the last old card stays (238 to 238)
+ok   webkit desktop, data call fails, grants, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit desktop, data call fails, grants, 6 to 18: the old cards keep their order, the new ones follow
+FAIL webkit phone, filtered, 6 to 18: the last old card stays (280 to 2451)
+FAIL webkit phone, filtered, 6 to 18: nothing jumps on the way (strayed 2171)
+ok   webkit phone, filtered, 6 to 18: an address to share (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+ok   webkit phone, filtered, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone, filtered: the chip and its filter stay (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+ok   webkit desktop, data call fails, grants, 18 to 30: the last old card stays (163 to 163)
+ok   webkit desktop, data call fails, grants, 18 to 30: an address to share (/funding?grants=30#grants)
+ok   webkit desktop, data call fails, grants, 18 to 30: the old cards keep their order, the new ones follow
+ok   webkit desktop, data call fails, equity, 18 to 30: the last old card stays (393 to 393)
+ok   webkit desktop, data call fails, equity, 18 to 30: an address to share (/funding?equity=30#equity)
+ok   webkit desktop, data call fails, equity, 18 to 30: the old cards keep their order, the new ones follow
+FAIL webkit phone, filtered: Show less stays by the buttons (507 to 2678)
+FAIL webkit phone, filtered: Show less stays in the same list
+ok   webkit phone, filtered: Show less keeps the filter
+ok   webkit desktop, data call fails, grants: Show less stays by the buttons (541 to 541)
+ok   webkit desktop, data call fails, grants: Show less stays in the same list
+ok   webkit desktop, data call fails, grants: no errors on the page
+ok   webkit desktop, data call fails, equity: Show less stays by the buttons (629 to 629)
+ok   webkit desktop, data call fails, equity: Show less stays in the same list
+ok   webkit desktop, data call fails, equity: no errors on the page
+FAIL webkit desktop, filtered, 6 to 18: the last old card stays (237 to 1847)
+FAIL webkit desktop, filtered, 6 to 18: nothing jumps on the way (strayed 1610)
+ok   webkit desktop, filtered, 6 to 18: an address to share (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+ok   webkit desktop, filtered, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop, filtered: the chip and its filter stay (/funding?tenders_place=Eastern+Cape&tenders=18#tenders)
+FAIL webkit desktop, filtered: Show less stays by the buttons (540 to 2150)
+FAIL webkit desktop, filtered: Show less stays in the same list
+ok   webkit desktop, filtered: Show less keeps the filter
+FAIL webkit phone, then Back, 6 to 18: the last old card stays (340 to 3746)
+FAIL webkit phone, then Back, 6 to 18: nothing jumps on the way (strayed 3406)
+ok   webkit phone, then Back, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit phone, then Back, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone: Back shows the first six where you were (buttons at 507, /funding)
+ok   webkit phone: Forward shows all eighteen again (/funding?grants=18#grants)
+FAIL webkit desktop, then Back, 6 to 18: the last old card stays (238 to 2826)
+FAIL webkit desktop, then Back, 6 to 18: nothing jumps on the way (strayed 2588)
+ok   webkit desktop, then Back, 6 to 18: an address to share (/funding?grants=18#grants)
+ok   webkit desktop, then Back, 6 to 18: the old cards keep their order, the new ones follow
+FAIL webkit phone, grants open too, 6 to 18: the last old card stays (280 to 2291)
+FAIL webkit phone, grants open too, 6 to 18: nothing jumps on the way (strayed 5921)
+ok   webkit phone, grants open too, 6 to 18: an address to share (/funding?tenders=18&grants=18#tenders)
+ok   webkit phone, grants open too, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit phone: the other list stays open
+ok   webkit desktop: Back shows the first six where you were (buttons at 541, /funding)
+ok   webkit desktop: Forward shows all eighteen again (/funding?grants=18#grants)
+FAIL webkit desktop, grants open too, 6 to 18: the last old card stays (237 to 1847)
+FAIL webkit desktop, grants open too, 6 to 18: nothing jumps on the way (strayed 3552)
+ok   webkit desktop, grants open too, 6 to 18: an address to share (/funding?tenders=18&grants=18#tenders)
+ok   webkit desktop, grants open too, 6 to 18: the old cards keep their order, the new ones follow
+ok   webkit desktop: the other list stays open
+FAIL webkit phone: stopped (page.waitForFunction: Timeout 20000ms exceeded.)
+FAIL webkit desktop: stopped (page.waitForFunction: Timeout 20000ms exceeded.)
+RESULT 96 of 548 failed
