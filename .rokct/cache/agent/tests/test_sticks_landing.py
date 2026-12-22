@@ -406,6 +406,19 @@ class TestFundingKeepsThePlace(unittest.TestCase):
         self.assertIn("i === n - STEP ? cardPart(kind, i)", page)
         self.assertIn(".fund-card[id]{scroll-margin-top:", landing("funding.css"))
 
+    def test_the_new_line_is_the_chat_s_own_and_its_row_stays(self):
+        """Ray 2026-12-23: "that new marker we already have in sticks chat but let it disapear"."""
+        css = landing("funding.css")
+        self.assertIn(".stx .fund-new{grid-column:1/-1;", css)
+        self.assertIn("color:var(--alert);font:800 12px", css)
+        self.assertIn(".stx .fund-new.is-gone{opacity:0}", css, "it fades; taking its row away would move the cards")
+        self.assertIn("prefers-reduced-motion:reduce){.stx .fund-new{transition:none}", css)
+        self.assertIn('word={tx("New")}', landing("funding-list.tsx"))
+        self.assertIn('"New": "Nuut"', read(os.path.join(TEMPLATES, "sticks/app/lib/i18n/sdk/sticks.json")))
+        line = landing("funding-new.client.tsx")
+        self.assertIn("LINE_MS = 6000", line)
+        self.assertIn("() => undefined)", line, "a page opened by its address never shows it")
+
     def test_waiting_shimmers(self):
         more = landing("funding-more.client.tsx")
         self.assertIn("ShimmerMark", more)

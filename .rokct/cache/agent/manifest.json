@@ -627,6 +627,10 @@
           "to": "components/custom/landing/funding-more.client.tsx"
         },
         {
+          "from": "templates/sticks/components/custom/landing/funding-new.client.tsx",
+          "to": "components/custom/landing/funding-new.client.tsx"
+        },
+        {
           "from": "templates/sticks/components/custom/landing/funding-place.ts",
           "to": "components/custom/landing/funding-place.ts"
         },
