@@ -17,7 +17,7 @@
 // The Sticks sign-up's plan dropdown (Ray 2026-12-14: "should be like
 // dropdown", "plan had price in dropdown"). The same Sticks plans the
 // landing's pricing lists, read on the server from the hub (cached there
-// for an hour), each labelled with its price: "Pro · $20 a month".
+// for an hour), each labelled with its price: "Pro · $20/pm".
 
 "use server";
 

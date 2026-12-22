@@ -22,7 +22,7 @@
 import { useState } from "react";
 
 import { tx } from "@/app/lib/i18n/phrases";
-import { fill } from "@/components/custom/landing/sticks-landing-config";
+import { STICKS_PRICING, fill, pricePer } from "@/components/custom/landing/sticks-landing-config";
 
 import { cardCheckout, type CardInfo } from "./card-actions";
 
@@ -34,13 +34,13 @@ export function cardDay(iso: string | null | undefined): string {
   return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : (iso ?? "");
 }
 
-/** "R20 a month" from the hub's price, currency and cycle. */
+/** "R20/pm" from the hub's price, currency and cycle. */
 export function cardPrice(price: string, currency: string, cycle: string): string {
   const n = Number(price);
   const money = Number.isFinite(n)
     ? new Intl.NumberFormat("en-ZA", { style: "currency", currency: currency || "ZAR", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n)
     : `${currency} ${price}`;
-  return `${money} ${tx(cycle === "Yearly" ? "a year" : "a month")}`;
+  return pricePer(money, tx(cycle === "Yearly" ? STICKS_PRICING.per.Year : STICKS_PRICING.per.Month));
 }
 
 function post(url: string, fields: Record<string, string>) {
@@ -110,7 +110,7 @@ export function CardView({ t, info }: { t: string; info: CardInfo }) {
         <div>
           <dt>{tx("First charge")}</dt>
           <dd>
-            {price} · {cardDay(info.first_charge_on)}
+            <span className="sx-price">{price}</span> · {cardDay(info.first_charge_on)}
           </dd>
         </div>
       </dl>

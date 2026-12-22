@@ -71,6 +71,7 @@
 .stx .sx-shimmer:last-child{border-radius:999px}
 @keyframes sx-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
 @media (prefers-reduced-motion:reduce){.stx .sx-shimmer{animation:none}}
+.stx .sx-price{white-space:nowrap}
 .stx .sx-card-note{margin:0;font:600 14px/1.45 var(--body);color:var(--ink2)}
 /* The code after the password (auth_sdk's two-factor step) in the page's own boxes and pill. */
 .stx .sx-code{height:auto;font:800 28px/1 var(--body);letter-spacing:.4em;text-align:center;padding:18px 20px;border:2px solid var(--line);

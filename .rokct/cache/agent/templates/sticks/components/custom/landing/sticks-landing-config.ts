@@ -132,7 +132,8 @@ export const STICKS_ASK_AD = {
       no: "Not now",
       yes: "Call",
       calling: "Calling Mokoena Supplies...",
-      done: "Price confirmed: R18 400 a month.",
+      // One piece: a hard space in the amount, and \u2060 (word joiner) so no line breaks after the slash.
+      done: "Price confirmed: R18\u00a0400/\u2060pm.",
     },
   },
 };
@@ -234,7 +235,8 @@ export const STICKS_UNDER = {
 export const STICKS_PRICING = {
   title: "Pricing.",
   body: "One plan for the whole team. As many Sticks as you need.",
-  per: { Month: "a month", Year: "a year", Week: "a week", Day: "a day" } as Record<string, string>,
+  /** Straight after the price. A month is "/pm" in both languages (Ray 2026-12-22: just use "/pm"). */
+  per: { Month: "/pm", Year: "a year", Week: "a week", Day: "a day" } as Record<string, string>,
   trial: "{days}-day free trial",
   cta: "Start free trial",
   ctaFree: "Start free",
@@ -411,6 +413,16 @@ export const FEED_START_MINUTES = 9 * 60 + 12;
 export function feedTime(minutes: number): string {
   const m = ((Math.round(minutes) % 1440) + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+/** What joins a price to its period: "$20/pm", but "$200 a year". */
+export function perGap(per: string): string {
+  return per.startsWith("/") ? "" : " ";
+}
+
+/** A price and its period in words: "$20/pm". Draw it where it can't wrap. */
+export function pricePer(money: string, per: string): string {
+  return `${money}${perGap(per)}${per}`;
 }
 
 /** `{name}` placeholders filled from `values`; an unknown key is left as written. */
