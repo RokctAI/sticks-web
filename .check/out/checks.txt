@@ -1,0 +1,40 @@
+ok   en: the link opens the first step http://localhost:3000/forgot-password?next=%2Ffunding
+ok   en: keeps where they were going 
+ok   en-email step fits at 320 0
+ok   en-email step fits at 360 0
+ok   en-email step fits at 390 0
+ok   en-email step fits at 768 0
+ok   en-email step fits at 1024 0
+ok   en-email step fits at 1440 0
+ok   en: on to the code 
+ok   en: ready to type the code 
+ok   en-code step fits at 320 0
+ok   en-code step fits at 360 0
+ok   en-code step fits at 390 0
+ok   en-code step fits at 768 0
+ok   en-code step fits at 1024 0
+ok   en-code step fits at 1440 0
+ok   en: a wrong code says so 
+ok   en: the typed password stays 
+ok   en: another code 
+ok   en: the old code is cleared 
+ok   en-another code fits at 320 0
+ok   en-another code fits at 360 0
+ok   en-another code fits at 390 0
+ok   en-another code fits at 768 0
+ok   en-another code fits at 1024 0
+ok   en-another code fits at 1440 0
+FAIL en: a code with a space is taken 
+ok   en: a short password is not sent 
+FAIL en: saved 
+ok   en-done fits at 320 0
+ok   en-done fits at 360 0
+ok   en-done fits at 390 0
+ok   en-done fits at 768 0
+ok   en-done fits at 1024 0
+ok   en-done fits at 1440 0
+FAIL threw locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.sx-reset-done')
+
+RESULT 3 failed of 36
