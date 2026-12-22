@@ -161,7 +161,7 @@ try {
     const foot = p.locator("footer.foot"); await foot.scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
     ok((await foot.locator('a[href="mailto:help@usesticks.com"]').innerText()) === "help@usesticks.com", `the footer gives the help address (${lang})`);
     for (const width of [320, 360, 390, 768, 1024, 1440]) { await p.setViewportSize({ width, height: 844 }); await p.waitForTimeout(150); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); const cut = await foot.evaluate((e) => [...e.querySelectorAll("a, b, .credit")].filter((x) => { const r = x.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).length); ok(over <= 0 && !cut, `the footer fits at ${width} (${lang})`, `${over} ${cut}`);
-      if (lang === "en" && (width === 390 || width === 1440)) { await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(900); await p.screenshot({ path: `${OUT}/footer-en-${width}-light.png` }); } }
+      if (lang === "en" && (width === 390 || width === 1440)) { await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(9000); await p.screenshot({ path: `${OUT}/footer-en-${width}-light.png` }); } }
     ok(!p.errors.some((e) => /hydrat|did not match/i.test(e)), `no mismatch with the server's page (${lang})`, p.errors.join(";")); await p.context().close();
   }
 } catch (e) { ok(false, "payment part threw", e.message); }

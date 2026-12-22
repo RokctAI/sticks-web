@@ -38,6 +38,7 @@ describe('the reason and the next step', () => {
       'A customer account with this email address already exists.',
       'This email works at Sticks Platforms. Please sign up with another email.',
       "A subscription for 'Sunny' already exists. If you need assistance, please contact support.",
+      "A subscription for 'Sunny' already exists. If you need help, write to help@usesticks.com.",
       'This account has already had a trial period and is not eligible for another. Please choose a paid plan.',
       "'!!!' does not give a usable site name. Please choose a different company name.",
       'That coupon code is not valid. Please check it and try again.',
