@@ -49,7 +49,10 @@ const watch = (p, list, card) => p.evaluate(([l, i]) => {
   const at = () => document.querySelectorAll(`#${l} .fund-card`)[i]?.getBoundingClientRect().top ?? null;
   const from = at();
   window.strayed = 0;
+  const turn = (window.turn ?? 0) + 1;
+  window.turn = turn;
   const look = () => {
+    if (window.turn !== turn) return;
     const now = at();
     if (now !== null) window.strayed = Math.max(window.strayed, Math.abs(now - from));
     requestAnimationFrame(look);
@@ -174,7 +177,8 @@ const jobs = (browser, engine) => [
       const on = await p.evaluate(() => document.activeElement?.getAttribute("href"));
       ok(on === (await names(p, "equity"))[FIRST], `${name}: the keyboard goes on at the first new card`, String(on));
     } catch (e) {
-      ok(false, `${name}: stopped`, e.message.split("\n")[0]);
+      const seen = await p?.evaluate(() => `${location.href} ${[...document.querySelectorAll(".fund-more a")].map((a) => a.textContent).join(" / ")} cards ${document.querySelectorAll("#tenders .fund-card").length}`).catch(() => "no page");
+      ok(false, `${name}: stopped`, `${e.message.split("\n")[0]} ${seen}`);
     }
     await p?.context().close();
   }),

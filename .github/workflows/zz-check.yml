@@ -31,3 +31,23 @@ jobs:
           TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" ENGINES=${{ matrix.engine }} node scripts/check-funding.mjs
       - if: always()
         run: tail -60 "$RUNNER_TEMP/next.log" || true
+  zz-live:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools" && echo '{"name":"t","private":true}' > package.json
+          npm install --no-audit --no-fund playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: |
+          cat > "$RUNNER_TEMP/af.mjs" <<'X'
+          import { createRequire } from "node:module";
+          const { chromium } = createRequire(process.env.RUNNER_TEMP + "/tools/package.json")("playwright");
+          const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 390, height: 844 } });
+          await c.addCookies([{ name: "rk-lang", value: "af", url: "https://usesticks.com" }]);
+          const p = await c.newPage(); p.on("response", (r) => { if (/funding/.test(r.url())) console.log(r.status(), r.request().resourceType(), r.url().slice(0, 140)); });
+          await p.goto("https://usesticks.com/funding"); await p.waitForTimeout(1500);
+          for (let i = 0; i < 2; i++) { const a = p.locator("#tenders .fund-more a").first(); console.log("LABEL", await a.textContent(), await a.getAttribute("href")); await a.click(); for (const t of [500, 1500, 4000]) { await p.waitForTimeout(t); console.log("AFTER", t, p.url(), await p.locator("#tenders .fund-card").count()); } }
+          await b.close();
+          X
+          node "$RUNNER_TEMP/af.mjs"
