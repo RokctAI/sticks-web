@@ -31,30 +31,30 @@ import {
 export type PaidSignupState =
   | { status: "none" }
   /** `paid`: PayFast has told the hub so. False: nothing yet, or they stopped. Null: the hub could not be asked. */
-  | { status: "waiting"; paid: boolean | null }
+  | { status: "waiting"; paid: boolean | null; email: string }
   | { status: "ready"; email: string }
+  /** The account is there, but this browser never got its onboarding session (its answer was lost on the way). */
+  | { status: "made" }
   | { status: "cancelled" }
-  | { status: "failed"; error: string };
+  /** Paid, not made yet, and the team has been told. The hub keeps trying, so keep asking. */
+  | { status: "failed"; email: string };
 
 export async function paidSignupState(): Promise<PaidSignupState> {
   const claim = await readPaymentClaim();
   if (!claim || !process.env.ROKCT_BASE_URL) return { status: "none" };
   const out = await hubCall("control:payfast_signup_status", { claim });
-  if (!out.ok) return { status: "waiting", paid: null };
-  const data = out.data as { state?: unknown; onboarding_token?: unknown; email?: unknown; message?: unknown } | null;
+  if (!out.ok) return { status: "waiting", paid: null, email: "" };
+  const data = out.data as { state?: unknown; onboarding_token?: unknown; email?: unknown } | null;
   const state = data?.state;
+  const email = typeof data?.email === "string" ? data.email : "";
   if (typeof data?.onboarding_token === "string" && data.onboarding_token) {
     await rememberOnboardingToken(data.onboarding_token);
     await forgetPaymentClaim();
-    return { status: "ready", email: typeof data?.email === "string" ? data.email : "" };
+    return { status: "ready", email };
   }
-  // Provisioning with no token: the session went to an earlier poll, or the
-  // hub opened none. Keep the claim and keep asking rather than show a PIN
-  // step with no session behind it.
+  if (state === "Provisioning") return { status: "made" };
   if (state === "Cancelled") return { status: "cancelled" };
-  if (state === "Setup Failed") {
-    return { status: "failed", error: typeof data?.message === "string" ? data.message : "" };
-  }
+  if (state === "Setup Failed") return { status: "failed", email };
   if (state === "unknown") return { status: "none" };
-  return { status: "waiting", paid: state !== "Awaiting Payment" };
+  return { status: "waiting", paid: state !== "Awaiting Payment", email };
 }

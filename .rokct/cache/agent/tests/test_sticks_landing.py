@@ -66,8 +66,6 @@ SHARED_AUTH = {
     "templates/app/(auth)/agent-onboarding-pin.ts",
     "templates/components/custom/auth/agent-verify-pin-step.tsx",
     "templates/app/(auth)/agent-paid-signup.ts",
-    "templates/app/(auth)/register/paid/page.tsx",
-    "templates/components/custom/auth/agent-paid-signup.tsx",
     "templates/components/custom/hub",
 }
 
@@ -276,8 +274,10 @@ class TestSticksSignUpRefused(unittest.TestCase):
         shown = json.loads(out)
         self.assertGreater(len(shown), 30)
         for path in (os.path.join(STICKS, "app/(auth)/register/register-view.tsx"),
-                     os.path.join(TEMPLATES, "components/custom/auth/agent-paid-signup.tsx")):
+                     os.path.join(STICKS, "components/custom/auth/sticks-paid-signup.tsx")):
             shown += self.TX.findall(read(path))
+        page = read(os.path.join(STICKS, "components/custom/auth/sticks-paid-signup.tsx")).split("export default function", 1)[1]
+        shown += [s for s in re.findall(r'"([A-Z][^"]+)"', page)]  # chosen by the state it is in
         self.assertEqual([p for p in shown if p not in book and p != "Free"], [])  # Free is the plan's name
         for english in shown:
             self.assertEqual(set(re.findall(r"\{\w+\}", english)), set(re.findall(r"\{\w+\}", book.get(english, english))))

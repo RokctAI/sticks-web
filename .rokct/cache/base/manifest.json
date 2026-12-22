@@ -1,6 +1,7 @@
 {
   "name": "base_sdk",
-  "version": "1.75.0",
+  "version": "1.77.1",
+  "_comment_version_1_76_0": "1.75.0 -> 1.76.0 (built by Claude Duet, 2026-12-22; Ray: \"no spinners, shimmers only\"): new components/ui/loading-shapes.tsx, the shapes a page or section shows while it loads (TableRowsLoading, TableLoading, CardsLoading, FormLoading, ListLoading and the page versions with the page's own title). components/ui/skeleton.tsx shimmers: a light sweeps across it (skeleton.module.css), still under reduced motion. SDK pages list components/ui/loading-shapes.tsx under requires.",
   "_comment_version_1_75_0": "1.74.0 -> 1.75.0 (built by Claude Duet, 2026-12-19; Ray: \"you can remove it\", on cortexagency.co/landing once the hosting plans were dropped): a ninth landing registry, components/custom/landing/landing-redirect.ts (// @rokct-sdk-landing-redirect-start, one line `{ id: \"<sdk>-landing-redirect\", to: \"/\" }`). app/landing/page.tsx sends /landing to the first entry's path; with nothing registered /landing renders as before.",
   "_comment_version_1_74_0": "1.73.1 -> 1.74.0 (built by Claude Duet, 2026-12-19, Ray: \"So in one site you will also hide buttons in nextjs?\"): on the one Pulsar site the admin and client menus leave out the links of SDKs the business's plan does not list, and the sidebar leaves out the merchant and delivery menus when merchants or delivery is off. New components/custom/nav/sdk-access.ts (SDK_ROUTES from every SDK's nextjs manifest, core scripts/gen_sdk_routes.py; sdkAllowed, sdkOfRoute, routeAllowed, visibleNav). The list is session.user.sdks (auth_sdk, from Pulsar api.system.my_sdks); with no list or \"*\" every link shows. The server refuses those calls anyway (core standard 3).",
   "_comment_version_1_73_1": "1.73.0 -> 1.73.1: the auth: false rule moves into HeaderAuthSlot's loader (with the registered menu), so the server HTML of a shell that turns the pair off never carries Log in / Sign up; 1.73.0 hid it only after mount.",
@@ -544,6 +545,14 @@
     {
       "from": "templates/components/ui/skeleton.tsx",
       "to": "components/ui/skeleton.tsx"
+    },
+    {
+      "from": "templates/components/ui/skeleton.module.css",
+      "to": "components/ui/skeleton.module.css"
+    },
+    {
+      "from": "templates/components/ui/loading-shapes.tsx",
+      "to": "components/ui/loading-shapes.tsx"
     },
     {
       "from": "templates/components/ui/switch.tsx",

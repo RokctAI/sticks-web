@@ -106,21 +106,25 @@ describe('the page after PayFast', () => {
   });
 
   it('is told whether PayFast has said it was paid', async () => {
-    hub(200, { state: 'Awaiting Payment' });
-    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: false });
-    hub(200, { state: 'Paid' });
-    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: true });
+    hub(200, { state: 'Awaiting Payment', email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: false, email: 'ann@x.invalid' });
+    hub(200, { state: 'Paid', email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: true, email: 'ann@x.invalid' });
     hub(500, null);
-    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: null });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: null, email: '' });
   });
 
-  it('hands over the session once, a refusal with its reason, and a stopped payment', async () => {
-    hub(200, { state: 'Setup Failed', message: 'That coupon has expired.' });
-    assert.deepEqual(await paidSignupState(), { status: 'failed', error: 'That coupon has expired.' });
-    hub(200, { state: 'Setup Failed', message: null });
-    assert.deepEqual(await paidSignupState(), { status: 'failed', error: '' });
+  it('is told when the account is late, and keeps the claim so it can go on asking', async () => {
+    hub(200, { state: 'Setup Failed', message: 'We could not find room.', email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'failed', email: 'ann@x.invalid' });
+    assert.equal(onboardingSession.claim, 'claim-1');
+  });
+
+  it('hands over the session once, and knows a made account without one, and a stopped payment', async () => {
     hub(200, { state: 'Cancelled' });
     assert.deepEqual(await paidSignupState(), { status: 'cancelled' });
+    hub(200, { state: 'Provisioning', email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'made' });
     hub(200, { state: 'Provisioning', onboarding_token: 'tok-1', email: 'ann@x.invalid' });
     assert.deepEqual(await paidSignupState(), { status: 'ready', email: 'ann@x.invalid' });
     assert.equal(onboardingSession.token, 'tok-1');

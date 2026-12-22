@@ -36,7 +36,6 @@ import {
   RiArrowLeftRightLine,
   RiChromeFill,
   RiArrowRightLine,
-  RiLoader4Line,
   RiPhoneFill,
   RiCheckboxBlankCircleLine,
   RiCheckboxCircleFill,
@@ -73,6 +72,7 @@ import {
 } from "./sticks-landing-config";
 
 import { LanguageToggle } from "@/components/custom/language-toggle";
+import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 import { tx } from "@/app/lib/i18n/phrases";
 /**
@@ -709,7 +709,7 @@ export function TenderAccept() {
               return (
                 <li key={step} className={state}>
                   <i aria-hidden="true">
-                    {state === "done" ? <RiCheckboxCircleFill /> : state === "now" ? <RiLoader4Line /> : <RiCheckboxBlankCircleLine />}
+                    {state === "done" ? <RiCheckboxCircleFill /> : state === "now" ? <ShimmerMark className="w-[1em]" /> : <RiCheckboxBlankCircleLine />}
                   </i>
                   {tx(step)}
                 </li>

@@ -106,23 +106,53 @@ try {
   await p.context().close();
   p = await pay(); await p.goBack(); await box(p).waitFor({ timeout: 20000 }).catch(() => {});
   ok((await box(p).innerText().catch(() => "")).includes("isn't finished"), "Back button from PayFast says the same"); await p.context().close();
+  const card = (q) => q.locator(".sx-card-page").innerText({ timeout: 10000 }).then((x) => x.replace(/\n+/g, " | "));
+  const framed = (q) => q.evaluate(() => ({ header: !!document.querySelector(".stx.sx-auth header"), orange: [...document.querySelectorAll(".stx *")].some((e) => /236, 122, 60/.test(getComputedStyle(e).cssText || getComputedStyle(e).color + getComputedStyle(e).borderColor + getComputedStyle(e).backgroundColor)), old: document.querySelectorAll(".hub-card").length, spin: document.querySelectorAll(".animate-spin").length }));
   p = await pay(); await p.clock.install(); await p.click("#paid"); await p.waitForTimeout(1500);
-  t = await p.locator(".hub-card").innerText(); ok(t.includes("Waiting for PayFast") && !t.includes("Payment received"), "after PayFast: does not say received before it is", t.replace(/\n+/g, " | "));
+  t = await card(p); ok(t.includes("Waiting for PayFast") && !t.includes("Payment received"), "after PayFast: does not say received before it is", t);
+  let f = await framed(p); ok(f.header && !f.orange && !f.old && !f.spin, "after PayFast: the site's header, no orange, no old card, no spinner", JSON.stringify(f));
+  ok((await p.locator(".sx-shimmer").count()) === 2, "after PayFast: shimmers while it waits");
+  await p.screenshot({ path: `${OUT}/paid-1-waiting-en-phone-light.png` });
   await p.clock.runFor(61000); await p.waitForTimeout(500);
-  t = await p.locator(".hub-card").innerText(); ok(t.includes("We haven't heard from PayFast yet") && t.includes("Back to sign up"), "after a minute it says what to do", t.replace(/\n+/g, " | "));
+  t = await card(p); ok(t.includes("PayFast hasn't told us about a payment yet") && t.includes("If you paid, don't sign up again") && t.includes("Nothing was charged. Go back and sign up again.") && t.includes("Back to sign up"), "no word from PayFast after a minute: says what to do", t);
+  await p.screenshot({ path: `${OUT}/paid-2-no-word-en-phone-light.png` });
+  await setState({ state: "Paid", email: "pay@example.com" }); await p.clock.runFor(16000); await p.waitForTimeout(800);
+  t = await card(p); ok(t.includes("Payment received") && t.includes("We're making your account") && !t.includes("longer than usual"), "says received once PayFast told the hub", t);
   await setState("down"); await p.clock.runFor(4000); await p.waitForTimeout(500);
-  t = await p.locator(".hub-card").innerText(); ok(!t.includes("Payment received"), "hub down after PayFast: still not received");
-  await setState({ state: "Paid" }); await p.clock.runFor(4000); await p.waitForTimeout(800);
-  t = await p.locator(".hub-card").innerText(); ok(t.includes("Payment received"), "says received once PayFast told the hub", t.replace(/\n+/g, " | "));
-  await setState({ state: "Setup Failed", message: "We could not set up 'Sunny Bakery' right now. Please try again later." }); await p.clock.runFor(4000); await p.waitForTimeout(800);
-  t = await p.locator(".hub-card").innerText(); ok(t.includes("Your account wasn't made") && t.includes("Please don't sign up again") && !/try again|just now/i.test(t), "paid but not made: says so and not to pay twice", t.replace(/\n+/g, " | "));
-  await p.screenshot({ path: `${OUT}/paid-not-made-en-phone-light.png` });
+  t = await card(p); ok(t.includes("Payment received"), "the hub can't be reached: what we knew still holds", t);
+  await setState({ state: "Paid", email: "pay@example.com" }); await p.clock.runFor(61000); await p.waitForTimeout(800);
+  t = await card(p); ok(t.includes("We have your payment") && t.includes("longer than usual") && t.includes("You don't need to sign up or pay again") && t.includes("We'll email you at pay@example.com"), "paid, not made after a minute: says so", t);
+  await setState({ state: "Setup Failed", message: "We could not set up 'Sunny Bakery' right now. Please try again later.", email: "pay@example.com" }); await p.clock.runFor(16000); await p.waitForTimeout(800);
+  t = await card(p); ok(t.includes("We have your payment") && t.includes("We know about it and we're working on it") && t.includes("You don't need to sign up or pay again") && t.includes("We'll email you at pay@example.com") && !/try again|wasn't made/i.test(t), "Setup Failed: we know, no need to sign up again, we email you", t);
+  ok(!t.includes("Write to"), "no address to write to until one is chosen");
+  f = await framed(p); ok(f.header && !f.orange && !f.old, "that page has the site's header too", JSON.stringify(f));
+  await p.screenshot({ path: `${OUT}/paid-3-late-en-phone-light.png` });
+  await setState({ state: "Provisioning", onboarding_token: "tok", email: "pay@example.com" }); await p.clock.runFor(61000);
+  await p.locator("#hub-pin-0").waitFor({ timeout: 20000 }).catch(() => {}); ok((await p.locator("#hub-pin-0").count()) === 1, "made while they wait: it takes them on to the code");
   await p.goto(SITE + "/register", { waitUntil: "networkidle" });
   ok((await p.inputValue("[name=email]")) === "", "then the kept form is gone"); await p.context().close();
+  // every state, both languages, all widths
+  const states = { waiting: { state: "Awaiting Payment" }, late: { state: "Setup Failed", email: "thandi@sunnybakery.example" }, made: { state: "Provisioning" }, cancelled: { state: "Cancelled" } };
+  for (const lang of ["en", "af"]) for (const [name, st] of Object.entries(states)) {
+    await setState({ state: "Awaiting Payment" }); p = await pay({ lang }); await setState(st); await p.click("#paid"); await p.locator(".sx-card-page").waitFor({ timeout: 20000 }); await p.waitForTimeout(1200);
+    t = await card(p); f = await framed(p);
+    ok(f.header && !f.orange && !f.old && p.errors.length === 0, `${name} (${lang}): in the site's frame, no page errors`, t);
+    if (lang === "af") ok(!/\b(your|payment|account|sign up|email)\b/i.test(t.replace(/\S+@\S+/g, "")), `${name}: no English left on the Afrikaans page`, t);
+    for (const width of [320, 360, 390, 768, 1024, 1440]) { await p.setViewportSize({ width, height: 844 }); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(over <= 0, `${name} (${lang}) fits at ${width}`, String(over));
+      if (width === 1440 && name === "late") await p.screenshot({ path: `${OUT}/paid-late-${lang}-desktop-light.png` }); }
+    await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(200);
+    if (name !== "waiting") await p.screenshot({ path: `${OUT}/paid-${name}-${lang}-phone-light.png` });
+    await p.context().close();
+  }
   await setState({ state: "Awaiting Payment" }); p = await pay({ lang: "af" }); await setState({ state: "Paid" }); await p.click("#stop"); await p.waitForURL("**/register/paid", { timeout: 20000 }).catch(() => {});
-  ok(p.url().endsWith("/register/paid"), "paid after all: the form sends them on"); await p.getByText("Betaling ontvang").waitFor({ timeout: 10000 }).catch(() => {}); ok((await p.locator(".hub-card").innerText()).includes("Betaling ontvang"), "in Afrikaans", await p.locator(".hub-card").innerText());
-  await setState({ state: "Provisioning", onboarding_token: "tok", email: "pay@example.com" });
-  await p.locator("#hub-pin-0").waitFor({ timeout: 20000 }).catch(() => {}); ok((await p.locator("#hub-pin-0").count()) === 1, "paid and made: the code step");
+  ok(p.url().endsWith("/register/paid"), "paid after all: the form sends them on"); await p.getByText("Betaling ontvang").waitFor({ timeout: 10000 }).catch(() => {}); ok((await card(p)).includes("Betaling ontvang"), "in Afrikaans", await card(p));
+  await p.context().close();
+  for (const [lang, top, name] of [["en", "Top", "Back to top"], ["af", "Bo", "Terug na bo"]]) {
+    p = await tab({ lang }); await p.goto(SITE + "/", { waitUntil: "load" }); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(1500);
+    const b = p.locator("[data-back-to-top]").first(); ok((await b.innerText()).trim() === top && (await b.getAttribute("aria-label")) === name, `the button at the bottom says ${top}`, await b.innerText());
+    if (lang === "af") await p.screenshot({ path: `${OUT}/top-af-phone-light.png` });
+    ok(!p.errors.some((e) => /hydrat|did not match/i.test(e)), `no mismatch with the server's page (${lang})`, p.errors.join(";")); await p.context().close();
+  }
 } catch (e) { ok(false, "payment part threw", e.message); }
 await browser.close();
 lines.push(bad ? `RESULT ${bad} failed of ${lines.length}` : `RESULT all ${lines.length} passed`); console.log(lines.at(-1));

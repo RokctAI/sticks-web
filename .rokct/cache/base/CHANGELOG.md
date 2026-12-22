@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.77.1
+
+* The Back to top button speaks the visitor's language: "Top" reads "Bo" on an Afrikaans page, and so does its name for screen readers (found with queue item 396). Built by Claude Duet.
+
+## 1.77.0
+
+* `ShimmerMark` in `components/ui/loading-shapes.tsx`: the small shimmer for a pressed button, a row action or a corner that waits, in the colour of the text beside it (Ray 2026-12-22: "no spinners, shimmers only"). Built by Claude Duet.
+
+## 1.76.0
+
+* New loading shapes (`components/ui/loading-shapes.tsx`): table, cards, form, list and whole-page shimmers for pages and sections that load, and `Skeleton` shimmers (queue item 375).
+
 ## 1.75.0
 
 * A home SDK can send /landing to its own page: new registry components/custom/landing/landing-redirect.ts (one line at `// @rokct-sdk-landing-redirect-start`, `{ id, to: "/" }`). With nothing registered /landing renders as before. First user: the CORTEX studio, whose /landing sold the hosting plans Ray dropped (Ray 2026-12-19: "you can remove it"). Built by Claude Duet.
