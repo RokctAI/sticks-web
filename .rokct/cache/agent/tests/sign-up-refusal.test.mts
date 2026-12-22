@@ -107,17 +107,24 @@ describe('the page after PayFast', () => {
 
   it('is told whether PayFast has said it was paid', async () => {
     hub(200, { state: 'Awaiting Payment', email: 'ann@x.invalid' });
-    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: false, email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: false, email: 'ann@x.invalid', free: false });
     hub(200, { state: 'Paid', email: 'ann@x.invalid' });
-    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: true, email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: true, email: 'ann@x.invalid', free: false });
     hub(500, null);
-    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: null, email: '' });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: null, email: '', free: false });
   });
 
   it('is told when the account is late, and keeps the claim so it can go on asking', async () => {
     hub(200, { state: 'Setup Failed', message: 'We could not find room.', email: 'ann@x.invalid' });
-    assert.deepEqual(await paidSignupState(), { status: 'failed', email: 'ann@x.invalid' });
+    assert.deepEqual(await paidSignupState(), { status: 'failed', email: 'ann@x.invalid', free: false });
     assert.equal(onboardingSession.claim, 'claim-1');
+  });
+
+  it('knows a plan with free days, and someone who paid and then cancelled', async () => {
+    hub(200, { state: 'Awaiting Payment', email: 'ann@x.invalid', nothing_today: true });
+    assert.deepEqual(await paidSignupState(), { status: 'waiting', paid: false, email: 'ann@x.invalid', free: true });
+    hub(200, { state: 'Setup Failed', message: 'Your payment was cancelled before your account was made.', nothing_today: false });
+    assert.deepEqual(await paidSignupState(), { status: 'withdrawn', free: false });
   });
 
   it('hands over the session once, and knows a made account without one, and a stopped payment', async () => {

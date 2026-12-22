@@ -22,7 +22,9 @@
 // takes longer the hub keeps trying by itself, looks up a payment PayFast sent
 // no notice of, and emails the person when the account is ready: the page says
 // so, and that they need not sign up or pay again. "Setup Failed" is not the
-// end: the team has been told and the hub is still trying. As soon as the
+// end: the team has been told and the hub is still trying. On a plan with free
+// days nothing is charged that day, PayFast only saves the card, so the page
+// never says "payment" there. As soon as the
 // account is made the page goes on to the email code
 // (./agent-verify-pin-step.tsx) and then home, as a free sign-up does.
 
@@ -55,7 +57,7 @@ function Help() {
 
 export default function SticksPaidSignup() {
   const router = useRouter();
-  const [state, setState] = useState<PaidSignupState>({ status: "waiting", paid: null, email: "" });
+  const [state, setState] = useState<PaidSignupState>({ status: "waiting", paid: null, email: "", free: false });
   const [long, setLong] = useState(false);
   const phase = state.status === "waiting" ? (state.paid ? "paid" : "unpaid") : state.status;
   const since = useRef(0);
@@ -72,11 +74,11 @@ export default function SticksPaidSignup() {
     let live = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const ask = async () => {
-      const next = await paidSignupState().catch((): PaidSignupState => ({ status: "waiting", paid: null, email: "" }));
+      const next = await paidSignupState().catch((): PaidSignupState => ({ status: "waiting", paid: null, email: "", free: false }));
       if (!live) return;
       // No answer this time: what we knew still holds.
       if (next.status !== "waiting" || next.paid !== null) setState(next);
-      if (next.status === "ready" || next.status === "failed") forgetHeldForm();
+      if (next.status === "ready" || next.status === "failed" || next.status === "withdrawn") forgetHeldForm();
       if (next.status === "failed") timer = setTimeout(ask, FAILED_MS);
       else if (next.status === "waiting") timer = setTimeout(ask, Date.now() - since.current > LONG_MS ? LATER_MS : EVERY_MS);
     };
@@ -93,9 +95,22 @@ export default function SticksPaidSignup() {
     return <AgentVerifyPinStep next={home} skip={home} email={state.email} siteName={null} />;
   }
 
-  if (state.status === "cancelled" || state.status === "none" || state.status === "made") {
+  if (state.status === "withdrawn" && !state.free) {
+    return (
+      <div className="sx-card-page">
+        <p className="sx-auth-kicker">{tx("Sign up")}</p>
+        <h1 className="sx-auth-h">{tx("Payment cancelled")}</h1>
+        <p className="sx-auth-sub">
+          {tx("You paid, then cancelled at PayFast before your account was made. Our team has been told about your payment.")}
+        </p>
+        <Help />
+      </div>
+    );
+  }
+
+  if (state.status === "withdrawn" || state.status === "cancelled" || state.status === "none" || state.status === "made") {
     const [title, body, href, label] =
-      state.status === "cancelled"
+      state.status === "cancelled" || state.status === "withdrawn"
         ? ["Payment cancelled", "Nothing was charged. You can sign up again any time.", "/register", "Sign up again"]
         : state.status === "made"
           ? ["Your account is ready", "Log in with the email and password you chose.", "/login", "Log in"]
@@ -113,11 +128,12 @@ export default function SticksPaidSignup() {
   const failed = state.status === "failed";
   const paid = failed || state.paid === true;
   const late = failed || long;
+  const free = state.free;
   return (
     <div className="sx-card-page" role="status">
       <p className="sx-auth-kicker">{tx("Sign up")}</p>
       <h1 className="sx-auth-h">
-        {tx(!paid ? "Waiting for PayFast" : late ? "We have your payment" : "Payment received")}
+        {tx(!paid ? "Waiting for PayFast" : free ? "Your card is saved" : late ? "We have your payment" : "Payment received")}
       </h1>
       <p className="sx-auth-sub">
         {tx(
@@ -128,8 +144,12 @@ export default function SticksPaidSignup() {
                 ? "Your account is taking longer than usual. We keep trying until it's ready."
                 : "We're making your account. This takes a few seconds."
               : late
-                ? "PayFast hasn't told us about a payment yet, so your account isn't made yet."
-                : "PayFast is telling us about your payment. This takes a few seconds.",
+                ? free
+                  ? "PayFast hasn't told us yet that your card is saved, so your account isn't made yet."
+                  : "PayFast hasn't told us about a payment yet, so your account isn't made yet."
+                : free
+                  ? "PayFast is telling us that your card is saved. This takes a few seconds."
+                  : "PayFast is telling us about your payment. This takes a few seconds.",
         )}
       </p>
       {late ? (
@@ -137,13 +157,25 @@ export default function SticksPaidSignup() {
           <dl className="sx-next">
             {!paid && (
               <div>
-                <dt>{tx("If you stopped before paying")}</dt>
+                <dt>{tx(free ? "If you stopped before saving your card" : "If you stopped before paying")}</dt>
                 <dd>{tx("Nothing was charged. Go back and sign up again.")}</dd>
               </div>
             )}
             <div>
-              <dt>{tx(paid ? "You don't need to sign up or pay again" : "If you paid, don't sign up again")}</dt>
+              <dt>
+                {tx(
+                  free
+                    ? paid
+                      ? "You don't need to sign up again"
+                      : "If you saved your card, don't sign up again"
+                    : paid
+                      ? "You don't need to sign up or pay again"
+                      : "If you paid, don't sign up again",
+                )}
+              </dt>
               <dd>
+                {free && <>{tx("Nothing was charged today.")} </>}
+                {free && !paid && <>{tx("PayFast tells us again by itself.")} </>}
                 {state.email
                   ? fillIn(tx("We'll email you at {email} when your account is ready."), { email: state.email })
                   : tx("We'll email you when your account is ready.")}

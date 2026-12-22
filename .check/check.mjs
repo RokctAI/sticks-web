@@ -132,11 +132,14 @@ try {
   await p.goto(SITE + "/register", { waitUntil: "networkidle" });
   ok((await p.inputValue("[name=email]")) === "", "then the kept form is gone"); await p.context().close();
   // every state, both languages, all widths
-  const states = { waiting: { state: "Awaiting Payment" }, late: { state: "Setup Failed", email: "thandi@sunnybakery.example" }, made: { state: "Provisioning" }, cancelled: { state: "Cancelled" } };
+  const states = { waiting: { state: "Awaiting Payment" }, late: { state: "Setup Failed", email: "thandi@sunnybakery.example" }, made: { state: "Provisioning" }, cancelled: { state: "Cancelled" },
+    freeWaiting: { state: "Awaiting Payment", nothing_today: true }, freeLate: { state: "Setup Failed", nothing_today: true, email: "thandi@sunnybakery.example" }, withdrawn: { state: "Setup Failed", message: "Your payment was cancelled before your account was made.", nothing_today: false } };
+  const says = { freeLate: /Your card is saved.*sign up again.*Nothing was charged today/, freeWaiting: /your card is saved/, withdrawn: /Payment cancelled.*You paid, then cancelled.*been told/ };
   for (const lang of ["en", "af"]) for (const [name, st] of Object.entries(states)) {
     await setState({ state: "Awaiting Payment" }); p = await pay({ lang }); await setState(st); await p.click("#paid"); await p.locator(".sx-card-page").waitFor({ timeout: 20000 }); await p.waitForTimeout(1200);
     t = await card(p); f = await framed(p);
     ok(f.header && !f.orange && !f.old && p.errors.length === 0, `${name} (${lang}): in the site's frame, no page errors`, t);
+    if (lang === "en" && says[name]) ok(says[name].test(t) && !(name === "freeLate" && /have your payment|pay again/.test(t)) && !(name === "withdrawn" && /working on it|email you/.test(t)), `${name}: the right words`, t);
     if (lang === "af") ok(!/\b(your|payment|account|sign up|email)\b/i.test(t.replace(/\S+@\S+/g, "")), `${name}: no English left on the Afrikaans page`, t);
     for (const width of [320, 360, 390, 768, 1024, 1440]) { await p.setViewportSize({ width, height: 844 }); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(over <= 0, `${name} (${lang}) fits at ${width}`, String(over));
       if (width === 1440 && name === "late") await p.screenshot({ path: `${OUT}/paid-late-${lang}-desktop-light.png` }); }
@@ -144,6 +147,9 @@ try {
     if (name !== "waiting") await p.screenshot({ path: `${OUT}/paid-${name}-${lang}-phone-light.png` });
     await p.context().close();
   }
+  await setState({ state: "Awaiting Payment" }); p = await pay(); await setState({ state: "Awaiting Payment", nothing_today: true, email: "pay@example.com" }); await p.clock.install(); await p.click("#paid"); await p.waitForTimeout(1500); await p.clock.runFor(61000); await p.waitForTimeout(500);
+  t = await card(p); ok(t.includes("If you stopped before saving your card") && t.includes("If you saved your card, don't sign up again") && t.includes("PayFast tells us again by itself. We'll email you at pay@example.com") && !/about a payment|before paying/.test(t), "free days, no word after a minute: the right words", t);
+  await p.screenshot({ path: `${OUT}/free-no-word-en-phone-light.png` }); await p.context().close();
   await setState({ state: "Awaiting Payment" }); p = await pay({ lang: "af" }); await setState({ state: "Paid" }); await p.click("#stop"); await p.waitForURL("**/register/paid", { timeout: 20000 }).catch(() => {});
   ok(p.url().endsWith("/register/paid"), "paid after all: the form sends them on"); await p.getByText("Betaling ontvang").waitFor({ timeout: 10000 }).catch(() => {}); ok((await card(p)).includes("Betaling ontvang"), "in Afrikaans", await card(p));
   await p.context().close();

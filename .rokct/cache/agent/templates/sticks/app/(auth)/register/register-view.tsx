@@ -183,7 +183,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     }
     const now = await paidSignupState().catch(() => null);
     if (now?.status === "ready") setPaid(true);
-    else if (now?.status === "failed" || now?.status === "made" || (now?.status === "waiting" && now.paid)) router.replace("/register/paid");
+    else if (now?.status === "failed" || now?.status === "made" || now?.status === "withdrawn" || (now?.status === "waiting" && now.paid)) router.replace("/register/paid");
     else if (now?.status === "cancelled" || (now?.status === "waiting" && now.paid === false)) setStopped(true);
   }, [prefilled.plan, prefilled.voucher_code, router]);
   useEffect(() => {
