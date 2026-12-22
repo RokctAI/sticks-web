@@ -1,4 +1,10 @@
+## 1.19.1
+
+* The small spinners (pressed buttons, uploads, refresh and saving lines) shimmer instead, in the colour of the text beside them (Ray 2026-12-22: "no spinners, shimmers only"). Uses `ShimmerMark` from base. Built by Claude Duet.
+
 ## Unreleased
+
+* fix(login): capital and small letters count as the same in an email (queue item 341). The session carries the account's own email as the server gives it, not the letters typed, so pages that ask for "my" records find them; the local email-to-site row is kept and found in any letters. Built by Claude Duet.
 
 * feat(login): one sign-in page for the platform and every business on it (Ray 2026-12-22, on usesticks.com: "It's not only for me though it's for me and tenants"). `ROKCT_TENANT_LINK=one-site` (app/(auth)/tenant-link-one-site.ts): the page asks the platform address where the person signs in (core `api.platform.sign_in_at`, a right password only), then signs in there, so a business gets its own session and its plan's SDK list and a platform administrator gets the code step. While the server is not the one site yet it answers 404 and the sign-in goes to the platform address, as `single-tenant` does. A password is never sent to an address outside the platform's own domain, and only the platform address can call someone a platform administrator. `platform-staff.ts` says who the platform's pages are for. `ROKCT_SIGNED_IN_HOME` (for example /handson): where a signed-in person starts, with / left as the public front page. A page of an SDK the business's plan leaves out no longer opens by typing its address (base_sdk >= 1.74.0 sdk-access.ts). Other shells are unchanged. Built by Claude Duet.
 

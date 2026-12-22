@@ -84,7 +84,6 @@
 
 import React, { type CSSProperties, type MouseEvent } from "react";
 
-import { tx } from "@/app/lib/i18n/phrases";
 import {
   BACK_TO_TOP_ICON_PATHS,
   BACK_TO_TOP_LABEL,
@@ -373,9 +372,7 @@ export function BackToTop({
     event.currentTarget.blur();
   };
 
-  // Read as the page draws, so the button follows the language like the words around it.
-  const words = tx(visibleLabel(config, site.siteName));
-  const name = tx(label);
+  const words = visibleLabel(config, site.siteName);
   const textArrow = config.shape === "text-arrow";
   const centred = config.position === "bottom-center";
   const shapeClass = textArrow
@@ -394,8 +391,8 @@ export function BackToTop({
       ref={buttonRef}
       type="button"
       onClick={scrollToTop}
-      aria-label={name}
-      title={name}
+      aria-label={label}
+      title={label}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       data-back-to-top={visible ? "shown" : "hidden"}

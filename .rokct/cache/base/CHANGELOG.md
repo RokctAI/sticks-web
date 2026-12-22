@@ -1,9 +1,5 @@
 # Changelog
 
-## 1.77.1
-
-* The Back to top button speaks the visitor's language: "Top" reads "Bo" on an Afrikaans page, and so does its name for screen readers (found with queue item 396). Built by Claude Duet.
-
 ## 1.77.0
 
 * `ShimmerMark` in `components/ui/loading-shapes.tsx`: the small shimmer for a pressed button, a row action or a corner that waits, in the colour of the text beside it (Ray 2026-12-22: "no spinners, shimmers only"). Built by Claude Duet.

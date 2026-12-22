@@ -337,7 +337,6 @@ declare module "react" {
 }
 declare module "server-only" {}
 declare module "@/app/config/platform" { export const PLATFORM_NAME: string; }
-declare module "@/app/lib/i18n/phrases" { export function tx<T>(value: T): T; }
 declare module "next-themes" {
   import type { ReactNode } from "react";
   export type Attribute = `data-${string}` | "class";
@@ -3484,8 +3483,8 @@ class TestRegistryMarkers(unittest.TestCase):
             "window.scrollTo({ top: 0, behavior: scrollBehaviour(reducedMotion) });",
             "event.currentTarget.blur();",
             '      type="button"',
-            "      aria-label={name}",
-            "      title={name}",
+            "      aria-label={label}",
+            "      title={label}",
             "      aria-hidden={!visible}",
             "      tabIndex={visible ? 0 : -1}",
             '      data-back-to-top={visible ? "shown" : "hidden"}',
@@ -3617,15 +3616,6 @@ class TestRegistryMarkers(unittest.TestCase):
                        "safe-area-inset-right", "ri-arrow-up-line"):
             self.assertIn(needle, doc, needle)
 
-    def test_back_to_top_speaks_the_visitors_language(self):
-        """1.77.1: "Top" stayed English on an Afrikaans page (queue item 396)."""
-        button = read(BACK_TO_TOP)
-        self.assertIn("tx(visibleLabel(config, site.siteName))", button)
-        self.assertIn("tx(label)", button)
-        with open(os.path.join(SDK_ROOT, "templates/app/lib/i18n/sdk/base.json"), encoding="utf-8") as f:
-            book = json.load(f)["af"]["__phrases"]
-        self.assertEqual((book["Top"], book["Back to top"]), ("Bo", "Terug na bo"))
-
     def test_back_to_top_is_configured_per_site(self):
         """1.56.0 (Ray, 2026-10-31: the button is customisable per site -
         colour, position, icon, on/off - and must not look the same on every
@@ -3682,7 +3672,7 @@ class TestRegistryMarkers(unittest.TestCase):
             "bg-transparent border-0",
             "motion-safe:[transition-duration:var(--back-to-top-duration,200ms)]",
             "var(--back-to-top-radius, ${defaultRadius(config.shape)})",
-            "      aria-label={name}",
+            "      aria-label={label}",
         ):
             self.assertIn(needle, button, needle)
         code = LINE_COMMENT_RE.sub("", BLOCK_COMMENT_RE.sub("", button))
@@ -3767,12 +3757,10 @@ declare module "react" {
         with tempfile.TemporaryDirectory() as tmp:
             button = read(BACK_TO_TOP).replace(
                 'from "@/components/custom/landing/back-to-top"', 'from "./back-to-top"'
-            ).replace('from "@/app/lib/i18n/phrases"', 'from "./phrases"')
+            )
             self.assertNotIn('from "@/', button, "the component imports something the stage does not cover")
             with open(os.path.join(tmp, "back-to-top.tsx"), "w", encoding="utf-8") as f:
                 f.write(button)
-            with open(os.path.join(tmp, "phrases.d.ts"), "w", encoding="utf-8") as f:
-                f.write("export declare function tx<T>(value: T): T;\n")
             shutil.copy(BACK_TO_TOP_RULES, os.path.join(tmp, "back-to-top.ts"))
             with open(os.path.join(tmp, "stubs.d.ts"), "w", encoding="utf-8") as f:
                 f.write(stubs)

@@ -403,11 +403,9 @@
       }
     },
     "__phrases": {
-      "Back to top": "Terug na bo",
       "Built with": "Gebou met",
       "by": "deur",
-      "love": "liefde",
-      "Top": "Bo"
+      "love": "liefde"
     }
   }
 }
