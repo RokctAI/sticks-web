@@ -171,6 +171,7 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .match .work li.done i{color:var(--go)}
 .stx .match .work li.now i{color:#E0A21B}
 .stx .match .work li.todo i{color:#D4D0C8}
+.stx .match .work li.now i svg{animation:sx-spin 1s linear infinite}
 .stx .match .call-ask{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#FFF6E0;border-radius:16px;padding:12px 14px;font-size:clamp(14px,1.3vw,17px);animation:sx-fade .3s ease both}
 .stx .match .call-ask>i{display:flex;font-size:1.2em;color:#E0A21B}
 .stx .match .call-ask>span:first-of-type{flex:1 1 200px}
@@ -178,6 +179,7 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .match .call-ask.is-press .m-yes{transform:scale(.94);background:#22543A}
 .stx .match .call-ask.is-done{background:#EAF4EE}
 .stx .match .call-ask.is-done>i{color:var(--go)}
+@keyframes sx-spin{to{transform:rotate(360deg)}}
 
 /* ---- roles ---- */
 /* Hire for the job: one row of tall cards that scrolls by itself (Ray, 2026-12-08: supacharge's tutor cards) */

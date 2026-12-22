@@ -89,11 +89,7 @@ class TestSticksPanel(unittest.TestCase):
 
     def test_the_pages_wear_the_sticks_theme_and_have_no_colours_of_their_own(self):
         css = read(os.path.join(PANEL, "panel.css"))
-        # A hex colour, rgb() or hsl() with numbers, or components/ui's bare "40 23% 95%". A size such as 250% 100% is no colour.
-        colour = r"#[0-9A-Fa-f]{3,8}\b|rgba?\(|hsla?\(\s*[\d.]|[\d.]+(?:deg)?\s+[\d.]+%\s+[\d.]+%"
-        for one in ("#fff", "rgb(0 0 0)", "rgba(0,0,0,.2)", "hsl(40 23% 95%)", "--card:40 23% 95%", "--card:40.5 23.1% 95%"):
-            self.assertRegex(one, colour)
-        self.assertNotRegex(css.split("*/", 1)[1], colour)
+        self.assertNotRegex(css.split("*/", 1)[1], r"#[0-9A-Fa-f]{3,8}\b|\d+%\s+\d+%|rgba?\(")
         frame = read(os.path.join(PANEL, "panel-frame.tsx"))
         self.assertIn('import "@/components/custom/sticks-theme.css";', frame)
         self.assertIn('className="panel sticks-theme ', frame)

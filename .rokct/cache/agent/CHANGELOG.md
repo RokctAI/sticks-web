@@ -1,16 +1,8 @@
-## 1.50.2
-
-* The small spinners (pressed buttons, uploads, finding your location, the "working" marks on the public pages) shimmer instead, in the colour of the text beside them (Ray 2026-12-22: "no spinners, shimmers only"). Uses `ShimmerMark` from base. Built by Claude Duet.
-
 ## Next version
 
 usesticks.com: a signed-in person's own pages at /handson, in the Sticks block (Ray 2026-12-22: "usesticks.com is frontend", "It's not only for me though it's for me and tenants"). A frame with a menu, a home with a card per page, and Sign out. The people who run the platform see the platform's pages; a business sees only the pages of the SDKs its plan gives it, never a platform page. The pages come from the SDK whose job each one is: an SDK adds one line to `app/handson/sidebar-client.tsx` (`{ href, label, hint? }`) and its page is in the menu and on the home. The Sticks sign-in page now asks for the code after the password where the platform wants one (auth_sdk's own step). Needs the auth_sdk that installs `app/(auth)/platform-staff.ts` and `components/custom/two-factor-step.tsx`. The public pages are unchanged. Built by Claude Duet.
 
 usesticks.com's signed-in pages wear the Sticks theme (Ray 2026-12-22: "Sticks theme"): its colours and faces moved into one file, `components/custom/sticks-theme.css`, which the public pages and the signed-in pages both use; green, amber and red are only for how something is doing. On phones the public header is one line: the wordmark, Get app and a burger menu with Pricing, Funding, Sign in, Sign up (with "Start here" beside it) and the language, so nothing covers Funding any more; the wide header is unchanged. The Afrikaans download button is short like the English one ("Kry toep"). Built by Claude Duet.
-
-The six rokct-* landing sections and the opportunities finder that the corporate page replaced on 21 November are gone (queue item 376). No site drew them. Built by Claude Duet.
-
-usesticks.com "Forgot password?" works (queue item 446): it opened an unfinished page. In the Sticks look of the sign-in beside it: type your email, get a 6-digit code, type it with a new password, sign in. The steps and calls are auth_sdk's (`app/(auth)/forgot-password/use-password-reset.ts`, so it needs the auth_sdk that has them); the Sticks block brings its own `forgot-password-view.tsx` and the Afrikaans words. Built by Claude Duet.
 
 rokct.ai as a corporate website only: a new `app_type.corporate` block (`"common": false`) that installs just the one-company page, its header, words, divisions, fonts and link preview. No chat, sign-up, plans or hub calls (Ray 2026-12-22: "rokct.ai is a corporate website"). Other shells are unchanged. Built by Claude Duet.
 

@@ -100,7 +100,7 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
             <p className="sx-error" role="alert">{codeError ?? tx("That email and password don't match.")}</p>
           )}
           <div className="sx-auth-links">
-            <a href={withReturnPath("/forgot-password", next)}>{tx("Forgot password?")}</a>
+            <a href="/forgot-password">{tx("Forgot password?")}</a>
             <span>
               {tx("New here?")} <a href={withReturnPath("/register", next)}>{tx("Sign up")}</a>
             </span>

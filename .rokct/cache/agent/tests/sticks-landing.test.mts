@@ -25,7 +25,6 @@ import { describe, it } from 'node:test';
 import {
   STICKS_RELEASES_PAGE,
   TOUR_FALLBACK,
-  downloadHref,
   missingDarkScreens,
   pickDownloads,
   tourScreen,
@@ -91,16 +90,6 @@ describe('pickDownloads: the newest release, never an invented link', () => {
   it('refuses a download URL off github.com', () => {
     const d = pickDownloads({ assets: [{ name: 'app-v1.0.0.apk', browser_download_url: 'https://evil.example/app-v1.0.0.apk' }] });
     assert.equal(d.state, 'none');
-  });
-
-  it('sends every download button to this site, never to the release file', () => {
-    const file = { file: 'app-v1.2.12.apk', url: DL + 'app-v1.2.12.apk', sizeMb: 30 };
-    const ready = { ...pickDownloads({ assets: [] }), state: 'ready', android: file, windows: file, chrome: null } as const;
-    assert.equal(downloadHref(ready, 'android'), '/download/android');
-    assert.equal(downloadHref(ready, 'windows'), '/download/windows');
-    assert.equal(downloadHref(ready, 'chrome'), null);
-    const unknown = pickDownloads(undefined);
-    for (const p of ['android', 'windows', 'chrome'] as const) assert.equal(downloadHref(unknown, p), `/download/${p}`);
   });
 });
 

@@ -28,12 +28,11 @@
 // the same. The seam exists so a SINGLE-tenant shell can opt out, never so
 // this path can be removed.
 
-import { sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
 import { globalSettings, user } from "@/db/schema";
 
-import { cleanEmail } from "./account-email";
 import type {
   TenantLink,
   TenantLinkAdmin,
@@ -42,9 +41,6 @@ import type {
   TenantLinkRegistration,
 } from "./tenant-link";
 
-/** The rows of an email whatever the letters it was kept or typed in (./account-email.ts). */
-const hasEmail = (email: string) => sql`lower(${user.email}) = ${cleanEmail(email)}`;
-
 const databaseTenantLink: TenantLink = {
   async resolveLink(email: string): Promise<TenantLinkRecord | null> {
     // `.limit(1)` and the email predicate are the original query; `null` for
@@ -52,7 +48,7 @@ const databaseTenantLink: TenantLink = {
     const rows = await db
       .select()
       .from(user)
-      .where(hasEmail(email))
+      .where(eq(user.email, email))
       .limit(1);
     if (rows.length === 0) return null;
     return { siteName: rows[0].siteName ?? null };
@@ -64,7 +60,7 @@ const databaseTenantLink: TenantLink = {
     await db
       .update(user)
       .set({ siteName: login.siteName })
-      .where(hasEmail(email));
+      .where(eq(user.email, email));
   },
 
   async linkRegistration(
@@ -74,20 +70,20 @@ const databaseTenantLink: TenantLink = {
     const existingUser = await db
       .select()
       .from(user)
-      .where(hasEmail(email))
+      .where(eq(user.email, email))
       .limit(1);
 
     if (existingUser.length === 0) {
       await db.insert(user).values({
-        id: cleanEmail(email),
-        email: cleanEmail(email),
+        id: email,
+        email: email,
         siteName: registration.siteName,
       });
     } else {
       await db
         .update(user)
         .set({ siteName: registration.siteName })
-        .where(hasEmail(email));
+        .where(eq(user.email, email));
     }
   },
 

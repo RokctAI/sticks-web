@@ -28,8 +28,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ShimmerMark } from "@/components/ui/loading-shapes";
-import { RiUserAddLine, RiCheckboxCircleLine, RiErrorWarningLine } from "@remixicon/react";
+import { RiLoader4Line, RiUserAddLine, RiCheckboxCircleLine, RiErrorWarningLine } from "@remixicon/react";
 
 import t from "@/app/lib/i18n";
 interface LeadFormCardProps {
@@ -184,7 +183,7 @@ export function LeadFormCard({ initialData, onCallback }: LeadFormCardProps) {
             disabled={status === "submitting"}
           >
             {status === "submitting" && (
-              <ShimmerMark className="mr-2" />
+              <RiLoader4Line className="mr-2 h-3 w-3 animate-spin" />
             )}
             Create Lead
           </Button>

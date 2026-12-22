@@ -16,7 +16,7 @@
 
 import type { ChatAttachment as Attachment } from "@/lib/agent-chat-messages";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { LoaderIcon } from "./icons";
 
 export const PreviewAttachment = ({
   attachment,
@@ -48,7 +48,9 @@ export const PreviewAttachment = ({
         )}
 
         {isUploading && (
-          <Skeleton className="absolute inset-0 rounded-md opacity-80" />
+          <div className="animate-spin absolute text-zinc-500">
+            <LoaderIcon />
+          </div>
         )}
       </div>
 
