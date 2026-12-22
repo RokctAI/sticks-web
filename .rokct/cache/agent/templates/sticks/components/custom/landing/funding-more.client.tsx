@@ -29,7 +29,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useTransition } from "react";
 
-import { type FundingPlace, arrived, drawnBy, fresh, placeHere, withoutPart } from "@/components/custom/landing/funding-place";
+import { type FundingPlace, arrived, drawnBy, fresh, placeHere, seenAs, withoutPart } from "@/components/custom/landing/funding-place";
 import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 const KEY = "funding-place";
@@ -76,16 +76,18 @@ export function FundingMore({ list, count, more, less }: { list: string; count: 
   const pressed = useRef<"more" | "less">("more");
 
   useLayoutEffect(() => {
-    const place = placeHere(kept ? kept.place : stored(), list, window.location.pathname + window.location.search);
+    const here = window.location.pathname + window.location.search;
+    const reloaded = kept === null;
+    const place = placeHere(kept ? kept.place : stored(), list, here);
     if (!place) return;
     // The address people see and can share: it opens at this list.
-    const address = `${place.to}#${list}`;
-    if (window.location.pathname + window.location.search + window.location.hash !== address) window.history.replaceState(window.history.state, "", address);
+    if (here !== seenAs(here) || !window.location.hash) window.history.replaceState(window.history.state, "", `${place.to}#${list}`);
     const now = held(place);
     if (kept?.done || !now || !arrived(place, count)) return;
     kept = { place, done: true };
     forget();
-    window.scrollBy({ top: topOf(now) - place.y, behavior: "instant" });
+    // After "Show more" in place nothing above has moved, so whoever scrolled on while waiting is left alone.
+    if (reloaded || place.card === null) window.scrollBy({ top: topOf(now) - place.y, behavior: "instant" });
     // The keyboard goes on from here too, not from the top of the page.
     const next = place.card === null ? now : cardsOf(list)[place.card + 1];
     next?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
