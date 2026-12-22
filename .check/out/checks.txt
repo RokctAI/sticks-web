@@ -3,95 +3,95 @@ CHECK ok   used: nothing before pressing
 CHECK ok   used: nothing before pressing 
 CHECK ok   taken: nothing before pressing 
 CHECK ok   room: says it Your sign-up didn't go through | We couldn't set up your account just now. | Please try again in a few minutes. | Still stuck? Write to help@usesticks.com
-CHECK ok   room: gives the help address 
-CHECK ok   room: keeps what was typed 
-CHECK ok   room: no code step 
-CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address. | Still stuck? Write to help@usesticks.com
 CHECK ok   used (af): says it Jou registrasie het nie deurgegaan nie | Hierdie e-posadres het reeds 'n rekening. | Meld daarmee aan, of gebruik 'n ander e-posadres. | Sukkel jy nog? Skryf aan help@usesticks.com
+CHECK ok   room: gives the help address 
+CHECK ok   used: gives the help address 
+CHECK ok   room: keeps what was typed 
+CHECK ok   used: keeps what was typed 
+CHECK ok   room: no code step 
+CHECK ok   used: no code step 
 CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Ann's "Shop" {name}. | If it's yours, sign in. If not, use a slightly different company name. | Still stuck? Write to help@usesticks.com
-CHECK ok   used: gives the help address 
-CHECK ok   used: gives the help address 
+CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address. | Still stuck? Write to help@usesticks.com
 CHECK ok   taken: gives the help address 
-CHECK ok   used: keeps what was typed 
-CHECK ok   used: keeps what was typed 
-CHECK ok   used: no code step 
+CHECK ok   used: gives the help address 
 CHECK ok   taken: keeps what was typed 
-CHECK ok   used: no code step 
+CHECK ok   used: keeps what was typed 
 CHECK ok   taken: no code step 
+CHECK ok   used: no code step 
+CHECK ok   used: the reason is on the screen {"x":20,"y":424.5625,"width":350,"height":212.125}
 CHECK ok   room: the reason is on the screen {"x":20,"y":493.5625,"width":350,"height":143.65625}
+CHECK ok   used: the button works again 
+CHECK ok   used: no page errors 
 CHECK ok   room: the button works again 
 CHECK ok   room: no page errors 
-CHECK ok   used: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
-CHECK ok   used: the button works again 
-CHECK ok   used: no page errors 
-CHECK ok   used: the reason is on the screen {"x":20,"y":424.5625,"width":350,"height":212.125}
-CHECK ok   used: the button works again 
-CHECK ok   used: no page errors 
 CHECK ok   taken: the reason is on the screen {"x":20,"y":446.5625,"width":350,"height":190.03125}
+CHECK ok   used: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
 CHECK ok   taken: the button works again 
 CHECK ok   taken: no page errors 
-CHECK ok   taken: nothing before pressing 
+CHECK ok   used: the button works again 
+CHECK ok   used: no page errors 
+CHECK ok   norate: nothing before pressing 
 CHECK ok   gone: nothing before pressing 
 CHECK ok   fault: nothing before pressing 
-CHECK ok   norate: nothing before pressing 
+CHECK ok   taken: nothing before pressing 
 CHECK ok   norate: says it Your sign-up didn't go through | We can't take payments right now, so nothing was charged. | Please try again in a few minutes. | Still stuck? Write to help@usesticks.com
-CHECK ok   gone: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked. | Still stuck? Write to help@usesticks.com
 CHECK ok   norate: gives the help address 
-CHECK ok   gone: gives the help address 
 CHECK ok   norate: keeps what was typed 
-CHECK ok   gone: keeps what was typed 
 CHECK ok   norate: no code step 
-CHECK ok   gone: no code step 
 CHECK ok   fault: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked. | Still stuck? Write to help@usesticks.com
 CHECK ok   fault: gives the help address 
 CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Thandi Nkosi. | If it's yours, sign in. If not, add a middle name or an initial to your name. | Still stuck? Write to help@usesticks.com
-CHECK ok   taken: gives the help address 
+CHECK ok   gone: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked. | Still stuck? Write to help@usesticks.com
 CHECK ok   fault: keeps what was typed 
+CHECK ok   taken: gives the help address 
+CHECK ok   gone: gives the help address 
 CHECK ok   fault: no code step 
 CHECK ok   taken: keeps what was typed 
+CHECK ok   gone: keeps what was typed 
 CHECK ok   taken: no code step 
+CHECK ok   gone: no code step 
 CHECK ok   norate: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
-CHECK ok   gone: the reason is on the screen {"x":20,"y":401.5625,"width":350,"height":235.3125}
 CHECK ok   norate: the button works again 
 CHECK ok   norate: no page errors 
-CHECK ok   gone: the button works again 
-CHECK ok   gone: no page errors 
 CHECK ok   fault: the reason is on the screen {"x":20,"y":401.5625,"width":350,"height":235.3125}
 CHECK ok   fault: the button works again 
 CHECK ok   fault: no page errors 
+CHECK ok   gone: the reason is on the screen {"x":20,"y":401.5625,"width":350,"height":235.3125}
 CHECK ok   taken: the reason is on the screen {"x":20,"y":446.96875,"width":350,"height":190.03125}
+CHECK ok   gone: the button works again 
+CHECK ok   gone: no page errors 
 CHECK ok   taken: the button works again 
 CHECK ok   taken: no page errors 
 CHECK ok   new: nothing before pressing 
+CHECK ok   x: nothing before pressing 
+CHECK ok   auth: nothing before pressing 
+CHECK ok   x: nothing before pressing 
 CHECK ok   new: says it Your sign-up didn't go through | A sentence nobody knows yet. | Check what you typed, then try again. | Still stuck? Write to help@usesticks.com
 CHECK ok   new: gives the help address 
 CHECK ok   new: keeps what was typed 
 CHECK ok   new: no code step 
-CHECK ok   x: nothing before pressing 
-CHECK ok   x: nothing before pressing 
-CHECK ok   auth: nothing before pressing 
-CHECK ok   x (af): says it Jou registrasie het nie deurgegaan nie | Daardie koepon werk nie op die plan wat jy gekies het nie. Dit werk op Pro, Team. | Kies 'n plan waarop dit werk, of haal die koepon uit. | Sukkel jy nog? Skryf aan help@usesticks.com
+CHECK ok   auth: says it Your sign-up didn't go through | Sign-up isn't working right now. The fault is on our side. | Please try again later. | Still stuck? Write to help@usesticks.com
+CHECK ok   auth: gives the help address 
+CHECK ok   auth: keeps what was typed 
+CHECK ok   auth: no code step 
+CHECK ok   x: says it Your sign-up didn't go through | That coupon has expired. | Use another coupon, or clear the box to sign up without one. | Still stuck? Write to help@usesticks.com
 CHECK ok   x: gives the help address 
 CHECK ok   x: keeps what was typed 
 CHECK ok   x: no code step 
-CHECK ok   auth: says it Your sign-up didn't go through | Sign-up isn't working right now. The fault is on our side. | Please try again later. | Still stuck? Write to help@usesticks.com
-CHECK ok   x: says it Your sign-up didn't go through | That coupon has expired. | Use another coupon, or clear the box to sign up without one. | Still stuck? Write to help@usesticks.com
-CHECK ok   auth: gives the help address 
+CHECK ok   x (af): says it Jou registrasie het nie deurgegaan nie | Daardie koepon werk nie op die plan wat jy gekies het nie. Dit werk op Pro, Team. | Kies 'n plan waarop dit werk, of haal die koepon uit. | Sukkel jy nog? Skryf aan help@usesticks.com
 CHECK ok   x: gives the help address 
-CHECK ok   auth: keeps what was typed 
-CHECK ok   auth: no code step 
 CHECK ok   x: keeps what was typed 
 CHECK ok   x: no code step 
 CHECK ok   new: the reason is on the screen {"x":20,"y":493.5625,"width":350,"height":143.65625}
 CHECK ok   new: the button works again 
 CHECK ok   new: no page errors 
-CHECK ok   x: the reason is on the screen {"x":20,"y":402.15625,"width":350,"height":235.3125}
-CHECK ok   x: the button works again 
-CHECK ok   x: no page errors 
 CHECK ok   auth: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
 CHECK ok   auth: the button works again 
 CHECK ok   auth: no page errors 
 CHECK ok   x: the reason is on the screen {"x":20,"y":470.15625,"width":350,"height":166.84375}
+CHECK ok   x: the button works again 
+CHECK ok   x: no page errors 
+CHECK ok   x: the reason is on the screen {"x":20,"y":402.15625,"width":350,"height":235.3125}
 CHECK ok   x: the button works again 
 CHECK ok   x: no page errors 
 CHECK ok   used: nothing before pressing 
@@ -111,10 +111,10 @@ CHECK ok   used: keeps what was typed
 CHECK ok   no connection: the page stays and says so 
 CHECK ok   used: no code step 
 CHECK ok   no connection: keeps what was typed 
-CHECK ok   used: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
+CHECK ok   used: the reason is on the screen {"x":840,"y":489.28125,"width":520,"height":143.65625}
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
-CHECK ok   used: the reason is on the screen {"x":840,"y":489.28125,"width":520,"height":143.65625}
+CHECK ok   used: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
 CHECK ok   used: the reason is on the screen {"x":20,"y":470.5625,"width":350,"height":166.84375}
