@@ -20,32 +20,40 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { cardPart, placeHere, withoutPart, type FundingPlace } from './funding-place.ts';
+import { arrived, cardPart, fresh, placeHere, withoutPart, type FundingPlace } from './funding-place.ts';
 
-const PLACE: FundingPlace = { list: 'tenders', to: '/funding?tenders=18&grants_q=farm', card: 5, y: 240, at: 1000 };
+const PLACE: FundingPlace = { list: 'tenders', to: '/funding?tenders=18&grants_q=farm', card: 5, from: 6, y: 240, at: 1000 };
 
 describe('the place in a funding list', () => {
-  it('a move in place carries no #part, or Next scrolls to it', () => {
+  it('a move in place carries no #part', () => {
     assert.equal(withoutPart('/funding?tenders=18#tenders-7'), '/funding?tenders=18');
     assert.equal(withoutPart('/funding#tenders'), '/funding');
     assert.equal(withoutPart('/funding?equity=30'), '/funding?equity=30');
   });
 
   it('is found on the page that was asked for, in the list that was pressed', () => {
-    assert.equal(placeHere(PLACE, 'tenders', '/funding?tenders=18&grants_q=farm', 1500), PLACE);
-    assert.equal(placeHere(PLACE, 'tenders', '/funding?grants_q=farm&tenders=18', 1500), PLACE, 'whatever the order of its parts');
-    assert.equal(placeHere(PLACE, 'grants', '/funding?tenders=18&grants_q=farm', 1500), null);
+    assert.equal(placeHere(PLACE, 'tenders', '/funding?tenders=18&grants_q=farm'), PLACE);
+    assert.equal(placeHere(PLACE, 'tenders', '/funding?grants_q=farm&tenders=18'), PLACE, 'whatever the order of its parts');
+    assert.equal(placeHere(PLACE, 'grants', '/funding?tenders=18&grants_q=farm'), null);
   });
 
   it('is not used on another address, so a shared one opens as usual', () => {
-    assert.equal(placeHere(PLACE, 'tenders', '/funding?tenders=30&grants_q=farm', 1500), null);
-    assert.equal(placeHere(PLACE, 'tenders', '/funding', 1500), null);
-    assert.equal(placeHere(null, 'tenders', '/funding?tenders=18', 1500), null);
+    assert.equal(placeHere(PLACE, 'tenders', '/funding?tenders=30&grants_q=farm'), null);
+    assert.equal(placeHere(PLACE, 'tenders', '/funding'), null);
+    assert.equal(placeHere(null, 'tenders', '/funding?tenders=18'), null);
   });
 
   it('is not used long after the press', () => {
-    assert.equal(placeHere(PLACE, 'tenders', PLACE.to, 1000 + 61_000), null);
-    assert.equal(placeHere(PLACE, 'tenders', PLACE.to, 500), null);
+    assert.equal(fresh(PLACE, 1500), true);
+    assert.equal(fresh(PLACE, 1000 + 61_000), false);
+    assert.equal(fresh(PLACE, 500), false);
+  });
+
+  it('knows when the cards that were asked for are there', () => {
+    assert.equal(arrived(PLACE, 6), false);
+    assert.equal(arrived(PLACE, 18), true);
+    assert.equal(arrived({ ...PLACE, card: null, from: 30 }, 30), false);
+    assert.equal(arrived({ ...PLACE, card: null, from: 30 }, 6), true);
   });
 
   it('the first new card is the one after the last old card', () => {

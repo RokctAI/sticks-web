@@ -26,7 +26,9 @@ export type FundingPlace = {
   to: string;
   /** The card held still (its place in the list), or null for the row of buttons. */
   card: number | null;
-  /** How far that was from the top of the window, in pixels. */
+  /** How many cards the list showed. */
+  from: number;
+  /** How far the held card or row was from the top of the window, in pixels. */
   y: number;
   /** When it was pressed. */
   at: number;
@@ -36,19 +38,26 @@ export type FundingPlace = {
 const FRESH_MS = 60_000;
 
 /**
- * An address without its #part. Next scrolls to a #part even when a link says
- * scroll={false}, as soon as the next page is ready before the press (Ray
- * 2026-12-22: "why it takes me to top of the list?"), so no in-place move may
- * carry one. The #part stays on the link itself, for a visit with no script.
+ * An address without its #part. The #part is for a visit with no script; a
+ * move in place must not carry one, or Next may scroll to it.
  */
 export function withoutPart(href: string): string {
   return href.split("#")[0];
 }
 
 /** The kept place, when this list on this address is what it was kept for. */
-export function placeHere(place: FundingPlace | null, list: string, here: string, now: number): FundingPlace | null {
-  if (!place || place.list !== list || now - place.at > FRESH_MS || now < place.at) return null;
-  return sameAddress(place.to, here) ? place : null;
+export function placeHere(place: FundingPlace | null, list: string, here: string): FundingPlace | null {
+  return place && place.list === list && sameAddress(place.to, here) ? place : null;
+}
+
+/** Whether a place found again after a full page load is still the answer to that press. */
+export function fresh(place: FundingPlace, now: number): boolean {
+  return now >= place.at && now - place.at <= FRESH_MS;
+}
+
+/** Whether the cards that were asked for are on the page yet. */
+export function arrived(place: FundingPlace, count: number): boolean {
+  return place.card === null ? count < place.from : count > place.from;
 }
 
 function sameAddress(a: string, b: string): boolean {
