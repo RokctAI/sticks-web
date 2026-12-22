@@ -14,6 +14,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+@import "../sticks-theme.css";
+
 /* The Sticks landing at `/` (agent_sdk 1.25.0; the ad-style page since
    1.35.0, Ray approved the renders on 2026-12-08: sticks-web
    docs/redesign-ad-style, web_landing.dart is the size and colour spec).
@@ -24,8 +26,9 @@
    working green #3A8F5C, waiting yellow #E0A21B, alert red #D6453D. The
    stickers on the end card wear the Sticks' shirt colours.
 
-   Scoped to .stx so nothing leaks into the shell's other routes. Light
-   tokens on .stx; dark ones follow the shell's next-themes class on
+   Scoped to .stx so nothing leaks into the shell's other routes. The
+   colours and faces are in ../sticks-theme.css, shared with the signed-in
+   pages. Light tokens on .stx; dark ones follow the shell's next-themes class on
    <html> (light is the approved theme; dark keeps working). The paper and
    ink are also set on <html> while the landing is on the page, so the
    scrollbar and base's root Back to top button wear them.
@@ -47,12 +50,8 @@ html:has(.stx)::-webkit-scrollbar-track{background:var(--stx-paper)}
 html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:999px;border:3px solid var(--stx-paper)}
 
 .stx{
-  --paper:#F6F5F2; --card:#FFFFFF; --ink:#1C1C1C; --ink2:#45423C; --line:#E2DED5;
-  --go:#3A8F5C; --wait:#E0A21B; --alert:#D6453D; --on:#FFFFFF;
   --k-green:#3A8F5C; --k-red:#D6453D; --k-yellow:#E0A21B; --k-blue:#4C72B0; --k-plum:#8A5CC0; --k-orange:#E8704F;
   --stx-city:rgba(0,0,0,.14); --stx-sky:rgba(0,0,0,.3); --stx-crowd:#CFCBC2; --stx-ledge:rgba(214,210,200,.7); --stx-scene-ink:rgba(29,29,29,.7);
-  --display:var(--font-stx-display),'Montserrat',ui-sans-serif,system-ui,sans-serif;
-  --body:var(--font-stx-body),'Nunito',ui-sans-serif,system-ui,sans-serif;
   --gut:20px; --h1:52px; --h2:40px; --sm:18px; --pad:48px;
   color-scheme:light;
   background:var(--paper);color:var(--ink);font:700 var(--sm)/1.4 var(--body);
@@ -61,7 +60,6 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 @media(min-width:900px){.stx{--gut:56px;--h1:88px;--h2:64px;--sm:22px;--pad:88px}}
 @media(min-width:1280px){.stx{--gut:96px;--h1:120px;--h2:88px;--sm:28px;--pad:110px}}
 .dark .stx{
-  --paper:#141414; --card:#232220; --ink:#F3F1EC; --ink2:#C2BDB3; --line:#34322E;
   --stx-city:rgba(255,255,255,.14); --stx-sky:rgba(255,255,255,.3); --stx-crowd:#3C3C3C; --stx-ledge:rgba(58,58,58,.7); --stx-scene-ink:rgba(217,214,207,.7);
   color-scheme:dark;
 }
@@ -428,11 +426,8 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .sign-up{background:var(--ink);color:var(--paper,#fff)}@media(max-width:600px){.stx .sign-in:not(.sign-up){display:none}}
 .stx .nav-links a{white-space:nowrap}
 @media(min-width:900px){.stx .nav-links{gap:24px}}
-.stx .mob-links{display:flex;gap:22px;padding-top:4px;padding-bottom:10px;font:700 15px var(--body)}
-.stx .mob-links a{color:var(--ink);text-decoration:none;white-space:nowrap}
 .stx .foot-links{display:flex;gap:18px;font:700 15px var(--body)}
 .stx .foot-links a{color:inherit;text-decoration:none}
-@media(min-width:900px){.stx .mob-links{display:none}}
 @media(max-width:899px){.stx .sign-in{display:none}}
 .stx .apps-row{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin-top:clamp(24px,3vw,44px)}
 .stx .apps-stack{display:flex;list-style:none;margin:0;padding:0}
@@ -449,21 +444,23 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 @media(min-width:900px){.stx .narrow-only{display:none!important}}
 @media(max-width:899px){.stx .cta-row:has(.dl-logo){flex-wrap:nowrap;align-items:center;gap:8px}.stx .cta-row:has(.dl-logo) .btn{padding-inline:18px;white-space:nowrap;min-width:0}.stx .cta-row .dl-logo{width:40px;height:40px;font-size:18px}}
 
-/* The Product menu, the phone account button and the folding language switch (Ray 2026-12-14, queue 63 to 65). */
+/* The Product menu (Ray 2026-12-14, queue 63). */
 .stx .menu-pop{position:relative;display:inline-block}
 .stx .menu-btn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
 .stx .menu-list{position:absolute;top:calc(100% + 12px);left:-12px;right:auto;min-width:220px;padding:6px}
 .stx .menu-item{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font:700 16px var(--body);white-space:nowrap}
 .stx .menu-item:hover,.stx .menu-item:focus-visible{background:rgba(0,0,0,.06)}
-.stx .menu-cta{background:var(--ink);color:var(--paper,#fff);text-align:center;margin-top:4px}
-.stx .menu-cta:hover{background:var(--ink);opacity:.9}
-.stx .account-list{left:0;right:auto;min-width:200px}
-.stx .account-hint{position:absolute;top:calc(100% + 6px);right:-4px;background:#FF6600;color:#fff;font:700 12px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none}
-@media(min-width:900px){.stx .account{display:none}}
-@media(max-width:899px){
-  .stx .lang-fold.folded .lang>span{display:none}
-  .stx .lang-fold.folded .lang button[aria-pressed="false"]{display:none}
-  .stx .lang-fold.folded .lang{width:auto}
-}
-.stx .account-btn{display:inline-flex;align-items:center;justify-content:center}
+/* The phone menu: the signed-in pages' burger and sheet. The header stays at the top, so the sheet hangs from it. */
+.stx .burger{display:grid;place-items:center;width:44px;height:44px;margin:-4px -10px -4px -4px;padding:0;background:none;border:0;color:var(--ink);font-size:24px;cursor:pointer}
+.stx .phone-menu{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 100%);overflow-y:auto;display:flex;flex-direction:column;
+  padding:16px 12px 24px;background:var(--card);border-top:1px solid var(--line)}
+.stx .phone-menu nav{flex:1;display:flex;flex-direction:column;gap:4px}
+.stx .phone-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;text-decoration:none;font:700 17px/1.5 var(--body)}
+.stx .phone-item:hover{background:var(--line)}
+.stx .phone-item[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.stx .phone-hint{font:700 12px/17px var(--body);padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--paper);white-space:nowrap}
+.stx .phone-item[aria-current="page"] .phone-hint{background:var(--paper);color:var(--ink)}
+.stx .phone-menu .lang{align-self:flex-start;margin:16px}
+html:has(.stx .phone-menu){overflow:hidden}
+@media(min-width:900px){.stx .phone-only{display:none}html:has(.stx .phone-menu){overflow:visible}}
 .stx .menu-list{width:max-content}

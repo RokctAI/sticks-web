@@ -54,6 +54,18 @@
       "home_sdk": true,
       "_sha256_comment": "SHA-256 of agent/nextjs/install.py (the generic installer with sdk_name 'agent_sdk'; the digest the consumers index pins).",
       "_comment": "Home SDK through app_type.sticks (agent_sdk 1.25.0): app/page.tsx is the Sticks landing (concept artifact PDm9514Z16ypx8dk3oQQtq) in the concept's colours, with its crowd picture under public/sticks/ and the site metadata and the Back to top style registered in base_sdk's registries. Pinned to RokctAI/agent main, which includes agent#567 (agent_sdk 1.25.0)."
+    },
+    {
+      "name": "control_sdk",
+      "enabled": true,
+      "source": "git",
+      "git": "https://github.com/RokctAI/control",
+      "path": "../control/nextjs",
+      "ref": "main",
+      "sha256": "0574f6e826678d18b18ca34ce6bdc9907899d9f7d75840c2314bb276f3611cbf",
+      "version": "1.10.0",
+      "home_sdk": false,
+      "_comment": "The platform's own pages in the panel (/handson/control: Fleet, Feature switches, Errors), only for the people who run it (Ray 2026-12-22). After agent_sdk, whose Sticks block installs the panel's frame and the menu file this one adds its lines to."
     }
   ]
 }

@@ -8,6 +8,7 @@
 .stx .sx-auth-kicker{font:800 18px/1.2 var(--body);color:var(--ink2);margin:0 0 14px}
 .stx .sx-auth-sub{margin:12px 0 28px;font:600 clamp(17px,1.6vw,20px)/1.4 var(--body);color:var(--ink2)}
 .stx .sx-auth-form{display:grid;gap:18px}
+.stx .sx-split-copy + .sx-auth-form{margin-top:28px}
 .stx .sx-row{display:grid;gap:18px;grid-template-columns:1fr}
 .stx .sx-field{display:grid;gap:8px}
 .stx .sx-field span{font:800 15px/1.2 var(--body)}
@@ -32,6 +33,7 @@
   .stx .sx-split{display:grid;grid-template-columns:1fr minmax(420px,520px);gap:64px;align-items:start}
   .stx .sx-split-copy{position:sticky;top:120px;padding-top:8px}
   .stx .sx-split .sx-auth-h{font-size:var(--h1)}
+  .stx .sx-split-copy + .sx-auth-form{margin-top:0}
   .stx .sx-row{grid-template-columns:1fr 1fr;transition:grid-template-columns .2s}
   /* The box being typed in gets the wider share. Before 1.46.1 only Email was named for the right-hand
      share, so typing in Company name (Plan's row) gave Company the narrow one and it shrank (queue 80). */
@@ -54,3 +56,9 @@
 .stx .sx-card-facts dt{font:800 15px/1.3 var(--body);color:var(--ink2)}
 .stx .sx-card-facts dd{margin:0;font:800 16px/1.3 var(--body);text-align:right}
 .stx .sx-card-note{margin:0;font:600 14px/1.45 var(--body);color:var(--ink2)}
+/* The code after the password (auth_sdk's two-factor step) in the page's own boxes and pill. */
+.stx .sx-code{height:auto;font:800 28px/1 var(--body);letter-spacing:.4em;text-align:center;padding:18px 20px;border:2px solid var(--line);
+  border-radius:16px;background:var(--card);color:var(--ink)}
+.stx .sx-code:focus{outline:none;border-color:var(--ink)}
+.stx .sx-code-step h2{font:900 clamp(32px,4vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:6px 0}
+.stx a.sx-submit{display:block;text-align:center;text-decoration:none}

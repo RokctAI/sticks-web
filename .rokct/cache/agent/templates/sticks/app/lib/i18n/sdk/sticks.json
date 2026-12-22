@@ -333,7 +333,6 @@
       "Something went wrong.": "Iets het verkeerd gegaan.",
       "That email already has an account.": "Hierdie e-posadres het reeds 'n rekening.",
       "Pick a plan, make an account. You can change plan later.": "Kies 'n plan, maak 'n rekening. Jy kan later jou plan verander.",
-
       "Start free": "Begin gratis",
       "Start free trial": "Begin gratis proeftydperk",
       "Get the app on": "Kry die toep op",
@@ -351,9 +350,7 @@
       "plus {count} more": "plus {count} meer",
       "Blog": "Blog",
       "Product": "Produk",
-      "Start here": "Begin hier",
-      "Get app": "Kry die app",
-      "Account": "Rekening",
+      "Get app": "Kry toep",
       "How Sticks are built, and what they do all day.": "Hoe Sticks gebou word, en wat hulle heeldag doen.",
       "The first post is on its way.": "Die eerste plasing is op pad.",
       "Coupon code": "Koeponkode",
@@ -392,7 +389,15 @@
       "Tenders, start to finish": "Tenders, van begin tot einde",
       "A Stick finds tenders on eTenders, prepares the bid and uploads the files. Submit opens only after you approve.": "'n Stick vind tenders op eTenders, berei die bod voor en laai die lêers op. Indien gaan eers oop nadat jy goedkeur.",
       "Never on leave": "Nooit met verlof nie",
-      "Every Stick has its own computer and never takes leave or calls in sick. Its jobs carry on through a restart, and you get a brief each morning.": "Elke Stick het sy eie rekenaar en gaan nooit met verlof of bel siek nie. Sy werk gaan voort deur 'n herbegin, en jy kry elke oggend 'n opsomming."
+      "Every Stick has its own computer and never takes leave or calls in sick. Its jobs carry on through a restart, and you get a brief each morning.": "Elke Stick het sy eie rekenaar en gaan nooit met verlof of bel siek nie. Sy werk gaan voort deur 'n herbegin, en jy kry elke oggend 'n opsomming.",
+      "Home": "Tuis",
+      "Open menu": "Maak kieslys oop",
+      "Close menu": "Maak kieslys toe",
+      "Sign out": "Teken uit",
+      "Platform": "Platform",
+      "Your platform": "Jou platform",
+      "Your business": "Jou besigheid",
+      "There are no web pages for your business here yet. Your Sticks and your work are in the Sticks app.": "Hier is nog geen webblaaie vir jou besigheid nie. Jou Sticks en jou werk is in die Sticks-toep."
     }
   }
 }

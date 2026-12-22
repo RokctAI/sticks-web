@@ -14,21 +14,15 @@ const nextConfig = {
   // composer.json is re-materialised from the registry template. next.config.mjs
   // is host-owned and installed by nobody, so it survives.
   env: {
-    // Seam for auth_sdk >= 1.6.0, left unset until auth_sdk is composed.
-    //
-    // ROKCT_TENANT_LINK picks which tenant link auth_sdk's credentials flow
-    // uses. Unset (the default) means "database": login looks the user's
-    // tenant site up in the local Postgres store auth_sdk installs, and
-    // register writes a row there - a MULTI-TENANCY feature for a deployment
-    // that serves many tenant backends (RokctAI/rokctai_frontend is one).
-    // A shell that serves exactly ONE backend, known from ROKCT_BASE_URL /
-    // NEXT_PUBLIC_ROKCT_BASE_URL, has nothing for a database to tell it:
-    // "single-tenant" selects app/(auth)/tenant-link-single.ts, which imports
-    // neither @/db nor drizzle nor postgres, so login and register open no
-    // database connection and POSTGRES_URL is not a variable the project
-    // needs. auth_sdk joined this shell's composition for sign-in and
-    // sign-up (queue item 54), so it is set:
-    ROKCT_TENANT_LINK: "single-tenant",
+    // ROKCT_TENANT_LINK picks how auth_sdk finds where a person signs in.
+    // "one-site": usesticks.com is the sign-in for the platform and for every
+    // business on it (Ray 2026-12-22), so the page asks the platform
+    // (ROKCT_BASE_URL) and signs in at the address it answers. Until the
+    // server is the one site it signs in at the platform address, as
+    // "single-tenant" did. No database either way.
+    ROKCT_TENANT_LINK: "one-site",
+    // Where a signed-in person starts. / stays the public front page.
+    ROKCT_SIGNED_IN_HOME: "/handson",
   },
 
   // usesticks.com /funding split (agent_sdk >= 1.46.0). /funding itself is
@@ -39,10 +33,11 @@ const nextConfig = {
   // (the rk-lang cookie, since the cached page is the English one).
   // beforeFiles, so it runs ahead of the /funding page itself.
   //
-  // /admin: the old shop admin that base_sdk installs on every site. It is
-  // nobody's page here: no header, no data, and anyone could open it. Taken
-  // off on Ray's word (2026-12-22, agent queue item 368): it answers the
-  // site's own "page not found", like any address that isn't there.
+  // /admin and /manager: the old shop pages that base_sdk installs on every
+  // site. They are nobody's pages here: no header, no data, and anyone could
+  // open them. They answer the site's own "page not found" (/admin since
+  // 2026-12-22, on Ray's word; agent queue item 368). The shop SDKs bring
+  // /manager back inside the panel (item 354).
   async rewrites() {
     const kinds = ["tenders", "grants", "equity"];
     const params = kinds.flatMap((k) => [k, `${k}_q`, `${k}_place`, `${k}_type`]);
@@ -50,6 +45,7 @@ const nextConfig = {
     return {
       beforeFiles: [
         { source: "/admin/:path*", destination: "/not-a-page" },
+        { source: "/manager/:path*", destination: "/not-a-page" },
         ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
         { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
       ],
