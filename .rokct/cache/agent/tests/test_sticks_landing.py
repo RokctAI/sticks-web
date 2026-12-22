@@ -335,6 +335,16 @@ class TestSticksSignUpRows(unittest.TestCase):
     def test_a_row_with_one_box_spans_the_row(self):
         self.assertIn(".stx .sx-row > .sx-field:only-child{grid-column:1 / -1}", self.css())
 
+    def test_a_month_reads_pm_on_the_prices_row(self):
+        # Ray 2026-12-22: "the a month is sometimes two rows. just use "/pm"".
+        for root, _, files in os.walk(STICKS):
+            for name in files:
+                if name.endswith((".ts", ".tsx", ".json")):
+                    self.assertNotIn('"a month"', read(os.path.join(root, name)), name)
+        self.assertIn(".stx .plan-price{white-space:nowrap}", landing("sticks-landing.css"))
+        self.assertIn(".stx .sx-price{white-space:nowrap}", read(os.path.join(STICKS, "components/custom/sticks-auth.css")))
+        self.assertIn('className="sx-price"', read(os.path.join(STICKS, "app/card/card-view.tsx")))
+
     def test_plan_drops_its_price_on_business_only(self):
         view = self.view()
         self.assertIn("if (!withPrice) return p.name;", view)
@@ -371,10 +381,43 @@ class TestSticksSignUpRefused(unittest.TestCase):
         self.assertNotIn("password", read(os.path.join(TEMPLATES, "components/custom/auth/agent-held-form.ts")).split("*/", 1)[1].split("const KEY", 1)[1])
 
 
+class TestFundingKeepsThePlace(unittest.TestCase):
+    """Ray 2026-12-22, on "Show more" at usesticks.com/funding: "if they come below why it takes me to
+    top of the list?" Next scrolls to an address's #part even with scroll={false}, so the move in place
+    carries none. sticks-web's scripts/check-funding.mjs presses the buttons in a real browser."""
+
+    def test_show_more_and_less_go_through_the_component_that_keeps_the_place(self):
+        page = landing("funding-list.tsx")
+        self.assertIn("<FundingMore", page)
+        self.assertNotRegex(page, r"<Link[^>]*href=\{(more|less)Href")
+        more = landing("funding-more.client.tsx")
+        self.assertIn("onNavigate={move(to, which)}", more)
+        self.assertIn("const href = withoutPart(to.href);", more)
+        self.assertIn("router.push(href, { scroll: false })", more)
+        self.assertEqual(more.count("router.push("), 1)
+
+    def test_with_no_script_the_link_lands_on_the_first_new_card(self):
+        page = landing("funding-list.tsx")
+        self.assertIn("#${cardPart(kind, counts[kind])}`", page)
+        self.assertIn("i === n - STEP ? cardPart(kind, i)", page)
+        self.assertIn(".fund-card[id]{scroll-margin-top:", landing("funding.css"))
+
+    def test_waiting_shimmers(self):
+        more = landing("funding-more.client.tsx")
+        self.assertIn("ShimmerMark", more)
+        self.assertNotIn("spin", more.lower())
+
+
 class TestSticksUnderNode(unittest.TestCase):
-    STAGED = ("sticks-sources.ts", "sticks-landing-config.ts")
+    STAGED = ("sticks-sources.ts", "sticks-landing-config.ts", "funding-place.ts")
 
     def test_behaviour_under_node(self):
+        self.run_suite("sticks-landing.test.mts", 12)
+
+    def test_the_funding_place_under_node(self):
+        self.run_suite("funding-place.test.mts", 5)
+
+    def run_suite(self, suite, at_least):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) runs the Sticks suite")
         with tempfile.TemporaryDirectory() as tmp:
@@ -383,14 +426,14 @@ class TestSticksUnderNode(unittest.TestCase):
                 src = re.sub(r'from "\./([a-z-]+)"', r'from "./\1.ts"', src)
                 with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
                     f.write(src)
-            shutil.copy(os.path.join(HERE, "sticks-landing.test.mts"), tmp)
+            shutil.copy(os.path.join(HERE, suite), tmp)
             run = subprocess.run(
-                [node, "--experimental-strip-types", "--no-warnings", "--test", os.path.join(tmp, "sticks-landing.test.mts")],
+                [node, "--experimental-strip-types", "--no-warnings", "--test", os.path.join(tmp, suite)],
                 capture_output=True, text=True, timeout=120, cwd=tmp,
             )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertRegex(run.stdout, re.compile(r"^# fail 0$", re.M))
-        self.assertGreaterEqual(int(re.search(r"^# pass (\d+)$", run.stdout, re.M).group(1)), 12)
+        self.assertGreaterEqual(int(re.search(r"^# pass (\d+)$", run.stdout, re.M).group(1)), at_least)
 
 
 if __name__ == "__main__":

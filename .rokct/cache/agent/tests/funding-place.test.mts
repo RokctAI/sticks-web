@@ -1,0 +1,55 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// Where a person stays in a /funding list after "Show more" or "Show less".
+// Run by tests/test_sticks_landing.py against a staged copy of the module.
+
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { cardPart, placeHere, withoutPart, type FundingPlace } from './funding-place.ts';
+
+const PLACE: FundingPlace = { list: 'tenders', to: '/funding?tenders=18&grants_q=farm', card: 5, y: 240, at: 1000 };
+
+describe('the place in a funding list', () => {
+  it('a move in place carries no #part, or Next scrolls to it', () => {
+    assert.equal(withoutPart('/funding?tenders=18#tenders-7'), '/funding?tenders=18');
+    assert.equal(withoutPart('/funding#tenders'), '/funding');
+    assert.equal(withoutPart('/funding?equity=30'), '/funding?equity=30');
+  });
+
+  it('is found on the page that was asked for, in the list that was pressed', () => {
+    assert.equal(placeHere(PLACE, 'tenders', '/funding?tenders=18&grants_q=farm', 1500), PLACE);
+    assert.equal(placeHere(PLACE, 'tenders', '/funding?grants_q=farm&tenders=18', 1500), PLACE, 'whatever the order of its parts');
+    assert.equal(placeHere(PLACE, 'grants', '/funding?tenders=18&grants_q=farm', 1500), null);
+  });
+
+  it('is not used on another address, so a shared one opens as usual', () => {
+    assert.equal(placeHere(PLACE, 'tenders', '/funding?tenders=30&grants_q=farm', 1500), null);
+    assert.equal(placeHere(PLACE, 'tenders', '/funding', 1500), null);
+    assert.equal(placeHere(null, 'tenders', '/funding?tenders=18', 1500), null);
+  });
+
+  it('is not used long after the press', () => {
+    assert.equal(placeHere(PLACE, 'tenders', PLACE.to, 1000 + 61_000), null);
+    assert.equal(placeHere(PLACE, 'tenders', PLACE.to, 500), null);
+  });
+
+  it('the first new card is the one after the last old card', () => {
+    assert.equal(cardPart('tenders', 6), 'tenders-7');
+    assert.equal(cardPart('equity', 18), 'equity-19');
+  });
+});
