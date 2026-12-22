@@ -28,7 +28,7 @@
 
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import {
   RiAndroidFill,
@@ -69,6 +69,7 @@ import {
   STICKS_SIGN_UP,
   STICKS_SITE_NAME,
   feedTime,
+  perGap,
 } from "./sticks-landing-config";
 
 import { LanguageToggle } from "@/components/custom/language-toggle";
@@ -789,17 +790,40 @@ export function useVisitorCountry(country = ""): string {
   return code;
 }
 
-/** One plan's price in the visitor's currency (hub rates per country; the plan's own amount when there is none). */
-export function PlanPrice({ cost, currency, per, rates, country = "" }: {
-  cost: number; currency: string; per: string; rates: PriceRates; country?: string;
+/** Widths of the price's face (Montserrat Black) in hundredths of an em, measured in a browser. */
+const PRICE_WIDTHS: Readonly<Record<string, number>> = {
+  0: 70, 1: 43, 2: 61, 3: 61, 4: 72, 5: 62, 6: 66, 7: 65, 8: 68, 9: 66, $: 66, "£": 69, "€": 83, ",": 30, ".": 30, " ": 30, "\u00a0": 30,
+  A: 85, B: 78, C: 73, D: 83, E: 67, F: 65, G: 77, H: 81, I: 36, J: 57, K: 77, L: 62, M: 96,
+  N: 81, O: 85, P: 75, Q: 85, R: 75, S: 65, T: 68, U: 78, V: 79, W: 121, X: 76, Y: 72, Z: 68,
+};
+
+/** How wide a price is, in ems: .plan-price's letter-spacing takes .03 a letter, and .02 of it is kept as room, because browsers round letters up at small sizes. */
+export function priceEms(price: string): number {
+  return [...price].reduce((w, c) => w + (PRICE_WIDTHS[c] ?? 90) - 1, 0) / 100;
+}
+
+/**
+ * One plan's price in the visitor's currency (hub rates per country; the plan's own amount when there is none).
+ * The price and its period stay on one row at every width (Ray 2026-12-22). `top` is the dearest plan's cost: when
+ * that price doesn't fit its card, every card's price gets smaller by the same amount (.plan-price b).
+ */
+export function PlanPrice({ cost, top = cost, currency, per, rates, country = "" }: {
+  cost: number; top?: number; currency: string; per: string; rates: PriceRates; country?: string;
 }) {
   const code = useVisitorCountry(country);
   const local = currency === "USD" ? rates[code] : undefined;
-  const amount = local ? Math.round(cost * local.fromUsd) : cost;
   const shown = local ? local.currency : currency;
+  const money = (usd: number) =>
+    new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(
+      local ? Math.round(usd * local.fromUsd) : usd,
+    );
   return (
-    <p className="plan-price">
-      <b>{new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(amount)}</b>{" "}
+    <p
+      className="plan-price"
+      style={{ "--price-ems": priceEms(money(Math.max(cost, top))).toFixed(2), "--per-room": `${per.length * 9 + 7}px` } as CSSProperties}
+    >
+      <b>{money(cost)}</b>
+      {perGap(per)}
       <span>{per}</span>
     </p>
   );

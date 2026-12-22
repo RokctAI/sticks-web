@@ -20,7 +20,7 @@
 // "plan had price in dropdown"): the Sticks header, a "Sign up" title and
 // "Pick a plan, make an account. You can change plan later.", then the
 // Business | Personal pill (Business selected), Plan as one dropdown
-// (preselected from ?plan=) with each plan's price ("Pro · $20 a month") on
+// (preselected from ?plan=) with each plan's price ("Pro · $20/pm") on
 // Personal and the plan's name only on Business, where Company name shares
 // its row (queue 80),
 // Company name (Business only; Ray 2026-12-15: Personal says nothing more),
@@ -74,6 +74,7 @@ import { SiteShell } from "@/components/custom/site-shell";
 import { sticksPlanChoices, type SticksPlanChoice } from "@/app/(auth)/sticks-register-actions";
 import { tx } from "@/app/lib/i18n/phrases";
 import { useVisitorCountry } from "@/components/custom/landing/sticks-landing.client";
+import { STICKS_PRICING, pricePer } from "@/components/custom/landing/sticks-landing-config";
 import type { PriceRates } from "@/components/custom/landing/sticks-sources";
 
 /**
@@ -88,7 +89,7 @@ export function planLabel(p: SticksPlanChoice, rates: PriceRates, code: string, 
   const amount = local ? Math.round(p.cost * local.fromUsd) : p.cost;
   const shown = local ? local.currency : p.currency;
   const money = new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(amount);
-  return `${p.name} · ${money} ${tx("a month")}`;
+  return `${p.name} · ${pricePer(money, tx(STICKS_PRICING.per.Month))}`;
 }
 
 export interface RegisterViewProps {

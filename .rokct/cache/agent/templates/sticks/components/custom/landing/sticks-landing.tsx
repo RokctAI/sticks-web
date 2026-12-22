@@ -498,7 +498,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               {plans.map((p) => (
                 <li className="plan rise" key={p.name}>
                   <h3>{tx(p.name)}</h3>
-                  <PlanPrice cost={p.cost} currency={p.currency} rates={rates} country={country}
+                  <PlanPrice cost={p.cost} top={Math.max(...plans.map((x) => x.cost))} currency={p.currency} rates={rates} country={country}
                     per={tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)} />
                   {p.trialDays > 0 && <p className="plan-trial">{tx(fill(STICKS_PRICING.trial, { days: String(p.trialDays) }))}</p>}
                   <ul className="plan-facts">
