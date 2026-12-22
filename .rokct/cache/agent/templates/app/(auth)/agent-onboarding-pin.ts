@@ -23,12 +23,10 @@
 // ./agent-onboarding-session.ts keeps. Caller:
 // components/custom/auth/agent-verify-pin-step.tsx.
 //
-// The gateway answer is read directly (one API: the same POST of {cmd,
-// payload} platformCall makes) because the hub's own words ("That code
-// isn't right. 2 tries left.") are what the visitor needs to see, and
-// platformCall drops them.
+// Through ./agent-hub-call.ts, because the hub's own words ("That code
+// isn't right. 2 tries left.") are what the visitor needs to see.
 
-import { PLATFORM_GATEWAY_PATH } from "@/app/services/base/platform-gateway";
+import { hubCall } from "@/app/(auth)/agent-hub-call";
 import { readOnboardingToken } from "@/app/(auth)/agent-onboarding-session";
 
 export type PinState =
@@ -41,25 +39,8 @@ export type PinState =
 const GENERIC = "We could not reach the sign-up service. Try again in a moment.";
 
 async function hub(cmd: string, payload: Record<string, unknown>): Promise<{ ok: boolean; data?: any; error?: string }> {
-  const base = process.env.ROKCT_BASE_URL;
-  if (!base) return { ok: false, error: GENERIC };
-  try {
-    const res = await fetch(`${base.replace(/\/$/, "")}${PLATFORM_GATEWAY_PATH}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ cmd, payload }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(15000),
-    });
-    const body = await res.json().catch(() => null);
-    if (!res.ok) {
-      const error = typeof body?.error === "string" && res.status < 500 ? body.error : GENERIC;
-      return { ok: false, error };
-    }
-    return { ok: true, data: body && typeof body === "object" && "message" in body ? body.message : body?.data };
-  } catch {
-    return { ok: false, error: GENERIC };
-  }
+  const out = await hubCall(cmd, payload);
+  return out.ok ? { ok: true, data: out.data } : { ok: false, error: out.said ?? GENERIC };
 }
 
 /** Whether this visitor has a hub session to verify, and if it is done already. */

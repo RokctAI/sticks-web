@@ -24,6 +24,7 @@
 import agentRegisterProvisioner from "@/app/(auth)/agent-register-provision";
 import type { RegisterOutcome, RegisterProvisioner, RegisterSubmission } from "@/app/(auth)/register-provision";
 import { getSubscriptionPlans } from "@/lib/actions/getSubscriptionPlans";
+import { NO_NAME } from "@/components/custom/auth/agent-sign-up-refusal";
 import { loadSticksPlans } from "@/components/custom/landing/sticks-sources.server";
 
 const SUFFIX = /\s*\((Monthly|Yearly)\)\s*$/;
@@ -46,6 +47,10 @@ const sticksRegisterProvisioner: RegisterProvisioner = {
     const sticksPlans = (await loadSticksPlans()).map((p) => p.name);
     if (!shown || !sticksPlans.includes(shown.replace(SUFFIX, ""))) {
       return { status: "invalid_data", error: "Please choose a Sticks plan." };
+    }
+    // Without a name nothing would be made, and the page would go on as if it had been.
+    if (submission.values.profile_type !== "life" && !submission.values.company_name?.trim()) {
+      return { status: "invalid_data", error: NO_NAME };
     }
     const plan = await hubPlanName(shown);
     return agentRegisterProvisioner.provision({ ...submission, values: { ...submission.values, plan } });

@@ -37,6 +37,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDK_ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
+TEMPLATES = os.path.join(SDK_ROOT, "templates")
 STICKS = os.path.join(SDK_ROOT, "templates", "sticks")
 LANDING = os.path.join(STICKS, "components", "custom", "landing")
 IMPORT_RE = re.compile(r'(from\s+|import\()\s*"([^"]+)"')
@@ -259,6 +260,34 @@ class TestSticksSignUpRows(unittest.TestCase):
         view = self.view()
         self.assertIn("if (!withPrice) return p.name;", view)
         self.assertIn("planLabel(p, rates, code, kind !== \"business\")", view)
+
+
+class TestSticksSignUpRefused(unittest.TestCase):
+    """Queue 396: a sign-up that did not go through says so, in both languages, and keeps what was typed."""
+
+    TX = re.compile(r'tx\(\s*"((?:[^"\\]|\\.)+)"')
+
+    def test_every_word_has_its_afrikaans(self):
+        book = json.loads(read(os.path.join(STICKS, "app/lib/i18n/sdk/sticks.json")))["af"]["__phrases"]
+        refusal = os.path.join(TEMPLATES, "components/custom/auth/agent-sign-up-refusal.ts")
+        out = subprocess.run([shutil.which("node"), "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e",
+                              "console.log(JSON.stringify((await import(process.argv[1])).REFUSAL_PHRASES))", refusal],
+                             capture_output=True, text=True, timeout=60, check=True).stdout
+        shown = json.loads(out)
+        self.assertGreater(len(shown), 30)
+        for path in (os.path.join(STICKS, "app/(auth)/register/register-view.tsx"),
+                     os.path.join(TEMPLATES, "components/custom/auth/agent-paid-signup.tsx")):
+            shown += self.TX.findall(read(path))
+        self.assertEqual([p for p in shown if p not in book and p != "Free"], [])  # Free is the plan's name
+        for english in shown:
+            self.assertEqual(set(re.findall(r"\{\w+\}", english)), set(re.findall(r"\{\w+\}", book.get(english, english))))
+
+    def test_the_form_keeps_what_was_typed_and_the_reason_is_above_the_button(self):
+        view = read(os.path.join(STICKS, "app/(auth)/register/register-view.tsx"))
+        self.assertNotIn("action={", view)  # React empties a form after a form action
+        self.assertIn('method="post"', view)  # a press before the page is ready never puts the password in the address
+        self.assertLess(view.index("<Refusal refusal"), view.index('className="sx-submit"'))
+        self.assertNotIn("password", read(os.path.join(TEMPLATES, "components/custom/auth/agent-held-form.ts")).split("*/", 1)[1].split("const KEY", 1)[1])
 
 
 class TestSticksUnderNode(unittest.TestCase):

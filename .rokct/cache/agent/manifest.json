@@ -140,6 +140,18 @@
       "to": "app/(auth)/agent-register-helpers.ts"
     },
     {
+      "from": "templates/app/(auth)/agent-hub-call.ts",
+      "to": "app/(auth)/agent-hub-call.ts"
+    },
+    {
+      "from": "templates/components/custom/auth/agent-sign-up-refusal.ts",
+      "to": "components/custom/auth/agent-sign-up-refusal.ts"
+    },
+    {
+      "from": "templates/components/custom/auth/agent-held-form.ts",
+      "to": "components/custom/auth/agent-held-form.ts"
+    },
+    {
       "from": "templates/app/(auth)/agent-register-actions.ts",
       "to": "app/(auth)/agent-register-actions.ts"
     },
@@ -716,6 +728,18 @@
         {
           "from": "templates/app/(auth)/agent-register-helpers.ts",
           "to": "app/(auth)/agent-register-helpers.ts"
+        },
+        {
+          "from": "templates/app/(auth)/agent-hub-call.ts",
+          "to": "app/(auth)/agent-hub-call.ts"
+        },
+        {
+          "from": "templates/components/custom/auth/agent-sign-up-refusal.ts",
+          "to": "components/custom/auth/agent-sign-up-refusal.ts"
+        },
+        {
+          "from": "templates/components/custom/auth/agent-held-form.ts",
+          "to": "components/custom/auth/agent-held-form.ts"
         },
         {
           "from": "templates/app/(auth)/agent-register-actions.ts",

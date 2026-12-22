@@ -1,0 +1,129 @@
+import fs from "node:fs";
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.env.TOOLS + "/package.json")("playwright");
+const SITE = "http://localhost:3000", DEAD = "http://localhost:3001", OUT = process.env.OUT;
+fs.mkdirSync(OUT, { recursive: true });
+const lines = []; let bad = 0;
+const ok = (c, what, extra = "") => { if (!c) bad++; lines.push(`CHECK ${c ? "ok  " : "FAIL"} ${what} ${extra}`); console.log(lines.at(-1)); };
+const setState = (s) => fetch("http://127.0.0.1:8899/__state", { method: "POST", body: JSON.stringify(s) });
+const browser = await chromium.launch();
+async function tab({ lang = "en", width = 390, height = 844, theme = "light" } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: theme, locale: "en-ZA", extraHTTPHeaders: { "x-vercel-ip-country": "ZA" } });
+  await ctx.addCookies([{ name: "rk-lang", value: lang, url: SITE }]);
+  await ctx.addInitScript((t) => { try { localStorage.setItem("theme", t); } catch {} }, theme);
+  await ctx.route("https://sandbox.payfast.co.za/**", (r) => r.fulfill({ contentType: "text/html", body: `<h1>PayFast stand-in</h1><a id=stop href="${SITE}/register">Cancel</a><a id=paid href="${SITE}/register/paid">Paid</a>` }));
+  const page = await ctx.newPage();
+  page.errors = [];
+  page.on("pageerror", (e) => page.errors.push(e.message));
+  return page;
+}
+async function fill(page, who, { company = "Sunny Bakery", coupon, life } = {}) {
+  if (life) await page.getByRole("radio").nth(1).click();
+  else await page.fill("[name=company_name]", company);
+  await page.selectOption("[name=plan]", "Team");
+  await page.fill("[name=full_name]", "Thandi Nkosi");
+  await page.fill("[name=email]", `${who}@example.com`);
+  await page.fill("[name=password]", "Chosen-pass1");
+  if (coupon) { await page.click(".sx-coupon-open"); await page.fill("[name=voucher_code]", coupon); }
+}
+const press = (page) => page.click(".sx-submit");
+const box = (page) => page.locator(".sx-refused");
+const kept = async (page) => page.evaluate(() => Object.fromEntries([...new FormData(document.querySelector(".sx-auth-form"))]));
+async function refused(who, want, opts = {}) {
+  const page = await tab(opts);
+  await page.goto(SITE + "/register", { waitUntil: "networkidle" });
+  ok((await box(page).count()) === 0, `${who}: nothing before pressing`);
+  await fill(page, who, opts);
+  await press(page);
+  await box(page).waitFor({ timeout: 30000 }).catch(() => {});
+  const text = (await box(page).count()) ? (await box(page).innerText()).replace(/\n+/g, " | ") : "(none)";
+  ok(want.every((w) => text.includes(w)), `${who}${opts.lang === "af" ? " (af)" : ""}: says it`, text);
+  const k = await kept(page);
+  ok((opts.life || k.company_name === (opts.company ?? "Sunny Bakery")) && k.full_name === "Thandi Nkosi" && k.email === `${who}@example.com` && k.password === "Chosen-pass1" && k.plan === "Team" && (!opts.coupon || k.voucher_code === opts.coupon), `${who}: keeps what was typed`);
+  ok((await page.locator("#hub-pin-0").count()) === 0, `${who}: no code step`);
+  const r = await box(page).boundingBox();
+  ok(r && r.y >= 0 && r.y + r.height <= 844, `${who}: the reason is on the screen`, JSON.stringify(r));
+  ok(await page.locator(".sx-submit").isEnabled(), `${who}: the button works again`);
+  ok(page.errors.length === 0, `${who}: no page errors`, page.errors.join(";"));
+  return page;
+}
+const NOT = "Your sign-up didn't go through", UNSURE = "We can't tell if your sign-up went through";
+const jobs = [
+  () => refused("used", [NOT, "That email already has an account.", "Sign in with it"]).then((p) => p.screenshot({ path: `${OUT}/used-en-phone-light.png` })),
+  () => refused("used", ["Jou registrasie het nie deurgegaan nie", "reeds 'n rekening", "Meld daarmee aan"], { lang: "af" }).then((p) => p.screenshot({ path: `${OUT}/used-af-phone-light.png` })),
+  () => refused("room", [NOT, "We couldn't set up your account just now."]),
+  () => refused("taken", [NOT, "There is already an account called Ann's \"Shop\" {name}.", "company name"], { company: "Ann's \"Shop\" {name}" }),
+  () => refused("taken", [NOT, "There is already an account called Thandi Nkosi.", "middle name"], { life: true }),
+  () => refused("norate", [NOT, "can't take payments right now, so nothing was charged"]),
+  () => refused("fault", [UNSURE, "Try again in a minute"]),
+  () => refused("gone", [UNSURE, "Try again in a minute"]),
+  () => refused("auth", [NOT, "The fault is on our side"]),
+  () => refused("new", [NOT, "A sentence nobody knows yet."]),
+  () => refused("x", [NOT, "That coupon has expired."], { coupon: "OLD30" }).then((p) => p.screenshot({ path: `${OUT}/coupon-en-phone-light.png` })),
+  () => refused("x", ["Dit werk op Pro, Team."], { coupon: "PROONLY", lang: "af" }),
+  async () => { const p = await refused("used", [NOT], { width: 1440, height: 844 }); await p.screenshot({ path: `${OUT}/used-en-desktop-light.png` }); },
+  async () => { const p = await refused("used", [NOT], { theme: "dark" }); await p.screenshot({ path: `${OUT}/used-en-phone-dark.png` }); },
+  async () => { // the refusal goes away on the next try, and a good one goes on
+    const p = await refused("used", [NOT]);
+    await p.fill("[name=email]", "ok@example.com"); await press(p);
+    await p.locator("#hub-pin-0").waitFor({ timeout: 30000 }).catch(() => {});
+    ok((await p.locator("#hub-pin-0").count()) === 1, "a second try that works goes on to the code");
+  },
+  async () => { // our own site can't be reached
+    const p = await tab(); await p.goto(SITE + "/register", { waitUntil: "networkidle" }); await fill(p, "ok");
+    await p.route("**/register", (r) => (r.request().method() === "POST" ? r.abort() : r.continue()));
+    await press(p); await box(p).waitFor({ timeout: 15000 }).catch(() => {});
+    ok((await box(p).innerText().catch(() => "")).includes(UNSURE), "no connection: the page stays and says so");
+    ok((await kept(p)).email === "ok@example.com", "no connection: keeps what was typed");
+  },
+  async () => { // the hub is down when the page opens
+    const p = await tab(); await p.goto(DEAD + "/register"); await box(p).waitFor({ timeout: 40000 }).catch(() => {});
+    ok((await box(p).innerText().catch(() => "")).includes("We couldn't load the plans."), "no plans: says so");
+  },
+  async () => { // widths
+    for (const lang of ["en", "af"]) for (const width of [320, 360, 390, 768, 1024, 1440]) {
+      const p = await tab({ lang, width }); await p.goto(SITE + "/register", { waitUntil: "networkidle" });
+      await fill(p, "used"); await press(p); await box(p).waitFor({ timeout: 30000 }).catch(() => {});
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      ok(over <= 0 && (await box(p).count()) === 1, `fits at ${width} (${lang})`, String(over));
+      await p.context().close();
+    }
+  },
+];
+for (let i = 0; i < jobs.length; i += 4) await Promise.all(jobs.slice(i, i + 4).map((j) => j().catch((e) => ok(false, "job threw", e.message))));
+// one after another: they share the hub's payment state
+const pay = async (opts) => { const p = await tab(opts); await p.goto(SITE + "/register", { waitUntil: "networkidle" }); await fill(p, "pay"); await press(p); await p.waitForURL("https://sandbox.payfast.co.za/**", { timeout: 30000 }); return p; };
+try {
+  let p = await pay();
+  await p.click("#stop"); await box(p).waitFor({ timeout: 20000 }).catch(() => {});
+  let t = (await box(p).innerText().catch(() => "")).replace(/\n+/g, " | ");
+  ok(t.includes("Your sign-up isn't finished"), "stopped at PayFast: the form says so", t);
+  let k = await kept(p);
+  ok(k.company_name === "Sunny Bakery" && k.full_name === "Thandi Nkosi" && k.email === "pay@example.com" && k.plan === "Team" && k.password === "", "stopped at PayFast: the form is as it was, without the password", JSON.stringify(k));
+  await p.screenshot({ path: `${OUT}/stopped-en-phone-light.png` });
+  ok(!(await p.evaluate(() => JSON.stringify(sessionStorage))).includes("Chosen-pass1"), "the password is not kept in the browser");
+  await p.context().close();
+  p = await pay(); await p.goBack(); await box(p).waitFor({ timeout: 20000 }).catch(() => {});
+  ok((await box(p).innerText().catch(() => "")).includes("isn't finished"), "Back button from PayFast says the same"); await p.context().close();
+  p = await pay(); await p.clock.install(); await p.click("#paid"); await p.waitForTimeout(1500);
+  t = await p.locator(".hub-card").innerText(); ok(t.includes("Waiting for PayFast") && !t.includes("Payment received"), "after PayFast: does not say received before it is", t.replace(/\n+/g, " | "));
+  await p.clock.runFor(61000); await p.waitForTimeout(500);
+  t = await p.locator(".hub-card").innerText(); ok(t.includes("We haven't heard from PayFast yet") && t.includes("Back to sign up"), "after a minute it says what to do", t.replace(/\n+/g, " | "));
+  await setState("down"); await p.clock.runFor(4000); await p.waitForTimeout(500);
+  t = await p.locator(".hub-card").innerText(); ok(!t.includes("Payment received"), "hub down after PayFast: still not received");
+  await setState({ state: "Paid" }); await p.clock.runFor(4000); await p.waitForTimeout(800);
+  t = await p.locator(".hub-card").innerText(); ok(t.includes("Payment received"), "says received once PayFast told the hub", t.replace(/\n+/g, " | "));
+  await setState({ state: "Setup Failed", message: "We could not set up 'Sunny Bakery' right now. Please try again later." }); await p.clock.runFor(4000); await p.waitForTimeout(800);
+  t = await p.locator(".hub-card").innerText(); ok(t.includes("Your account wasn't made") && t.includes("Please don't sign up again") && !/try again/i.test(t), "paid but not made: says so and not to pay twice", t.replace(/\n+/g, " | "));
+  await p.screenshot({ path: `${OUT}/paid-not-made-en-phone-light.png` });
+  await p.goto(SITE + "/register", { waitUntil: "networkidle" });
+  ok((await p.inputValue("[name=email]")) === "", "then the kept form is gone"); await p.context().close();
+  await setState({ state: "Awaiting Payment" }); p = await pay({ lang: "af" }); await setState({ state: "Paid" }); await p.click("#stop"); await p.waitForURL("**/register/paid", { timeout: 20000 }).catch(() => {});
+  ok(p.url().endsWith("/register/paid"), "paid after all: the form sends them on"); ok((await p.locator(".hub-card").innerText()).includes("Betaling ontvang"), "in Afrikaans");
+  await setState({ state: "Provisioning", onboarding_token: "tok", email: "pay@example.com" });
+  await p.locator("#hub-pin-0").waitFor({ timeout: 20000 }).catch(() => {}); ok((await p.locator("#hub-pin-0").count()) === 1, "paid and made: the code step");
+} catch (e) { ok(false, "payment part threw", e.message); }
+await browser.close();
+lines.push(bad ? `RESULT ${bad} failed of ${lines.length}` : `RESULT all ${lines.length} passed`); console.log(lines.at(-1));
+fs.writeFileSync(`${OUT}/checks.txt`, lines.join("\n") + "\n");
+process.exit(bad ? 1 : 0);

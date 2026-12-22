@@ -82,6 +82,9 @@ STAGED = {
     "agent-register-config.ts": CONFIG,
     "agent-register-provision.ts": PROVISION,
     "agent-register-helpers.ts": HELPERS,
+    "agent-hub-call.ts": os.path.join(AUTH_GROUP, "agent-hub-call.ts"),
+    "agent-paid-signup.ts": os.path.join(AUTH_GROUP, "agent-paid-signup.ts"),
+    "agent-sign-up-refusal.ts": os.path.join(TEMPLATES, "components", "custom", "auth", "agent-sign-up-refusal.ts"),
     "agent-header-menu.ts": HEADER_MENU,
     "agent-network-strip.ts": NETWORK_STRIP,
     "agent-hero-copy.ts": HERO_COPY,
@@ -91,6 +94,7 @@ STAGED = {
 NODE_SUITES = [
     "register-config.test.mts",
     "register-provision.test.mts",
+    "sign-up-refusal.test.mts",
     "network-strip.test.mts",
     "hero-copy.test.mts",
     "chat-messages.test.mts",
@@ -340,7 +344,7 @@ class TestRegisterInjection(unittest.TestCase):
         self.assertIn("provision(submission: RegisterSubmission): Promise<RegisterOutcome>", provision)
         self.assertIn("loadTenantLink()", provision)
         self.assertIn("adminCredentials()", provision)
-        self.assertIn("System not initialized. Administrator must login first.", provision)
+        self.assertIn('return { status: "failed", error: NOT_OPEN };', provision)
         self.assertIn('extra: { is_onboarding: "true" }', provision)
         self.assertIn('"control:provision_service_subscription"', helpers)
         self.assertIn('"control:provision_new_tenant"', helpers)

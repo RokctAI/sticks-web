@@ -21,7 +21,7 @@
 // site, the hub hands over the onboarding session once: it is kept like a
 // free sign-up's, and the page moves on to the email PIN step.
 
-import { PLATFORM_GATEWAY_PATH } from "@/app/services/base/platform-gateway";
+import { hubCall } from "@/app/(auth)/agent-hub-call";
 import {
   forgetPaymentClaim,
   readPaymentClaim,
@@ -30,32 +30,18 @@ import {
 
 export type PaidSignupState =
   | { status: "none" }
-  | { status: "waiting" }
+  /** `paid`: PayFast has told the hub so. False: nothing yet, or they stopped. Null: the hub could not be asked. */
+  | { status: "waiting"; paid: boolean | null }
   | { status: "ready"; email: string }
   | { status: "cancelled" }
   | { status: "failed"; error: string };
 
-const GENERIC = "We could not set up your business. Our team has been told; please contact support.";
-
 export async function paidSignupState(): Promise<PaidSignupState> {
   const claim = await readPaymentClaim();
-  const base = process.env.ROKCT_BASE_URL;
-  if (!claim || !base) return { status: "none" };
-  let data: any = null;
-  try {
-    const res = await fetch(`${base.replace(/\/$/, "")}${PLATFORM_GATEWAY_PATH}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ cmd: "control:payfast_signup_status", payload: { claim } }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(15000),
-    });
-    const body = await res.json().catch(() => null);
-    if (!res.ok) return { status: "waiting" };
-    data = body && typeof body === "object" && "message" in body ? body.message : body?.data;
-  } catch {
-    return { status: "waiting" };
-  }
+  if (!claim || !process.env.ROKCT_BASE_URL) return { status: "none" };
+  const out = await hubCall("control:payfast_signup_status", { claim });
+  if (!out.ok) return { status: "waiting", paid: null };
+  const data = out.data as { state?: unknown; onboarding_token?: unknown; email?: unknown; message?: unknown } | null;
   const state = data?.state;
   if (typeof data?.onboarding_token === "string" && data.onboarding_token) {
     await rememberOnboardingToken(data.onboarding_token);
@@ -67,8 +53,8 @@ export async function paidSignupState(): Promise<PaidSignupState> {
   // step with no session behind it.
   if (state === "Cancelled") return { status: "cancelled" };
   if (state === "Setup Failed") {
-    return { status: "failed", error: typeof data?.message === "string" && data.message ? data.message : GENERIC };
+    return { status: "failed", error: typeof data?.message === "string" ? data.message : "" };
   }
   if (state === "unknown") return { status: "none" };
-  return { status: "waiting" };
+  return { status: "waiting", paid: state !== "Awaiting Payment" };
 }
