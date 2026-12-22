@@ -17,8 +17,16 @@
 import { NextAuthConfig } from "next-auth";
 
 import { AI_FIRST } from "@/app/config/compose";
+import { routeAllowed } from "@/components/custom/nav/sdk-access";
 
 import { RETURN_TO_PARAM, safeReturnPath } from "./return-to";
+
+/**
+ * Where a signed-in person starts, on a site whose own front page stays the
+ * public one (usesticks.com): ROKCT_SIGNED_IN_HOME, set in next.config.mjs.
+ * Unset: / sends them on by role, as before.
+ */
+const SIGNED_IN_HOME = safeReturnPath(process.env.ROKCT_SIGNED_IN_HOME);
 
 export const authConfig = {
   pages: {
@@ -30,6 +38,18 @@ export const authConfig = {
     // while this file is also used in non-Node.js environments
   ],
   callbacks: {
+    // The middleware reads the session through this config alone, not through
+    // auth.ts, so what authorized() below needs is copied here. Only for a
+    // platform administrator (queue item 273): anyone else's is as before.
+    session({ session, token }) {
+      if (session.user && token.platformAdmin) {
+        (session.user as any).platformAdmin = true;
+        (session.user as any).homePage = token.homePage;
+      }
+      // The SDKs of the business's plan, for the pages below.
+      if (session.user && token.sdks) (session.user as any).sdks = token.sdks;
+      return session;
+    },
     authorized({ auth, request: { nextUrl } }) {
       let isLoggedIn = !!auth?.user;
       let isOnChat = nextUrl.pathname.startsWith("/");
@@ -39,8 +59,11 @@ export const authConfig = {
       if (isLoggedIn && (isOnLogin || isOnRegister)) {
         // Already signed in: straight on to where the link was going.
         const next = safeReturnPath(nextUrl.searchParams.get(RETURN_TO_PARAM));
-        return Response.redirect(new URL(next ?? "/", nextUrl));
+        return Response.redirect(new URL(next ?? SIGNED_IN_HOME ?? "/", nextUrl));
       }
+
+      // The front page is the public one there, signed in or not.
+      if (SIGNED_IN_HOME && nextUrl.pathname === "/") return true;
 
       if (isOnRegister || isOnLogin) {
         return true; // Always allow access to register and login pages
@@ -50,6 +73,12 @@ export const authConfig = {
       if (isOnHandsOn && !isLoggedIn) {
         return false;
       }
+      // One site: a page of an SDK the business's plan leaves out doesn't open
+      // by its address either (the menus leave it out, and the server refuses
+      // its calls).
+      if (isOnHandsOn && !routeAllowed((auth?.user as any)?.sdks, nextUrl.pathname)) {
+        return Response.redirect(new URL("/handson", nextUrl));
+      }
 
       if (isOnChat) {
         if (isLoggedIn) {
@@ -57,6 +86,11 @@ export const authConfig = {
         } else {
           return true; // Allow access to root (PaaS Login) for unauthenticated users
         }
+      }
+
+      // One site: a platform administrator's home is the hub's control pages.
+      if ((auth?.user as any)?.platformAdmin && nextUrl.pathname === "/") {
+        return Response.redirect(new URL((auth?.user as any).homePage || "/handson", nextUrl));
       }
 
       if (isLoggedIn) {

@@ -1,0 +1,114 @@
+{
+  "name": "control_sdk",
+  "version": "1.10.0",
+  "installs": [],
+  "dependencies": {},
+  "devDependencies": {},
+  "app_type": {
+    "sticks": {
+      "installs": [
+        {
+          "from": "templates/app/handson/control/layout.ts",
+          "to": "app/handson/control/layout.ts"
+        },
+        {
+          "from": "templates/app/services/control/base.ts",
+          "to": "app/services/control/base.ts"
+        },
+        {
+          "from": "templates/app/handson/control/fleet",
+          "to": "app/handson/control/fleet"
+        },
+        {
+          "from": "templates/app/actions/handson/control/fleet",
+          "to": "app/actions/handson/control/fleet"
+        },
+        {
+          "from": "templates/app/services/control/fleet.ts",
+          "to": "app/services/control/fleet.ts"
+        },
+        {
+          "from": "templates/app/services/control/fleet-actions.ts",
+          "to": "app/services/control/fleet-actions.ts"
+        },
+        {
+          "from": "templates/app/lib/fleet",
+          "to": "app/lib/fleet"
+        },
+        {
+          "from": "templates/app/handson/control/feature-switches",
+          "to": "app/handson/control/feature-switches"
+        },
+        {
+          "from": "templates/app/actions/handson/control/feature-switches",
+          "to": "app/actions/handson/control/feature-switches"
+        },
+        {
+          "from": "templates/app/services/control/feature-switches.ts",
+          "to": "app/services/control/feature-switches.ts"
+        },
+        {
+          "from": "templates/app/lib/i18n/sdk/control.json",
+          "to": "app/lib/i18n/sdk/control.json"
+        },
+        {
+          "from": "templates/app/handson/control/errors",
+          "to": "app/handson/control/errors"
+        },
+        {
+          "from": "templates/app/actions/handson/control/errors",
+          "to": "app/actions/handson/control/errors"
+        },
+        {
+          "from": "templates/app/services/control/errors.ts",
+          "to": "app/services/control/errors.ts"
+        }
+      ],
+      "dependencies": {
+        "@remixicon/react": "^4.6.0",
+        "date-fns": "^4.1.0",
+        "sonner": "^2.0.7"
+      },
+      "devDependencies": {},
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/control/fleet\", label: \"Fleet\", hint: \"Your servers, whether they're running and up to date.\" },"
+        },
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/control/feature-switches\", label: \"Feature switches\", hint: \"What each plan and each business can use.\" },"
+        },
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/control/errors\", label: \"Errors\", hint: \"Every business's errors, and how often each one happens.\" },"
+        }
+      ],
+      "requires": [
+        "app/(auth)/auth.ts",
+        "app/(auth)/platform-staff.ts",
+        "app/handson/sidebar-client.tsx",
+        "app/services/base/platform-gateway.ts",
+        "app/services/base/tenant-hosts.ts",
+        "app/lib/i18n/phrases.ts",
+        "components/custom/hub/hub-theme.tsx",
+        "components/ui/button.tsx",
+        "components/ui/card.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/input.tsx",
+        "components/ui/label.tsx",
+        "components/ui/switch.tsx",
+        "components/ui/table.tsx",
+        "components/ui/textarea.tsx",
+        "lib/utils.ts"
+      ]
+    }
+  },
+  "_comment": {
+    "about": "The web half of the hub: Fleet, Feature switches and Errors, for usesticks.com (RokctAI/sticks-web, app_type sticks; Ray 2026-12-22: \"usesticks.com is frontend\"). The panel's frame, menu and home are the site's own (agent_sdk's Sticks block, app/handson); this SDK adds one menu line per page and closes everything under /handson/control to anyone who does not run the platform (layout.ts). Compose it after agent_sdk, which installs the menu file.",
+    "demo": "app/lib/fleet/demo.ts is only for a site built with ROKCT_DEMO_DATA=1. A hub that can't be read shows no servers."
+  }
+}

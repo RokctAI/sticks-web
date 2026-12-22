@@ -1,0 +1,54 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* The signed-in pages wear the Sticks theme (sticks-theme.css). This file has
+   no colours of its own: it only gives the theme's colours the names that
+   the hub pages and the shared buttons and tables (components/ui) use. */
+.hub.panel,.panel .hub,.dark .hub.panel,.dark .panel .hub{
+  --ring:var(--ink); --onring:var(--paper); --ink3:var(--ink2); --ok:var(--go); --no:var(--alert);
+}
+/* components/ui reads its colours as hsl(var(--name)), so each one is written as the parts of a theme colour. */
+.panel{
+  --background:from var(--paper) h s l; --foreground:from var(--ink) h s l; --card-foreground:from var(--ink) h s l;
+  --popover:from var(--card) h s l; --popover-foreground:from var(--ink) h s l;
+  --primary:from var(--ink) h s l; --primary-foreground:from var(--paper) h s l;
+  --secondary:from var(--line) h s l; --secondary-foreground:from var(--ink) h s l;
+  --muted:from var(--line) h s l; --muted-foreground:from var(--ink2) h s l;
+  --accent:from var(--line) h s l; --accent-foreground:from var(--ink) h s l;
+  --border:from var(--line) h s l; --input:from var(--line) h s l;
+  --destructive:from var(--alert) h s l; --destructive-foreground:from var(--on) h s l;
+}
+/* --card is already the theme's own name for a whole colour. */
+.panel .bg-card{background:var(--card)}
+
+/* The same headings and small line above them as the public pages. */
+.panel h1{font-weight:900;letter-spacing:-.035em}
+.panel .hub-kicker{font:800 18px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink2)}
+
+/* How something is doing: tone-go, tone-wait or tone-alert picks the colour, the next class says where it goes. */
+.panel .tone-go{--tone:var(--go)}
+.panel .tone-wait{--tone:var(--wait)}
+.panel .tone-alert{--tone:var(--alert)}
+.panel .tone-text,.panel .tone-pill,.panel .tone-note{color:color-mix(in srgb,var(--tone) 70%,var(--ink))}
+.panel .tone-dot{background:var(--tone)}
+.panel .tone-pill{background:color-mix(in srgb,var(--tone) 12%,transparent);--tw-ring-color:color-mix(in srgb,var(--tone) 30%,transparent)}
+.panel .tone-note{background:color-mix(in srgb,var(--tone) 6%,transparent)}
+.panel .tone-line,.panel .tone-note{border-color:color-mix(in srgb,var(--tone) 45%,transparent)}
+
+/* What a page shows while it loads: its shape, with a light passing over it. Never a spinner. */
+.panel .shimmer{border-radius:18px;background:linear-gradient(100deg,var(--card) 35%,var(--line) 50%,var(--card) 65%) 0 0/250% 100%;animation:panel-shimmer 1.4s linear infinite}
+@keyframes panel-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
+@media (prefers-reduced-motion:reduce){.panel .shimmer{animation:none}}

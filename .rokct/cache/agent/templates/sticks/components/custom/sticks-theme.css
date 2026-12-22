@@ -1,0 +1,30 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* The Sticks theme: usesticks.com's colours and faces, in one place. The
+   public pages (.stx) and the signed-in pages (.sticks-theme, and any hub
+   page inside it) both take them from here. Green, amber and red (--go,
+   --wait, --alert) say how something is doing; everything else is ink on
+   paper. */
+.stx,.hub.sticks-theme,.sticks-theme .hub{
+  --paper:#F6F5F2; --card:#FFFFFF; --ink:#1C1C1C; --ink2:#45423C; --line:#E2DED5;
+  --go:#3A8F5C; --wait:#E0A21B; --alert:#D6453D; --on:#FFFFFF;
+  --display:var(--font-stx-display),'Montserrat',ui-sans-serif,system-ui,sans-serif;
+  --body:var(--font-stx-body),'Nunito',ui-sans-serif,system-ui,sans-serif;
+}
+.dark .stx,.dark .hub.sticks-theme,.dark .sticks-theme .hub{
+  --paper:#141414; --card:#232220; --ink:#F3F1EC; --ink2:#C2BDB3; --line:#34322E;
+}

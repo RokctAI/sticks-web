@@ -26,13 +26,13 @@
 // The header logo links to "/". No Log in or Sign up: Sticks has nothing
 // to sign in to on the web, and this shell composes no auth_sdk.
 
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import {
   RiAndroidFill,
   RiArrowDownSLine,
-  RiUserLine,
   RiArrowLeftRightLine,
   RiChromeFill,
   RiArrowRightLine,
@@ -48,6 +48,7 @@ import {
   RiForbid2Fill,
   RiLockLine,
   RiMailLine,
+  RiMenuLine,
   RiQuestionLine,
   RiSendPlaneFill,
   RiTimeLine,
@@ -218,86 +219,48 @@ function ProductMenu() {
 }
 
 /**
- * Phones (queue 64): one account button opens Sign in and Sign up, with a
- * "Start here" hint that shows by itself until the button is used.
+ * Phones: one line with the wordmark, Get app and this menu (Ray 2026-12-22:
+ * "Those don't need burger menu?"), the same button and sheet as the signed-in
+ * pages. It holds what the wide header shows in its row, and the language.
  */
-function AccountMenu() {
+function PhoneMenu() {
   const [open, setOpen] = useState(false);
-  const [hint, setHint] = useState(true);
-  const box = useRef<HTMLDivElement>(null);
+  const path = usePathname() ?? "";
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
-    };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+  const entry = (href: string, label: string, hint?: string) => (
+    <a className="phone-item" href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>
+      {tx(label)}
+      {hint && <span className="phone-hint">{tx(hint)}</span>}
+    </a>
+  );
   return (
-    <div className="menu-pop account narrow-only" ref={box}>
+    <div className="phone-only">
       <button
         type="button"
-        className="icon-btn account-btn"
-        aria-label={tx(STICKS_HEADER.account)}
+        className="burger"
+        aria-label={tx(open ? "Close menu" : "Open menu")}
         aria-expanded={open}
-        aria-haspopup="true"
-        onClick={() => {
-          setHint(false);
-          setOpen((o) => !o);
-        }}
+        aria-controls="phone-menu"
+        onClick={() => setOpen((o) => !o)}
       >
-        <i aria-hidden="true">
-          <RiUserLine />
-        </i>
+        <i aria-hidden="true">{open ? <RiCloseLine /> : <RiMenuLine />}</i>
       </button>
-      {hint && !open && <span className="account-hint">{tx(STICKS_HEADER.startHere)}</span>}
       {open && (
-        <div className="getapp-menu menu-list account-list">
-          <a className="menu-item" href={STICKS_SIGN_IN}>
-            {tx("Sign in")}
-          </a>
-          <a className="menu-item menu-cta" href={STICKS_SIGN_UP}>
-            {tx("Sign up")}
-          </a>
+        <div className="phone-menu" id="phone-menu">
+          <nav aria-label={STICKS_HEADER.sections}>
+            {entry("/#pricing", "Pricing")}
+            {entry("/funding", "Funding")}
+            {entry(STICKS_SIGN_IN, "Sign in")}
+            {entry(STICKS_SIGN_UP, "Sign up", STICKS_HEADER.startHere)}
+          </nav>
+          <LanguageToggle className="lang" />
         </div>
       )}
-    </div>
-  );
-}
-
-/**
- * Phones (queue 63): the EN | AF switch shows whole for a moment, then folds
- * to the current language; a tap on it changes to the other language. The
- * switch itself is shared, so this wraps it and clicks its other button.
- */
-function FoldingLanguage() {
-  const [folded, setFolded] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const t = window.setTimeout(() => setFolded(true), 2500);
-    return () => window.clearTimeout(t);
-  }, []);
-  return (
-    <div
-      ref={box}
-      className={folded ? "lang-fold folded" : "lang-fold"}
-      onClickCapture={(e) => {
-        if (!folded || !window.matchMedia("(max-width:899px)").matches) return;
-        const other = box.current?.querySelector<HTMLButtonElement>('button[aria-pressed="false"]');
-        // The click we send to the other language passes through here again: let it through.
-        if (other && !other.contains(e.target as Node)) {
-          e.preventDefault();
-          e.stopPropagation();
-          other.click();
-        }
-      }}
-    >
-      <LanguageToggle className="lang" />
     </div>
   );
 }
@@ -343,8 +306,7 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
               <RiContrast2Line />
             </i>
           </button>
-          <AccountMenu />
-          <FoldingLanguage />
+          <LanguageToggle className="lang wide-only" />
           <a className="sign-in" href={STICKS_SIGN_IN}>
             {tx("Sign in")}
           </a>
@@ -352,12 +314,9 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
             {tx("Sign up")}
           </a>
           <GetAppMenu links={links} />
+          <PhoneMenu />
         </div>
       </div>
-      <nav className="wrap mob-links" aria-label={STICKS_HEADER.sections}>
-        <a href="/#pricing">{tx("Pricing")}</a>
-        <a href="/funding">{tx("Funding")}</a>
-      </nav>
     </header>
   );
 }

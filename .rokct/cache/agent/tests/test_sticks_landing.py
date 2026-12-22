@@ -150,7 +150,8 @@ class TestSticksDesignRules(unittest.TestCase):
     }
 
     def test_colours_are_the_ad_palette(self):
-        css = landing("sticks-landing.css")
+        # The colours are in one file, shared with the signed-in pages.
+        css = read(os.path.join(STICKS, "components", "custom", "sticks-theme.css")) + landing("sticks-landing.css")
         for value in HEX.findall(css):
             self.assertIn(value.upper(), self.ALLOWED, f"{value} is not in the ad-style palette")
         for token, value in self.AD_PALETTE.items():

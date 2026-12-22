@@ -70,8 +70,7 @@ export const STICKS_HEADER = {
   getApp: "Get the app",
   /** Phones (queue 64): the shorter label. */
   getAppShort: "Get app",
-  /** Phones (queue 64): the account button, and the hint shown by itself until it is used. */
-  account: "Account",
+  /** Phones: the hint beside Sign up in the menu. */
   startHere: "Start here",
   /** The Get the app menu (Ray, 2026-12-08 proposal render). */
   menu: [

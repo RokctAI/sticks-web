@@ -51,6 +51,10 @@
       "to": "components/custom/submit-button.tsx"
     },
     {
+      "from": "templates/components/custom/two-factor-step.tsx",
+      "to": "components/custom/two-factor-step.tsx"
+    },
+    {
       "from": "templates/lib/actions/getSubscriptionPlans.ts",
       "to": "lib/actions/getSubscriptionPlans.ts"
     },
@@ -118,6 +122,7 @@
     "components/custom/header.tsx",
     "components/custom/landing/header-auth.ts",
     "components/custom/landing/header-menu.ts",
+    "components/custom/nav/sdk-access.ts",
     "components/custom/icons.tsx",
     "components/ui/button.tsx",
     "components/ui/input.tsx",
