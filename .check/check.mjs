@@ -41,6 +41,7 @@ async function refused(who, want, opts = {}) {
   const k = await kept(page);
   ok((opts.life || k.company_name === (opts.company ?? "Sunny Bakery")) && k.full_name === "Thandi Nkosi" && k.email === `${who}@example.com` && k.password === "Chosen-pass1" && k.plan === "Team" && (!opts.coupon || k.voucher_code === opts.coupon), `${who}: keeps what was typed`);
   ok((await page.locator("#hub-pin-0").count()) === 0, `${who}: no code step`);
+  await page.waitForTimeout(1200); // the page scrolls smoothly
   const r = await box(page).boundingBox();
   ok(r && r.y >= 0 && r.y + r.height <= 844, `${who}: the reason is on the screen`, JSON.stringify(r));
   ok(await page.locator(".sx-submit").isEnabled(), `${who}: the button works again`);
@@ -100,7 +101,7 @@ try {
   ok(t.includes("Your sign-up isn't finished"), "stopped at PayFast: the form says so", t);
   let k = await kept(p);
   ok(k.company_name === "Sunny Bakery" && k.full_name === "Thandi Nkosi" && k.email === "pay@example.com" && k.plan === "Team" && k.password === "", "stopped at PayFast: the form is as it was, without the password", JSON.stringify(k));
-  await p.screenshot({ path: `${OUT}/stopped-en-phone-light.png` });
+  await p.waitForTimeout(1200); await p.screenshot({ path: `${OUT}/stopped-en-phone-light.png` });
   ok(!(await p.evaluate(() => JSON.stringify(sessionStorage))).includes("Chosen-pass1"), "the password is not kept in the browser");
   await p.context().close();
   p = await pay(); await p.goBack(); await box(p).waitFor({ timeout: 20000 }).catch(() => {});
@@ -119,7 +120,7 @@ try {
   await p.goto(SITE + "/register", { waitUntil: "networkidle" });
   ok((await p.inputValue("[name=email]")) === "", "then the kept form is gone"); await p.context().close();
   await setState({ state: "Awaiting Payment" }); p = await pay({ lang: "af" }); await setState({ state: "Paid" }); await p.click("#stop"); await p.waitForURL("**/register/paid", { timeout: 20000 }).catch(() => {});
-  ok(p.url().endsWith("/register/paid"), "paid after all: the form sends them on"); ok((await p.locator(".hub-card").innerText()).includes("Betaling ontvang"), "in Afrikaans");
+  ok(p.url().endsWith("/register/paid"), "paid after all: the form sends them on"); await p.getByText("Betaling ontvang").waitFor({ timeout: 10000 }).catch(() => {}); ok((await p.locator(".hub-card").innerText()).includes("Betaling ontvang"), "in Afrikaans", await p.locator(".hub-card").innerText());
   await setState({ state: "Provisioning", onboarding_token: "tok", email: "pay@example.com" });
   await p.locator("#hub-pin-0").waitFor({ timeout: 20000 }).catch(() => {}); ok((await p.locator("#hub-pin-0").count()) === 1, "paid and made: the code step");
 } catch (e) { ok(false, "payment part threw", e.message); }

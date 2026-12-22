@@ -3,7 +3,7 @@ on:
   push:
     branches: [ rokct/project-thread-5crpa7 ]
 permissions:
-  contents: read
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-22.04
@@ -30,6 +30,9 @@ jobs:
           TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" node .check/check.mjs
       - if: always()
         run: tail -60 "$RUNNER_TEMP/next.log" || true
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: check-396, path: "${{ runner.temp }}/out", retention-days: 7 }
+      - name: Keep the pictures on this temporary branch
+        if: always()
+        run: |
+          rm -rf .check/out && cp -r "$RUNNER_TEMP/out" .check/out
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .check/out && git commit -qm "Pictures and results of the check" && git push -q origin HEAD:rokct/project-thread-5crpa7
