@@ -24,17 +24,60 @@ ok   en-another code fits at 390 0
 ok   en-another code fits at 768 0
 ok   en-another code fits at 1024 0
 ok   en-another code fits at 1440 0
-FAIL en: a code with a space is taken 
+ok   en: a code with a space is taken 
 ok   en: a short password is not sent 
-FAIL en: saved 
+ok   en: saved 
 ok   en-done fits at 320 0
 ok   en-done fits at 360 0
 ok   en-done fits at 390 0
 ok   en-done fits at 768 0
 ok   en-done fits at 1024 0
 ok   en-done fits at 1440 0
-FAIL threw locator.evaluate: Timeout 30000ms exceeded.
-Call log:
-  - waiting for locator('.sx-reset-done')
-
-RESULT 3 failed of 36
+ok   en: the button can be read rgb(246, 245, 242) on rgb(28, 28, 28)
+ok   en: the new password is right, and two-factor still asks its code 
+ok   en: no page errors 
+ok   af: the link opens the first step http://localhost:3000/forgot-password?next=%2Ffunding
+ok   af: keeps where they were going 
+ok   af-email step fits at 320 0
+ok   af-email step fits at 360 0
+ok   af-email step fits at 390 0
+ok   af-email step fits at 768 0
+ok   af-email step fits at 1024 0
+ok   af-email step fits at 1440 0
+ok   af: on to the code 
+ok   af: ready to type the code 
+ok   af-code step fits at 320 0
+ok   af-code step fits at 360 0
+ok   af-code step fits at 390 0
+ok   af-code step fits at 768 0
+ok   af-code step fits at 1024 0
+ok   af-code step fits at 1440 0
+ok   af: a wrong code says so 
+ok   af: the typed password stays 
+ok   af: another code 
+ok   af: the old code is cleared 
+ok   af-another code fits at 320 0
+ok   af-another code fits at 360 0
+ok   af-another code fits at 390 0
+ok   af-another code fits at 768 0
+ok   af-another code fits at 1024 0
+ok   af-another code fits at 1440 0
+ok   af: a code with a space is taken 
+ok   af: a short password is not sent 
+ok   af: saved 
+ok   af-done fits at 320 0
+ok   af-done fits at 360 0
+ok   af-done fits at 390 0
+ok   af-done fits at 768 0
+ok   af-done fits at 1024 0
+ok   af-done fits at 1440 0
+ok   af: no English left Wagwoord vergeet? | Jou nuwe wagwoord is gestoor. | Jy is oral anders afgemeld. Meld aan met jou nuwe wagwoord. | Meld aan
+ok   af: the button can be read rgb(246, 245, 242) on rgb(28, 28, 28)
+ok   af: the new password is right, and two-factor still asks its code 
+ok   af: no page errors 
+ok   use another email goes back 
+ok   an email nobody has shows the same page 
+ok   waiting: shimmers, no spinner, can't be pressed twice 
+ok   too many tries says to wait 
+ok   the server away: says it's us 
+RESULT all 82 passed
