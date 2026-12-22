@@ -129,7 +129,7 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
               </div>
               <div className="mt-2 text-center text-xs">
                 <Link
-                  href={"/forgot" + "-password"}
+                  href={withReturnPath("/forgot-password", next)}
                   className="text-muted-foreground hover:text-foreground"
                 >
                   {t("auth.forgot_password")}

@@ -34,7 +34,7 @@
       "commit": "b8eeb5d1b67b055cee27d7d992bea3d2c1851278",
       "version": "1.75.0",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
-      "content_sha256": "fa94b8c9ebcf6abad07eedd276878c2844b7fc707eb440f73d3b1f12df3b9468"
+      "content_sha256": "5a56caabd2f349c39ccb02d95b275be925fb9e719520509e48208c42251955a3"
     },
     {
       "name": "auth_sdk",
@@ -46,7 +46,7 @@
       "commit": "5dabd6097839010505253120789cba6ebfc7472d",
       "version": "1.19.0",
       "install_py_sha256": "b9b0d4156a68d46f528be2b885eed17cc7dba21f6b4b48b2991ba2c3274ae21b",
-      "content_sha256": "a49a83dc89df6eca9d46e63f63a931c0ced8e4dcda6f62eb8dd01dc78aba9672"
+      "content_sha256": "6798ac7d1b6635af92b46e014b66f55508a217ff5ab1a4f50713155b1e1ddd68"
     },
     {
       "name": "agent_sdk",
@@ -58,7 +58,7 @@
       "commit": "a6e9cb6499bb33225e2d0c82759e3b978698a0c7",
       "version": "1.50.1",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "9ed1be690e397ca91bc37e1e591676ece9dafdec7567a1885c4ad0552e17fec3"
+      "content_sha256": "1d03ee20de10f94e5137244c2c8f4bfcfd14c44d04c7815f9a21dc6fa8187a48"
     },
     {
       "name": "control_sdk",

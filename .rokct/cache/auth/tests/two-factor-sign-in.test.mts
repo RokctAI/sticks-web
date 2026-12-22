@@ -85,6 +85,21 @@ describe('a sign-in with no code (today\'s hub)', () => {
       ['api.user.login', 'tenant.api.get_subscription_details', 'api.system.my_sdks']);
   });
 
+  it('signs in as the account the server names, however the email is typed (queue item 341)', async () => {
+    for (const kept of ['ray@example.invalid', 'Ray@Example.invalid']) {
+      platform({ twoFactor: false });
+      const asked: string[] = [];
+      g.__replies['api.user.login'] = ({ usr }: any) => {
+        asked.push(usr);
+        return loggedIn(kept);
+      };
+      const state = await login({ status: 'idle' }, form({ email: ' RAY@example.invalid ', password: 'right-password' }));
+      assert.equal(state.status, 'success');
+      assert.deepEqual(asked, ['ray@example.invalid']);
+      assert.equal(g.__signedIn.email, kept);
+    }
+  });
+
   it('still refuses a wrong password', async () => {
     platform({ twoFactor: false });
     const state = await login({ status: 'idle' }, form({ email: 'ray@example.invalid', password: 'wrong' }));

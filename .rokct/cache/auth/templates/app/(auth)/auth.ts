@@ -23,6 +23,7 @@ import {
 } from "@/app/services/base/platform-gateway";
 import { envBaseUrl, sameSite } from "@/app/services/base/tenant-hosts";
 
+import { accountEmail, cleanEmail } from "./account-email";
 import { authConfig } from "./auth.config";
 import { loadTenantLink, type TenantLinkRecord } from "./tenant-link";
 import {
@@ -113,7 +114,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
     Credentials({
       async authorize(credentials) {
-        const { email, password } = credentials;
+        const { password } = credentials;
+        const email = cleanEmail(credentials.email); // ./account-email.ts
         // The second step of a two-factor sign-in (./two-factor.ts): the
         // challenge from the first step and the code typed. No password.
         const twoFactorChallenge =
@@ -313,11 +315,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
           // The account the site signed in. After a two-factor code that is
           // the reply's own user, not the email the browser sent back with it.
-          const account =
-            (twoFactorChallenge &&
-              typeof authData.user?.email === "string" &&
-              authData.user.email) ||
-            (email as string);
+          const account = accountEmail(email, authData.user?.email, !!twoFactorChallenge);
 
           // 2.5 Fetch Subscription Plan
           let plan = "Free";

@@ -35,7 +35,7 @@ const STUBS = {
 // signed-in-pages.test.mts runs the real auth.config.ts with these.
 STUBS["@/components/custom/nav/sdk-access"] = "sdk-access.mjs";
 STUBS["@/app/config/compose"] = "compose.mjs";
-const STAGED = new Set(["./auth", "./actions", "./two-factor", "./tenant-link-one-site", "./tenant-link-single", "./return-to"]);
+const STAGED = new Set(["./auth", "./actions", "./two-factor", "./account-email", "./password-reset", "./tenant-link-one-site", "./tenant-link-single", "./return-to"]);
 
 export async function resolve(specifier, context, next) {
   if (STUBS[specifier]) {

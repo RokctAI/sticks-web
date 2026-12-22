@@ -1,6 +1,6 @@
 {
   "name": "agent_sdk",
-  "version": "1.50.1",
+  "version": "1.50.2",
   "_comment_version_1_50_1": "1.50.0 -> 1.50.1 (Ray 2026-12-19: \"Chief of staff can hire but it hire an HR stick that then hire sticks as being told. Also a stick is like human with all labour rights except it can't go on holiday or call in for sick leave\"): the What's underneath team card says the chief of staff takes on an HR Stick and HR hires the rest as told, and that a Stick is employed like a person; the last card is Never on leave (no leave, never calls in sick). English and Afrikaans. No install or floor change.",
   "_comment_version_1_50_0": "1.49.0 -> 1.50.0 (built by Claude Duet, 2026-12-19; Ray: \"/landing seem to be old\", \"even usesticks.com has old landing\"): usesticks.com/landing still drew base_sdk's old generic landing (the STICKS wordmark, \"Everything is a chat away\" and a Chrome Web Store link) while the real Sticks home is at /. The sticks block now registers one line in base_sdk 1.75.0's landing-redirect registry, { id: \"sticks-landing-redirect\", to: \"/\" }, so /landing sends visitors to the Sticks home. Needs base_sdk >= 1.75.0 (components/custom/landing/landing-redirect.ts is now in the block's requires). The top level (rokct.ai) is untouched.",
   "_comment_version_1_49_0": "1.48.0 -> 1.49.0 (Ray 2026-12-19: \"We need to show what we have underneath that makes them not want to leave\"): the Sticks landing gets a What's underneath frame (green, after the apps, before How it works): six cards on what a Stick works inside, each checked in the code (the business's own books, a team with its own logins and a hiring line, the owner's approval limits, South African role rules, the eTenders Submit lock, each Stick's own computer and morning brief). Copy in sticks-landing-config.ts STICKS_UNDER, Afrikaans in app/lib/i18n/sdk/sticks.json. No install or floor change.",
@@ -100,10 +100,6 @@
       "to": "app/lib/intent-engine.ts"
     },
     {
-      "from": "templates/components/custom/landing/agent-opportunities.tsx",
-      "to": "components/custom/landing/agent-opportunities.tsx"
-    },
-    {
       "from": "templates/components/custom/landing/agent-landing-config.ts",
       "to": "components/custom/landing/agent-landing-config.ts"
     },
@@ -180,52 +176,8 @@
       "to": "components/custom/pricing.client.tsx"
     },
     {
-      "from": "templates/components/custom/rokct-hero.tsx",
-      "to": "components/custom/rokct-hero.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-hero.client.tsx",
-      "to": "components/custom/rokct-hero.client.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-platform.tsx",
-      "to": "components/custom/rokct-platform.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-platform.client.tsx",
-      "to": "components/custom/rokct-platform.client.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-how.tsx",
-      "to": "components/custom/rokct-how.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-funding.tsx",
-      "to": "components/custom/rokct-funding.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-funding.client.tsx",
-      "to": "components/custom/rokct-funding.client.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-plans.tsx",
-      "to": "components/custom/rokct-plans.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-closing.tsx",
-      "to": "components/custom/rokct-closing.tsx"
-    },
-    {
-      "from": "templates/components/custom/rokct-closing.client.tsx",
-      "to": "components/custom/rokct-closing.client.tsx"
-    },
-    {
       "from": "templates/components/custom/landing/rokct-landing-content.ts",
       "to": "components/custom/landing/rokct-landing-content.ts"
-    },
-    {
-      "from": "templates/components/custom/landing/rokct-ui.tsx",
-      "to": "components/custom/landing/rokct-ui.tsx"
     },
     {
       "from": "templates/components/custom/landing/rokct-landing-classes.ts",
@@ -427,6 +379,7 @@
   "requires": [
     "app/lib/i18n/phrases.ts",
     "app/(auth)/auth.ts",
+    "components/ui/loading-shapes.tsx",
     "app/(auth)/actions.ts",
     "app/(auth)/tenant-link.ts",
     "app/(auth)/register-provision.ts",
@@ -782,6 +735,10 @@
           "to": "app/(auth)/login/login-view.tsx"
         },
         {
+          "from": "templates/sticks/app/(auth)/forgot-password/forgot-password-view.tsx",
+          "to": "app/(auth)/forgot-password/forgot-password-view.tsx"
+        },
+        {
           "from": "templates/sticks/app/(auth)/register/register-view.tsx",
           "to": "app/(auth)/register/register-view.tsx"
         },
@@ -826,6 +783,7 @@
       "requires": [
         "app/lib/i18n/phrases.ts",
         "app/styles/rokct-marquee.css",
+        "components/ui/loading-shapes.tsx",
         "app/services/base/platform-gateway.ts",
         "components/custom/language-toggle.tsx",
         "components/custom/site-credit.tsx",
@@ -841,6 +799,7 @@
         "app/(auth)/actions.ts",
         "lib/actions/getSubscriptionPlans.ts",
         "app/(auth)/return-to.ts",
+        "app/(auth)/forgot-password/use-password-reset.ts",
         "app/(auth)/auth.ts",
         "app/(auth)/platform-staff.ts",
         "components/custom/two-factor-step.tsx",
