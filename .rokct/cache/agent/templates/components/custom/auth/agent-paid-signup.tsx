@@ -29,7 +29,7 @@ import { useRouter } from "next/navigation";
 
 import { paidSignupState, type PaidSignupState } from "@/app/(auth)/agent-paid-signup";
 import { forgetHeldForm } from "@/components/custom/auth/agent-held-form";
-import { fillIn, signUpRefusal } from "@/components/custom/auth/agent-sign-up-refusal";
+import { NOT_SET_UP, fillIn, signUpRefusal } from "@/components/custom/auth/agent-sign-up-refusal";
 import AgentVerifyPinStep from "@/components/custom/auth/agent-verify-pin-step";
 import { HubTheme } from "@/components/custom/hub/hub-theme";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -67,7 +67,7 @@ export default function AgentPaidSignup() {
   if (state.status === "ready") {
     return <AgentVerifyPinStep next={home} skip={home} email={state.email} siteName={null} />;
   }
-  // The hub's reason, when it gave one; "try again" is not for someone who has paid.
+  // The hub's reason, when it says more than that; "try again" is not for someone who has paid.
   const why = state.status === "failed" && state.error ? signUpRefusal(state.error) : null;
   return (
     <HubTheme className="hub-card p-6 space-y-4 text-left">
@@ -110,7 +110,7 @@ export default function AgentPaidSignup() {
         <>
           <h2 className="text-3xl">{tx("Your account wasn't made")}</h2>
           <p role="alert">
-            {tx("Your card went through at PayFast, but we couldn't set up your account.")} {why && fillIn(tx(why.why), why.values)}
+            {tx("Your card went through at PayFast, but we couldn't set up your account.")} {why && why.why !== NOT_SET_UP && fillIn(tx(why.why), why.values)}
           </p>
           <p className="hub-muted">
             {tx("Please don't sign up again, or you could pay twice. Keep the email that PayFast sent you: it shows what you paid.")}

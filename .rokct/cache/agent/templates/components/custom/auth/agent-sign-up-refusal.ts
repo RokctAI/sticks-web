@@ -44,6 +44,7 @@ const UNSURE = "We can't tell if your sign-up went through";
 const OTHER_COMPANY = "If it's yours, sign in. If not, use a slightly different company name.";
 const OTHER_PERSON = "If it's yours, sign in. If not, add a middle name or an initial to your name.";
 const NO_COUPON = "Use another coupon, or clear the box to sign up without one.";
+export const NOT_SET_UP = "We couldn't set up your account just now.";
 const LATER = "Please try again in a few minutes.";
 
 type Rule = [RegExp, string, string, string?];
@@ -71,7 +72,7 @@ const RULES: Rule[] = [
     "Something is still empty.", "Fill in every box, then press Create account again."],
   [/^We can't take payments right now|^We couldn't open the payment page/,
     "We can't take payments right now, so nothing was charged.", LATER],
-  [/^We could not (find room for|set up|start setting up) '/, "We couldn't set up your account just now.", LATER],
+  [/^We could not (find room for|set up|start setting up) '/, NOT_SET_UP, LATER],
   [/^We couldn't load the plans/, "We couldn't load the plans.", "Refresh the page in a few minutes."],
   [/^Sign-up isn't working right now/, "Sign-up isn't working right now. The fault is on our side.", "Please try again later."],
   // The work may have been done although no answer came.

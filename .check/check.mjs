@@ -115,7 +115,7 @@ try {
   await setState({ state: "Paid" }); await p.clock.runFor(4000); await p.waitForTimeout(800);
   t = await p.locator(".hub-card").innerText(); ok(t.includes("Payment received"), "says received once PayFast told the hub", t.replace(/\n+/g, " | "));
   await setState({ state: "Setup Failed", message: "We could not set up 'Sunny Bakery' right now. Please try again later." }); await p.clock.runFor(4000); await p.waitForTimeout(800);
-  t = await p.locator(".hub-card").innerText(); ok(t.includes("Your account wasn't made") && t.includes("Please don't sign up again") && !/try again/i.test(t), "paid but not made: says so and not to pay twice", t.replace(/\n+/g, " | "));
+  t = await p.locator(".hub-card").innerText(); ok(t.includes("Your account wasn't made") && t.includes("Please don't sign up again") && !/try again|just now/i.test(t), "paid but not made: says so and not to pay twice", t.replace(/\n+/g, " | "));
   await p.screenshot({ path: `${OUT}/paid-not-made-en-phone-light.png` });
   await p.goto(SITE + "/register", { waitUntil: "networkidle" });
   ok((await p.inputValue("[name=email]")) === "", "then the kept form is gone"); await p.context().close();
