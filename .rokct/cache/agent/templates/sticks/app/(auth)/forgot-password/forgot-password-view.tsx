@@ -100,7 +100,6 @@ export function ForgotPasswordView({ next = null }: { next?: string | null } = {
                 autoFocus
                 required
                 pattern="[0-9]{6}"
-                maxLength={6}
                 value={reset.code}
                 onChange={(e) => reset.setCode(e.target.value)}
               />
