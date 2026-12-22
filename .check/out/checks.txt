@@ -1,98 +1,98 @@
-CHECK ok   used: nothing before pressing 
-CHECK ok   used: nothing before pressing 
 CHECK ok   taken: nothing before pressing 
+CHECK ok   used: nothing before pressing 
+CHECK ok   used: nothing before pressing 
 CHECK ok   room: nothing before pressing 
-CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Ann's "Shop" {name}. | If it's yours, sign in. If not, use a slightly different company name.
-CHECK ok   room: says it Your sign-up didn't go through | We couldn't set up your account just now. | Please try again in a few minutes.
-CHECK ok   used (af): says it Jou registrasie het nie deurgegaan nie | Hierdie e-posadres het reeds 'n rekening. | Meld daarmee aan, of gebruik 'n ander e-posadres.
-CHECK ok   taken: keeps what was typed 
-CHECK ok   room: keeps what was typed 
-CHECK ok   used: keeps what was typed 
-CHECK ok   taken: no code step 
-CHECK ok   room: no code step 
-CHECK ok   used: no code step 
 CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   used: keeps what was typed 
 CHECK ok   used: no code step 
+CHECK ok   used (af): says it Jou registrasie het nie deurgegaan nie | Hierdie e-posadres het reeds 'n rekening. | Meld daarmee aan, of gebruik 'n ander e-posadres.
+CHECK ok   used: keeps what was typed 
+CHECK ok   used: no code step 
+CHECK ok   room: says it Your sign-up didn't go through | We couldn't set up your account just now. | Please try again in a few minutes.
+CHECK ok   room: keeps what was typed 
+CHECK ok   room: no code step 
+CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Ann's "Shop" {name}. | If it's yours, sign in. If not, use a slightly different company name.
+CHECK ok   taken: keeps what was typed 
+CHECK ok   taken: no code step 
+CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
+CHECK ok   used: the button works again 
+CHECK ok   used: no page errors 
+CHECK ok   used: the reason is on the screen {"x":20,"y":477.5625,"width":350,"height":159.75}
+CHECK ok   used: the button works again 
+CHECK ok   used: no page errors 
 CHECK ok   room: the reason is on the screen {"x":20,"y":522.5625,"width":350,"height":114.46875}
 CHECK ok   room: the button works again 
 CHECK ok   room: no page errors 
 CHECK ok   taken: the reason is on the screen {"x":20,"y":476.5625,"width":350,"height":160.84375}
 CHECK ok   taken: the button works again 
 CHECK ok   taken: no page errors 
-CHECK ok   used: the reason is on the screen {"x":20,"y":477.5625,"width":350,"height":159.75}
-CHECK ok   used: the button works again 
-CHECK ok   used: no page errors 
-CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
-CHECK ok   used: the button works again 
-CHECK ok   used: no page errors 
+CHECK ok   norate: nothing before pressing 
+CHECK ok   fault: nothing before pressing 
 CHECK ok   gone: nothing before pressing 
 CHECK ok   taken: nothing before pressing 
-CHECK ok   fault: nothing before pressing 
-CHECK ok   norate: nothing before pressing 
-CHECK ok   gone: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
-CHECK ok   gone: keeps what was typed 
-CHECK ok   gone: no code step 
 CHECK ok   norate: says it Your sign-up didn't go through | We can't take payments right now, so nothing was charged. | Please try again in a few minutes.
 CHECK ok   norate: keeps what was typed 
 CHECK ok   norate: no code step 
-CHECK ok   fault: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
-CHECK ok   fault: keeps what was typed 
+CHECK ok   gone: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
 CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Thandi Nkosi. | If it's yours, sign in. If not, add a middle name or an initial to your name.
-CHECK ok   fault: no code step 
+CHECK ok   fault: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
 CHECK ok   taken: keeps what was typed 
+CHECK ok   gone: keeps what was typed 
+CHECK ok   fault: keeps what was typed 
+CHECK ok   gone: no code step 
 CHECK ok   taken: no code step 
-CHECK ok   gone: the reason is on the screen {"x":20,"y":430.5625,"width":350,"height":206.125}
-CHECK ok   gone: the button works again 
-CHECK ok   gone: no page errors 
+CHECK ok   fault: no code step 
 CHECK ok   norate: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
 CHECK ok   norate: the button works again 
 CHECK ok   norate: no page errors 
+CHECK ok   gone: the reason is on the screen {"x":20,"y":430.5625,"width":350,"height":206.125}
+CHECK ok   taken: the reason is on the screen {"x":20,"y":475.96875,"width":350,"height":160.84375}
+CHECK ok   gone: the button works again 
+CHECK ok   gone: no page errors 
+CHECK ok   taken: the button works again 
+CHECK ok   taken: no page errors 
 CHECK ok   fault: the reason is on the screen {"x":20,"y":430.5625,"width":350,"height":206.125}
 CHECK ok   fault: the button works again 
 CHECK ok   fault: no page errors 
-CHECK ok   taken: the reason is on the screen {"x":20,"y":475.96875,"width":350,"height":160.84375}
-CHECK ok   taken: the button works again 
-CHECK ok   taken: no page errors 
-CHECK ok   auth: nothing before pressing 
+CHECK ok   x: nothing before pressing 
+CHECK ok   x: nothing before pressing 
 CHECK ok   new: nothing before pressing 
-CHECK ok   x: nothing before pressing 
-CHECK ok   x: nothing before pressing 
-CHECK ok   auth: says it Your sign-up didn't go through | Sign-up isn't working right now. The fault is on our side. | Please try again later.
-CHECK ok   new: says it Your sign-up didn't go through | A sentence nobody knows yet. | Check what you typed, then try again.
-CHECK ok   auth: keeps what was typed 
-CHECK ok   new: keeps what was typed 
-CHECK ok   auth: no code step 
-CHECK ok   new: no code step 
-CHECK ok   x (af): says it Jou registrasie het nie deurgegaan nie | Daardie koepon werk nie op die plan wat jy gekies het nie. Dit werk op Pro, Team. | Kies 'n plan waarop dit werk, of haal die koepon uit.
+CHECK ok   auth: nothing before pressing 
 CHECK ok   x: says it Your sign-up didn't go through | That coupon has expired. | Use another coupon, or clear the box to sign up without one.
 CHECK ok   x: keeps what was typed 
+CHECK ok   x: no code step 
+CHECK ok   x (af): says it Jou registrasie het nie deurgegaan nie | Daardie koepon werk nie op die plan wat jy gekies het nie. Dit werk op Pro, Team. | Kies 'n plan waarop dit werk, of haal die koepon uit.
 CHECK ok   x: keeps what was typed 
 CHECK ok   x: no code step 
-CHECK ok   x: no code step 
+CHECK ok   auth: says it Your sign-up didn't go through | Sign-up isn't working right now. The fault is on our side. | Please try again later.
+CHECK ok   auth: keeps what was typed 
+CHECK ok   auth: no code step 
+CHECK ok   new: says it Your sign-up didn't go through | A sentence nobody knows yet. | Check what you typed, then try again.
+CHECK ok   new: keeps what was typed 
+CHECK ok   new: no code step 
+CHECK ok   x: the reason is on the screen {"x":20,"y":499.15625,"width":350,"height":137.65625}
+CHECK ok   x: the button works again 
+CHECK ok   x: no page errors 
+CHECK ok   x: the reason is on the screen {"x":20,"y":454.15625,"width":350,"height":182.9375}
+CHECK ok   x: the button works again 
+CHECK ok   x: no page errors 
 CHECK ok   auth: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
 CHECK ok   auth: the button works again 
 CHECK ok   auth: no page errors 
 CHECK ok   new: the reason is on the screen {"x":20,"y":522.5625,"width":350,"height":114.46875}
 CHECK ok   new: the button works again 
 CHECK ok   new: no page errors 
-CHECK ok   x: the reason is on the screen {"x":20,"y":454.15625,"width":350,"height":182.9375}
-CHECK ok   x: the button works again 
-CHECK ok   x: no page errors 
-CHECK ok   x: the reason is on the screen {"x":20,"y":499.15625,"width":350,"height":137.65625}
-CHECK ok   x: the button works again 
-CHECK ok   x: no page errors 
 CHECK ok   used: nothing before pressing 
 CHECK ok   used: nothing before pressing 
 CHECK ok   used: nothing before pressing 
 CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   used: keeps what was typed 
 CHECK ok   used: no code step 
+CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   no connection: the page stays and says so 
-CHECK ok   no connection: keeps what was typed 
-CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   used: keeps what was typed 
 CHECK ok   used: no code step 
+CHECK ok   no connection: keeps what was typed 
 CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   used: keeps what was typed 
 CHECK ok   used: no code step 
@@ -100,9 +100,9 @@ CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"h
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
 CHECK ok   used: the reason is on the screen {"x":840,"y":518.28125,"width":520,"height":114.46875}
+CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
-CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
 CHECK ok   a second try that works goes on to the code 
@@ -127,7 +127,7 @@ CHECK ok   after PayFast: does not say received before it is Waiting for PayFast
 CHECK ok   after a minute it says what to do Waiting for PayFast | We haven't heard from PayFast yet, so no account was made yet. If you paid, keep this page open. If you stopped before paying, go back and sign up again. | Back to sign up
 CHECK ok   hub down after PayFast: still not received 
 CHECK ok   says received once PayFast told the hub Payment received | Setting up your business. This takes a few seconds.
-CHECK ok   paid but not made: says so and not to pay twice Your account wasn't made | Your card went through at PayFast, but we couldn't set up your account. We couldn't set up your account just now. | Please don't sign up again, or you could pay twice. Keep the email that PayFast sent you: it shows what you paid.
+CHECK ok   paid but not made: says so and not to pay twice Your account wasn't made | Your card went through at PayFast, but we couldn't set up your account. | Please don't sign up again, or you could pay twice. Keep the email that PayFast sent you: it shows what you paid.
 CHECK ok   then the kept form is gone 
 CHECK ok   paid after all: the form sends them on 
 CHECK ok   in Afrikaans Betaling ontvang
