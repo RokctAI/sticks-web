@@ -1,108 +1,108 @@
+CHECK ok   used: nothing before pressing 
+CHECK ok   used: nothing before pressing 
 CHECK ok   taken: nothing before pressing 
-CHECK ok   used: nothing before pressing 
-CHECK ok   used: nothing before pressing 
 CHECK ok   room: nothing before pressing 
 CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
-CHECK ok   used: keeps what was typed 
-CHECK ok   used: no code step 
-CHECK ok   used (af): says it Jou registrasie het nie deurgegaan nie | Hierdie e-posadres het reeds 'n rekening. | Meld daarmee aan, of gebruik 'n ander e-posadres.
-CHECK ok   used: keeps what was typed 
-CHECK ok   used: no code step 
 CHECK ok   room: says it Your sign-up didn't go through | We couldn't set up your account just now. | Please try again in a few minutes.
+CHECK ok   used: keeps what was typed 
+CHECK ok   used: no code step 
 CHECK ok   room: keeps what was typed 
-CHECK ok   room: no code step 
+CHECK ok   used (af): says it Jou registrasie het nie deurgegaan nie | Hierdie e-posadres het reeds 'n rekening. | Meld daarmee aan, of gebruik 'n ander e-posadres.
 CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Ann's "Shop" {name}. | If it's yours, sign in. If not, use a slightly different company name.
+CHECK ok   room: no code step 
+CHECK ok   used: keeps what was typed 
 CHECK ok   taken: keeps what was typed 
+CHECK ok   used: no code step 
 CHECK ok   taken: no code step 
 CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
-CHECK ok   used: the button works again 
-CHECK ok   used: no page errors 
-CHECK ok   used: the reason is on the screen {"x":20,"y":477.5625,"width":350,"height":159.75}
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
 CHECK ok   room: the reason is on the screen {"x":20,"y":522.5625,"width":350,"height":114.46875}
 CHECK ok   room: the button works again 
 CHECK ok   room: no page errors 
+CHECK ok   used: the reason is on the screen {"x":20,"y":477.5625,"width":350,"height":159.75}
 CHECK ok   taken: the reason is on the screen {"x":20,"y":476.5625,"width":350,"height":160.84375}
+CHECK ok   used: the button works again 
+CHECK ok   used: no page errors 
 CHECK ok   taken: the button works again 
 CHECK ok   taken: no page errors 
-CHECK ok   norate: nothing before pressing 
 CHECK ok   fault: nothing before pressing 
-CHECK ok   gone: nothing before pressing 
 CHECK ok   taken: nothing before pressing 
+CHECK ok   norate: nothing before pressing 
+CHECK ok   fault: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
+CHECK ok   fault: keeps what was typed 
+CHECK ok   fault: no code step 
+CHECK ok   gone: nothing before pressing 
 CHECK ok   norate: says it Your sign-up didn't go through | We can't take payments right now, so nothing was charged. | Please try again in a few minutes.
 CHECK ok   norate: keeps what was typed 
 CHECK ok   norate: no code step 
-CHECK ok   gone: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
 CHECK ok   taken: says it Your sign-up didn't go through | There is already an account called Thandi Nkosi. | If it's yours, sign in. If not, add a middle name or an initial to your name.
-CHECK ok   fault: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
 CHECK ok   taken: keeps what was typed 
-CHECK ok   gone: keeps what was typed 
-CHECK ok   fault: keeps what was typed 
-CHECK ok   gone: no code step 
 CHECK ok   taken: no code step 
-CHECK ok   fault: no code step 
-CHECK ok   norate: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
-CHECK ok   norate: the button works again 
-CHECK ok   norate: no page errors 
-CHECK ok   gone: the reason is on the screen {"x":20,"y":430.5625,"width":350,"height":206.125}
-CHECK ok   taken: the reason is on the screen {"x":20,"y":475.96875,"width":350,"height":160.84375}
-CHECK ok   gone: the button works again 
-CHECK ok   gone: no page errors 
-CHECK ok   taken: the button works again 
-CHECK ok   taken: no page errors 
+CHECK ok   gone: says it We can't tell if your sign-up went through | We didn't get a clear answer from our server. | Try again in a minute. If it then says that your email has an account, sign in: the first try worked.
+CHECK ok   gone: keeps what was typed 
+CHECK ok   gone: no code step 
 CHECK ok   fault: the reason is on the screen {"x":20,"y":430.5625,"width":350,"height":206.125}
 CHECK ok   fault: the button works again 
 CHECK ok   fault: no page errors 
+CHECK ok   norate: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
+CHECK ok   norate: the button works again 
+CHECK ok   norate: no page errors 
+CHECK ok   taken: the reason is on the screen {"x":20,"y":475.96875,"width":350,"height":160.84375}
+CHECK ok   taken: the button works again 
+CHECK ok   taken: no page errors 
+CHECK ok   gone: the reason is on the screen {"x":20,"y":430.5625,"width":350,"height":206.125}
+CHECK ok   gone: the button works again 
+CHECK ok   gone: no page errors 
 CHECK ok   x: nothing before pressing 
 CHECK ok   x: nothing before pressing 
 CHECK ok   new: nothing before pressing 
 CHECK ok   auth: nothing before pressing 
-CHECK ok   x: says it Your sign-up didn't go through | That coupon has expired. | Use another coupon, or clear the box to sign up without one.
-CHECK ok   x: keeps what was typed 
-CHECK ok   x: no code step 
-CHECK ok   x (af): says it Jou registrasie het nie deurgegaan nie | Daardie koepon werk nie op die plan wat jy gekies het nie. Dit werk op Pro, Team. | Kies 'n plan waarop dit werk, of haal die koepon uit.
-CHECK ok   x: keeps what was typed 
-CHECK ok   x: no code step 
 CHECK ok   auth: says it Your sign-up didn't go through | Sign-up isn't working right now. The fault is on our side. | Please try again later.
 CHECK ok   auth: keeps what was typed 
 CHECK ok   auth: no code step 
 CHECK ok   new: says it Your sign-up didn't go through | A sentence nobody knows yet. | Check what you typed, then try again.
 CHECK ok   new: keeps what was typed 
 CHECK ok   new: no code step 
-CHECK ok   x: the reason is on the screen {"x":20,"y":499.15625,"width":350,"height":137.65625}
-CHECK ok   x: the button works again 
-CHECK ok   x: no page errors 
-CHECK ok   x: the reason is on the screen {"x":20,"y":454.15625,"width":350,"height":182.9375}
-CHECK ok   x: the button works again 
-CHECK ok   x: no page errors 
+CHECK ok   x (af): says it Jou registrasie het nie deurgegaan nie | Daardie koepon werk nie op die plan wat jy gekies het nie. Dit werk op Pro, Team. | Kies 'n plan waarop dit werk, of haal die koepon uit.
+CHECK ok   x: keeps what was typed 
+CHECK ok   x: no code step 
+CHECK ok   x: says it Your sign-up didn't go through | That coupon has expired. | Use another coupon, or clear the box to sign up without one.
+CHECK ok   x: keeps what was typed 
+CHECK ok   x: no code step 
 CHECK ok   auth: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
 CHECK ok   auth: the button works again 
 CHECK ok   auth: no page errors 
 CHECK ok   new: the reason is on the screen {"x":20,"y":522.5625,"width":350,"height":114.46875}
 CHECK ok   new: the button works again 
 CHECK ok   new: no page errors 
+CHECK ok   x: the reason is on the screen {"x":20,"y":454.15625,"width":350,"height":182.9375}
+CHECK ok   x: the button works again 
+CHECK ok   x: no page errors 
+CHECK ok   x: the reason is on the screen {"x":20,"y":499.15625,"width":350,"height":137.65625}
+CHECK ok   x: the button works again 
+CHECK ok   x: no page errors 
 CHECK ok   used: nothing before pressing 
 CHECK ok   used: nothing before pressing 
 CHECK ok   used: nothing before pressing 
-CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
-CHECK ok   used: keeps what was typed 
-CHECK ok   used: no code step 
-CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   no connection: the page stays and says so 
-CHECK ok   used: keeps what was typed 
-CHECK ok   used: no code step 
 CHECK ok   no connection: keeps what was typed 
 CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
+CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
 CHECK ok   used: keeps what was typed 
 CHECK ok   used: no code step 
+CHECK ok   used: keeps what was typed 
+CHECK ok   used: no code step 
+CHECK ok   used: says it Your sign-up didn't go through | That email already has an account. | Sign in with it, or use another email address.
+CHECK ok   used: keeps what was typed 
+CHECK ok   used: no code step 
+CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
+CHECK ok   used: the button works again 
+CHECK ok   used: no page errors 
 CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
 CHECK ok   used: the reason is on the screen {"x":840,"y":518.28125,"width":520,"height":114.46875}
-CHECK ok   used: the reason is on the screen {"x":20,"y":499.5625,"width":350,"height":137.65625}
-CHECK ok   used: the button works again 
-CHECK ok   used: no page errors 
 CHECK ok   used: the button works again 
 CHECK ok   used: no page errors 
 CHECK ok   a second try that works goes on to the code 
@@ -123,15 +123,82 @@ CHECK ok   stopped at PayFast: the form says so Your sign-up isn't finished | No
 CHECK ok   stopped at PayFast: the form is as it was, without the password {"profile_type":"business","plan":"Team","company_name":"Sunny Bakery","full_name":"Thandi Nkosi","email":"pay@example.com","password":""}
 CHECK ok   the password is not kept in the browser 
 CHECK ok   Back button from PayFast says the same 
-CHECK ok   after PayFast: does not say received before it is Waiting for PayFast | PayFast is telling us about your payment. This takes a few seconds.
-CHECK ok   after a minute it says what to do Waiting for PayFast | We haven't heard from PayFast yet, so no account was made yet. If you paid, keep this page open. If you stopped before paying, go back and sign up again. | Back to sign up
-CHECK ok   hub down after PayFast: still not received 
-CHECK ok   says received once PayFast told the hub Payment received | Setting up your business. This takes a few seconds.
-CHECK ok   paid but not made: says so and not to pay twice Your account wasn't made | Your card went through at PayFast, but we couldn't set up your account. | Please don't sign up again, or you could pay twice. Keep the email that PayFast sent you: it shows what you paid.
+CHECK ok   after PayFast: does not say received before it is Sign up | Waiting for PayFast | PayFast is telling us about your payment. This takes a few seconds.
+CHECK ok   after PayFast: the site's header, no orange, no old card, no spinner {"header":true,"orange":false,"old":0,"spin":0}
+CHECK ok   after PayFast: shimmers while it waits 
+CHECK ok   no word from PayFast after a minute: says what to do Sign up | Waiting for PayFast | PayFast hasn't told us about a payment yet, so your account isn't made yet. | If you stopped before paying | Nothing was charged. Go back and sign up again. | If you paid, don't sign up again | We'll email you when your account is ready. | You can close this page | If you keep it open, it takes you on as soon as your account is ready. | Back to sign up
+CHECK ok   says received once PayFast told the hub Sign up | Payment received | We're making your account. This takes a few seconds.
+CHECK ok   the hub can't be reached: what we knew still holds Sign up | Payment received | We're making your account. This takes a few seconds.
+CHECK ok   paid, not made after a minute: says so Sign up | We have your payment | Your account is taking longer than usual. We keep trying until it's ready. | You don't need to sign up or pay again | We'll email you at pay@example.com when your account is ready. | You can close this page | If you keep it open, it takes you on as soon as your account is ready.
+CHECK ok   Setup Failed: we know, no need to sign up again, we email you Sign up | We have your payment | Your account isn't ready yet. We know about it and we're working on it. | You don't need to sign up or pay again | We'll email you at pay@example.com when your account is ready. | You can close this page | If you keep it open, it takes you on as soon as your account is ready.
+CHECK ok   no address to write to until one is chosen 
+CHECK ok   that page has the site's header too {"header":true,"orange":false,"old":0,"spin":0}
+CHECK ok   made while they wait: it takes them on to the code 
 CHECK ok   then the kept form is gone 
+CHECK ok   waiting (en): in the site's frame, no page errors Sign up | Waiting for PayFast | PayFast is telling us about your payment. This takes a few seconds.
+CHECK ok   waiting (en) fits at 320 0
+CHECK ok   waiting (en) fits at 360 0
+CHECK ok   waiting (en) fits at 390 0
+CHECK ok   waiting (en) fits at 768 0
+CHECK ok   waiting (en) fits at 1024 0
+CHECK ok   waiting (en) fits at 1440 0
+CHECK ok   late (en): in the site's frame, no page errors Sign up | We have your payment | Your account isn't ready yet. We know about it and we're working on it. | You don't need to sign up or pay again | We'll email you at thandi@sunnybakery.example when your account is ready. | You can close this page | If you keep it open, it takes you on as soon as your account is ready.
+CHECK ok   late (en) fits at 320 0
+CHECK ok   late (en) fits at 360 0
+CHECK ok   late (en) fits at 390 0
+CHECK ok   late (en) fits at 768 0
+CHECK ok   late (en) fits at 1024 0
+CHECK ok   late (en) fits at 1440 0
+CHECK ok   made (en): in the site's frame, no page errors Sign up | Your account is ready | Log in with the email and password you chose. | Log in
+CHECK ok   made (en) fits at 320 0
+CHECK ok   made (en) fits at 360 0
+CHECK ok   made (en) fits at 390 0
+CHECK ok   made (en) fits at 768 0
+CHECK ok   made (en) fits at 1024 0
+CHECK ok   made (en) fits at 1440 0
+CHECK ok   cancelled (en): in the site's frame, no page errors Sign up | Payment cancelled | Nothing was charged. You can sign up again any time. | Sign up again
+CHECK ok   cancelled (en) fits at 320 0
+CHECK ok   cancelled (en) fits at 360 0
+CHECK ok   cancelled (en) fits at 390 0
+CHECK ok   cancelled (en) fits at 768 0
+CHECK ok   cancelled (en) fits at 1024 0
+CHECK ok   cancelled (en) fits at 1440 0
+CHECK ok   waiting (af): in the site's frame, no page errors Registreer | Ons wag vir PayFast | PayFast laat weet ons van jou betaling. Dit neem 'n paar sekondes.
+CHECK ok   waiting: no English left on the Afrikaans page Registreer | Ons wag vir PayFast | PayFast laat weet ons van jou betaling. Dit neem 'n paar sekondes.
+CHECK ok   waiting (af) fits at 320 0
+CHECK ok   waiting (af) fits at 360 0
+CHECK ok   waiting (af) fits at 390 0
+CHECK ok   waiting (af) fits at 768 0
+CHECK ok   waiting (af) fits at 1024 0
+CHECK ok   waiting (af) fits at 1440 0
+CHECK ok   late (af): in the site's frame, no page errors Registreer | Ons het jou betaling | Jou rekening is nog nie gereed nie. Ons weet daarvan en werk daaraan. | Jy hoef nie weer te registreer of te betaal nie | Ons stuur vir jou 'n e-pos by thandi@sunnybakery.example wanneer jou rekening gereed is. | Jy kan hierdie bladsy toemaak | As jy dit oop hou, neem dit jou verder sodra jou rekening gereed is.
+CHECK ok   late: no English left on the Afrikaans page Registreer | Ons het jou betaling | Jou rekening is nog nie gereed nie. Ons weet daarvan en werk daaraan. | Jy hoef nie weer te registreer of te betaal nie | Ons stuur vir jou 'n e-pos by thandi@sunnybakery.example wanneer jou rekening gereed is. | Jy kan hierdie bladsy toemaak | As jy dit oop hou, neem dit jou verder sodra jou rekening gereed is.
+CHECK ok   late (af) fits at 320 0
+CHECK ok   late (af) fits at 360 0
+CHECK ok   late (af) fits at 390 0
+CHECK ok   late (af) fits at 768 0
+CHECK ok   late (af) fits at 1024 0
+CHECK ok   late (af) fits at 1440 0
+CHECK ok   made (af): in the site's frame, no page errors Registreer | Jou rekening is gereed | Meld aan met die e-pos en wagwoord wat jy gekies het. | Meld aan
+CHECK ok   made: no English left on the Afrikaans page Registreer | Jou rekening is gereed | Meld aan met die e-pos en wagwoord wat jy gekies het. | Meld aan
+CHECK ok   made (af) fits at 320 0
+CHECK ok   made (af) fits at 360 0
+CHECK ok   made (af) fits at 390 0
+CHECK ok   made (af) fits at 768 0
+CHECK ok   made (af) fits at 1024 0
+CHECK ok   made (af) fits at 1440 0
+CHECK ok   cancelled (af): in the site's frame, no page errors Registreer | Betaling gekanselleer | Niks is gehef nie. Jy kan enige tyd weer registreer. | Registreer weer
+CHECK ok   cancelled: no English left on the Afrikaans page Registreer | Betaling gekanselleer | Niks is gehef nie. Jy kan enige tyd weer registreer. | Registreer weer
+CHECK ok   cancelled (af) fits at 320 0
+CHECK ok   cancelled (af) fits at 360 0
+CHECK ok   cancelled (af) fits at 390 0
+CHECK ok   cancelled (af) fits at 768 0
+CHECK ok   cancelled (af) fits at 1024 0
+CHECK ok   cancelled (af) fits at 1440 0
 CHECK ok   paid after all: the form sends them on 
-CHECK ok   in Afrikaans Betaling ontvang
-
-Ons stel jou besigheid op. Dit neem 'n paar sekondes.
-CHECK ok   paid and made: the code step 
-RESULT all 134 passed
+CHECK ok   in Afrikaans Registreer | Betaling ontvang | Ons skep jou rekening. Dit neem 'n paar sekondes.
+CHECK ok   the button at the bottom says Top Top
+CHECK ok   no mismatch with the server's page (en) 
+CHECK ok   the button at the bottom says Bo Bo
+CHECK ok   no mismatch with the server's page (af) 
+RESULT all 203 passed
