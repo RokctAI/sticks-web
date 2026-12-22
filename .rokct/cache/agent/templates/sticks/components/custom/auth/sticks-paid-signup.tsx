@@ -35,10 +35,8 @@ import { paidSignupState, type PaidSignupState } from "@/app/(auth)/agent-paid-s
 import { forgetHeldForm } from "@/components/custom/auth/agent-held-form";
 import { fillIn } from "@/components/custom/auth/agent-sign-up-refusal";
 import AgentVerifyPinStep from "@/components/custom/auth/agent-verify-pin-step";
+import { STICKS_HELP_EMAIL } from "@/components/custom/landing/sticks-landing-config";
 import { tx } from "@/app/lib/i18n/phrases";
-
-/** An address to write to about a payment. Empty shows no line: which address is Ray's choice (queue item 408). */
-export const SIGN_UP_HELP_EMAIL: string = "";
 
 const EVERY_MS = 3000;
 /** Past this the hub's quick try has not worked, or PayFast has not told it yet. */
@@ -47,10 +45,9 @@ const LATER_MS = 15000;
 const FAILED_MS = 60000;
 
 function Help() {
-  if (!SIGN_UP_HELP_EMAIL) return null;
   return (
-    <p className="sx-auth-alt">
-      {tx("Questions about your payment? Write to")} <a href={`mailto:${SIGN_UP_HELP_EMAIL}`}>{SIGN_UP_HELP_EMAIL}</a>
+    <p className="sx-auth-alt sx-help">
+      {tx("Questions? Write to")} <a href={`mailto:${STICKS_HELP_EMAIL}`}>{STICKS_HELP_EMAIL}</a>
     </p>
   );
 }
@@ -121,6 +118,7 @@ export default function SticksPaidSignup() {
         <h1 className="sx-auth-h">{tx(title)}</h1>
         <p className="sx-auth-sub">{tx(body)}</p>
         <a className="sx-submit" href={href}>{tx(label)}</a>
+        <Help />
       </div>
     );
   }
@@ -187,7 +185,7 @@ export default function SticksPaidSignup() {
             </div>
           </dl>
           {!paid && <a className="sx-submit" href="/register">{tx("Back to sign up")}</a>}
-          {paid && <Help />}
+          <Help />
         </>
       ) : (
         <div className="sx-shimmers" aria-hidden="true">

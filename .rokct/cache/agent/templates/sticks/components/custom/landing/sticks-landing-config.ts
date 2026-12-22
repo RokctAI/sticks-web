@@ -61,7 +61,13 @@ export const STICKS_NAV = [
 ] as const;
 
 /** Blog lives in the footer, not the header (Ray 2026-12-14, queue 55: more header buttons cut things off). */
-export const STICKS_FOOTER_LINKS = [{ href: "/blog", label: "Blog" }] as const;
+/** Where people write to us (Ray 2026-12-22: "Use help@", queue item 408). */
+export const STICKS_HELP_EMAIL = "help@usesticks.com";
+
+export const STICKS_FOOTER_LINKS = [
+  { href: "/blog", label: "Blog" },
+  { href: `mailto:${STICKS_HELP_EMAIL}`, label: STICKS_HELP_EMAIL },
+] as const;
 
 export const STICKS_HEADER = {
   home: "Sticks home",

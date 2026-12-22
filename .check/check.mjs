@@ -38,6 +38,7 @@ async function refused(who, want, opts = {}) {
   await box(page).waitFor({ timeout: 30000 }).catch(() => {});
   const text = (await box(page).count()) ? (await box(page).innerText()).replace(/\n+/g, " | ") : "(none)";
   ok(want.every((w) => text.includes(w)), `${who}${opts.lang === "af" ? " (af)" : ""}: says it`, text);
+  ok(text.includes("help@usesticks.com") && (await box(page).locator('a[href="mailto:help@usesticks.com"]').count()) === 1, `${who}: gives the help address`);
   const k = await kept(page);
   ok((opts.life || k.company_name === (opts.company ?? "Sunny Bakery")) && k.full_name === "Thandi Nkosi" && k.email === `${who}@example.com` && k.password === "Chosen-pass1" && k.plan === "Team" && (!opts.coupon || k.voucher_code === opts.coupon), `${who}: keeps what was typed`);
   ok((await page.locator("#hub-pin-0").count()) === 0, `${who}: no code step`);
@@ -124,7 +125,7 @@ try {
   t = await card(p); ok(t.includes("We have your payment") && t.includes("longer than usual") && t.includes("You don't need to sign up or pay again") && t.includes("We'll email you at pay@example.com"), "paid, not made after a minute: says so", t);
   await setState({ state: "Setup Failed", message: "We could not set up 'Sunny Bakery' right now. Please try again later.", email: "pay@example.com" }); await p.clock.runFor(16000); await p.waitForTimeout(800);
   t = await card(p); ok(t.includes("We have your payment") && t.includes("We know about it and we're working on it") && t.includes("You don't need to sign up or pay again") && t.includes("We'll email you at pay@example.com") && !/try again|wasn't made/i.test(t), "Setup Failed: we know, no need to sign up again, we email you", t);
-  ok(!t.includes("Write to"), "no address to write to until one is chosen");
+  ok(t.includes("Questions? Write to help@usesticks.com"), "paid and late: gives the help address", t);
   f = await framed(p); ok(f.header && !f.orange && !f.old, "that page has the site's header too", JSON.stringify(f));
   await p.screenshot({ path: `${OUT}/paid-3-late-en-phone-light.png` });
   await setState({ state: "Provisioning", onboarding_token: "tok", email: "pay@example.com" }); await p.clock.runFor(61000);
@@ -138,7 +139,7 @@ try {
   for (const lang of ["en", "af"]) for (const [name, st] of Object.entries(states)) {
     await setState({ state: "Awaiting Payment" }); p = await pay({ lang }); await setState(st); await p.click("#paid"); await p.locator(".sx-card-page").waitFor({ timeout: 20000 }); await p.waitForTimeout(1200);
     t = await card(p); f = await framed(p);
-    ok(f.header && !f.orange && !f.old && p.errors.length === 0, `${name} (${lang}): in the site's frame, no page errors`, t);
+    ok((name === "waiting" || name === "freeWaiting") !== t.includes("help@usesticks.com"), `${name} (${lang}): the help address once it waits no longer`, t); ok(f.header && !f.orange && !f.old && p.errors.length === 0, `${name} (${lang}): in the site's frame, no page errors`, t);
     if (lang === "en" && says[name]) ok(says[name].test(t) && !(name === "freeLate" && /have your payment|pay again/.test(t)) && !(name === "withdrawn" && /working on it|email you/.test(t)), `${name}: the right words`, t);
     if (lang === "af") ok(!/\b(your|payment|account|sign up|email)\b/i.test(t.replace(/\S+@\S+/g, "")), `${name}: no English left on the Afrikaans page`, t);
     for (const width of [320, 360, 390, 768, 1024, 1440]) { await p.setViewportSize({ width, height: 844 }); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(over <= 0, `${name} (${lang}) fits at ${width}`, String(over));
@@ -157,6 +158,10 @@ try {
     p = await tab({ lang }); await p.goto(SITE + "/", { waitUntil: "load" }); await p.evaluate(() => scrollTo(0, 3000)); await p.waitForTimeout(1500);
     const b = p.locator("[data-back-to-top]").first(); ok((await b.innerText()).trim() === top && (await b.getAttribute("aria-label")) === name, `the button at the bottom says ${top}`, await b.innerText());
     if (lang === "af") await p.screenshot({ path: `${OUT}/top-af-phone-light.png` });
+    const foot = p.locator("footer.foot"); await foot.scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
+    ok((await foot.locator('a[href="mailto:help@usesticks.com"]').innerText()) === "help@usesticks.com", `the footer gives the help address (${lang})`);
+    for (const width of [320, 360, 390, 768, 1024, 1440]) { await p.setViewportSize({ width, height: 844 }); await p.waitForTimeout(150); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); const cut = await foot.evaluate((e) => [...e.querySelectorAll("a, b, .credit")].filter((x) => { const r = x.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; }).length); ok(over <= 0 && !cut, `the footer fits at ${width} (${lang})`, `${over} ${cut}`);
+      if (lang === "en" && (width === 390 || width === 1440)) { await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(900); await p.screenshot({ path: `${OUT}/footer-en-${width}-light.png` }); } }
     ok(!p.errors.some((e) => /hydrat|did not match/i.test(e)), `no mismatch with the server's page (${lang})`, p.errors.join(";")); await p.context().close();
   }
 } catch (e) { ok(false, "payment part threw", e.message); }
