@@ -783,3 +783,8 @@ if [ "$MODE" = "refresh" ]; then
   rmdir .rokct/tmp 2>/dev/null || true
   echo "[+] refresh complete. Review and commit: .rokct/cache .rokct/lock.json composer.json package.json package-lock.json .gitignore"
 fi
+
+# The old shop pages (/admin and /manager) that base_sdk installs on every site are nobody's pages here (Ray
+# 2026-12-22), so they are left out of the build, with their server calls. Both addresses answer "page not found".
+# The shop SDKs bring /manager back inside the panel (agent queue item 354).
+rm -rf app/admin app/manager
