@@ -245,6 +245,7 @@ next-env.d.ts
 /components/custom/back-to-top.tsx
 /components/custom/beta-toggle.tsx
 /components/custom/download-buttons.tsx
+/components/custom/email-text.tsx
 /components/custom/flip-card.tsx
 /components/custom/footer-chrome.tsx
 /components/custom/header-auth-slot.tsx
@@ -252,6 +253,7 @@ next-env.d.ts
 /components/custom/header.tsx
 /components/custom/hero-view.tsx
 /components/custom/hero.tsx
+/components/custom/hidden-email.client.tsx
 /components/custom/hub/hub-theme.css
 /components/custom/hub/hub-theme.tsx
 /components/custom/install-offer.tsx
@@ -280,6 +282,7 @@ next-env.d.ts
 /components/custom/landing/hero-copy.ts
 /components/custom/landing/hero-form.ts
 /components/custom/landing/hero-sections.ts
+/components/custom/landing/hidden-email.ts
 /components/custom/landing/install-offer.ts
 /components/custom/landing/landing-config.ts
 /components/custom/landing/landing-page.ts

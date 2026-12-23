@@ -71,6 +71,8 @@ import {
   type RegisterField,
   type RegisterStepProps,
 } from "@/components/custom/auth/register-registry";
+import { HiddenEmail } from "@/components/custom/hidden-email.client";
+import { STICKS_HELP } from "@/components/custom/landing/sticks-landing-config";
 import { SiteShell } from "@/components/custom/site-shell";
 import { sticksPlanChoices, type SticksPlanChoice } from "@/app/(auth)/sticks-register-actions";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -132,6 +134,9 @@ function Refusal({ refusal }: { refusal: SignUpRefusal }) {
       <strong>{tx(refusal.head)}</strong>
       <p>{fillIn(tx(refusal.why), refusal.values)}</p>
       <p>{tx(refusal.next)}</p>
+      <p>
+        {tx("Still stuck? Write to")} <HiddenEmail {...STICKS_HELP} />
+      </p>
     </div>
   );
 }

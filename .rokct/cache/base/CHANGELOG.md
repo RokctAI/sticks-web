@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.82.0
+
+* Email addresses on public pages are hidden from the programs that collect them for spam (Ray 2026-12-23: "Hide emails everywhere then so all sites have it hidden to bots", "add it as rule in SDK ecosystem"). `HiddenEmail` for one address, `EmailText` and `EmailHtml` for words and HTML that may hold some: the page and its scripts carry the two parts, the visitor's browser makes the address and the mail link. Nothing changes on a site until a page draws with them. `docs/hidden-email.md` says how. Built by Claude Duet.
+
 ## 1.81.0
 
 * The map of which SDK a page belongs to knows "Your business" on usesticks.com (`/handson/business`, erp).

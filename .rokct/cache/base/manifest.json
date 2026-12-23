@@ -1,6 +1,7 @@
 {
   "name": "base_sdk",
-  "version": "1.81.0",
+  "version": "1.82.0",
+  "_comment_version_1_82_0": "1.81.0 -> 1.82.0 (built by Claude Duet, 2026-12-23; Ray: \"Hide emails everywhere then so all sites have it hidden to bots\", \"add it as rule in SDK ecosystem\"): no public page carries an email address in one piece. HiddenEmail (components/custom/hidden-email.client.tsx) draws one address, EmailText and EmailHtml (components/custom/email-text.tsx) draw words and HTML that may hold some; the rules are components/custom/landing/hidden-email.ts. How to use them: docs/hidden-email.md.",
   "_comment_version_1_78_0": "1.77.1 -> 1.78.0 (built by Claude Duet, 2026-12-23; Ray: \"should block that person not everyone\"): platformCall takes visitor: true for a call the server counts by address (signing in, signing up, codes). It then goes straight to the server's container with the visitor's address, when ROKCT_INNER_ORIGIN and ROKCT_INNER_HOSTS are set (PlatformStack sets them for the sites it runs); without them nothing changes. New src/services/visitor-call.ts. No cmd or route changed.",
   "_comment_version_1_76_0": "1.75.0 -> 1.76.0 (built by Claude Duet, 2026-12-22; Ray: \"no spinners, shimmers only\"): new components/ui/loading-shapes.tsx, the shapes a page or section shows while it loads (TableRowsLoading, TableLoading, CardsLoading, FormLoading, ListLoading and the page versions with the page's own title). components/ui/skeleton.tsx shimmers: a light sweeps across it (skeleton.module.css), still under reduced motion. SDK pages list components/ui/loading-shapes.tsx under requires.",
   "_comment_version_1_75_0": "1.74.0 -> 1.75.0 (built by Claude Duet, 2026-12-19; Ray: \"you can remove it\", on cortexagency.co/landing once the hosting plans were dropped): a ninth landing registry, components/custom/landing/landing-redirect.ts (// @rokct-sdk-landing-redirect-start, one line `{ id: \"<sdk>-landing-redirect\", to: \"/\" }`). app/landing/page.tsx sends /landing to the first entry's path; with nothing registered /landing renders as before.",
@@ -54,6 +55,18 @@
     {
       "from": "templates/components/custom/footer-chrome.tsx",
       "to": "components/custom/footer-chrome.tsx"
+    },
+    {
+      "from": "templates/components/custom/hidden-email.client.tsx",
+      "to": "components/custom/hidden-email.client.tsx"
+    },
+    {
+      "from": "templates/components/custom/email-text.tsx",
+      "to": "components/custom/email-text.tsx"
+    },
+    {
+      "from": "templates/components/custom/landing/hidden-email.ts",
+      "to": "components/custom/landing/hidden-email.ts"
     },
     {
       "from": "templates/components/custom/site-credit.tsx",
