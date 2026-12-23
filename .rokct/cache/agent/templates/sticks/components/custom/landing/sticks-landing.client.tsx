@@ -74,6 +74,7 @@ import {
   perGap,
 } from "./sticks-landing-config";
 
+import { HiddenEmail } from "@/components/custom/hidden-email.client";
 import { LanguageToggle } from "@/components/custom/language-toggle";
 import { ShimmerMark } from "@/components/ui/loading-shapes";
 
@@ -462,7 +463,7 @@ export function SticksAsk() {
       <div className="mail">
         <div className="row">
           <span>{tx(card.to[0])}</span>
-          <b>{tx(card.to[1])}</b>
+          <b><HiddenEmail {...card.to[1]} link={false} /></b>
         </div>
         <div className="row">
           <span>{tx(card.subject[0])}</span>

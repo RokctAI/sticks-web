@@ -17,7 +17,10 @@
 // The body of a usesticks.com/blog post (agent_sdk 1.43.0): the hub's Text
 // Editor HTML, cleaned to a small allow-list (text, headings, lists, quotes,
 // code, links, images) before it is drawn. Scripts, styles, frames, event
-// handlers and javascript: links never reach the page.
+// handlers and javascript: links never reach the page. An email address in it is
+// hidden from the programs that collect them (EmailHtml).
+
+import { EmailHtml } from "@/components/custom/email-text";
 
 const ALLOWED = new Set(["p", "br", "h1", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "code", "strong", "b", "em", "i", "u", "s", "a", "img", "hr", "span", "div", "figure", "figcaption"]);
 const SAFE_URL = /^(https?:\/\/|\/|#|mailto:)/i;
@@ -45,7 +48,7 @@ export function cleanHtml(html: string): string {
 }
 
 export function BlogBody({ html }: { html: string }) {
-  return <div className="blog-body" dangerouslySetInnerHTML={{ __html: cleanHtml(html) }} />;
+  return <EmailHtml className="blog-body" html={cleanHtml(html)} />;
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

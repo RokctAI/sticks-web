@@ -56,6 +56,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { LOOKS, StickFigure, StickHead } from "./sticks-art";
 import { SplashScene } from "./splash-scene.client";
 import { GalleryScroll } from "./gallery-scroll.client";
+import { HiddenEmail } from "@/components/custom/hidden-email.client";
 import "@/app/styles/rokct-marquee.css";
 import { SiteCredit } from "@/components/custom/site-credit";
 import {
@@ -67,6 +68,7 @@ import {
   STICKS_FEED,
   STICKS_FOOTER,
   STICKS_FOOTER_LINKS,
+  STICKS_HELP,
   STICKS_GALLERY,
   STICKS_HERO,
   STICKS_HOW,
@@ -557,6 +559,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                 {tx(l.label)}
               </a>
             ))}
+            <HiddenEmail {...STICKS_HELP} />
           </nav>
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>

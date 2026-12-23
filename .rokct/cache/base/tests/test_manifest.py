@@ -173,6 +173,14 @@ LANDING_CONTENT = os.path.join(SDK_ROOT, "templates", "components", "custom", "l
 SITE_CREDIT = os.path.join(SDK_ROOT, "templates", "components", "custom", "site-credit.tsx")
 SITE_CREDIT_RULES = os.path.join(LANDING, "site-credit.ts")
 SITE_CREDIT_TESTS = os.path.join(HERE, "site-credit.test.mts")
+# base_sdk 1.82.0: no public page carries an email address in one piece (Ray, 2026-12-23).
+HIDDEN_EMAIL_RULES = os.path.join(LANDING, "hidden-email.ts")
+HIDDEN_EMAIL_TESTS = os.path.join(HERE, "hidden-email.test.mts")
+HIDDEN_EMAIL_INSTALLS = {
+    "templates/components/custom/hidden-email.client.tsx": "components/custom/hidden-email.client.tsx",
+    "templates/components/custom/email-text.tsx": "components/custom/email-text.tsx",
+    "templates/components/custom/landing/hidden-email.ts": "components/custom/landing/hidden-email.ts",
+}
 # base_sdk 1.55.0: site shots - every site serves its own pictures of its
 # first screen at /site-shots/, read from its repo's site-shots branch.
 SITE_SHOTS_RULES = os.path.join(LANDING, "site-shots.ts")
@@ -4121,6 +4129,36 @@ class TestSiteCredit(unittest.TestCase):
         passed = re.search(r"^# pass (\d+)$", run.stdout, re.M)
         self.assertIsNotNone(passed, run.stdout)
         self.assertGreaterEqual(int(passed.group(1)), 12)
+
+
+class TestHiddenEmail(unittest.TestCase):
+    """1.82.0: no public page carries an email address in one piece (Ray, 2026-12-23: "Hide emails
+    everywhere then so all sites have it hidden to bots")."""
+
+    def test_installed_and_made_whole_only_in_the_browser(self):
+        installs = {e["from"]: e["to"] for e in json.loads(read(MANIFEST))["installs"]}
+        for src, dst in HIDDEN_EMAIL_INSTALLS.items():
+            self.assertEqual(installs.get(src), dst, src)
+            self.assertTrue(read(os.path.join(SDK_ROOT, src)).lstrip().startswith("/*"), "licence header first")
+        client = read(os.path.join(SDK_ROOT, "templates", "components", "custom", "hidden-email.client.tsx"))
+        # The server's snapshot is empty, so the address is never in the HTML a site sends.
+        self.assertIn('useSyncExternalStore(never, () => wholeEmail({ name, site }), () => "")', client)
+        words = read(os.path.join(SDK_ROOT, "templates", "components", "custom", "email-text.tsx"))
+        self.assertNotIn('"use client"', words, "the words stay on the server")
+
+    def test_hidden_email_rules_under_node(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "node (22.6+) is needed to execute hidden-email.ts")
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copy(HIDDEN_EMAIL_RULES, os.path.join(tmp, "hidden-email.ts"))
+            shutil.copy(HIDDEN_EMAIL_TESTS, os.path.join(tmp, "hidden-email.test.mts"))
+            run = subprocess.run(
+                [node, "--experimental-strip-types", "--no-warnings", "--test",
+                 os.path.join(tmp, "hidden-email.test.mts")],
+                capture_output=True, text=True, timeout=120, cwd=tmp,
+            )
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertRegex(run.stdout, re.compile(r"^# fail 0$", re.M), run.stdout)
 
 
 class TestSiteShots(unittest.TestCase):

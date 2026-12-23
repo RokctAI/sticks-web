@@ -84,7 +84,8 @@ export class OpportunityPublicService {
       (await publishedRows(type))
         .filter((r) => r && r.slug && String(r.title ?? "").toLowerCase().includes(q))
         .slice(0, 20)
-        .map((r) => ({ ...r, title: cleanTitle(String(r.title ?? r.slug)) }) as Opportunity);
+        // Anybody may search, so the answer leaves out what holds somebody's email address (Ray 2026-12-23).
+        .map(({ email, conditions, contact_person, briefing_venue, ...r }) => ({ ...r, title: cleanTitle(String(r.title ?? r.slug)) }) as Opportunity);
     const [tenders, grants, equity] = await Promise.all([find("tenders"), find("grants"), find("equity")]);
     return { tenders, grants, equity };
   }

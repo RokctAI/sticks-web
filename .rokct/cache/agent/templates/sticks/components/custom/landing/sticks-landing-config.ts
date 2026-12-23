@@ -60,8 +60,13 @@ export const STICKS_NAV = [
   { href: "/funding", label: "Funding" },
 ] as const;
 
+/** Where people write to us (Ray 2026-12-22: "Use help@", item 408). In two parts, drawn with base_sdk's HiddenEmail: never write it in one piece. */
+export const STICKS_HELP = { name: "help", site: "usesticks.com" } as const;
+
 /** Blog lives in the footer, not the header (Ray 2026-12-14, queue 55: more header buttons cut things off). */
-export const STICKS_FOOTER_LINKS = [{ href: "/blog", label: "Blog" }] as const;
+export const STICKS_FOOTER_LINKS = [
+  { href: "/blog", label: "Blog" },
+] as const;
 
 export const STICKS_HEADER = {
   home: "Sticks home",
@@ -313,7 +318,7 @@ export const STICKS_ASK = {
     ],
     you: { name: "You", did: "decide" },
     why: "Tumi drafted an email to the municipality with the bid pack, as Kabelo asked. Send it?",
-    to: ["To", "bids@joburg.city"] as [string, string],
+    to: ["To", { name: "bids", site: "joburg.city" }] as [string, { name: string; site: string }],
     subject: ["Subject", "Johannesburg ICT bid pack"] as [string, string],
     body: "Good day, please find our bid pack attached. Regards, Acme",
     attachment: "bid-pack.pdf",
