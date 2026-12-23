@@ -21,9 +21,12 @@
 // release read is loadDownloads(), cached for an hour. No file for the
 // platform (or GitHub unreadable) sends the visitor to the releases page;
 // an unknown platform is a 404. A prefetch gets 204, never a download.
+// Chrome goes to the extension's page in the Chrome store; before it has one
+// no button leads here, and an old link opens the home page.
 
 import { NextResponse } from "next/server";
 
+import { CHROME_STORE_URL, chromeHref } from "@/components/custom/landing/sticks-sources";
 import { loadDownloads } from "@/components/custom/landing/sticks-sources.server";
 
 const PLATFORMS = ["android", "windows", "chrome"] as const;
@@ -45,8 +48,12 @@ export async function GET(request: Request, context: { params: Promise<{ platfor
     return NextResponse.json({ error: "Unknown platform" }, { status: 404 });
   }
   if (isPrefetch(request)) return new NextResponse(null, { status: 204 });
+  if (platform === "chrome") {
+    const to = chromeHref() && CHROME_STORE_URL ? CHROME_STORE_URL : "/";
+    return new NextResponse(null, { status: 302, headers: { location: to, "cache-control": "no-store" } });
+  }
   const downloads = await loadDownloads();
-  const link = downloads[platform as Platform];
+  const link = downloads[platform as Exclude<Platform, "chrome">];
   return NextResponse.redirect(link ? link.url : downloads.releaseUrl, {
     status: 302,
     headers: { "cache-control": "no-store" },

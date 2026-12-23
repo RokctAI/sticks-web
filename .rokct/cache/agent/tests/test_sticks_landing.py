@@ -266,13 +266,27 @@ class TestSticksDesignRules(unittest.TestCase):
     def test_downloads_only_go_through_the_site_route(self):
         page = landing("sticks-landing.tsx")
         # downloadHref gives /download/<platform> or nothing (tested under node below).
-        for platform in ("android", "windows", "chrome"):
+        for platform in ("android", "windows"):
             self.assertIn(f'href: downloadHref(downloads, "{platform}")', page)
             self.assertIn(f'{platform}: downloadHref(downloads, "{platform}")', page)
         self.assertEqual(set(re.findall(r'href="(/download[^"]*)"', page)), {"/download/android"})
         self.assertNotIn("github.com", page)
         self.assertNotIn("releaseUrl", page)
         self.assertNotIn("browser_download_url", page)
+
+    def test_no_chrome_button_before_the_store_has_the_extension(self):
+        # Ray 2026-12-23: "in site chrome button is taking me to repo while
+        # extension doesnt exist yet". Every page asks chromeHref (tested under
+        # node below), and a menu or row without an address has no Chrome entry.
+        for text in (landing("sticks-landing.tsx"), landing("funding.tsx"), read(os.path.join(STICKS, "components", "custom", "site-shell.tsx"))):
+            self.assertIn("chrome: chromeHref()", text)
+            self.assertNotIn("/download/chrome", text)
+        self.assertIn('.filter((p) => p.key !== "chrome" || p.href)', landing("sticks-landing.tsx"))
+        self.assertIn('STICKS_HEADER.menu.filter((m) => m.key !== "chrome" || links.chrome)', landing("sticks-landing.client.tsx"))
+        route = read(os.path.join(STICKS, "app", "download", "[platform]", "route.ts"))
+        chrome = route[route.index('if (platform === "chrome")'):route.index("const downloads = await")]
+        self.assertIn('CHROME_STORE_URL : "/"', chrome)
+        self.assertNotIn("releaseUrl", chrome)
 
     def test_header_has_the_language_toggle(self):
         client = landing("sticks-landing.client.tsx")
