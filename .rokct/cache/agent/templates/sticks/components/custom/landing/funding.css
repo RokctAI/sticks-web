@@ -9,6 +9,14 @@
 .stx .fund-share{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:999px;border:2px solid #1C1C1C;display:grid;place-items:center;color:#1C1C1C;font-size:18px}
 .stx .fund-share:hover{background:#1C1C1C;color:#fff}
 .stx .fund-more{display:flex;justify-content:center;margin-top:24px;gap:12px;flex-wrap:wrap}
+/* "Show more" with no script lands on the first new card: halfway down, so the cards before it still show. */
+.stx .fund-card[id]{scroll-margin-top:45vh}
+.stx .fund-move{position:relative}.stx .fund-move[aria-busy] span:first-child{opacity:.25}.stx .fund-wait{position:absolute;inset:0;margin:auto}
+/* The "New" line after "Show more": the Sticks chat's own look. Its row stays when it has faded, so no card moves. */
+.stx .fund-new{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--alert);font:800 12px/1.2 var(--display);transition:opacity 1s ease}
+.stx .fund-new::before,.stx .fund-new::after{content:"";flex:1;border-top:1.2px solid currentcolor}
+.stx .fund-new.is-gone{opacity:0}
+@media(prefers-reduced-motion:reduce){.stx .fund-new{transition:none}}
 .stx .fund-empty{margin-top:16px}
 .stx .fund-facts{display:grid;gap:14px;margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .stx .fund-facts div{border-top:2px solid var(--ink);padding-top:10px}

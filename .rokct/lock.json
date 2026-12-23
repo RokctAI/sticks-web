@@ -43,10 +43,10 @@
       "git": "https://github.com/RokctAI/Users",
       "path": "../Users/auth/nextjs",
       "ref": "main",
-      "commit": "383b988a0e1c4f1395b72bbc3837df43f690ba8d",
+      "commit": "d1e272c0b5501f758ff5675c747411e61747deef",
       "version": "1.19.1",
       "install_py_sha256": "b9b0d4156a68d46f528be2b885eed17cc7dba21f6b4b48b2991ba2c3274ae21b",
-      "content_sha256": "ad4a416a65b0c4dbdd30c6d6badc4a796046aaa29845c73b34c19024319097c0"
+      "content_sha256": "a4f096ed6b6e55e404c707c6391f6cd7931d64c8fea2ffd77892bb95f2ad3c27"
     },
     {
       "name": "agent_sdk",
@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "011433bb1357d5a8aee50357fe7baa4a43898a62",
+      "commit": "a64ea23ab9cf206d977d94a07f9eab1c925d4920",
       "version": "1.50.2",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "9b4826aa90cf9c2941a06d541a10ce793300272970660d5cdc5a1042843b1c99"
+      "content_sha256": "6109662d3e7237d510d37ad91d12d95568694b4889c393cad209f93ab70d899d"
     },
     {
       "name": "control_sdk",

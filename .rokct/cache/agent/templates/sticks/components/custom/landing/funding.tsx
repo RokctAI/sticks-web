@@ -109,7 +109,7 @@ export function shortDate(iso: string, now: Date = new Date()): string {
   return Number(m[1]) === now.getFullYear() ? day : `${day} ${m[1]}`;
 }
 
-export function FundingCard({ item }: { item: OpportunitySummary }) {
+export function FundingCard({ item, id }: { item: OpportunitySummary; id?: string }) {
   const href = opportunityHref(item.kind, item.slug);
   // Ray 2026-12-10 "not consistent": the closing date always gets its own line.
   const meta = item.kind === "equity" ? [item.reference] : [item.organization];
@@ -121,7 +121,7 @@ export function FundingCard({ item }: { item: OpportunitySummary }) {
   const long = rest.length > 50;
   const openId = `fund-open-${item.kind}-${item.slug}`.replace(/[^A-Za-z0-9_-]/g, "-");
   return (
-    <article className="match fund-card">
+    <article id={id} className="match fund-card">
       {long ? <input type="checkbox" id={openId} className="fund-more-toggle" hidden /> : null}
       <span className="kind">
         {tx(FUNDING_WORDS[item.kind].one)}

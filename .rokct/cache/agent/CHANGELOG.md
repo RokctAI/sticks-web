@@ -16,6 +16,10 @@ The six rokct-* landing sections and the opportunities finder that the corporate
 
 rokct.ai as a corporate website only: a new `app_type.corporate` block (`"common": false`) that installs just the one-company page, its header, words, divisions, fonts and link preview. No chat, sign-up, plans or hub calls (Ray 2026-12-22: "rokct.ai is a corporate website"). Other shells are unchanged. Built by Claude Duet.
 
+usesticks.com/funding: after "Show more" a "New" line, the Sticks chat's own, shows where the new cards start (Ray 2026-12-23: "that new marker we already have in sticks chat but let it disapear"). It fades after six seconds, its row stays so that no card moves, and it goes to the newest cards with each press. It never shows to someone who opens or shares a longer address. In Afrikaans it says Nuut (`funding-new.client.tsx`). Built by Claude Duet.
+
+usesticks.com/funding: "Show more" keeps your place (Ray 2026-12-22: "if they come below why it takes me to top of the list?"). The cards you were looking at don't move and the new ones follow, on tenders, grants and equity funders; "Show less" keeps the buttons under your finger, with the list's first cards above them. The cause: two routes draw /funding behind one address and Next in the browser doesn't know it, so it asked twice and the second time scrolled whatever the link says; in Afrikaans the first press did nothing. A press now asks for the route that draws the longer list, and the address stays the one people see (`funding-more.client.tsx`, `funding-place.ts`). With no script the link lands where the new cards start. If the page takes a moment, the pressed button shimmers. Built by Claude Duet.
+
 ## 1.50.1
 
 usesticks.com What's underneath: the team card now says the chief of staff takes on an HR Stick and HR hires the rest as told, and that each Stick is employed like a person. The last card is Never on leave: a Stick never takes leave or calls in sick, keeps its jobs through a restart and briefs you each morning. English and Afrikaans.
