@@ -1,0 +1,28 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// Reads the business's paperwork from its own server, as the person who is
+// signed in: the server decides what they may see (api.erp.by_hand.*).
+
+import "server-only";
+
+import { ask, type Refusal } from "../work/result";
+import type { Book, Kind, Listed } from "./kinds";
+
+export const listBooks = (kind: Kind, q: { search?: string; show?: string; start?: number; limit?: number } = {}): Promise<Listed | Refusal> =>
+  ask<Listed>("api.erp.by_hand.list", { kind, ...q });
+
+export const readBook = (kind: Kind, name: string): Promise<Book | Refusal> => ask<Book>("api.erp.by_hand.get", { kind, name });

@@ -32,7 +32,7 @@ import { LOOKS } from "@/components/custom/landing/sticks-art";
 import { sticksHome, type WaitingQuestion } from "./engine";
 import { askedAt, count, dayMonth, jobOf, money, monthOfSales, type Sales } from "./home-format";
 import { platformParts, type HomePart } from "./home-parts";
-import { FigureCard, FiguresLoading, InTheApp, NowCard, NowLoading, type Figure } from "./home-view";
+import { DoIt, FigureCard, FiguresLoading, InTheApp, NowCard, NowLoading, type Figure } from "./home-view";
 import { getPanel } from "./person";
 import { lookOf } from "./stick-look";
 
@@ -167,7 +167,8 @@ async function Sections(): Promise<ReactNode> {
 }
 
 export default async function PanelHome() {
-  const { staff } = await getPanel();
+  const { staff, pages } = await getPanel();
+  const adds = staff ? [] : pages.flatMap((p) => p.add ?? []);
   const sales = staff ? Promise.resolve(null) : homeSales();
   return (
     <div className="home">
@@ -188,7 +189,10 @@ export default async function PanelHome() {
           <Sections />
         </Suspense>
       ) : (
-        <InTheApp />
+        <>
+          {adds.length > 0 && <DoIt adds={adds} />}
+          <InTheApp />
+        </>
       )}
     </div>
   );

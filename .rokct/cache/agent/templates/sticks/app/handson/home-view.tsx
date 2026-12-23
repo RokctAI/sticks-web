@@ -21,6 +21,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
+import { RiAddLine } from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 import { StickFigure, type StickLook } from "@/components/custom/landing/sticks-art";
@@ -144,6 +145,23 @@ export function HomeRows({ title, note, children }: { title: string; note?: stri
       </h2>
       {children}
     </section>
+  );
+}
+
+/** The work a person can do here themselves, one press away (Ray 2026-12-23). */
+export function DoIt({ adds }: { adds: { href: string; label: string }[] }) {
+  return (
+    <nav className="home-do" aria-labelledby="home-do">
+      <h2 id="home-do">{tx("Do it yourself")}</h2>
+      <div>
+        {adds.map((a) => (
+          <Link key={a.href} href={a.href} className="hub-card">
+            <RiAddLine aria-hidden="true" />
+            {tx(a.label)}
+          </Link>
+        ))}
+      </div>
+    </nav>
   );
 }
 

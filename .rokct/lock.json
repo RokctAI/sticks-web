@@ -4,10 +4,10 @@
   "app_type": "sticks",
   "protocol": {
     "git": "https://github.com/RokctAI/The-Rokct-Protocol",
-    "ref": "9e04456ed5143db4ccc8ce203bd64b4fc8c2868a",
+    "ref": "94ffe5c8811ecf9d3730845d7b0005fecec2c40a",
     "vendored": ".rokct/cache/_composer",
     "files": {
-      "sdk_composer.py": "b437f486a72eed54418ee56bc464e3c016d83a0175d35f28adfd2a9fc37ca943",
+      "sdk_composer.py": "731b5d975b9e2b9d5614558287e9ffae9090343e544e02886ab9829ba29fb2e8",
       "sdk_installer_base.py": "56a2752cebc5e875f71667749ea20167fbf599556ac4e0601a3f846ffca172b7"
     }
   },
@@ -19,7 +19,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/telemetry/nextjs",
       "ref": "main",
-      "commit": "cdde91b2c8a48e7755e3ed3b4304941dd797b8c6",
+      "commit": "c60c6947cd9a93a2f45fbf60a1359c7d4c46ae2c",
       "version": "1.3.1",
       "install_py_sha256": "318d20eb7123ffaa549618d06b4530dfce5df9ba0b07df2328c0c6e1738e36c4",
       "content_sha256": "d8be1a47927d5fd456d38829642297a3024cae9174dd83bc8d133da13e320f91"
@@ -31,10 +31,10 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/base/nextjs",
       "ref": "main",
-      "commit": "cdde91b2c8a48e7755e3ed3b4304941dd797b8c6",
-      "version": "1.78.0",
+      "commit": "c60c6947cd9a93a2f45fbf60a1359c7d4c46ae2c",
+      "version": "1.79.0",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
-      "content_sha256": "80808239022718fae3058a2e46d22c6dbaaca0a6a73c9763d37b4179be94b36e"
+      "content_sha256": "6199c3699bf50e04b850e6bfec3b77d01a504a4af532c61e090a45f7406b455a"
     },
     {
       "name": "auth_sdk",
@@ -43,10 +43,10 @@
       "git": "https://github.com/RokctAI/Users",
       "path": "../Users/auth/nextjs",
       "ref": "main",
-      "commit": "f41830c0bb9e3931f919fdb71a52c55faa9967ef",
+      "commit": "105970aec0e03a16422385f526760c2c964f2b6b",
       "version": "1.19.2",
       "install_py_sha256": "b9b0d4156a68d46f528be2b885eed17cc7dba21f6b4b48b2991ba2c3274ae21b",
-      "content_sha256": "8c8534929fe1ce7c95d28dc519e06dbb23a0e0acf38657298f5c4ae52b11dfba"
+      "content_sha256": "ae14d87792093849af54c1ab5f0bbe753954152e85ee4b1b0adbec65b2de2477"
     },
     {
       "name": "agent_sdk",
@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "3b60490e6c74ae182d86fa505759e7a56477fa37",
+      "commit": "37c7af089f7785056a08db518410b3eda289d81b",
       "version": "1.50.2",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "899caada5ea589b71f7aac59be5a99a0ed09eb90ddc4d261c0d9f50a698b7adf"
+      "content_sha256": "8980e57354604122933471c3f84502f5a0c8350441c25567702f694d885927b1"
     },
     {
       "name": "control_sdk",
@@ -71,6 +71,30 @@
       "version": "1.10.0",
       "install_py_sha256": "0574f6e826678d18b18ca34ce6bdc9907899d9f7d75840c2314bb276f3611cbf",
       "content_sha256": "913fd7cfc334636e1d9515a4518acefb1f772d2d84061bf6d32807774873a5db"
+    },
+    {
+      "name": "erp_sdk",
+      "home_sdk": false,
+      "cache": ".rokct/cache/erp",
+      "git": "https://github.com/RokctAI/pay",
+      "path": "../pay/erp/nextjs",
+      "ref": "main",
+      "commit": "5038fadf489fddb5eb384adf5d5c29ea2e5ceae4",
+      "version": "1.2.0",
+      "install_py_sha256": "d16f26c4a6d6193c0d21d8cf6f7c50ffbc77bcab34195a787490c7af98b2134b",
+      "content_sha256": "22768112730a6b744e774b0fe13b3655e161cdd4e8313ed67a97d22d1b6349ac"
+    },
+    {
+      "name": "productivity_sdk",
+      "home_sdk": false,
+      "cache": ".rokct/cache/productivity",
+      "git": "https://github.com/RokctAI/productivity",
+      "path": "../productivity/productivity/nextjs",
+      "ref": "main",
+      "commit": "8f8cdb2dbcf70ee4532be220b695da9ae235f2f1",
+      "version": "1.2.0",
+      "install_py_sha256": "f5f3452b116831eb30da95511b5c6045d591b3cb155e98867b1160e7412330c2",
+      "content_sha256": "68cac7bb4484c8675c001e13ed690327133c531374172b869abad9bf71b9bea8"
     }
   ]
 }

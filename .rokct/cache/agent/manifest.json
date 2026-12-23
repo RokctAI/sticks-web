@@ -775,6 +775,22 @@
           "to": "app/handson/stick-look.ts"
         },
         {
+          "from": "templates/sticks/app/handson/work/amounts.ts",
+          "to": "app/handson/work/amounts.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/parts.tsx",
+          "to": "app/handson/work/parts.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/result.ts",
+          "to": "app/handson/work/result.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/work.css",
+          "to": "app/handson/work/work.css"
+        },
+        {
           "from": "templates/sticks/app/handson/answer/page.tsx",
           "to": "app/handson/answer/page.tsx"
         },
@@ -797,6 +813,10 @@
         {
           "from": "templates/sticks/app/(auth)/login/login-view.tsx",
           "to": "app/(auth)/login/login-view.tsx"
+        },
+        {
+          "from": "templates/sticks/app/(auth)/forgot-password/forgot-password-view.tsx",
+          "to": "app/(auth)/forgot-password/forgot-password-view.tsx"
         },
         {
           "from": "templates/sticks/app/(auth)/register/register-view.tsx",
@@ -862,6 +882,7 @@
         "app/(auth)/actions.ts",
         "lib/actions/getSubscriptionPlans.ts",
         "app/(auth)/return-to.ts",
+        "app/(auth)/forgot-password/use-password-reset.ts",
         "app/(auth)/auth.ts",
         "app/(auth)/platform-staff.ts",
         "components/custom/two-factor-step.tsx",

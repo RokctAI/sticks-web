@@ -79,3 +79,9 @@
 .stx .sx-code:focus{outline:none;border-color:var(--ink)}
 .stx .sx-code-step h2{font:900 clamp(32px,4vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:6px 0}
 .stx a.sx-submit{display:block;text-align:center;text-decoration:none}
+/* "Forgot password?" (queue item 446): the sign-in's boxes and pill, with a line of explanation above them. */
+.stx .sx-reset-note{margin:0;font:600 17px/1.45 var(--body);color:var(--ink2)}
+.stx .sx-field input.sx-code{font:800 28px/1 var(--body);letter-spacing:.4em;text-align:center}
+.stx .sx-auth-links button{padding:0;border:0;background:none;font:800 17px var(--body);color:var(--ink);text-decoration:underline;cursor:pointer}
+.stx .sx-auth-links button:disabled{opacity:.6;cursor:progress}
+.stx .sx-auth-form a.sx-reset-done{color:var(--paper);font-weight:900;text-decoration:none}
