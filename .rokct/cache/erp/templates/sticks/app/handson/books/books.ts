@@ -20,9 +20,11 @@
 import "server-only";
 
 import { ask, type Refusal } from "../work/result";
-import type { Book, Kind, Listed } from "./kinds";
+import type { Book, Business, Kind, Listed } from "./kinds";
 
 export const listBooks = (kind: Kind, q: { search?: string; show?: string; start?: number; limit?: number } = {}): Promise<Listed | Refusal> =>
   ask<Listed>("api.erp.by_hand.list", { kind, ...q });
 
 export const readBook = (kind: Kind, name: string): Promise<Book | Refusal> => ask<Book>("api.erp.by_hand.get", { kind, name });
+
+export const readBusiness = (): Promise<Business | Refusal> => ask<Business>("api.erp.by_hand.business", {});

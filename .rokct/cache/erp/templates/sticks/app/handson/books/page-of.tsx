@@ -30,7 +30,7 @@ import { getPanel } from "../person";
 import { cash } from "../work/amounts";
 import { Facts, WorkDone, WorkFind, WorkHead, WorkLoading, WorkNone, WorkRows, type Row } from "../work/parts";
 import { REFUSALS } from "../work/result";
-import { listBooks, readBook } from "./books";
+import { listBooks, readBook, readBusiness } from "./books";
 import { BookForm } from "./form";
 import { hrefOf, KINDS, placeOf, stateOf, type Book, type Brief, type Kind } from "./kinds";
 import { Steps } from "./steps";
@@ -51,6 +51,12 @@ const DONE: Record<string, string> = {
   cancel: "Cancelled.",
   decline: "Marked as declined.",
   paid: "The payment is in your books.",
+};
+
+/** A draft from before the VAT number came or went. */
+const VAT_CHANGE = {
+  add: "This was written before you added your VAT number. Press Change and save it again to put VAT on it.",
+  remove: "This still has VAT on it, and your business has no VAT number now. Press Change and save it again to take the VAT off.",
 };
 
 function rowOf(kind: Kind, r: Brief, currency: string): Row {
@@ -152,6 +158,14 @@ function Paper({ kind, b }: { kind: "quotes" | "invoices"; b: Book }) {
             <span>{cash(b.amount, b.currency)}</span>
           </div>
         </div>
+        {b.vat_change === "number" && (
+          <p className="hub-muted">
+            {tx("There is no VAT on this.")}{" "}
+            <Link href="/handson/business" className="underline underline-offset-4">
+              {tx("Registered for VAT? Add your number")}
+            </Link>
+          </p>
+        )}
         {b.note && <p className="work-words hub-muted">{b.note}</p>}
       </section>
       {!!b.payments?.length && (
@@ -204,6 +218,7 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
       <WorkHead title={paper ? b.name : b.title} back={back} state={stateOf(b.state)} />
       {words && <WorkDone words={words} />}
       {done === "unsent" && <p role="alert" className="work-problem">{tx("It is confirmed, but the email didn't go. Try Send again, or download it and send it yourself.")}</p>}
+      {(b.vat_change === "add" || b.vat_change === "remove") && <p role="alert" className="work-problem">{tx(VAT_CHANGE[b.vat_change])}</p>}
       <div className="work-record">
         <div className="work-main">
           {paper ? (
@@ -227,10 +242,11 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
 
 async function Form({ kind, name, customer }: { kind: Kind; name?: string; customer?: string }) {
   const paper = kind === "quotes" || kind === "invoices";
-  const [book, people, goods] = await Promise.all([
+  const [book, people, goods, business] = await Promise.all([
     name ? readBook(kind, name) : null,
     paper ? listBooks("customers", { limit: 100 }) : null,
     paper ? listBooks("products", { limit: 100 }) : null,
+    paper ? readBusiness() : null,
   ]);
   if (typeof book === "string") return <WorkNone words={REFUSALS[book]} />;
   if (typeof people === "string") return <WorkNone words={REFUSALS[people]} />;
@@ -243,6 +259,7 @@ async function Form({ kind, name, customer }: { kind: Kind; name?: string; custo
       customer={customer}
       customers={(people?.rows ?? []).map((c) => ({ name: c.name, title: c.title }))}
       products={products.map((p) => ({ name: p.name, title: p.title, price: p.amount }))}
+      vatRate={business && typeof business !== "string" ? business.vat_rate : 0}
       currency={book?.currency ?? people?.currency ?? "ZAR"}
       today={today()}
     />

@@ -1,0 +1,35 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+"use server";
+
+// The owner's own word on the business's VAT number. It is the call that the
+// chief of staff's tool makes too (agent pulsar/cmds_ported.py), so the number
+// is checked the same way and kept in the same place.
+
+import { redirect } from "next/navigation";
+
+import { NOT_DONE } from "../books/kinds";
+import { getPanel } from "../person";
+import { ask } from "../work/result";
+
+export async function saveVatNumber(number: string, before: string): Promise<{ problem?: string }> {
+  await getPanel();
+  const out = await ask<{ status?: string; message?: string; vat_number?: string | null }>("api.sticks.set_vat_number", { vat_number: String(number).slice(0, 40) });
+  if (typeof out === "string") return { problem: NOT_DONE[out] };
+  if (out.status !== "success") return { problem: out.message ?? NOT_DONE.failed };
+  redirect(`/handson/business?done=${!out.vat_number ? "off" : before ? "changed" : "on"}`);
+}

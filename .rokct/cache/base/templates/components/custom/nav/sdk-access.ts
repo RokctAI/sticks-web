@@ -93,6 +93,7 @@ export const SDK_ROUTES: Readonly<Record<string, string>> = {
   "/handson/all/replay": "replay",
   "/handson/all/subscriptions": "subscriptions",
   "/handson/all/workspace": "productivity",
+  "/handson/business": "erp",
   "/handson/customers": "erp",
   "/handson/invoices": "erp",
   "/handson/products": "erp",

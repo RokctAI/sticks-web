@@ -1,6 +1,6 @@
 {
   "name": "erp_sdk",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "installs": [
     {
       "from": "templates/app/handson/all/accounting",
@@ -534,6 +534,10 @@
           "to": "app/handson/products"
         },
         {
+          "from": "templates/sticks/app/handson/business",
+          "to": "app/handson/business"
+        },
+        {
           "from": "templates/sticks/app/lib/i18n/sdk/erp.json",
           "to": "app/lib/i18n/sdk/erp.json"
         }
@@ -542,7 +546,7 @@
         {
           "target": "app/handson/sidebar-client.tsx",
           "placeholder": "// @rokct-sdk-nav-start",
-          "replacement": "  { href: \"/handson/customers\", label: \"Customers\", add: { href: \"/handson/customers/new\", label: \"New customer\" } },\n  { href: \"/handson/quotes\", label: \"Quotes\", add: { href: \"/handson/quotes/new\", label: \"New quote\" } },\n  { href: \"/handson/invoices\", label: \"Invoices\", add: { href: \"/handson/invoices/new\", label: \"New invoice\" } },\n  { href: \"/handson/products\", label: \"Products\" },"
+          "replacement": "  { href: \"/handson/customers\", label: \"Customers\", add: { href: \"/handson/customers/new\", label: \"New customer\" } },\n  { href: \"/handson/quotes\", label: \"Quotes\", add: { href: \"/handson/quotes/new\", label: \"New quote\" } },\n  { href: \"/handson/invoices\", label: \"Invoices\", add: { href: \"/handson/invoices/new\", label: \"New invoice\" } },\n  { href: \"/handson/products\", label: \"Products\" },\n  { href: \"/handson/business\", label: \"Your business\" },"
         }
       ],
       "requires": [

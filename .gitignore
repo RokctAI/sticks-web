@@ -147,6 +147,9 @@ next-env.d.ts
 /app/handson/books/page-of.tsx
 /app/handson/books/pick.tsx
 /app/handson/books/steps.tsx
+/app/handson/business/actions.ts
+/app/handson/business/page.tsx
+/app/handson/business/vat-number.tsx
 /app/handson/control/balance-form.tsx
 /app/handson/control/errors/page.tsx
 /app/handson/control/feature-switches/page.tsx
@@ -170,6 +173,7 @@ next-env.d.ts
 /app/handson/page.tsx
 /app/handson/panel-frame.tsx
 /app/handson/panel.css
+/app/handson/pay-again.tsx
 /app/handson/person.ts
 /app/handson/products/\[\[...at\]\]/page.tsx
 /app/handson/quotes/\[\[...at\]\]/page.tsx

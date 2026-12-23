@@ -21,13 +21,14 @@
 // block because the panel is the site's; each page in it comes from the SDK
 // whose job it is (Ray 2026-12-22).
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
 
 import { signOut } from "@/app/(auth)/auth";
 
 import { PanelFrame } from "./panel-frame";
+import { PayAgain } from "./pay-again";
 import { getPanel } from "./person";
 
 // A signed-in person's own pages: never kept by a search engine.
@@ -43,6 +44,11 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   return (
     <>
       <PanelFrame pages={pages} name={staff ? "Sticks Platforms" : site} email={email} leave={leave}>
+        {!staff && (
+          <Suspense fallback={null}>
+            <PayAgain />
+          </Suspense>
+        )}
         {children}
       </PanelFrame>
       <Toaster richColors position="top-center" />

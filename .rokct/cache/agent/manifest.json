@@ -727,6 +727,10 @@
           "to": "app/handson/layout.tsx"
         },
         {
+          "from": "templates/sticks/app/handson/pay-again.tsx",
+          "to": "app/handson/pay-again.tsx"
+        },
+        {
           "from": "templates/sticks/app/handson/page.tsx",
           "to": "app/handson/page.tsx"
         },

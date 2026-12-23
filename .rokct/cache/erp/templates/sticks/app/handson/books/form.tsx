@@ -52,7 +52,7 @@ function Field({ label, hint, children, id }: { label: string; hint?: string; ch
   );
 }
 
-export function BookForm({ kind, book, customer, customers, products, currency, today }: {
+export function BookForm({ kind, book, customer, customers, products, currency, vatRate, today }: {
   kind: Kind;
   book: Book | null;
   /** The customer whose page this was opened from. */
@@ -60,6 +60,8 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
   customers: Choice[];
   products: Choice[];
   currency: string;
+  /** What VAT adds, as a percentage; 0 for a business without a VAT number. */
+  vatRate: number;
   today: string;
 }) {
   const from = book?.customer ?? customers.find((c) => c.name === customer)?.name ?? null;
@@ -107,6 +109,7 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
   };
 
   const total = lines.reduce((sum, l) => sum + lineTotal(l.qty, l.price), 0);
+  const vat = Math.round(total * vatRate) / 100;
   return (
     <form onSubmit={submit} onChange={() => setProblem("")} className="work-form" noValidate={paper}>
       {kind === "customers" && (
@@ -210,9 +213,21 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
               {tx("Add a line")}
             </button>
             <div className="work-sum">
+              {vatRate > 0 && (
+                <>
+                  <div>
+                    <span>{tx("Before VAT")}</span>
+                    <span>{cash(total, currency)}</span>
+                  </div>
+                  <div>
+                    <span>{tx("VAT")}</span>
+                    <span>{cash(vat, currency)}</span>
+                  </div>
+                </>
+              )}
               <div className="is-total">
                 <span>{tx("Total")}</span>
-                <span>{cash(total, currency)}</span>
+                <span>{cash(total + vat, currency)}</span>
               </div>
             </div>
           </div>

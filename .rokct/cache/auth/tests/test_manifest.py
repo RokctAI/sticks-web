@@ -516,6 +516,21 @@ class TestTwoFactorSignIn(unittest.TestCase):
         self.assertGreaterEqual(int(passed.group(1)), at_least)
 
 
+class TestEveryCallRidesTheGateway(unittest.TestCase):
+    # Ray's rule: every client call goes through rokct.platform.api. Nothing in
+    # the sign-in needs a raw /api/method/ fetch, and the gateway takes POST
+    # only (agent queue item 512).
+    def test_no_raw_method_fetch_and_no_get(self):
+        for folder, _, names in os.walk(os.path.join(HERE, "..", "templates")):
+            for name in names:
+                if not name.endswith((".ts", ".tsx")):
+                    continue
+                text = read(os.path.join(folder, name))
+                with self.subTest(file=name):
+                    self.assertNotRegex(text, r"fetch\([^)]*/api/method/")
+                    self.assertNotRegex(text, r"""method:\s*["']GET["']""")
+
+
 class TestForgotPassword(unittest.TestCase):
     """Queue item 446: the link leads to a working reset."""
 
@@ -556,20 +571,6 @@ class TestCountedByVisitor(unittest.TestCase):
             for call in re.findall(r"platformCall(?:<.*?>)?\(.*?\n\s*\);", src, re.S):
                 if "requireAuth: false" in call and "Authorization" not in call:
                     self.assertIn("visitor: true", call, name)
-
-
-class TestGatewayBypassesAreMarked(unittest.TestCase):
-    # Ray's rule: every client call goes through rokct.platform.api; a raw
-    # /api/method/ fetch is allowed only when there is no other way, and
-    # then says why on the line above it.
-    def test_every_raw_method_fetch_says_why(self):
-        lines = read(os.path.join(AUTH_GROUP, "auth.ts")).splitlines()
-        hits = [i for i, line in enumerate(lines) if "fetch(" in line and "/api/method/" in line]
-        self.assertTrue(hits, "expected the native /api/method/login bypass")
-        for i in hits:
-            with self.subTest(line=i + 1):
-                self.assertIn("// bypasses gateway:", lines[i - 1])
-                self.assertIn("sid", lines[i - 1])
 
 
 if __name__ == "__main__":

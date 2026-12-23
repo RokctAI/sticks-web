@@ -211,69 +211,46 @@ const options = {
             );
 
           // 2. Login to Frappe
-          let loginRes;
           let responseData: any;
-          // Always-paas collapse for the deliveryplatform shell: every login
-          // is a PaaS tenant login regardless of which form submitted it. The
-          // non-paas branches below are kept verbatim from the source but are
-          // unreachable here.
-          let isPaaSLogin = true;
-
-          if (isPaaSLogin) {
-            // PaaS Login (via paas-login.tsx): Try Custom API first (for API
-            // Keys). Rides the universal platform gateway with the
-            // prefix-free cmd for the users manifest's
-            // `{app_name}.api.user.login` whitelisted_methods key, through
-            // the base kernel client: `requireAuth: false` and `session:
-            // null` because there is no session yet (this IS the login) and
-            // the explicit `baseUrl` keeps the call free of request-scope
-            // reads; `throwOnError` so a failed call is told apart from a
-            // rejected login the same way the raw fetch did (a non-2xx or a
-            // connection failure both end in `return null`).
-            // A two-factor second step sends the challenge and the code to
-            // api.user.verify_login_otp instead; its reply is the same login
-            // reply once the code is right (core user_api_v16.py).
-            try {
-              responseData = await platformCall<any>(
-                twoFactorChallenge ? VERIFY_LOGIN_OTP_CMD : LOGIN_CMD,
-                twoFactorChallenge
-                  ? { tmp_id: twoFactorChallenge, otp: twoFactorCode }
-                  : { usr: email, pwd: password },
-                {
-                  baseUrl,
-                  session: null,
-                  requireAuth: false,
-                  throwOnError: true,
-                  // Wrong passwords count against whoever typed them, not
-                  // against everybody who signs in on this website.
-                  visitor: true,
-                },
-              );
-            } catch (e) {
-              if (
-                e instanceof PlatformGatewayError &&
-                e.reason === "network_error"
-              ) {
-                console.warn("PaaS Login connection failed", e);
-              }
-              const silence = unanswered(e);
-              if (silence) throw silence;
-              return null;
-            }
-          } else {
-            // Standard Login (via /login): Use Standard API
-            // bypasses gateway: needs the Frappe sid Set-Cookie from native /api/method/login (read below for control:get_my_subscription); platformCall returns only the body and api.user.login issues API keys, not a sid.
-            loginRes = await fetch(`${baseUrl}/api/method/login`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
+          // PaaS Login (via paas-login.tsx): Try Custom API first (for API
+          // Keys). Rides the universal platform gateway with the
+          // prefix-free cmd for the users manifest's
+          // `{app_name}.api.user.login` whitelisted_methods key, through
+          // the base kernel client: `requireAuth: false` and `session:
+          // null` because there is no session yet (this IS the login) and
+          // the explicit `baseUrl` keeps the call free of request-scope
+          // reads; `throwOnError` so a failed call is told apart from a
+          // rejected login the same way the raw fetch did (a non-2xx or a
+          // connection failure both end in `return null`).
+          // A two-factor second step sends the challenge and the code to
+          // api.user.verify_login_otp instead; its reply is the same login
+          // reply once the code is right (core user_api_v16.py).
+          try {
+            responseData = await platformCall<any>(
+              twoFactorChallenge ? VERIFY_LOGIN_OTP_CMD : LOGIN_CMD,
+              twoFactorChallenge
+                ? { tmp_id: twoFactorChallenge, otp: twoFactorCode }
+                : { usr: email, pwd: password },
+              {
+                baseUrl,
+                session: null,
+                requireAuth: false,
+                throwOnError: true,
+                // Wrong passwords count against whoever typed them, not
+                // against everybody who signs in on this website.
+                visitor: true,
               },
-              body: JSON.stringify({ usr: email, pwd: password }),
-            });
-
-            if (!loginRes.ok) return null;
-
-            responseData = await loginRes.json();
+            );
+          } catch (e) {
+            if (
+              e instanceof PlatformGatewayError &&
+              e.reason === "network_error"
+            ) {
+              console.warn("PaaS Login connection failed", e);
+            }
+            const silence = unanswered(e);
+            if (silence) throw silence;
+            return null;
           }
 
           // Handle different response structures
@@ -291,56 +268,48 @@ const options = {
           // (control lib/hub_home.py), and no business's plan is theirs.
           let platformAdmin = false;
 
-          if (isPaaSLogin) {
-            // api.user.login answers through api_response: HTTP 200 with
-            // { data, message: "Logged In", status_code } -- there is no
-            // `status` flag, and `message` is a plain string (platformCall
-            // already unwrapped Frappe's own `message` envelope). A rejected
-            // login carries status_code 401/403 and no data.
-            const result = responseData || {};
-            if (twoFactorChallenge) {
-              // A code that did not sign in: wrong (ask again), or the
-              // challenge is spent (sign in again), with the server's line.
-              const failure = readTwoFactorFailure(result);
-              if (failure) {
-                throw new TwoFactorCodeRejected(failure.retry, failure.message);
-              }
-            } else {
-              // A right password that needs a code: no token yet, so the
-              // login action shows the code step for this challenge.
-              const challenge = readTwoFactorChallenge(result);
-              if (challenge) throw new TwoFactorRequired(challenge, siteName);
-            }
-            const code = Number(result.status_code ?? 200);
-            if (code === 429 || code >= 500) throw new SignInUnanswered(code === 429);
-            if (code >= 400 || !result.data?.access_token) return null;
-
-            authData = result.data;
-            if (authData.access_token) {
-              [apiKey, apiSecret] = authData.access_token.split(":");
-            }
-            // Kept so refreshTokens() (actions.ts) can renew the session.
-            refreshToken = authData.refresh_token || null;
-            if (authData.user) {
-              name = authData.user.firstname || (email as string).split("@")[0];
-              if (authData.user.role) roles = [authData.user.role];
-              if (authData.user.home_page) homePage = authData.user.home_page;
-              // Only the site this app is configured with can say so.
-              if (
-                authData.user.platform_admin === true &&
-                sameSite(baseUrl, envBaseUrl())
-              ) {
-                platformAdmin = true;
-                roles = ["System Manager"];
-                homePage = PLATFORM_HOME;
-              }
+          // api.user.login answers through api_response: HTTP 200 with
+          // { data, message: "Logged In", status_code } -- there is no
+          // `status` flag, and `message` is a plain string (platformCall
+          // already unwrapped Frappe's own `message` envelope). A rejected
+          // login carries status_code 401/403 and no data.
+          const result = responseData || {};
+          if (twoFactorChallenge) {
+            // A code that did not sign in: wrong (ask again), or the
+            // challenge is spent (sign in again), with the server's line.
+            const failure = readTwoFactorFailure(result);
+            if (failure) {
+              throw new TwoFactorCodeRejected(failure.retry, failure.message);
             }
           } else {
-            // Standard Login Response: { message: "Logged In", full_name: "...", home_page: "..." }
-            if (responseData.message !== "Logged In") return null;
+            // A right password that needs a code: no token yet, so the
+            // login action shows the code step for this challenge.
+            const challenge = readTwoFactorChallenge(result);
+            if (challenge) throw new TwoFactorRequired(challenge, siteName);
+          }
+          const code = Number(result.status_code ?? 200);
+          if (code === 429 || code >= 500) throw new SignInUnanswered(code === 429);
+          if (code >= 400 || !result.data?.access_token) return null;
 
-            name = responseData.full_name || (email as string).split("@")[0];
-            if (responseData.home_page) homePage = responseData.home_page;
+          authData = result.data;
+          if (authData.access_token) {
+            [apiKey, apiSecret] = authData.access_token.split(":");
+          }
+          // Kept so refreshTokens() (actions.ts) can renew the session.
+          refreshToken = authData.refresh_token || null;
+          if (authData.user) {
+            name = authData.user.firstname || (email as string).split("@")[0];
+            if (authData.user.role) roles = [authData.user.role];
+            if (authData.user.home_page) homePage = authData.user.home_page;
+            // Only the site this app is configured with can say so.
+            if (
+              authData.user.platform_admin === true &&
+              sameSite(baseUrl, envBaseUrl())
+            ) {
+              platformAdmin = true;
+              roles = ["System Manager"];
+              homePage = PLATFORM_HOME;
+            }
           }
 
           // The account the site signed in. After a two-factor code that is
@@ -365,7 +334,7 @@ const options = {
             status = "Active";
             is_free_plan = 0;
             subscriptionFetched = true;
-          } else if (isPaaSLogin) {
+          } else {
             try {
               // Universal gateway call — cmd is the prefix-free tenant
               // manifest key (never per-method URLs, never app-prefixed).
@@ -398,45 +367,9 @@ const options = {
             } catch (e) {
               console.warn("Failed to fetch subscription details", e);
             }
-          } else {
-            // NEW: Standard Login (Control Site) - Check for Hosting Client / SaaS Sub
-            try {
-              const cookie = loginRes?.headers.get("set-cookie");
-              // Universal gateway call — the control gateway only serves
-              // `control:`-prefixed cmds; this is the subscriptions
-              // manifest's `control:get_my_subscription` key.
-              const subData = await platformCall<any>(
-                "control:get_my_subscription",
-                undefined,
-                {
-                  baseUrl,
-                  // GET keeps the cookie-authenticated call free of
-                  // frappe's CSRF check on POSTs.
-                  method: "GET",
-                  headers: {
-                    Cookie: cookie || "",
-                  },
-                },
-              );
-
-              if (subData) {
-                // Only update if we actually found a subscription
-                if (subData.status === "success" && subData.message) {
-                  const details = subData.message;
-                  plan = details.plan;
-                  status = details.status;
-                  is_free_plan = details.is_free_plan;
-                  is_ai = details.is_ai; // Will be 0 for RPanel users
-                  modules = details.modules || [];
-                  subscriptionFetched = true;
-                }
-              }
-            } catch (e) {
-              console.warn("Failed to fetch control subscription", e);
-            }
           }
 
-          if (isPaaSLogin && !subscriptionFetched) subscriptionPending = true;
+          if (!subscriptionFetched) subscriptionPending = true;
 
           // 2.6 One site: the SDKs the business's plan lists (Pulsar
           // api.system.my_sdks), so the menus leave out the rest (base_sdk
@@ -446,7 +379,7 @@ const options = {
           let sdks: string[] | "*" | undefined;
           if (platformAdmin) {
             sdks = "*";
-          } else if (isPaaSLogin) {
+          } else {
             sdks = await fetchSdks(baseUrl, `token ${apiKey}:${apiSecret}`);
           }
 
@@ -501,7 +434,7 @@ const options = {
             homePage: homePage,
             siteName: siteName || new URL(baseUrl).hostname,
             roles: roles,
-            isPaaS: isPaaSLogin,
+            isPaaS: true,
             plan: plan,
             status: status,
             is_free_plan: is_free_plan,
