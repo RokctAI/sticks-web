@@ -55,17 +55,23 @@ def block():
 
 
 class TestSticksPanel(unittest.TestCase):
+    def files(self):
+        return [os.path.join(at, n) for at, _, names in os.walk(PANEL) for n in sorted(names)]
+
     def test_imports_are_installed_required_or_packages(self):
         known = {os.path.splitext(e["to"])[0] for e in block()["installs"]}
         known |= {os.path.splitext(r)[0] for r in block()["requires"]}
         known.add("components/custom/hub/hub-theme")  # installed with its folder
         packages = set(block()["dependencies"]) | {"react", "next"}
-        for path in [LOGIN, *(os.path.join(PANEL, n) for n in os.listdir(PANEL))]:
+        for path in [LOGIN, *self.files()]:
             for spec in (s.removesuffix(".css") for s in IMPORT_RE.findall(read(path))):
                 if spec.startswith("@/"):
-                    self.assertIn(spec[2:], known, path)
-                elif spec.startswith("./"):
-                    self.assertIn("app/handson/" + spec[2:], known, path)
+                    self.assertTrue(spec[2:] in known or f"{spec[2:]}/index" in known, f"{spec} in {path}")
+                elif spec.startswith("."):
+                    here = os.path.relpath(os.path.dirname(path), STICKS)
+                    self.assertIn(os.path.normpath(os.path.join(here, spec)), known, path)
+                elif spec.startswith("node:"):
+                    self.assertNotIn('"use client"', read(path), path)
                 else:
                     self.assertIn(spec.split("/")[0] if not spec.startswith("@") else spec, packages, path)
 
@@ -81,22 +87,57 @@ class TestSticksPanel(unittest.TestCase):
 
     def test_every_word_has_its_afrikaans(self):
         book = json.loads(read(os.path.join(STICKS, "app/lib/i18n/sdk/sticks.json")))["af"]["__phrases"]
-        for name in ("page.tsx", "panel-frame.tsx"):
-            for call in re.findall(r"tx\(([^()]*)\)", read(os.path.join(PANEL, name))):
+        for path in self.files():
+            for call in re.findall(r"tx\(([^()]*)\)", read(path)):
                 for phrase in re.findall(r'"([^"]+)"', call):
-                    self.assertIn(phrase, book)
-        self.assertIn("Home", book)
+                    self.assertIn(phrase, book, path)
+        # Words that reach tx() through a list.
+        lists = [("answer/answer-form.tsx", r"const PROBLEMS = \{(.*?)\};"), ("answer/answer-view.tsx", r"const DRAFTS: [^=]+= \{(.*?)\};")]
+        for name, block_re in lists:
+            phrases = re.findall(r': "([^"]+)"', re.search(block_re, read(os.path.join(PANEL, name)), re.S).group(1))
+            self.assertGreater(len(phrases), 2)
+            for phrase in phrases:
+                self.assertIn(phrase, book, name)
+        for phrase in ("Home", "To", "Subject", "Portal", "Tender", "Files"):
+            self.assertIn(phrase, book)
 
     def test_the_pages_wear_the_sticks_theme_and_have_no_colours_of_their_own(self):
-        css = read(os.path.join(PANEL, "panel.css"))
         # A hex colour, rgb() or hsl() with numbers, or components/ui's bare "40 23% 95%". A size such as 250% 100% is no colour.
         colour = r"#[0-9A-Fa-f]{3,8}\b|rgba?\(|hsla?\(\s*[\d.]|[\d.]+(?:deg)?\s+[\d.]+%\s+[\d.]+%"
         for one in ("#fff", "rgb(0 0 0)", "rgba(0,0,0,.2)", "hsl(40 23% 95%)", "--card:40 23% 95%", "--card:40.5 23.1% 95%"):
             self.assertRegex(one, colour)
-        self.assertNotRegex(css.split("*/", 1)[1], colour)
+        for name in ("panel.css", "home.css", "answer/answer.css"):
+            self.assertNotRegex(read(os.path.join(PANEL, name)).split("*/", 1)[1], colour, name)
         frame = read(os.path.join(PANEL, "panel-frame.tsx"))
         self.assertIn('import "@/components/custom/sticks-theme.css";', frame)
         self.assertIn('className="panel sticks-theme ', frame)
+
+    def test_the_home_part_file_is_where_the_sdks_put_their_line(self):
+        parts = read(os.path.join(PANEL, "home-parts.ts"))
+        self.assertEqual(parts.count("// @rokct-sdk-home-start"), 1)
+        self.assertNotIn("import(", parts.split("platformParts", 1)[1])
+
+    def test_the_sticks_server_is_read_on_the_server_only_and_its_session_never_leaves(self):
+        engine = read(os.path.join(PANEL, "engine.ts"))
+        self.assertIn('import "server-only"', engine)
+        self.assertNotIn("NEXT_PUBLIC", engine)
+        for path in self.files():
+            if '"use client"' in read(path):
+                self.assertNotRegex(read(path), r'from "\.\.?/engine"', path)
+            self.assertNotRegex(read(path), r"animate-spin|Loader", path)  # shimmers, never spinners
+
+    def test_the_home_writes_amounts_and_days_under_node(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "node (22.6+) runs the panel suite")
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copy(os.path.join(PANEL, "home-format.ts"), tmp)
+            shutil.copy(os.path.join(HERE, "panel-home.test.mts"), tmp)
+            run = subprocess.run(
+                [node, "--experimental-strip-types", "--no-warnings", "--test", os.path.join(tmp, "panel-home.test.mts")],
+                capture_output=True, text=True, timeout=120, cwd=tmp,
+            )
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertRegex(run.stdout, re.compile(r"^# pass 5$", re.M))
 
     def test_the_menu_rules_under_node(self):
         node = shutil.which("node")

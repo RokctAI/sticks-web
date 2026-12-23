@@ -485,11 +485,11 @@ class TestTwoFactorSignIn(unittest.TestCase):
         """tenant-link-one-site.ts under the same auth.ts: a business signs in
         at its own address, the platform's people with a code, and a password
         never goes to an address that is not ours."""
-        self.run_staged("one-site-sign-in.test.mts", 8)
+        self.run_staged("one-site-sign-in.test.mts", 11)
 
     def test_pages_by_address_under_node(self):
         """auth.config.ts: what opens for whom when the address is typed."""
-        self.run_staged("signed-in-pages.test.mts", 5)
+        self.run_staged("signed-in-pages.test.mts", 7)
 
     def run_staged(self, suite, at_least):
         node = shutil.which("node")
@@ -510,6 +510,18 @@ class TestTwoFactorSignIn(unittest.TestCase):
         passed = re.search(r"^# pass (\d+)$", run.stdout, re.M)
         self.assertIsNotNone(passed, run.stdout)
         self.assertGreaterEqual(int(passed.group(1)), at_least)
+
+
+class TestCountedByVisitor(unittest.TestCase):
+    def test_every_call_a_stranger_can_make_goes_with_their_own_address(self):
+        """Without it one guesser holds up everybody who signs in on the website (agent queue item 697)."""
+        for name, calls in (("auth.ts", 1), ("tenant-link-one-site.ts", 1), ("register-provision-default.ts", 1),
+                            ("actions.ts", 2)):
+            src = read(os.path.join(AUTH_GROUP, name))
+            self.assertEqual(src.count("visitor: true"), calls, name)
+            for call in re.findall(r"platformCall(?:<.*?>)?\(.*?\n\s*\);", src, re.S):
+                if "requireAuth: false" in call and "Authorization" not in call:
+                    self.assertIn("visitor: true", call, name)
 
 
 class TestGatewayBypassesAreMarked(unittest.TestCase):

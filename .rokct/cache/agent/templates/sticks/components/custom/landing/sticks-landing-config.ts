@@ -236,7 +236,15 @@ export const STICKS_PRICING = {
   title: "Pricing.",
   body: "One plan for the whole team. As many Sticks as you need.",
   /** Straight after the price. A month is "/pm" in both languages (Ray 2026-12-22: just use "/pm"). */
-  per: { Month: "/pm", Year: "a year", Week: "a week", Day: "a day" } as Record<string, string>,
+  per: { Month: "/pm", Year: "/year", Week: "a week", Day: "a day" } as Record<string, string>,
+  /** The choice above the cards (Ray 2026-12-23: "i dont see annual prices"). */
+  choice: "How you pay",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  /** Under a yearly price, when the hub's own two prices make it cheaper than twelve months. */
+  yearFor: "12 months for the price of {months}",
+  /** A plan paid by the year, where only names show (the business sign-up). */
+  yearName: "{plan}, yearly",
   trial: "{days}-day free trial",
   cta: "Start free trial",
   ctaFree: "Start free",
@@ -415,7 +423,18 @@ export function feedTime(minutes: number): string {
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 
-/** What joins a price to its period: "$20/pm", but "$200 a year". */
+/**
+ * An amount in its currency, "R 1 800". The thousands' space is set here: servers and browsers don't agree on it
+ * ("R 1 800" and "R 1,800"), and a page that reads differently in the two is drawn a second time.
+ */
+export function moneyText(amount: number, currency: string, decimals = 0): string {
+  return new Intl.NumberFormat("en-ZA", { style: "currency", currency, minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false })
+    .format(amount)
+    .replace(/\d+/, (whole) => whole.replace(/\B(?=(\d{3})+$)/g, "\u00a0"))
+    .replace(/,(?=\d+$)/, ".");
+}
+
+/** What joins a price to its period: "$20/pm", but "$5 a week". */
 export function perGap(per: string): string {
   return per.startsWith("/") ? "" : " ";
 }
@@ -423,6 +442,18 @@ export function perGap(per: string): string {
 /** A price and its period in words: "$20/pm". Draw it where it can't wrap. */
 export function pricePer(money: string, per: string): string {
   return `${money}${perGap(per)}${per}`;
+}
+
+/** How many months' money a year costs, part months counted whole; null when a year is no cheaper than twelve. */
+export function yearInMonths(month: number, year: number): number | null {
+  if (!(month > 0) || !(year > 0)) return null;
+  const months = Math.ceil(year / month - 1e-9);
+  return months < 12 ? months : null;
+}
+
+/** The hub's name of a plan paid by the year: what the sign-up's list and a yearly card's button carry. */
+export function yearlyPlan(plan: string): string {
+  return `${plan} (Yearly)`;
 }
 
 /** `{name}` placeholders filled from `values`; an unknown key is left as written. */

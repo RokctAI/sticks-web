@@ -30,6 +30,7 @@ const STUBS = {
   "@/app/services/base/platform-gateway": "platform-gateway.ts",
   "@/app/services/base/tenant-hosts": "tenant-hosts.ts",
   "next/navigation": "navigation.ts",
+  "next/cache": "cache.ts",
 };
 
 export async function resolve(specifier, context, next) {

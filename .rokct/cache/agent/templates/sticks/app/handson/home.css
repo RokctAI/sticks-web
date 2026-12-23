@@ -1,0 +1,98 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* The signed-in home. No colours of its own: everything is the Sticks theme's
+   ink, paper, card and line. The large card is the theme turned round. */
+.home{padding:24px 20px 40px;display:grid;gap:24px;max-width:1240px}
+.home header{display:grid;gap:8px}
+.home-top{display:grid;gap:14px}
+.home-now{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:var(--ink);color:var(--paper);display:grid;gap:20px;align-content:space-between}
+.home-ask{display:grid;gap:12px;align-content:start;min-height:118px}
+.home-who{font:800 15px/1.3 var(--body);opacity:.72;padding-right:70px}
+.home .home-now h2{font:800 25px/1.18 var(--display);letter-spacing:-.025em;text-wrap:balance;padding-right:70px}
+.home-now dl{display:grid;gap:0;margin:0}
+.home-now dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent)}
+.home-now dt{font:600 14px/1.4 var(--body);opacity:.72}
+.home-now dd{margin:0;font:800 14px/1.4 var(--body)}
+.home-act{display:flex;align-items:center;gap:18px}
+.home-act a:not(.home-go){font:800 15px/1 var(--body);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.home-go{flex:1;text-align:center;border-radius:999px;padding:17px 34px;font:800 16px/1 var(--display);background:var(--paper);color:var(--ink)}
+.home-stick{position:absolute;top:18px;right:16px;height:122px;width:auto}
+.home-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.home-figure{container-type:inline-size;display:flex;flex-direction:column;padding:16px;min-width:0}
+a.home-figure:hover{border-color:var(--ink)}
+.home .home-figure h2{font:700 14px/1.3 var(--body);letter-spacing:0;color:var(--ink2)}
+/* A long amount gets smaller rather than leave its card: --n is how many signs it has. */
+.home-value{font:800 27px/1.1 var(--display);font-size:min(27px,calc(100cqi/(var(--n)*.68)));letter-spacing:-.03em;margin-top:8px;white-space:nowrap}
+.home-note{font-size:13.5px;line-height:1.35;margin-top:4px}
+.home-line{margin-top:auto;padding-top:16px}
+.home-plot{position:relative;height:44px;margin-right:4px}
+.home-plot svg{display:block;width:100%;height:100%;overflow:visible}
+.home-stroke{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.home-area{fill:var(--ink);opacity:.09}
+.home-plot i{position:absolute;right:-4px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.home-line p{display:flex;justify-content:space-between;margin-top:7px;font:600 12px/1 var(--body);color:var(--ink2)}
+.home-rows{display:grid;gap:12px}
+.home .home-rows h2{font-size:19px}
+.home-rows ul{overflow:hidden;list-style:none;margin:0;padding:0}
+.home-rows li+li{border-top:1px solid var(--line)}
+.home-rows a{display:flex;align-items:center;gap:12px;padding:15px 14px 15px 18px;font-weight:700}
+.home-rows a:hover{background:var(--line)}
+.home-rows a span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-rows a span+span{font-size:14px;font-weight:600}
+.home-rows .home-count{border-radius:999px;padding:3px 11px;background:var(--ink);color:var(--paper);font-weight:800}
+.home-rows h2 span{font:600 14px/1 var(--body);letter-spacing:0;margin-left:6px}
+/* While a part loads (.shimmer is panel.css). */
+.home-now-loading{border-radius:24px;min-height:360px}
+.home-figure-loading{min-height:158px}
+.home-section-loading{min-height:260px}
+.home-app{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px}
+.home-app p{flex:1 1 240px}
+.home-app div{display:flex;flex-wrap:wrap;gap:10px}
+.home-app .hub-btn{padding:12px 22px;font-size:15px}
+
+@media(min-width:768px){
+  .home{padding:36px 40px 48px;gap:28px}
+  .home-figure{padding:18px}
+  .home-rows a{padding-left:22px;padding-right:18px}
+
+  /* The menu: the open page's tab is the page itself, reaching into the menu. */
+  .panel aside{overflow:visible}
+  .panel aside nav a[aria-current="page"]{position:relative;margin-right:-13px;border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);font-weight:800}
+  .panel aside nav a[aria-current="page"]::before,.panel aside nav a[aria-current="page"]::after{content:"";position:absolute;right:0;width:16px;height:16px}
+  .panel aside nav a[aria-current="page"]::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--paper) 16px)}
+  .panel aside nav a[aria-current="page"]::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--paper) 16px)}
+}
+/* Beside a tall Stick, once the page is wide enough for both. */
+@media(min-width:1024px){
+  .home-now{padding:32px;min-height:392px}
+  .home-now-loading{min-height:392px}
+  .home-ask{min-height:0}
+  .home-who{padding-right:210px;font-size:17px}
+  .home .home-now h2{font-size:33px;padding-right:200px}
+  .home-now dl{display:flex;gap:28px;padding-right:200px}
+  .home-now dl div{display:block;border-top:0;padding:0}
+  .home-now dt{font-size:14px}
+  .home-now dd{font-size:16px;margin-top:2px}
+  .home-go{flex:none}
+  .home-stick{top:auto;bottom:8px;right:26px;height:300px}
+}
+/* In the light theme the card is dark, so the Stick's ink lines get a light ground. */
+html:not(.dark) .home-stick{background:var(--paper);border-radius:22px;padding:8px 6px 2px}
+@media(min-width:1200px){
+  .home-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+  .home-figures{gap:16px}
+}

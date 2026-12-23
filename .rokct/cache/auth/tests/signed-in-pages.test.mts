@@ -22,9 +22,9 @@ import { describe, it } from 'node:test';
 process.env.ROKCT_SIGNED_IN_HOME = '/handson';
 const { authConfig } = await import('./auth.config.ts');
 
-const go = (path: string, user: any = null) => {
+const go = (path: string, user: any = null, method = 'GET') => {
   const nextUrl = new URL(path, 'https://site.invalid');
-  const out: any = authConfig.callbacks.authorized({ auth: user ? { user } : null, request: { nextUrl } } as any);
+  const out: any = authConfig.callbacks.authorized({ auth: user ? { user } : null, request: { nextUrl, method } } as any);
   return out instanceof Response ? new URL(out.headers.get('location')!).pathname : out;
 };
 const business = { isPaaS: true, homePage: '/', roles: ['admin'], sdks: ['crm'] };
@@ -40,7 +40,19 @@ describe('pages by address', () => {
     assert.equal(go('/login', platform), '/handson');
   });
   it('nothing under /handson opens signed out', () => {
-    for (const path of ['/handson', '/handson/control/fleet', '/handson/all/crm']) assert.equal(go(path), false);
+    for (const path of ['/handson', '/handson/control/fleet', '/handson/all/crm']) assert.equal(go(path), '/login');
+  });
+  it('and the sign-in page is told which page was wanted', () => {
+    const wanted = '/handson/all/crm/leads?status=Open';
+    const nextUrl = new URL(wanted, 'https://site.invalid');
+    const out: any = authConfig.callbacks.authorized({ auth: null, request: { nextUrl, method: 'GET' } } as any);
+    const to = new URL(out.headers.get('location'));
+    assert.equal(to.searchParams.get('next'), wanted);
+    assert.equal(go(to.pathname + to.search, { ...business, sdks: '*' }), '/handson/all/crm/leads');
+  });
+  it('a sign-up page that has just signed the person in still gets its answers (the emailed code)', () => {
+    assert.equal(go('/register', business), '/handson');
+    for (const path of ['/register', '/login']) assert.equal(go(path, business, 'POST'), true);
   });
   it('a business opens the pages of its plan and no other SDK by typing the address', () => {
     assert.equal(go('/handson/all/crm/leads', business), true);

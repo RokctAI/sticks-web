@@ -26,11 +26,13 @@
 // days nothing is charged that day, PayFast only saves the card, so the page
 // never says "payment" there. As soon as the
 // account is made the page goes on to the email code
-// (./agent-verify-pin-step.tsx) and then home, as a free sign-up does.
+// (./agent-verify-pin-step.tsx) and then to AccountReady, as a free sign-up does.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { getCurrentSession } from "@/app/(auth)/actions";
+import { withReturnPath } from "@/app/(auth)/return-to";
 import { paidSignupState, type PaidSignupState } from "@/app/(auth)/agent-paid-signup";
 import { forgetHeldForm } from "@/components/custom/auth/agent-held-form";
 import { fillIn } from "@/components/custom/auth/agent-sign-up-refusal";
@@ -55,8 +57,39 @@ function Help() {
   );
 }
 
-export default function SticksPaidSignup() {
+/**
+ * After the emailed code, however the sign-up went: somebody the sign-up already signed in goes on to their
+ * pages, anyone else is told the account is ready and where to log in.
+ */
+export function AccountReady({ next = null }: { next?: string | null }) {
   const router = useRouter();
+  const [signedOut, setSignedOut] = useState(false);
+  useEffect(() => {
+    getCurrentSession()
+      .catch(() => null)
+      .then((session) => (session?.user ? router.replace(withReturnPath("/login", next)) : setSignedOut(true)));
+  }, [next, router]);
+  return (
+    <div className="sx-card-page" role="status">
+      <p className="sx-auth-kicker">{tx("Sign up")}</p>
+      <h1 className="sx-auth-h">{tx("Your account is ready")}</h1>
+      {signedOut ? (
+        <>
+          <p className="sx-auth-sub">{tx("Log in with the email and password you chose.")}</p>
+          <a className="sx-submit" href={withReturnPath("/login", next)}>{tx("Log in")}</a>
+        </>
+      ) : (
+        <div className="sx-shimmers" aria-hidden="true">
+          <span className="sx-shimmer" />
+          <span className="sx-shimmer" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function SticksPaidSignup() {
+  const [verified, setVerified] = useState(false);
   const [state, setState] = useState<PaidSignupState>({ status: "waiting", paid: null, email: "", free: false });
   const [long, setLong] = useState(false);
   const phase = state.status === "waiting" ? (state.paid ? "paid" : "unpaid") : state.status;
@@ -89,10 +122,11 @@ export default function SticksPaidSignup() {
     };
   }, []);
 
-  const home = useCallback(() => router.replace("/"), [router]);
+  const finish = useCallback(() => setVerified(true), []);
 
+  if (verified) return <AccountReady />;
   if (state.status === "ready") {
-    return <AgentVerifyPinStep next={home} skip={home} email={state.email} siteName={null} />;
+    return <AgentVerifyPinStep next={finish} skip={finish} email={state.email} siteName={null} />;
   }
 
   if (state.status === "withdrawn" && !state.free) {

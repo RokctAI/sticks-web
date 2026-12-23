@@ -17,6 +17,14 @@
   shows none and says so. The hub's own docker, which never beats, is no longer
   shown in red, and the page opens with the same heading as the others.
 * Feature switches opens again, with Operator mode on it.
+* The platform's part of the signed-in home (queue item 480; Ray 2026-12-22:
+  "Build it"): businesses, errors in 24 hours and servers running, a server
+  that is down or a new error when no Stick asks anything, and what is left
+  with each supplier (`app/handson/control/home-part.tsx`). Phone numbers come
+  from telephony_sdk's `control:phone_stock`. Anthropic gives no balance to
+  read, so a person types it in and what Claude models cost since comes off.
+  Where nothing says what businesses can still use, no "Enough" is claimed.
+  The menu lines lose their `hint`: the home with a card per page is gone.
 * Built by Claude Duet.
 
 ## 1.9.0

@@ -28,6 +28,7 @@ import { TENANT_SITE_HEADER } from "@/app/services/base/tenant-host-control";
 import {
   signIn,
   auth,
+  SignInUnanswered,
   TwoFactorCodeRejected,
   TwoFactorRequired,
 } from "./auth";
@@ -54,6 +55,8 @@ export type ActionState = {
     | "verify_email"
     | "payment"
     | "two_factor";
+  /** With `failed` at the sign-in: nobody said the password is wrong, `error` says what happened. */
+  unanswered?: boolean;
   /** With `verify_email`: the site the account was created on, for the code step. */
   siteName?: string | null;
   /** With `payment`: the hosted checkout the page posts the visitor to. */
@@ -70,6 +73,12 @@ export type ActionState = {
     siteName: string | null;
   };
 };
+
+/** What the page says when nobody answered whether the password is right. */
+const saidUnanswered = (e: SignInUnanswered) =>
+  e.busy
+    ? "Too many tries. Wait a few minutes, then try again."
+    : "We can't sign you in right now. Try again in a few minutes.";
 
 export async function login(
   prevState: ActionState,
@@ -95,6 +104,9 @@ export async function login(
   } catch (error) {
     if (error instanceof TwoFactorRequired) {
       return { status: "two_factor", twoFactor: error.twoFactor };
+    }
+    if (error instanceof SignInUnanswered) {
+      return { status: "failed", unanswered: true, error: saidUnanswered(error) };
     }
     if (error instanceof AuthError) {
       switch (error.type) {
@@ -148,6 +160,7 @@ export async function verifyTwoFactorCode(input: {
     if (error instanceof TwoFactorCodeRejected) {
       return error.retry ? again(error.serverMessage) : { status: "failed", error: error.serverMessage };
     }
+    if (error instanceof SignInUnanswered) return again(saidUnanswered(error));
     if (error instanceof AuthError) {
       return { status: "failed", error: "Could not sign in. Please sign in again." };
     }
@@ -288,7 +301,7 @@ export async function verifyRegistrationEmail(input: {
     const result = await platformCall<{ status_code?: number; message?: string }>(
       VERIFY_EMAIL_CODE_CMD,
       { email, otp: code },
-      { baseUrl: target.baseUrl, session: null, requireAuth: false, throwOnError: true },
+      { baseUrl: target.baseUrl, session: null, requireAuth: false, throwOnError: true, visitor: true },
     );
     // verify_email_code answers through api_response: a wrong or expired code
     // is HTTP 200 with status_code 401 (400/403/404/500 for the other
@@ -331,7 +344,7 @@ export async function resendRegistrationCode(input: {
     await platformCall(
       RESEND_CODE_CMD,
       { email: input.email.trim() },
-      { baseUrl: target.baseUrl, session: null, requireAuth: false, throwOnError: true },
+      { baseUrl: target.baseUrl, session: null, requireAuth: false, throwOnError: true, visitor: true },
     );
     return { status: "success" };
   } catch (e) {

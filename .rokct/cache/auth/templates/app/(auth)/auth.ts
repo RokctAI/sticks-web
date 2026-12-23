@@ -109,6 +109,28 @@ export class TwoFactorCodeRejected extends CredentialsSignin {
   }
 }
 
+/**
+ * No answer about the password at all: too many tries (`busy`), or the
+ * platform didn't answer. The login action says so, because "wrong password"
+ * sends a person with the right one round in circles.
+ */
+export class SignInUnanswered extends CredentialsSignin {
+  code = "unanswered";
+  readonly busy: boolean;
+
+  constructor(busy: boolean) {
+    super(busy ? "Too many sign-in tries" : "The platform did not answer the sign-in");
+    this.busy = busy;
+  }
+}
+
+/** The failed call as a sign-in nobody answered, or null when it was a real no. */
+function unanswered(e: unknown): SignInUnanswered | null {
+  if (!(e instanceof PlatformGatewayError)) return null;
+  if (e.status === 429) return new SignInUnanswered(true);
+  return e.reason === "http_error" && !(Number(e.status) >= 500) ? null : new SignInUnanswered(false);
+}
+
 const options = {
   ...authConfig,
   providers: [
@@ -154,6 +176,8 @@ const options = {
               "[auth] tenant link lookup failed:",
               linkError,
             );
+            const silence = siteName ? null : unanswered(linkError);
+            if (silence) throw silence;
           }
           // With the lookup down and no site named, the default backend is a
           // guess: on a multi-tenant host it may not be this user's tenant.
@@ -220,6 +244,9 @@ const options = {
                   session: null,
                   requireAuth: false,
                   throwOnError: true,
+                  // Wrong passwords count against whoever typed them, not
+                  // against everybody who signs in on this website.
+                  visitor: true,
                 },
               );
             } catch (e) {
@@ -229,6 +256,8 @@ const options = {
               ) {
                 console.warn("PaaS Login connection failed", e);
               }
+              const silence = unanswered(e);
+              if (silence) throw silence;
               return null;
             }
           } else {
@@ -283,6 +312,7 @@ const options = {
               if (challenge) throw new TwoFactorRequired(challenge, siteName);
             }
             const code = Number(result.status_code ?? 200);
+            if (code === 429 || code >= 500) throw new SignInUnanswered(code === 429);
             if (code >= 400 || !result.data?.access_token) return null;
 
             authData = result.data;
@@ -483,8 +513,8 @@ const options = {
             platformAdmin: platformAdmin,
           };
         } catch (e) {
-          // The two-factor answers are not failures: the login action reads them.
-          if (e instanceof TwoFactorRequired || e instanceof TwoFactorCodeRejected) {
+          // These are answers for the login action, not failures.
+          if (e instanceof TwoFactorRequired || e instanceof TwoFactorCodeRejected || e instanceof SignInUnanswered) {
             throw e;
           }
           console.error("Frappe Login Error:", e);
@@ -493,6 +523,26 @@ const options = {
       },
     }),
   ],
+  events: {
+    // Signing out here ends the sign-in at the server too, so a copy of its
+    // keys opens nothing any more. Only this sign-in: the person's phone and
+    // apps have their own.
+    async signOut(message) {
+      const token = "token" in message ? message.token : null;
+      if (!token?.apiKey || !token.apiSecret || !token.siteName) return;
+      const site = String(token.siteName);
+      const told = platformCall("api.user.logout", undefined, {
+        baseUrl: site.startsWith("http") ? site : `https://${site}`,
+        session: null,
+        requireAuth: false,
+        headers: { Authorization: `token ${token.apiKey}:${token.apiSecret}` },
+      }).catch((e) => console.warn("The server did not hear the sign-out", e));
+      // A server that takes its time doesn't keep anybody signed in here.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      await Promise.race([told, new Promise((done) => { timer = setTimeout(done, SUBSCRIPTION_CALL_TIMEOUT_MS); })]);
+      clearTimeout(timer);
+    },
+  },
   callbacks: {
     async jwt({ token, user }) {
       // Sign-ins from before 2026-12-23 still carry one; nothing reads it.

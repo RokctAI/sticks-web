@@ -16,8 +16,8 @@
 
 // The panel's pages, one line per page. Every SDK a site composes puts its own
 // line under the marker (an `integrations` entry in its manifest, aimed at
-// this path), so a page joins the menu and the panel's home when its SDK
-// joins the site, and nothing here is edited by hand. The layout decides
+// this path), so a page joins the menu when its SDK joins the site, and
+// nothing here is edited by hand. The layout decides
 // which of them a person sees (./menu.ts).
 
 import type { PanelPage } from "./menu";

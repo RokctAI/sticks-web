@@ -1,0 +1,49 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* What is left with each supplier, on the platform's home. No colours of its own (agent_sdk's home.css). */
+.home-rows .home-suppliers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow:visible}
+.home-rows .home-suppliers li{border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column}
+.home-verdict{display:flex;align-items:center;gap:10px;font-size:15px}
+.home-verdict span{display:inline-flex;align-items:center;gap:3px;font-size:14px;order:2;margin-left:auto}
+.home-enough{color:var(--ink2);font-weight:700}
+.home-have{font:800 23px/1.15 var(--display);letter-spacing:-.03em;margin-top:8px}
+.home-meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}
+.home-meter i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.home-suppliers table{width:100%;margin-top:12px;border-collapse:collapse;font-size:14.5px}
+.home-suppliers th{font:600 13px/1.3 var(--body);color:var(--ink2);text-align:right;padding:4px 0}
+.home-suppliers td{text-align:right;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ink2)}
+.home-suppliers :is(th,td):first-child{text-align:left}
+.home-suppliers :is(th,td)+:is(th,td){width:64px}
+.home-suppliers .is-short td{color:var(--ink);font-weight:800}
+.home-typed{margin-top:12px;font-size:14.5px;display:flex;justify-content:space-between;gap:12px}
+.home-typed button{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.home-type{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14.5px}
+.home-type label{font-weight:700}
+.home-type div{display:flex;gap:10px}
+.home-type input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font:700 16px/1.2 var(--body);background:var(--paper);color:var(--ink)}
+.home-type input:focus{outline:none;border-color:var(--ink)}
+.home-type .hub-btn{padding:10px 22px;font-size:15px}
+.home-type .is-saving{animation:home-saving 1.1s ease-in-out infinite alternate}
+@keyframes home-saving{to{opacity:.5}}
+.home-type [role=alert]{font-weight:800}
+.home-todo{margin-top:12px;font-weight:800;font-size:15px}
+
+@media(min-width:1200px){
+  .home-rows .home-suppliers{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:16px}
+  .home-rows .home-suppliers li:is(:first-child,:nth-child(2):last-child){grid-row:span 2}
+  .home-rows .home-suppliers li:only-child{grid-column:span 2}
+}

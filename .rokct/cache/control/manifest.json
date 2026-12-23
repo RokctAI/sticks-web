@@ -62,6 +62,26 @@
         {
           "from": "templates/app/services/control/errors.ts",
           "to": "app/services/control/errors.ts"
+        },
+        {
+          "from": "templates/app/services/control/platform-home.ts",
+          "to": "app/services/control/platform-home.ts"
+        },
+        {
+          "from": "templates/app/actions/handson/control/home",
+          "to": "app/actions/handson/control/home"
+        },
+        {
+          "from": "templates/app/handson/control/home-part.tsx",
+          "to": "app/handson/control/home-part.tsx"
+        },
+        {
+          "from": "templates/app/handson/control/home-part.css",
+          "to": "app/handson/control/home-part.css"
+        },
+        {
+          "from": "templates/app/handson/control/balance-form.tsx",
+          "to": "app/handson/control/balance-form.tsx"
         }
       ],
       "dependencies": {
@@ -74,23 +94,33 @@
         {
           "target": "app/handson/sidebar-client.tsx",
           "placeholder": "// @rokct-sdk-nav-start",
-          "replacement": "  { href: \"/handson/control/fleet\", label: \"Fleet\", hint: \"Your servers, whether they're running and up to date.\" },"
+          "replacement": "  { href: \"/handson/control/fleet\", label: \"Fleet\" },"
         },
         {
           "target": "app/handson/sidebar-client.tsx",
           "placeholder": "// @rokct-sdk-nav-start",
-          "replacement": "  { href: \"/handson/control/feature-switches\", label: \"Feature switches\", hint: \"What each plan and each business can use.\" },"
+          "replacement": "  { href: \"/handson/control/feature-switches\", label: \"Feature switches\" },"
         },
         {
           "target": "app/handson/sidebar-client.tsx",
           "placeholder": "// @rokct-sdk-nav-start",
-          "replacement": "  { href: \"/handson/control/errors\", label: \"Errors\", hint: \"Every business's errors, and how often each one happens.\" },"
+          "replacement": "  { href: \"/handson/control/errors\", label: \"Errors\" },"
+        },
+        {
+          "target": "app/handson/home-parts.ts",
+          "placeholder": "// @rokct-sdk-home-start",
+          "replacement": "  () => import(\"./control/home-part\"),"
         }
       ],
       "requires": [
         "app/(auth)/auth.ts",
         "app/(auth)/platform-staff.ts",
         "app/handson/sidebar-client.tsx",
+        "app/handson/engine.ts",
+        "app/handson/home-format.ts",
+        "app/handson/home-parts.ts",
+        "app/handson/home-view.tsx",
+        "app/lib/i18n/index.ts",
         "app/services/base/platform-gateway.ts",
         "app/services/base/tenant-hosts.ts",
         "app/lib/i18n/phrases.ts",
@@ -108,7 +138,7 @@
     }
   },
   "_comment": {
-    "about": "The web half of the hub: Fleet, Feature switches and Errors, for usesticks.com (RokctAI/sticks-web, app_type sticks; Ray 2026-12-22: \"usesticks.com is frontend\"). The panel's frame, menu and home are the site's own (agent_sdk's Sticks block, app/handson); this SDK adds one menu line per page and closes everything under /handson/control to anyone who does not run the platform (layout.ts). Compose it after agent_sdk, which installs the menu file.",
+    "about": "The web half of the hub: Fleet, Feature switches and Errors, for usesticks.com (RokctAI/sticks-web, app_type sticks; Ray 2026-12-22: \"usesticks.com is frontend\"). The panel's frame, menu and home are the site's own (agent_sdk's Sticks block, app/handson); this SDK adds one menu line per page, its part of the platform's home (home-part.tsx: businesses, errors, servers and what is left with each supplier) and closes everything under /handson/control to anyone who does not run the platform (layout.ts). Compose it after agent_sdk, which installs the menu file.",
     "demo": "app/lib/fleet/demo.ts is only for a site built with ROKCT_DEMO_DATA=1. A hub that can't be read shows no servers."
   }
 }
