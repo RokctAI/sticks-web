@@ -29,7 +29,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useTransition } from "react";
 
-import { type FundingPlace, arrived, drawnBy, fresh, placeHere, seenAs, withoutPart } from "@/components/custom/landing/funding-place";
+import { clearNew, markNew, newCardsAreHere } from "@/components/custom/landing/funding-new.client";
+import { type FundingPlace, arrived, cardPart, drawnBy, fresh, placeHere, seenAs, withoutPart } from "@/components/custom/landing/funding-place";
 import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 const KEY = "funding-place";
@@ -88,9 +89,15 @@ export function FundingMore({ list, count, more, less }: { list: string; count: 
     forget();
     // After "Show more" in place nothing above has moved, so whoever scrolled on while waiting is left alone.
     if (reloaded || place.card === null) window.scrollBy({ top: topOf(now) - place.y, behavior: "instant" });
-    // The keyboard goes on from here too, not from the top of the page.
-    const next = place.card === null ? now : cardsOf(list)[place.card + 1];
-    next?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    if (place.card === null) clearNew(list);
+    else {
+      if (reloaded) markNew(list, place.card + 1);
+      newCardsAreHere();
+    }
+    // The keyboard goes on from here too, not from the top of the page, and a screen reader says "New" with the card.
+    const next = (place.card === null ? now : cardsOf(list)[place.card + 1])?.querySelector<HTMLElement>("a");
+    if (place.card !== null) next?.setAttribute("aria-describedby", `${cardPart(list, place.card + 1)}-new`);
+    next?.focus({ preventScroll: true });
   });
 
   const move = (to: Move, which: "more" | "less") => (e: { preventDefault: () => void }) => {
@@ -99,6 +106,7 @@ export function FundingMore({ list, count, more, less }: { list: string; count: 
     const place: FundingPlace = { list, to: withoutPart(to.href), card: which === "more" ? count - 1 : null, from: count, y: 0, at: Date.now() };
     const now = held(place);
     if (now) keep({ ...place, y: topOf(now) });
+    if (which === "more") markNew(list, count);
     pressed.current = which;
     start(() => router.push(drawnBy(place.to), { scroll: false }));
   };

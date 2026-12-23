@@ -222,6 +222,7 @@ next-env.d.ts
 /components/custom/landing/funding-list.tsx
 /components/custom/landing/funding-more.client.tsx
 /components/custom/landing/funding-offer.client.tsx
+/components/custom/landing/funding-new.client.tsx
 /components/custom/landing/funding-place.ts
 /components/custom/landing/funding-share.client.tsx
 /components/custom/landing/funding.css
