@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repo": "RokctAI/sticks-web",
-  "commit": "0771ee18bd6f4abf03fc284adb6bcee4358678d9",
-  "taken_at": "2026-12-23T07:02:55Z",
-  "dir": "shots/0771ee18bd6f4abf03fc284adb6bcee4358678d9",
+  "commit": "4e363158fceeb83a79ba33da03159ced00cbe2fd",
+  "taken_at": "2026-12-23T08:25:37Z",
+  "dir": "shots/4e363158fceeb83a79ba33da03159ced00cbe2fd",
   "files": {
     "desktop-light.webp": {
       "width": 1200,
@@ -14,8 +14,8 @@
     "desktop-dark.webp": {
       "width": 1200,
       "height": 833,
-      "bytes": 32718,
-      "sha256": "29f7090e25f8bcdb3396f8e4beae611590d4911be3f506e420d54e1a2d550a64"
+      "bytes": 32712,
+      "sha256": "255c823f780f5346f577ff8d44746becd42255fb4a17b55165f0443e9a387234"
     },
     "option-light.webp": {
       "width": 800,
@@ -27,7 +27,7 @@
       "width": 800,
       "height": 500,
       "bytes": 21144,
-      "sha256": "bdc6c9e29e53c80c6d221b96645e7b5000634f969e67b1e12d0a77065f4ff1d0"
+      "sha256": "c75064a8d645cfa707bbbeac13f61dbecdf101d621b8a6705eb456a7e27392d9"
     },
     "phone-light.webp": {
       "width": 560,
