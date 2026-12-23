@@ -32,8 +32,6 @@ declare module "next-auth" {
   interface Session {
     user: {
       id: string;
-      apiKey?: string;
-      apiSecret?: string;
       roles?: string[];
       siteName?: string;
       isPaaS?: boolean;
@@ -70,7 +68,7 @@ declare module "next-auth" {
     /** Signed in at the platform address (one site): the platform's own staff, in no business. */
     platformAdmin?: boolean;
     allowed_models?: string[];
-    /** Returned by authorize; read by the jwt callback and refreshTokens(). */
+    /** Returned by authorize; kept nowhere. */
     refreshToken?: string | null;
     /** The subscription call failed at login; the defaults above are provisional. */
     subscriptionPending?: boolean;
