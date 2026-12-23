@@ -14,9 +14,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// usesticks.com/card's hub calls (Ray's standing rule, 2026-12-19: fix gaps without being asked). A coupon owner who
-// saved no card gets an emailed link with a token; the page asks the hub (guest cmds, by that token) what to show and,
-// on the button, for PayFast's own checkout. The token is the browser's word, so the hub checks it every time.
+// usesticks.com/card's hub calls (Ray's standing rule, 2026-12-19: fix gaps without being asked). Two people get a link
+// here with a token in it: a coupon owner who saved no card, and somebody whose plan is no longer paid, to pay again
+// (queue item 498). The page asks the hub (guest cmds, by that token) what to show and, on the button, for PayFast's own
+// checkout. The token is the browser's word, so the hub checks it every time.
 
 "use server";
 
@@ -33,8 +34,23 @@ export type CardInfo =
       free_until: string | null;
       first_charge_on: string;
       ended: boolean;
+      pay_again?: undefined;
     }
-  | { ok: false; reason: "unknown" | "saved" | "ended" | "service_unavailable" };
+  | PayAgainInfo
+  | { ok: false; reason: "unknown" | "saved" | "paid" | "ended" | "service_unavailable" };
+
+/** A plan that is no longer paid: its price is taken today, then every cycle. */
+export interface PayAgainInfo {
+  ok: true;
+  pay_again: true;
+  business: string;
+  plan: string;
+  price: string;
+  currency: string;
+  cycle: string;
+  /** The business can only be read until the plan is paid. */
+  closed: boolean;
+}
 
 export type CardCheckout =
   | { ok: true; payment: { url: string; fields: Record<string, string> } }
@@ -42,7 +58,7 @@ export type CardCheckout =
 
 async function hub(cmd: string, t: string): Promise<any> {
   const base = process.env.ROKCT_BASE_URL;
-  if (!base || !t || t.length > 128) return { ok: false, reason: base ? "unknown" : "service_unavailable" };
+  if (!base || !t || t.length > 512) return { ok: false, reason: base ? "unknown" : "service_unavailable" };
   try {
     const res = await fetch(`${base.replace(/\/$/, "")}${PLATFORM_GATEWAY_PATH}`, {
       method: "POST",

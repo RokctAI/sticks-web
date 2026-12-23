@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.81.0
+
+* The map of which SDK a page belongs to knows "Your business" on usesticks.com (`/handson/business`, erp).
+
+## 1.80.0
+
+* `platformCall` always sends a POST; its `method` option is gone (agent queue item 512). The server refuses a GET at the gateway, so the three calls that chose one were refused each time. Needs auth_sdk and tender_sdk from the same day, which no longer pass it. Built by Claude Duet.
+
 ## 1.79.0
 
 * The map of which SDK a page belongs to knows a business's own pages on usesticks.com: customers, quotes, invoices, products (erp) and tasks (productivity). `scripts/gen_sdk_routes.py` reads a site's own block of a manifest too. A plan without that SDK doesn't show the link.

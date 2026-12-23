@@ -58,6 +58,8 @@ export interface Book extends Brief {
   lines?: Line[];
   subtotal?: number;
   vat?: number;
+  /** What a draft needs because of the VAT number: "add" or "remove" VAT, or a "number" the owner can still give. */
+  vat_change?: "add" | "remove" | "number" | null;
   sent?: { to: string; at: string } | null;
   payments?: { name: string; date: string; amount: number; how: "bank" | "cash" }[];
   documents?: (Brief & { kind: Kind })[];
@@ -69,6 +71,26 @@ export interface Listed {
   currency: string;
   can_add: boolean;
 }
+
+/** The business itself, as api.erp.by_hand.business gives it. */
+export interface Business {
+  title: string;
+  country: string;
+  /** Empty for a business that isn't registered for VAT. */
+  vat_number: string;
+  /** The percentage a new quote or invoice gets. */
+  vat_rate: number;
+  can_change: boolean;
+}
+
+/** Why a step wasn't taken, when the server gave no words of its own. */
+export const NOT_DONE = {
+  closed: "This wasn't done. You don't have the rights for it, or the business's plan has ended.",
+  gone: "It isn't there any more.",
+  failed: "This didn't go through. Try again.",
+  // The server may have finished after we stopped waiting: a payment written down twice is worse than a look.
+  unsure: "We got no answer, so it may have gone through. Open this page again and look before you try once more.",
+};
 
 export type Step = "send" | "confirm" | "edit" | "remove" | "invoice" | "decline" | "cancel" | "paid";
 

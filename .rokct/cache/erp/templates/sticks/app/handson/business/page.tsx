@@ -1,0 +1,73 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// /handson/business: what the papers know about the business itself. For now
+// that is its VAT number (Ray 2026-12-20: "Vat we need vat number"): without
+// one no quote or invoice has VAT on it.
+
+import { Suspense } from "react";
+
+import { tx } from "@/app/lib/i18n/phrases";
+
+import { readBusiness } from "../books/books";
+import { getPanel } from "../person";
+import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
+import { REFUSALS } from "../work/result";
+import { VatNumber } from "./vat-number";
+
+const DONE: Record<string, string> = {
+  on: "Saved. New quotes and invoices have VAT on them from now on.",
+  changed: "Saved. New quotes and invoices show the new number.",
+  off: "Saved. New quotes and invoices have no VAT on them from now on.",
+};
+
+async function Business({ done }: { done?: string }) {
+  const b = await readBusiness();
+  if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
+  return (
+    <>
+      {done && DONE[done] && <WorkDone words={tx(DONE[done])} />}
+      <div className="work-record">
+        <section className="hub-card work-card">
+          <h2>{b.title}</h2>
+          <Facts
+            facts={[
+              { label: "VAT number", value: b.vat_number || tx("none yet") },
+              { label: "VAT you add", value: b.vat_rate ? `${b.vat_rate}%` : tx("none") },
+            ]}
+          />
+          <p className="hub-muted">
+            {tx(b.vat_number ? "VAT is added on top of your prices, and your invoices say Tax Invoice." : "Only a business that is registered for VAT may charge it. Your prices are what your customers pay.")}
+          </p>
+        </section>
+        <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />
+      </div>
+    </>
+  );
+}
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ done?: string }> }) {
+  await getPanel(); // signed in, or on to the sign-in page
+  const { done } = await searchParams;
+  return (
+    <div className="work">
+      <WorkHead title={tx("Your business")} />
+      <Suspense key={done} fallback={<WorkLoading />}>
+        <Business done={done} />
+      </Suspense>
+    </div>
+  );
+}

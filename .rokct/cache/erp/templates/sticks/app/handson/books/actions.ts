@@ -23,15 +23,9 @@ import { redirect } from "next/navigation";
 
 import { getPanel } from "../person";
 import { ask } from "../work/result";
-import { hrefOf, KINDS, type Book, type Kind, type Listed, type Step } from "./kinds";
+import { hrefOf, KINDS, NOT_DONE, type Book, type Kind, type Listed, type Step } from "./kinds";
 
 export type Saved = { problem?: string };
-
-const NOT_DONE = {
-  closed: "This wasn't done. You don't have the rights for it, or the business's plan has ended.",
-  gone: "It isn't there any more.",
-  failed: "This didn't go through. Try again.",
-};
 
 type Answer = Partial<Book> & { problem?: string; gone?: boolean; kind?: Kind; mailed?: string | false };
 
@@ -39,7 +33,7 @@ async function tell(cmd: string, payload: Record<string, unknown>): Promise<Answ
   await getPanel(); // signed in, or on to the sign-in page
   if (!(String(payload.kind) in KINDS)) return { problem: NOT_DONE.gone };
   const out = await ask<Answer>(cmd, payload);
-  return typeof out === "string" ? { problem: NOT_DONE[out] } : out;
+  return typeof out === "string" ? { problem: NOT_DONE[out === "failed" ? "unsure" : out] } : out;
 }
 
 export async function save(kind: Kind, name: string | null, values: Record<string, unknown>): Promise<Saved> {
@@ -68,5 +62,6 @@ export async function find(kind: "customers" | "products", words: string): Promi
 export async function pdfOf(kind: Kind, name: string): Promise<{ file: string; pdf: string } | { problem: string }> {
   const out = await tell("api.erp.by_hand.pdf", { kind, name });
   const { file, pdf } = out as { file?: string; pdf?: string };
-  return file && pdf ? { file, pdf } : { problem: out.problem ?? NOT_DONE.failed };
+  if (file && pdf) return { file, pdf };
+  return { problem: !out.problem || out.problem === NOT_DONE.unsure ? NOT_DONE.failed : out.problem }; // a PDF changes nothing: just try again
 }
