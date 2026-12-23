@@ -27,8 +27,6 @@ import { routeAllowed, type SdkList } from "@/components/custom/nav/sdk-access";
 export interface PanelPage {
   href: string;
   label: string;
-  /** One line on what the page is for, shown on the panel's home. */
-  hint?: string;
 }
 
 export interface PanelPerson {

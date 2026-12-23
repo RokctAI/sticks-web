@@ -17,21 +17,30 @@
 // The Sticks sign-up's plan dropdown (Ray 2026-12-14: "should be like
 // dropdown", "plan had price in dropdown"). The same Sticks plans the
 // landing's pricing lists, read on the server from the hub (cached there
-// for an hour), each labelled with its price: "Pro · $20/pm".
+// for an hour), each labelled with its price: "Pro · $20/pm", and the same
+// plans by the year after them: "Pro · $225/year".
 
 "use server";
 
-import { loadSticksPlans } from "@/components/custom/landing/sticks-sources.server";
+import { yearlyPlan } from "@/components/custom/landing/sticks-landing-config";
+import { SIGN_UP_PRICE_MS, loadSticksPlans } from "@/components/custom/landing/sticks-sources.server";
 
 export interface SticksPlanChoice {
+  /** What the form sends: "Pro", or "Pro (Yearly)" for the plan paid by the year. */
   name: string;
-  /** The hub's monthly cost, in `currency`; 0 for a free plan. */
+  /** The plan's own name, without the year. */
+  plan: string;
+  yearly: boolean;
+  /** The hub's cost for the month or the year, in `currency`; 0 for a free plan. */
   cost: number;
   currency: string;
 }
 
 /** The Sticks plans as the landing's pricing lists them (register/register-view.tsx prices them). */
 export async function sticksPlanChoices(): Promise<SticksPlanChoice[]> {
-  const plans = await loadSticksPlans();
-  return plans.filter((p) => p.name).map((p) => ({ name: p.name, cost: p.free ? 0 : p.cost, currency: p.currency }));
+  const plans = (await loadSticksPlans(SIGN_UP_PRICE_MS)).filter((p) => p.name);
+  return [
+    ...plans.map((p) => ({ name: p.name, plan: p.name, yearly: false, cost: p.free ? 0 : p.cost, currency: p.currency })),
+    ...plans.flatMap((p) => (p.year ? [{ name: yearlyPlan(p.name), plan: p.name, yearly: true, cost: p.year.cost, currency: p.currency }] : [])),
+  ];
 }

@@ -64,11 +64,13 @@ import {
   STICKS_FEED,
   STICKS_HEADER,
   STICKS_NAV,
+  STICKS_PRICING,
   STICKS_PRODUCT,
   STICKS_SIGN_IN,
   STICKS_SIGN_UP,
   STICKS_SITE_NAME,
   feedTime,
+  moneyText,
   perGap,
 } from "./sticks-landing-config";
 
@@ -790,6 +792,27 @@ export function useVisitorCountry(country = ""): string {
   return code;
 }
 
+/**
+ * Monthly or Yearly, above the plan cards (Ray 2026-12-23: "i dont see annual prices"). Both prices are in the page and
+ * this only picks which one shows, so with no script the cards stay as they were, by the month.
+ */
+export function PlanPeriod({ choice, children }: { choice: boolean; children: ReactNode }) {
+  const [year, setYear] = useState(false);
+  if (!choice) return <>{children}</>;
+  return (
+    <div className="plans-by" data-per={year ? "year" : "month"}>
+      <div className="plan-choice" role="group" aria-label={tx(STICKS_PRICING.choice)}>
+        {([[STICKS_PRICING.monthly, false], [STICKS_PRICING.yearly, true]] as const).map(([word, yearly]) => (
+          <button key={word} type="button" aria-pressed={year === yearly} onClick={() => setYear(yearly)}>
+            {tx(word)}
+          </button>
+        ))}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 /** Widths of the price's face (Montserrat Black) in hundredths of an em, measured in a browser. */
 const PRICE_WIDTHS: Readonly<Record<string, number>> = {
   0: 70, 1: 43, 2: 61, 3: 61, 4: 72, 5: 62, 6: 66, 7: 65, 8: 68, 9: 66, $: 66, "£": 69, "€": 83, ",": 30, ".": 30, " ": 30, "\u00a0": 30,
@@ -813,10 +836,7 @@ export function PlanPrice({ cost, top = cost, currency, per, rates, country = ""
   const code = useVisitorCountry(country);
   const local = currency === "USD" ? rates[code] : undefined;
   const shown = local ? local.currency : currency;
-  const money = (usd: number) =>
-    new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(
-      local ? Math.round(usd * local.fromUsd) : usd,
-    );
+  const money = (usd: number) => moneyText(local ? Math.round(usd * local.fromUsd) : usd, shown);
   return (
     <p
       className="plan-price"

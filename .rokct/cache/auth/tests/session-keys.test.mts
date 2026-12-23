@@ -173,7 +173,7 @@ test('the /admin pages open for an administrator and nobody else', async () => {
     return out instanceof Response ? new URL(out.headers.get('location')!).pathname : out;
   };
   for (const path of ['/admin', '/admin/settings/general']) {
-    assert.equal(await go(path, null), false);
+    assert.equal(await go(path, null), '/login');
     for (const role of ['user', 'seller', 'deliveryman', 'partner']) assert.equal(await go(path, role), '/');
     for (const role of ['System Manager', 'Administrator']) assert.equal(await go(path, role), true);
   }

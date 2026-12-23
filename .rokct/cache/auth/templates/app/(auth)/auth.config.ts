@@ -19,7 +19,7 @@ import { NextAuthConfig } from "next-auth";
 import { AI_FIRST } from "@/app/config/compose";
 import { routeAllowed } from "@/components/custom/nav/sdk-access";
 
-import { RETURN_TO_PARAM, safeReturnPath } from "./return-to";
+import { RETURN_TO_PARAM, safeReturnPath, withReturnPath } from "./return-to";
 
 /**
  * Where a signed-in person starts, on a site whose own front page stays the
@@ -30,6 +30,13 @@ const SIGNED_IN_HOME = safeReturnPath(process.env.ROKCT_SIGNED_IN_HOME);
 
 /** Who the /admin pages are for: the roles the server answers their calls to. */
 const ADMIN_ROLES = ["admin", "System Manager", "Administrator"];
+
+/**
+ * To the sign-in page, and from there back to the page that was wanted.
+ * NextAuth's own redirect names that page in a word the sign-in page doesn't read.
+ */
+const signInFirst = (wanted: URL) =>
+  Response.redirect(new URL(withReturnPath("/login", wanted.pathname + wanted.search), wanted));
 
 export const authConfig = {
   pages: {
@@ -55,13 +62,16 @@ export const authConfig = {
       if (session.user && token.sdks) (session.user as any).sdks = token.sdks;
       return session;
     },
-    authorized({ auth, request: { nextUrl } }) {
+    authorized({ auth, request: { nextUrl, method } }) {
       let isLoggedIn = !!auth?.user;
       let isOnChat = nextUrl.pathname.startsWith("/");
       let isOnRegister = nextUrl.pathname.startsWith("/register");
       let isOnLogin = nextUrl.pathname.startsWith("/login");
 
-      if (isLoggedIn && (isOnLogin || isOnRegister)) {
+      // Only a page that is opened: a page that is already open and signs the
+      // person in goes on asking this address (the emailed code after a
+      // sign-up), and a redirect would leave it without its answer.
+      if (isLoggedIn && (isOnLogin || isOnRegister) && method !== "POST") {
         // Already signed in: straight on to where the link was going.
         const next = safeReturnPath(nextUrl.searchParams.get(RETURN_TO_PARAM));
         return Response.redirect(new URL(next ?? SIGNED_IN_HOME ?? "/", nextUrl));
@@ -76,7 +86,7 @@ export const authConfig = {
 
       let isOnHandsOn = nextUrl.pathname.startsWith("/handson");
       if (isOnHandsOn && !isLoggedIn) {
-        return false;
+        return signInFirst(nextUrl);
       }
       // One site: a page of an SDK the business's plan leaves out doesn't open
       // by its address either (the menus leave it out, and the server refuses
@@ -90,7 +100,7 @@ export const authConfig = {
       // A site with a signed-in home of its own has no such pages and says
       // itself what the address answers (usesticks.com: page not found).
       if (!SIGNED_IN_HOME && /^\/admin(\/|$)/.test(nextUrl.pathname)) {
-        if (!isLoggedIn) return false;
+        if (!isLoggedIn) return signInFirst(nextUrl);
         const roles: string[] = (auth?.user as any)?.roles ?? [];
         if (roles.some((role) => ADMIN_ROLES.includes(role))) return true;
         return Response.redirect(new URL("/", nextUrl));

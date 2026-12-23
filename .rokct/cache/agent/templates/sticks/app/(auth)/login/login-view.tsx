@@ -97,7 +97,7 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
             {tx("Sign in")}
           </button>
           {(codeError || state.status === "failed") && (
-            <p className="sx-error" role="alert">{codeError ?? tx("That email and password don't match.")}</p>
+            <p className="sx-error" role="alert">{codeError ?? tx((state.unanswered && state.error) || "That email and password don't match.")}</p>
           )}
           <div className="sx-auth-links">
             <a href="/forgot-password">{tx("Forgot password?")}</a>

@@ -112,6 +112,46 @@ describe('one sign-in page for everyone', () => {
     assert.equal(g.__signedIn, undefined);
   });
 
+  it('says a password is wrong only when somebody said so', async () => {
+    const said = async (pwd: string) => { const s = await signIn('owner@acme.invalid', pwd); return [s.unanswered ?? false, s.error]; };
+    assert.deepEqual(await said('wrong'), [false, 'Invalid credentials.']);
+    assert.deepEqual(await said('too-many'), [true, 'Too many tries. Wait a few minutes, then try again.']);
+    assert.deepEqual(await said('down'), [true, "We can't sign you in right now. Try again in a few minutes."]);
+  });
+
+  it('and the same when only the business itself does not answer', async () => {
+    const replies: [any, RegExp][] = [
+      [() => { throw new PlatformGatewayError('network_error'); }, /right now/],
+      [() => { throw new PlatformGatewayError('http_error', 502); }, /right now/],
+      [() => { throw new PlatformGatewayError('http_error', 429); }, /Too many tries/],
+      [() => ({ message: 'Too many attempts. Try again later.', status_code: 429 }), /Too many tries/],
+    ];
+    for (const [reply, words] of replies) {
+      g.__replies['api.user.login'] = reply;
+      const state = await signIn('owner@acme.invalid', 'acme-pw');
+      assert.equal(state.unanswered, true);
+      assert.match(state.error!, words);
+    }
+    g.__replies['api.user.verify_login_otp'] = replies[0][0];
+    const code = await verifyTwoFactorCode({ email: 'ray@example.invalid', challenge: 'c1', code: '123456', siteName: PLATFORM });
+    assert.equal(code.status, 'two_factor'); // the code step stays open
+    assert.match(code.error!, /right now/);
+  });
+
+  it('signing out ends that sign-in at the server that gave it', async () => {
+    g.__calls = [];
+    g.__replies['api.user.logout'] = () => ({});
+    const out = g.__authConfig.events.signOut;
+    await out({ token: { apiKey: 'key1', apiSecret: 'secret1', siteName: ACME } });
+    assert.deepEqual(calls(), [['api.user.logout', ACME]]);
+    assert.equal(g.__calls[0].options.headers.Authorization, 'token key1:secret1');
+    delete g.__replies['api.user.logout'];
+    await out({ token: { apiKey: 'key1', apiSecret: 'secret1', siteName: ACME } }); // no answer: signed out here all the same
+    g.__calls = [];
+    for (const m of [{ token: null }, { token: {} }, { session: null }]) await out(m);
+    assert.deepEqual(g.__calls, []);
+  });
+
   it('signs in at the platform address while the server is not the one site yet', async () => {
     oneSiteServer = false;
     assert.equal((await signIn('ray@example.invalid', 'ray-pw')).status, 'success');

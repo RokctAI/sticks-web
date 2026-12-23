@@ -14,9 +14,4 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { redirect } from "next/navigation";
-
-// rokct.ai's front door: a corporate site has one page to show, and it is the landing.
-export default function Page() {
-  redirect("/landing");
-}
+export const revalidatePath = (path: string) => void (((globalThis as any).__revalidated ??= []) as string[]).push(path);
