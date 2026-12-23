@@ -1,0 +1,16 @@
+# Every change to the site is used in a real browser before it goes live, as a visitor does, against a made-up server
+# (agent queue item 690). How: RokctAI/The-Rokct-Protocol tools/site_tests.
+name: Visits
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: visits-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  usesticks:
+    uses: RokctAI/The-Rokct-Protocol/.github/workflows/site-tests.yml@main
+    with:
+      sites: sticks-web
+      refs: '{"sticks-web": "${{ github.event.pull_request.head.sha }}"}'
