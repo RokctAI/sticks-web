@@ -62,7 +62,7 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
     } else if (state.status === "two_factor" && state.twoFactor) {
       setTwoFactor(state.twoFactor);
     } else if (state.status === "failed") {
-      toast.error("Invalid credentials!");
+      toast.error((state.unanswered && state.error) || "Invalid credentials!");
     }
   }, [state, signedIn]);
 

@@ -751,6 +751,50 @@
           "to": "app/handson/sidebar-client.tsx"
         },
         {
+          "from": "templates/sticks/app/handson/home-view.tsx",
+          "to": "app/handson/home-view.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/home.css",
+          "to": "app/handson/home.css"
+        },
+        {
+          "from": "templates/sticks/app/handson/home-format.ts",
+          "to": "app/handson/home-format.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/home-parts.ts",
+          "to": "app/handson/home-parts.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/engine.ts",
+          "to": "app/handson/engine.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/stick-look.ts",
+          "to": "app/handson/stick-look.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/answer/page.tsx",
+          "to": "app/handson/answer/page.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/answer/answer-view.tsx",
+          "to": "app/handson/answer/answer-view.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/answer/answer-form.tsx",
+          "to": "app/handson/answer/answer-form.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/answer/actions.ts",
+          "to": "app/handson/answer/actions.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/answer/answer.css",
+          "to": "app/handson/answer/answer.css"
+        },
+        {
           "from": "templates/sticks/app/(auth)/login/login-view.tsx",
           "to": "app/(auth)/login/login-view.tsx"
         },
@@ -800,7 +844,10 @@
         "app/lib/i18n/phrases.ts",
         "app/styles/rokct-marquee.css",
         "components/ui/loading-shapes.tsx",
+        "app/lib/i18n/index.ts",
         "app/services/base/platform-gateway.ts",
+        "app/services/base/session.ts",
+        "app/services/base/tenant-hosts.ts",
         "components/custom/language-toggle.tsx",
         "components/custom/site-credit.tsx",
         "components/custom/landing/site-credit.ts",

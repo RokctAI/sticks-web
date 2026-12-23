@@ -31,7 +31,7 @@ import type { ReactNode } from "react";
 import { LOOKS, StickFigure } from "./sticks-art";
 import { STICKS_FOOTER } from "./sticks-landing-config";
 import { FooterApps, SticksHeader } from "./sticks-landing.client";
-import { downloadHref } from "./sticks-sources";
+import { chromeHref, downloadHref } from "./sticks-sources";
 import { loadDownloads } from "./sticks-sources.server";
 import { sticksFontClassName } from "./sticks-fonts";
 
@@ -52,7 +52,7 @@ export async function FundingFrame({ children }: { children: ReactNode }) {
   const links = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
-    chrome: downloadHref(downloads, "chrome"),
+    chrome: chromeHref(),
   };
   return (
     <div className={`stx fund ${sticksFontClassName}`}>

@@ -22,7 +22,7 @@
 import { useState } from "react";
 
 import { tx } from "@/app/lib/i18n/phrases";
-import { STICKS_PRICING, fill, pricePer } from "@/components/custom/landing/sticks-landing-config";
+import { STICKS_PRICING, fill, moneyText, pricePer } from "@/components/custom/landing/sticks-landing-config";
 
 import { cardCheckout, type CardInfo } from "./card-actions";
 
@@ -38,7 +38,7 @@ export function cardDay(iso: string | null | undefined): string {
 export function cardPrice(price: string, currency: string, cycle: string): string {
   const n = Number(price);
   const money = Number.isFinite(n)
-    ? new Intl.NumberFormat("en-ZA", { style: "currency", currency: currency || "ZAR", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n)
+    ? moneyText(n, currency || "ZAR", n % 1 ? 2 : 0)
     : `${currency} ${price}`;
   return pricePer(money, tx(cycle === "Yearly" ? STICKS_PRICING.per.Year : STICKS_PRICING.per.Month));
 }

@@ -89,6 +89,8 @@ export interface SticksPlan {
   storageGb: number | null;
   tenders: boolean;
   free: boolean;
+  /** The same plan paid by the year, when the hub sells one (Ray 2026-12-23: "i dont see annual prices"). */
+  year: { cost: number; trialDays: number } | null;
 }
 
 /** The visitor's country code (ISO 2), from the edge headers rokct.ai reads; "" when unknown. */
@@ -126,7 +128,7 @@ async function priceLocale(country: string): Promise<{ currency: string; rate: n
 /**
  * The Sticks plans: the hub's own plans and amounts (Ray, 2026-12-08:
  * "same amounts from hub, converted to rand if you in south africa"),
- * monthly rows only, in the plan's own currency. The page is cached for
+ * one card per plan with its price by the month and by the year, in the plan's own currency. The page is cached for
  * every visitor, so the conversion to the visitor's currency happens in the
  * browser (PlanPrice) from loadPriceRates. No price is written in this repo.
  * A failed or empty answer (hub restarting) keeps the last good list; empty
@@ -142,9 +144,11 @@ async function priceLocale(country: string): Promise<{ currency: string; rate: n
  */
 const HUB_TTL_MS = 60 * 60 * 1000;
 const FAIL_RETRY_MS = 5 * 60 * 1000;
+/** On the sign-up page a price is what PayFast is asked next, so it is at most this old there. */
+export const SIGN_UP_PRICE_MS = 60 * 1000;
 const swrStore = new Map<string, { value: unknown; at: number; pending: Promise<unknown> | null }>();
 
-function swr<T>(key: string, load: () => Promise<T>): Promise<T> {
+function swr<T>(key: string, load: () => Promise<T>, waitAfterMs = Infinity): Promise<T> {
   const hit = swrStore.get(key);
   const refresh = () => {
     const entry = swrStore.get(key) ?? { value: undefined, at: 0, pending: null };
@@ -167,20 +171,22 @@ function swr<T>(key: string, load: () => Promise<T>): Promise<T> {
     return entry.pending as Promise<T>;
   };
   if (!hit || hit.at === 0) return refresh();
+  // A caller that needs today's answer waits for it; without one it takes what we have.
+  if (Date.now() - hit.at > waitAfterMs) return refresh().catch(() => hit.value as T);
   if (Date.now() - hit.at > HUB_TTL_MS) void refresh().catch(() => undefined);
   return Promise.resolve(hit.value as T);
 }
 
 let lastGoodPlans: SticksPlan[] = [];
 
-export async function loadSticksPlans(): Promise<SticksPlan[]> {
+export async function loadSticksPlans(waitAfterMs?: number): Promise<SticksPlan[]> {
   // An empty answer is not kept: the next view asks the hub again.
   return swr("plans", async () => {
     const plans = await fetchSticksPlans();
     if (plans.length === 0) throw new Error("no plans");
     lastGoodPlans = plans;
     return plans;
-  }).catch(() => lastGoodPlans);
+  }, waitAfterMs).catch(() => lastGoodPlans);
 }
 
 async function fetchSticksPlans(): Promise<SticksPlan[]> {
@@ -190,12 +196,16 @@ async function fetchSticksPlans(): Promise<SticksPlan[]> {
     const response = await platformCall<unknown>("control:get_subscription_plans", { category: STICKS_PLAN_CATEGORY }, { requireAuth: false });
     const rows = Array.isArray(response) ? response : (response as { message?: unknown } | null)?.message;
     if (!Array.isArray(rows)) return [];
-    return rows
-      .filter((r: Record<string, unknown>) => String(r.billing_cycle ?? "Monthly") === "Monthly" && Number(r.allow_self_subscription ?? 1) === 1)
+    const nameOf = (r: Record<string, unknown>) => String(r.plan_name ?? r.item ?? "").replace(/\s*\((Monthly|Yearly)\)\s*$/, "");
+    const sold = rows.filter((r: Record<string, unknown>) => Number(r.allow_self_subscription ?? 1) === 1);
+    const by = (cycle: string) => sold.filter((r: Record<string, unknown>) => String(r.billing_cycle ?? "Monthly") === cycle);
+    const years = by("Yearly");
+    return by("Monthly")
       .map((r: Record<string, unknown>) => {
         const cost = Number(r.cost);
+        const y = years.find((x: Record<string, unknown>) => nameOf(x) === nameOf(r) && Number(x.cost) > 0 && String(x.currency ?? "USD") === String(r.currency ?? "USD"));
         return {
-          name: String(r.plan_name ?? r.item ?? "").replace(/\s*\((Monthly|Yearly)\)\s*$/, ""),
+          name: nameOf(r),
           cost,
           currency: String(r.currency ?? "USD"),
           interval: "Month",
@@ -203,6 +213,7 @@ async function fetchSticksPlans(): Promise<SticksPlan[]> {
           storageGb: Number(r.storage_quota_gb) > 0 ? Number(r.storage_quota_gb) : null,
           tenders: Number(r.enable_tenders) === 1,
           free: Number(r.is_free_plan) === 1 || cost === 0,
+          year: y ? { cost: Number(y.cost), trialDays: Number(y.trial_period_days ?? 0) || 0 } : null,
         };
       })
       .filter((p) => p.name && Number.isFinite(p.cost));
@@ -219,12 +230,12 @@ let lastGoodRates: PriceRates = {};
  * currency (ZAR), so local = rate(country) / rate(US). A country the hub does
  * not answer for is left out, and its visitors see the plan's own amount.
  */
-export async function loadPriceRates(edgeCountry = ""): Promise<PriceRates> {
+export async function loadPriceRates(edgeCountry = "", waitAfterMs?: number): Promise<PriceRates> {
   return swr(`rates:${edgeCountry}`, async () => {
     const rates = await fetchPriceRates(edgeCountry);
     if (Object.keys(rates).length === 0) throw new Error("no rates");
     return rates;
-  }).catch(() => lastGoodRates);
+  }, waitAfterMs).catch(() => lastGoodRates);
 }
 
 async function fetchPriceRates(edgeCountry: string): Promise<PriceRates> {

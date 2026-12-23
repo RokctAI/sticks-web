@@ -18,13 +18,14 @@
 // (agent-register-provision.ts, the hub's provision_new_tenant under the
 // deployment's administrator keys) with the Sticks plan name turned back
 // into the hub's catalogue name. The landing and the dropdown show plans
-// as the hub lists them minus the " (Monthly)" suffix; the provisioner
-// looks plans up by their full plan_name.
+// as the hub lists them minus the " (Monthly)" suffix (a yearly one keeps
+// its " (Yearly)"); the provisioner looks plans up by their full plan_name.
 
 import agentRegisterProvisioner from "@/app/(auth)/agent-register-provision";
 import type { RegisterOutcome, RegisterProvisioner, RegisterSubmission } from "@/app/(auth)/register-provision";
 import { getSubscriptionPlans } from "@/lib/actions/getSubscriptionPlans";
 import { NO_NAME } from "@/components/custom/auth/agent-sign-up-refusal";
+import { yearlyPlan } from "@/components/custom/landing/sticks-landing-config";
 import { loadSticksPlans } from "@/components/custom/landing/sticks-sources.server";
 
 const SUFFIX = /\s*\((Monthly|Yearly)\)\s*$/;
@@ -44,8 +45,8 @@ const sticksRegisterProvisioner: RegisterProvisioner = {
     // Supacharge or other product's tenant). The form's plan is the browser's word, so it is checked on the
     // server against the Sticks plans the dropdown lists (the hub's Sticks category) before the hub is called.
     const shown = (submission.values.plan ?? "").trim();
-    const sticksPlans = (await loadSticksPlans()).map((p) => p.name);
-    if (!shown || !sticksPlans.includes(shown.replace(SUFFIX, ""))) {
+    const sticksPlan = (await loadSticksPlans()).find((p) => p.name === shown.replace(SUFFIX, ""));
+    if (!shown || !sticksPlan || (shown === yearlyPlan(sticksPlan.name) && !sticksPlan.year)) {
       return { status: "invalid_data", error: "Please choose a Sticks plan." };
     }
     // Without a name nothing would be made, and the page would go on as if it had been.

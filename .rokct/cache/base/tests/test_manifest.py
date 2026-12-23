@@ -73,7 +73,6 @@ KERNEL_TENANT_HOST_CONTROL = os.path.join(KERNEL, "tenant-host-control.ts")
 TENANT_HOST_CONTROL_TESTS = os.path.join(HERE, "tenant-host-control.test.mts")
 # base_sdk 1.30.0: platformCall's one retry on the tenant's other origin.
 KERNEL_PLATFORM_GATEWAY = os.path.join(KERNEL, "platform-gateway.ts")
-PLATFORM_GATEWAY_TESTS = os.path.join(HERE, "platform-gateway.test.mts")
 SITE_METADATA_LIB = os.path.join(SDK_ROOT, "templates", "app", "lib", "site-metadata.ts")
 SITE_METADATA_ICONS_TESTS = os.path.join(HERE, "site-metadata-icons.test.mts")
 HEADER_MENU_REGISTRY = os.path.join(LANDING, "header-menu.ts")
@@ -337,6 +336,7 @@ declare module "react" {
 }
 declare module "server-only" {}
 declare module "@/app/config/platform" { export const PLATFORM_NAME: string; }
+declare module "@/app/lib/i18n/phrases" { export function tx<T>(value: T): T; }
 declare module "next-themes" {
   import type { ReactNode } from "react";
   export type Attribute = `data-${string}` | "class";
@@ -613,10 +613,11 @@ class TestManifest(unittest.TestCase):
                     )
                 with open(os.path.join(tmp, fname), "w", encoding="utf-8") as f:
                     f.write(staged)
-            shutil.copy(PLATFORM_GATEWAY_TESTS, os.path.join(tmp, "platform-gateway.test.mts"))
+            for name in ("platform-gateway.test.mts", "visitor-call.test.mts"):
+                shutil.copy(os.path.join(HERE, name), os.path.join(tmp, name))
             run = subprocess.run(
                 [node, "--experimental-strip-types", "--no-warnings", "--test",
-                 os.path.join(tmp, "platform-gateway.test.mts")],
+                 os.path.join(tmp, "platform-gateway.test.mts"), os.path.join(tmp, "visitor-call.test.mts")],
                 capture_output=True, text=True, timeout=120,
             )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
@@ -1843,6 +1844,8 @@ class TestRegistryMarkers(unittest.TestCase):
         # side only (app/site-shots/[file]/route.ts). It is the shell's own
         # repo, not a placeholder asset, and no browser ever loads from it.
         "raw.githubusercontent.com",
+        # 1.65.0: where the maker's name in the site credit links (Ray 2026-11-21), a link and no asset.
+        "cortexagency.co",
     }
 
     def test_no_base_default_references_a_third_party_cdn(self):
@@ -3483,8 +3486,8 @@ class TestRegistryMarkers(unittest.TestCase):
             "window.scrollTo({ top: 0, behavior: scrollBehaviour(reducedMotion) });",
             "event.currentTarget.blur();",
             '      type="button"',
-            "      aria-label={label}",
-            "      title={label}",
+            "      aria-label={name}",
+            "      title={name}",
             "      aria-hidden={!visible}",
             "      tabIndex={visible ? 0 : -1}",
             '      data-back-to-top={visible ? "shown" : "hidden"}',
@@ -3616,6 +3619,15 @@ class TestRegistryMarkers(unittest.TestCase):
                        "safe-area-inset-right", "ri-arrow-up-line"):
             self.assertIn(needle, doc, needle)
 
+    def test_back_to_top_speaks_the_visitors_language(self):
+        """1.77.1: "Top" stayed English on an Afrikaans page (queue item 396)."""
+        button = read(BACK_TO_TOP)
+        self.assertIn("tx(visibleLabel(config, site.siteName))", button)
+        self.assertIn("tx(label)", button)
+        with open(os.path.join(SDK_ROOT, "templates/app/lib/i18n/sdk/base.json"), encoding="utf-8") as f:
+            book = json.load(f)["af"]["__phrases"]
+        self.assertEqual((book["Top"], book["Back to top"]), ("Bo", "Terug na bo"))
+
     def test_back_to_top_is_configured_per_site(self):
         """1.56.0 (Ray, 2026-10-31: the button is customisable per site -
         colour, position, icon, on/off - and must not look the same on every
@@ -3672,7 +3684,7 @@ class TestRegistryMarkers(unittest.TestCase):
             "bg-transparent border-0",
             "motion-safe:[transition-duration:var(--back-to-top-duration,200ms)]",
             "var(--back-to-top-radius, ${defaultRadius(config.shape)})",
-            "      aria-label={label}",
+            "      aria-label={name}",
         ):
             self.assertIn(needle, button, needle)
         code = LINE_COMMENT_RE.sub("", BLOCK_COMMENT_RE.sub("", button))
@@ -3757,10 +3769,12 @@ declare module "react" {
         with tempfile.TemporaryDirectory() as tmp:
             button = read(BACK_TO_TOP).replace(
                 'from "@/components/custom/landing/back-to-top"', 'from "./back-to-top"'
-            )
+            ).replace('from "@/app/lib/i18n/phrases"', 'from "./phrases"')
             self.assertNotIn('from "@/', button, "the component imports something the stage does not cover")
             with open(os.path.join(tmp, "back-to-top.tsx"), "w", encoding="utf-8") as f:
                 f.write(button)
+            with open(os.path.join(tmp, "phrases.d.ts"), "w", encoding="utf-8") as f:
+                f.write("export declare function tx<T>(value: T): T;\n")
             shutil.copy(BACK_TO_TOP_RULES, os.path.join(tmp, "back-to-top.ts"))
             with open(os.path.join(tmp, "stubs.d.ts"), "w", encoding="utf-8") as f:
                 f.write(stubs)

@@ -266,13 +266,27 @@ class TestSticksDesignRules(unittest.TestCase):
     def test_downloads_only_go_through_the_site_route(self):
         page = landing("sticks-landing.tsx")
         # downloadHref gives /download/<platform> or nothing (tested under node below).
-        for platform in ("android", "windows", "chrome"):
+        for platform in ("android", "windows"):
             self.assertIn(f'href: downloadHref(downloads, "{platform}")', page)
             self.assertIn(f'{platform}: downloadHref(downloads, "{platform}")', page)
         self.assertEqual(set(re.findall(r'href="(/download[^"]*)"', page)), {"/download/android"})
         self.assertNotIn("github.com", page)
         self.assertNotIn("releaseUrl", page)
         self.assertNotIn("browser_download_url", page)
+
+    def test_no_chrome_button_before_the_store_has_the_extension(self):
+        # Ray 2026-12-23: "in site chrome button is taking me to repo while
+        # extension doesnt exist yet". Every page asks chromeHref (tested under
+        # node below), and a menu or row without an address has no Chrome entry.
+        for text in (landing("sticks-landing.tsx"), landing("funding.tsx"), read(os.path.join(STICKS, "components", "custom", "site-shell.tsx"))):
+            self.assertIn("chrome: chromeHref()", text)
+            self.assertNotIn("/download/chrome", text)
+        self.assertIn('.filter((p) => p.key !== "chrome" || p.href)', landing("sticks-landing.tsx"))
+        self.assertIn('STICKS_HEADER.menu.filter((m) => m.key !== "chrome" || links.chrome)', landing("sticks-landing.client.tsx"))
+        route = read(os.path.join(STICKS, "app", "download", "[platform]", "route.ts"))
+        chrome = route[route.index('if (platform === "chrome")'):route.index("const downloads = await")]
+        self.assertIn('CHROME_STORE_URL : "/"', chrome)
+        self.assertNotIn("releaseUrl", chrome)
 
     def test_header_has_the_language_toggle(self):
         client = landing("sticks-landing.client.tsx")
@@ -345,9 +359,20 @@ class TestSticksSignUpRows(unittest.TestCase):
         self.assertIn(".stx .sx-price{white-space:nowrap}", read(os.path.join(STICKS, "components/custom/sticks-auth.css")))
         self.assertIn('className="sx-price"', read(os.path.join(STICKS, "app/card/card-view.tsx")))
 
+    def test_a_year_is_a_choice_and_the_month_shows_first(self):
+        # Ray 2026-12-23: "i dont see annual prices". Both prices are in the page; the month shows until somebody picks.
+        page, css = landing("sticks-landing.tsx"), landing("sticks-landing.css")
+        self.assertIn("useState(false)", landing("sticks-landing.client.tsx").split("function PlanPeriod", 1)[1][:200])
+        self.assertIn(".stx .plans-by[data-per=month] .by-year,.stx .plans-by[data-per=year] .by-month{display:none}", css)
+        self.assertIn('button(yearlyPlan(p.name), "by-year")', page)
+        book = json.loads(read(os.path.join(STICKS, "app/lib/i18n/sdk/sticks.json")))["af"]["__phrases"]
+        for english in ("Monthly", "Yearly", "How you pay", "/year", "12 months for the price of {months}", "{plan}, yearly"):
+            self.assertIn(english, book)
+            self.assertIn('"%s"' % english, landing("sticks-landing-config.ts"))
+
     def test_plan_drops_its_price_on_business_only(self):
         view = self.view()
-        self.assertIn("if (!withPrice) return p.name;", view)
+        self.assertIn("if (!withPrice) return p.yearly ? fill(tx(STICKS_PRICING.yearName), { plan: p.plan }) : p.name;", view)
         self.assertIn("planLabel(p, rates, code, kind !== \"business\")", view)
 
 

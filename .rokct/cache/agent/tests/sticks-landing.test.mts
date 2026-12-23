@@ -23,8 +23,10 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  CHROME_STORE_URL,
   STICKS_RELEASES_PAGE,
   TOUR_FALLBACK,
+  chromeHref,
   downloadHref,
   missingDarkScreens,
   pickDownloads,
@@ -33,7 +35,7 @@ import {
   tourScreenFiles,
   tourScreenUrl,
 } from './sticks-sources.ts';
-import { STICKS_ASK, STICKS_BETWEEN, STICKS_DOWNLOAD, STICKS_GALLERY, STICKS_MEET, STICKS_PRICING, feedTime, fill, pricePer } from './sticks-landing-config.ts';
+import { STICKS_ASK, STICKS_BETWEEN, STICKS_DOWNLOAD, STICKS_GALLERY, STICKS_MEET, STICKS_PRICING, feedTime, fill, moneyText, planSignUpHref, pricePer, yearInMonths, yearlyPlan } from './sticks-landing-config.ts';
 
 const DL = 'https://github.com/RokctAI/sticks/releases/download/v1.2.12/';
 const RELEASE = {
@@ -57,13 +59,14 @@ describe('pickDownloads: the newest release, never an invented link', () => {
     assert.equal(d.android?.sizeMb, 30);
     assert.equal(d.windows?.url, DL + 'sticks-windows-setup-v1.2.12.exe');
     assert.equal(d.windows?.sizeMb, null);
-    assert.equal(d.chrome, null, 'update_package.zip is not the Chrome extension');
   });
 
-  it('links the Teach a Stick Chrome extension zip when the release carries it', () => {
-    const zip = { name: 'teach-a-stick-v0.1.0.zip', browser_download_url: DL + 'teach-a-stick-v0.1.0.zip' };
-    const d = pickDownloads({ ...RELEASE, assets: [...RELEASE.assets, zip] });
-    assert.equal(d.chrome?.url, DL + 'teach-a-stick-v0.1.0.zip');
+  it('offers Chrome only with the extension\'s own page in the Chrome store', () => {
+    assert.equal(chromeHref(null), null);
+    assert.equal(chromeHref('https://chromewebstore.google.com/'), null, 'the store\'s front page is not the extension');
+    assert.equal(chromeHref('https://github.com/RokctAI/sticks/releases'), null);
+    assert.equal(chromeHref('https://chromewebstore.google.com/detail/teach-a-stick/abc'), '/download/chrome');
+    assert.equal(chromeHref(), CHROME_STORE_URL ? '/download/chrome' : null);
   });
 
   it('leaves out a platform the release does not carry', () => {
@@ -95,12 +98,11 @@ describe('pickDownloads: the newest release, never an invented link', () => {
 
   it('sends every download button to this site, never to the release file', () => {
     const file = { file: 'app-v1.2.12.apk', url: DL + 'app-v1.2.12.apk', sizeMb: 30 };
-    const ready = { ...pickDownloads({ assets: [] }), state: 'ready', android: file, windows: file, chrome: null } as const;
+    const ready = { ...pickDownloads({ assets: [] }), state: 'ready', android: file, windows: file } as const;
     assert.equal(downloadHref(ready, 'android'), '/download/android');
     assert.equal(downloadHref(ready, 'windows'), '/download/windows');
-    assert.equal(downloadHref(ready, 'chrome'), null);
     const unknown = pickDownloads(undefined);
-    for (const p of ['android', 'windows', 'chrome'] as const) assert.equal(downloadHref(unknown, p), `/download/${p}`);
+    for (const p of ['android', 'windows'] as const) assert.equal(downloadHref(unknown, p), `/download/${p}`);
   });
 });
 
@@ -177,8 +179,33 @@ describe('copy helpers', () => {
 });
 
 describe('a price and its period (Ray 2026-12-22: just use "/pm")', () => {
-  it('writes a month as /pm straight after the price, and leaves a year as it was', () => {
+  it('an amount reads the same wherever it is written', () => {
+    const plain = (t: string) => t.replace(/\u00a0/g, ' ');
+    assert.deepEqual([180, 1800, 1234567].map((n) => plain(moneyText(n, 'ZAR'))), ['R 180', 'R 1 800', 'R 1 234 567']);
+    assert.equal(plain(moneyText(1180.5, 'ZAR', 2)), 'R 1 180.50');
+    assert.match(moneyText(100, 'USD'), /\$100$/);
+    assert.match(moneyText(20, 'GBP'), /£20$/);
+  });
+  it('writes a month as /pm and a year as /year, straight after the price', () => {
     assert.equal(pricePer('$20', STICKS_PRICING.per.Month), '$20/pm');
-    assert.equal(pricePer('$200', STICKS_PRICING.per.Year), '$200 a year');
+    assert.equal(pricePer('$200', STICKS_PRICING.per.Year), '$200/year');
+    assert.equal(pricePer('$5', STICKS_PRICING.per.Week), '$5 a week');
+  });
+});
+
+describe('a plan paid by the year (Ray 2026-12-23: "i dont see annual prices")', () => {
+  it('says how many months a year costs, never fewer than it does', () => {
+    assert.equal(yearInMonths(10, 100), 10);
+    assert.equal(yearInMonths(25, 225), 9);
+    assert.equal(yearInMonths(40, 360), 9);
+    assert.equal(yearInMonths(100, 800), 8);
+    assert.equal(yearInMonths(25, 230), 10, 'nine months and a bit is ten');
+  });
+  it('says nothing when a year is no cheaper, or a price is missing', () => {
+    for (const [month, year] of [[10, 120], [10, 130], [10, 115], [0, 100], [10, 0]]) assert.equal(yearInMonths(month, year), null);
+  });
+  it("names it as the hub does, and the sign-up link carries that name", () => {
+    assert.equal(yearlyPlan('Pro'), 'Pro (Yearly)');
+    assert.equal(new URL(planSignUpHref(yearlyPlan('Pro')), 'https://x.example').searchParams.get('plan'), 'Pro (Yearly)');
   });
 });

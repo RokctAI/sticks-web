@@ -82,6 +82,7 @@ import {
   registerControlTenantHostResolver,
   sameTenantOrigin,
 } from './tenant-host-control';
+import { fetchForVisitor, visitorAddress } from './visitor-call';
 
 export { PLATFORM_GATEWAY_METHOD, PLATFORM_GATEWAY_PATH };
 
@@ -168,11 +169,22 @@ export async function resolveTenantBaseUrl(
 async function requestHost(
   request?: RequestLike | null,
 ): Promise<string | undefined> {
-  const fromRequest = hostFromHeaders(request?.headers);
-  if (fromRequest) return fromRequest;
+  return hostFromHeaders(request?.headers) ?? fromRequestHeaders(hostFromHeaders);
+}
+
+/** The address of the visitor whose request this is (see visitor-call.ts). */
+export async function currentVisitor(
+  request?: RequestLike | null,
+): Promise<string | undefined> {
+  return visitorAddress(request?.headers) ?? fromRequestHeaders(visitorAddress);
+}
+
+async function fromRequestHeaders(
+  read: (headers: RequestLike['headers']) => string | undefined,
+): Promise<string | undefined> {
   try {
     const { headers } = await import('next/headers');
-    return hostFromHeaders(await headers());
+    return read(await headers());
   } catch (e) {
     if (isNextRenderSignal(e)) throw e;
     return undefined; // no request scope (static render, script, test)
@@ -204,6 +216,13 @@ export interface PlatformCallOptions extends TenantResolutionInput {
    * request-scope reads.
    */
   requireAuth?: boolean;
+  /**
+   * `true` for a call the server counts by address (signing in, signing up,
+   * codes): it is counted against the visitor, not against this website for
+   * all its visitors together (visitor-call.ts). Reads the request's headers,
+   * so not for a page that is cached.
+   */
+  visitor?: boolean;
   /**
    * `false` (the default) keeps the historical contract: `null` on any
    * failure. `true` throws a [PlatformGatewayError] instead — for callers
@@ -373,6 +392,7 @@ export async function platformCall<T = unknown>(
 
   try {
     let query = '';
+    const visitor = options.visitor ? await currentVisitor(options.request) : undefined;
     const init: RequestInit & {
       next?: { revalidate?: number | false; tags?: string[] };
     } = {
@@ -414,10 +434,11 @@ export async function platformCall<T = unknown>(
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeout);
       try {
-        return await fetch(`${origin}${PLATFORM_GATEWAY_PATH}${query}`, {
-          ...init,
-          signal: controller.signal,
-        });
+        return await fetchForVisitor(
+          `${origin}${PLATFORM_GATEWAY_PATH}${query}`,
+          { ...init, signal: controller.signal },
+          visitor,
+        );
       } finally {
         clearTimeout(timeoutId);
       }

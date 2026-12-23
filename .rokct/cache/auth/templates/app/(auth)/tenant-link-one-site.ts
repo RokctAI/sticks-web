@@ -86,6 +86,7 @@ const oneSiteTenantLink: TenantLink = {
           session: null,
           requireAuth: false,
           throwOnError: true,
+          visitor: true,
         },
       );
       const site = typeof answer?.site === "string" ? answer.site : null;
@@ -95,7 +96,7 @@ const oneSiteTenantLink: TenantLink = {
     } catch (e) {
       const status = e instanceof PlatformGatewayError ? e.status : undefined;
       if (status === 404) return own; // not the one site yet
-      if (status === 401 || status === 429) return { siteName: null, refused: true };
+      if (status === 401) return { siteName: null, refused: true };
       throw e;
     }
   },

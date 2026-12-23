@@ -21,7 +21,7 @@
 // "Pick a plan, make an account. You can change plan later.", then the
 // Business | Personal pill (Business selected), Plan as one dropdown
 // (preselected from ?plan=) with each plan's price ("Pro · $20/pm") on
-// Personal and the plan's name only on Business, where Company name shares
+// Personal and the plan's name only on Business ("Pro, yearly" for the year), where Company name shares
 // its row (queue 80),
 // Company name (Business only; Ray 2026-12-15: Personal says nothing more),
 // Name, Email, Password, a full-width "Create account" pill
@@ -63,6 +63,7 @@ import {
   signUpRefusal,
   type SignUpRefusal,
 } from "@/components/custom/auth/agent-sign-up-refusal";
+import { AccountReady } from "@/components/custom/auth/sticks-paid-signup";
 import { forgetHeldForm, holdForm, readHeldForm } from "@/components/custom/auth/agent-held-form";
 import {
   loadRegisterConfig,
@@ -74,7 +75,7 @@ import { SiteShell } from "@/components/custom/site-shell";
 import { sticksPlanChoices, type SticksPlanChoice } from "@/app/(auth)/sticks-register-actions";
 import { tx } from "@/app/lib/i18n/phrases";
 import { useVisitorCountry } from "@/components/custom/landing/sticks-landing.client";
-import { STICKS_PRICING, pricePer } from "@/components/custom/landing/sticks-landing-config";
+import { STICKS_PRICING, fill, moneyText, pricePer } from "@/components/custom/landing/sticks-landing-config";
 import type { PriceRates } from "@/components/custom/landing/sticks-sources";
 
 /**
@@ -83,13 +84,12 @@ import type { PriceRates } from "@/components/custom/landing/sticks-sources";
  * queue 80): the plan's name only, so the row has room for the company.
  */
 export function planLabel(p: SticksPlanChoice, rates: PriceRates, code: string, withPrice = true): string {
-  if (!withPrice) return p.name;
+  if (!withPrice) return p.yearly ? fill(tx(STICKS_PRICING.yearName), { plan: p.plan }) : p.name;
   if (!(p.cost > 0)) return p.name.toLowerCase() === "free" ? p.name : `${p.name} · ${tx("Free")}`;
   const local = p.currency === "USD" ? rates[code] : undefined;
   const amount = local ? Math.round(p.cost * local.fromUsd) : p.cost;
   const shown = local ? local.currency : p.currency;
-  const money = new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(amount);
-  return `${p.name} · ${pricePer(money, tx(STICKS_PRICING.per.Month))}`;
+  return `${p.plan} · ${pricePer(moneyText(amount, shown), tx(p.yearly ? STICKS_PRICING.per.Year : STICKS_PRICING.per.Month))}`;
 }
 
 export interface RegisterViewProps {
@@ -155,6 +155,9 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
   const [coupon, setCoupon] = useState(() => (prefilled.voucher_code ?? "").toUpperCase());
   const [couponOpen, setCouponOpen] = useState(() => Boolean(prefilled.voucher_code));
   const [Step, setStep] = useState<ComponentType<RegisterStepProps> | null>(null);
+  // The emailed code is done. One function for good: the code step asks again whenever it changes.
+  const [verified, setVerified] = useState(false);
+  const finish = useCallback(() => setVerified(true), []);
   const [state, formAction, pending] = useActionState<ActionState, FormData>(send, { status: "idle" });
 
   // Only when the server could not read the hub: ask once more from here.
@@ -207,10 +210,9 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
         const Loaded = (await first.load()).default;
         setStep(() => Loaded);
       }
-      else if (next) router.replace(next);
-      else router.refresh();
+      else finish();
     });
-  }, [done, next, router]);
+  }, [done, finish]);
 
   useEffect(() => {
     if (state.status === "payment" && state.payment) {
@@ -254,8 +256,14 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     startTransition(() => formAction(fd));
   };
 
+  if (verified) {
+    return (
+      <SiteShell>
+        <AccountReady next={next} />
+      </SiteShell>
+    );
+  }
   if (done && Step) {
-    const finish = () => (next ? router.replace(next) : router.refresh());
     return (
       <SiteShell>
         <Step next={finish} skip={finish} email={email} siteName={state.siteName ?? null} />
@@ -295,11 +303,16 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
             <span>{tx("Plan")}</span>
             <select name="plan" required value={plan} onChange={(e) => setPlan(e.target.value)}>
               {plans.length === 0 && <option value={plan}>{plan || tx(noPlans ? "No plans" : "Loading plans…")}</option>}
-              {plans.map((p) => (
-                <option key={p.name} value={p.name}>
-                  {planLabel(p, rates, code, kind !== "business")}
-                </option>
-              ))}
+              {[false, true].map((yearly) => {
+                const list = plans.filter((p) => p.yearly === yearly);
+                const options = list.map((p) => (
+                  <option key={p.name} value={p.name}>
+                    {planLabel(p, rates, code, kind !== "business")}
+                  </option>
+                ));
+                if (list.length === 0 || list.length === plans.length) return options;
+                return <optgroup key={String(yearly)} label={tx(yearly ? STICKS_PRICING.yearly : STICKS_PRICING.monthly)}>{options}</optgroup>;
+              })}
             </select>
           </label>
           {kind === "business" && (

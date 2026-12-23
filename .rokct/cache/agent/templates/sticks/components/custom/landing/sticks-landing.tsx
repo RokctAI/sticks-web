@@ -76,11 +76,13 @@ import {
   STICKS_UNDER,
   fill,
   planSignUpHref,
+  yearInMonths,
+  yearlyPlan,
   roleSignUpHref,
   STICKS_RULES,
 } from "./sticks-landing-config";
-import { CardsReveal, FooterApps, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { CardsReveal, FooterApps, PlanPeriod, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
+import { chromeHref, downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadPriceRates, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
@@ -130,8 +132,8 @@ function DownloadRow({ downloads, onInk = false }: { downloads: Downloads; onInk
   const platforms = [
     { key: "android", label: STICKS_DOWNLOAD.android, icon: <RiAndroidFill />, href: downloadHref(downloads, "android"), cls: "btn btn-go" },
     { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <WindowsMark />, href: downloadHref(downloads, "windows"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
-    { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: downloadHref(downloads, "chrome"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
-  ];
+    { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: chromeHref(), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
+  ].filter((p) => p.key !== "chrome" || p.href); // no Chrome button before the store has the extension
   // Android on a phone shows the short label; the full one ran off the button (queue 56).
   const label = (p: (typeof platforms)[number]) =>
     p.key === "android" ? (
@@ -227,7 +229,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
   const appLinks = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
-    chrome: downloadHref(downloads, "chrome"),
+    chrome: chromeHref(),
   };
 
   return (
@@ -494,24 +496,45 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         {plans.length > 0 && (
           <Frame id="pricing" tone="yellow" labelledBy="price-h">
             <Words id="price-h" title={STICKS_PRICING.title} body={STICKS_PRICING.body} />
-            <ul className="plans">
-              {plans.map((p) => (
-                <li className="plan rise" key={p.name}>
-                  <h3>{tx(p.name)}</h3>
-                  <PlanPrice cost={p.cost} top={Math.max(...plans.map((x) => x.cost))} currency={p.currency} rates={rates} country={country}
-                    per={tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)} />
-                  {p.trialDays > 0 && <p className="plan-trial">{tx(fill(STICKS_PRICING.trial, { days: String(p.trialDays) }))}</p>}
-                  <ul className="plan-facts">
-                    {!p.free && <li>{tx(STICKS_PRICING.shared)}</li>}
-                    {p.storageGb !== null && <li>{tx(fill(STICKS_PRICING.storage, { gb: String(p.storageGb) }))}</li>}
-                    {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
-                  </ul>
-                  <a className="btn btn-ink" href={planSignUpHref(p.name)}>
-                    {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <PlanPeriod choice={plans.some((p) => p.year)}>
+              <ul className="plans">
+                {plans.map((p) => {
+                  const months = p.year ? yearInMonths(p.cost, p.year.cost) : null;
+                  const button = (plan: string, period = "") => (
+                    <a className={`btn btn-ink ${period}`.trim()} href={planSignUpHref(plan)}>
+                      {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
+                    </a>
+                  );
+                  const trial = (days: number) => days > 0 && <p className="plan-trial">{fill(tx(STICKS_PRICING.trial), { days: String(days) })}</p>;
+                  return (
+                    <li className="plan rise" key={p.name}>
+                      <h3>{tx(p.name)}</h3>
+                      {/* A plan without a yearly price keeps its monthly one whatever is picked. */}
+                      <div className={p.year ? "by-month" : undefined}>
+                        <PlanPrice cost={p.cost} top={Math.max(...plans.map((x) => x.cost))} currency={p.currency} rates={rates} country={country}
+                          per={tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)} />
+                        {trial(p.trialDays)}
+                      </div>
+                      {p.year && (
+                        <div className="by-year">
+                          <PlanPrice cost={p.year.cost} top={Math.max(...plans.map((x) => x.year?.cost ?? x.cost))} currency={p.currency} rates={rates} country={country}
+                            per={tx(STICKS_PRICING.per.Year)} />
+                          {months !== null && <p className="plan-year">{fill(tx(STICKS_PRICING.yearFor), { months: String(months) })}</p>}
+                          {trial(p.year.trialDays)}
+                        </div>
+                      )}
+                      <ul className="plan-facts">
+                        {!p.free && <li>{tx(STICKS_PRICING.shared)}</li>}
+                        {p.storageGb !== null && <li>{fill(tx(STICKS_PRICING.storage), { gb: String(p.storageGb) })}</li>}
+                        {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
+                      </ul>
+                      {button(p.name, p.year ? "by-month" : "")}
+                      {p.year && button(yearlyPlan(p.name), "by-year")}
+                    </li>
+                  );
+                })}
+              </ul>
+            </PlanPeriod>
           </Frame>
         )}
 

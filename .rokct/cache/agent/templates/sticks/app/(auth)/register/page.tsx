@@ -27,7 +27,7 @@ import { redirect } from "next/navigation";
 import { TENANT_LOGIN_PATH } from "@/app/(auth)/tenant-host";
 import { loadRegisterConfig, serialisableFields } from "@/components/custom/auth/register-registry";
 import { sticksPlanChoices } from "@/app/(auth)/sticks-register-actions";
-import { loadPriceRates, visitorCountry } from "@/components/custom/landing/sticks-sources.server";
+import { SIGN_UP_PRICE_MS, loadPriceRates, visitorCountry } from "@/components/custom/landing/sticks-sources.server";
 
 import { RETURN_TO_PARAM, safeReturnPath } from "../return-to";
 
@@ -42,7 +42,7 @@ export default async function RegisterPage({
   const [config, plans, rates] = await Promise.all([
     loadRegisterConfig(),
     sticksPlanChoices().catch(() => []),
-    loadPriceRates(country).catch(() => ({})),
+    loadPriceRates(country, SIGN_UP_PRICE_MS).catch(() => ({})),
   ]);
   if (!config.enabled) redirect(TENANT_LOGIN_PATH);
 

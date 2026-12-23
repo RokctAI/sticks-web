@@ -16,7 +16,7 @@
 
 // The signed-in person, as the panel needs them: read from the session once,
 // here, so the menu and the home never disagree. Server only (auth()).
-// Callers: ./layout.tsx, ./page.tsx.
+// Callers: ./layout.tsx, ./page.tsx, ./answer.
 
 import "server-only";
 

@@ -1,8 +1,14 @@
+## 1.19.2
+
+* Somebody who guesses at passwords, codes or sign-ups on a website is held up alone, and no longer everybody who signs in there (Ray 2026-12-23: "should block that person not everyone"). Signing in, registering and its code go with the visitor's own address. Needs base_sdk 1.78.0, so base goes first (agent queue item 697). Built by Claude Duet.
+
 ## 1.19.1
 
 * The small spinners (pressed buttons, uploads, refresh and saving lines) shimmer instead, in the colour of the text beside them (Ray 2026-12-22: "no spinners, shimmers only"). Uses `ShimmerMark` from base. Built by Claude Duet.
 
 ## Unreleased
+
+* fix(login): the sign-in says a password is wrong only when the server said so (agent queue item 569). Too many tries, or a server that doesn't answer, came back as a wrong password, also to a person with the right one: `login` now answers `unanswered` with what to do, and the code step stays open. A signed-out person who opens a page is brought back to that page after signing in (it was named in a way the sign-in page didn't read). A sign-up page that has just signed the person in still gets its answers, so it can ask for the emailed code instead of standing empty. Signing out ends that one sign-in at the server too (`api.user.logout`). Built by Claude Duet.
 
 * fix(login): capital and small letters count as the same in an email (queue item 341). The session carries the account's own email as the server gives it, not the letters typed, so pages that ask for "my" records find them; the local email-to-site row is kept and found in any letters. Built by Claude Duet.
 
