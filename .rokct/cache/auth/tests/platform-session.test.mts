@@ -119,7 +119,8 @@ test('the front page is as before for anyone else', async () => {
   for (const role of ['user', 'System Manager', 'seller']) {
     g.replies['api.user.login'] = reply({ role, home_page: '/elsewhere' });
     const { user, goesTo } = await frontPage((await signIn()).token);
-    assert.deepEqual(user, { email: 'ann@one-site.test' });
+    // The role is there for the /admin pages (queue item 584).
+    assert.deepEqual(user, { email: 'ann@one-site.test', roles: [role] });
     assert.equal(goesTo, null);
   }
 });

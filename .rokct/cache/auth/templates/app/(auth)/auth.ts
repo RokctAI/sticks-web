@@ -14,7 +14,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-import NextAuth, { CredentialsSignin } from "next-auth";
+import NextAuth, { CredentialsSignin, type NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
 import {
@@ -109,7 +109,7 @@ export class TwoFactorCodeRejected extends CredentialsSignin {
   }
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const options = {
   ...authConfig,
   providers: [
     Credentials({
@@ -495,6 +495,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   callbacks: {
     async jwt({ token, user }) {
+      // Sign-ins from before 2026-12-23 still carry one; nothing reads it.
+      delete token.refreshToken;
       // A login whose subscription call failed carries the Free defaults
       // (see authorize). Re-ask the backend here, at most once a minute, so
       // a transient outage does not leave the paid plan withheld for the
@@ -578,7 +580,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.id = user.id;
         token.apiKey = (user as any).apiKey;
         token.apiSecret = (user as any).apiSecret;
-        token.refreshToken = (user as any).refreshToken;
         token.roles = (user as any).roles;
         token.siteName = (user as any).siteName;
         token.isPaaS = (user as any).isPaaS;
@@ -594,12 +595,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return token;
     },
+    // What a page may know about the person. Never their keys: this answer
+    // goes to the browser (/api/auth/session, server actions, page props).
     async session({ session, token }) {
       if (session.user && token.id) {
         session.user.id = token.id as string;
-        (session.user as any).apiKey = token.apiKey;
-        (session.user as any).apiSecret = token.apiSecret;
-        (session.user as any).refreshToken = token.refreshToken;
         (session.user as any).roles = token.roles;
         (session.user as any).siteName = token.siteName;
         (session.user as any).isPaaS = token.isPaaS;
@@ -616,4 +616,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return session;
     },
   },
+} satisfies NextAuthConfig;
+
+/**
+ * The person's own keys to the backend, for server code only. They are read
+ * from the sign-in cookie, which no page script can open. The one caller is
+ * app/lib/session.ts, which keeps them out of anything sent to the browser;
+ * everything else uses auth() below, which never has them (queue item 584).
+ */
+export const { auth: authWithKeys } = NextAuth({
+  ...options,
+  callbacks: {
+    ...options.callbacks,
+    async session(params: any) {
+      const session = await options.callbacks.session(params);
+      if (session.user && params.token.id) {
+        (session.user as any).apiKey = params.token.apiKey;
+        (session.user as any).apiSecret = params.token.apiSecret;
+      }
+      return session;
+    },
+  },
 });
+
+export const { handlers, auth, signIn, signOut } = NextAuth(options);
