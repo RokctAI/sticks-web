@@ -19,7 +19,7 @@
       }
     },
     "base_sdk": {
-      "version": "1.78.0",
+      "version": "1.79.0",
       "files": {
         "app/services/base/tenant-hosts.ts": "5747aee367894b842945b32baa5f3717245836b417d5bd979878fe1341b9a9aa",
         "app/services/base/index.ts": "a1c43ab1f35f7830d7776089efccee078fca7b9f146adf35b55c69593d710c8e",
@@ -136,7 +136,7 @@
         "app/admin/system/update/page.tsx": "119705cd88fa493a1e780d0f3eca1d43bd1fc3d4101156adc822d70a006b3944",
         "components/custom/nav/admin-nav.tsx": "24460e74d30dc6e0e13ac1ba7c9a24a00dd4f8c7acb7d155bea21e1f06f81aed",
         "components/custom/nav/client-nav.tsx": "8bf4c5210b031ee5ef32f57f35f8a8652dbde514cfb8102bb79aa55ae7dd5b4f",
-        "components/custom/nav/sdk-access.ts": "deca4644c0f12a3366f321d26d14105c64ecc280dc7a0b7ff8f0dc37577f0ca8",
+        "components/custom/nav/sdk-access.ts": "fb224486de9b8c1ea935f68c020070037f578a152501127e0d8806e8ac47c262",
         "app/manager/layout.tsx": "e462fcf573c84407656ee2e3d04f4282e5aa4ed0bc3445391e400bdaa9e667c9",
         "app/manager/page.tsx": "fcce40d45ffb17944557dcbd1811c0a3fce1ee46406ac0529e8d8a31dada72af",
         "components/ui/alert.tsx": "5cffe4d7dbc55643b7155a04ab5292107f658a1501f035f74b97d6fdb5a97ada",
@@ -231,7 +231,7 @@
     "agent_sdk": {
       "version": "1.50.2",
       "files": {
-        "app/lib/i18n/sdk/sticks.json": "c2b5a26864c2b291ef106d6abf95cf6006a6ea3b86eec24df76b19dc2a1dcb2e",
+        "app/lib/i18n/sdk/sticks.json": "170f6dc92b579f97a64297963302c1fdfd9a5296f0bfb2087c06f8b21dfac7cd",
         "app/page.tsx": "fe50366dc5bcb32b407467853815f44e3efa15880da39256f8de6c104d7e4694",
         "app/download/[platform]/route.ts": "e108f41a43fe918a74a0beb8853cddc1d93871e431b822df989c42cea2a53edb",
         "app/screens/[file]/route.ts": "ae941d27e19cd2c90df68a84f716fcc0108dd70cf0b85fa2e310f43a6ed5c7a1",
@@ -287,7 +287,7 @@
         "app/services/public/opportunities.ts": "18335c8670d14d41c75bc397ec959ccf3216b74d98b5a4b5af01789e8bc8b210",
         "components/custom/site-shell.tsx": "b1c5844fc3eb2757916432c5a585506c45807b110097d1b4b0a701e5d8f588d5",
         "components/custom/sticks-theme.css": "a23dddca409515b4af937b45d61bf640abcb8468ee650fbebaddc1264fd90cd6",
-        "components/custom/sticks-auth.css": "19392d7dfb99720e5640f15ff94730b728b3c00130dc6ea34bb667ce1ebac681",
+        "components/custom/sticks-auth.css": "9ddaf1b43f928e20bf03a6a1758366d0cbdf789e9397379149e012ad62bc9eef",
         "components/custom/auth/sticks-register-config.ts": "137d03aa5866c235e937237349d3fac4fc832b3c49ab0a4cf81b62e6f0f8dc62",
         "app/(auth)/sticks-register-actions.ts": "c3e0ceb32218b7f8f34caf7e639d347cabc6379445146b5a396cc14c59846b1c",
         "app/(auth)/sticks-register-provision.ts": "493ea25ffc81d3328b44afc8e62d9f8f46176af9f9205a18d46ca4e1ac42a6d8",
@@ -306,24 +306,29 @@
         "components/custom/hub/hub-theme.tsx": "7935883fa944764d0a11a33817fb6d53292b798fb2ed90f32c6a60aab2216481",
         "components/custom/hub/hub-theme.css": "682e62b847cac3ed8020512b64cf3c88f068ba72c99f3f0d89ab442fcd83935f",
         "app/handson/layout.tsx": "d509b9a0b74dbd0756755fc6c415b4df8f8c6165cb123d1eed70a5080b9b5cfe",
-        "app/handson/page.tsx": "28d4054ee5d1ebe02b5f45a925aa4a354cfe7da1cf101da0a00fab7d02ebc4e4",
+        "app/handson/page.tsx": "6fc44e184df395ca413ce99a4428b543c0b9f59b142ea26f1d1d09a270e06828",
         "app/handson/panel-frame.tsx": "0fd8ca98c0e75b82a97b1018a154ac0c007ab41092112eab72aecf20ad73de3f",
-        "app/handson/panel.css": "7ad7c27f32b8f635b7dd2abcee3f1137f25e512371fdc3e2fc9f6dc3c18df36c",
-        "app/handson/menu.ts": "ff0535834eafc2efc7aad313277e97ab607f96ddbd44f9650bde1437af542e73",
+        "app/handson/panel.css": "7d160a277408e94ec149b0e7d99d1a64c881d107ab06512671f0e5f35ce72437",
+        "app/handson/menu.ts": "b577e6445a44aaafe48260fbaf1efde17b9be4e3c145d3cf41f171e317230ebf",
         "app/handson/person.ts": "c2d845605b2b5dd0f3ccd41ab2116ce529ed6dfa45cab104d52fbf53c21fc01b",
         "app/handson/sidebar-client.tsx": "6e562f203b5da32842502532ad7041cf06056a4e6c4975b8ee3eae898b3efaf5",
-        "app/handson/home-view.tsx": "54a01f195936ab886b7782edd7ec58341f2ccc7a73f5c6ebc9ef9c25a67f756c",
-        "app/handson/home.css": "8fe4ccbc5c637727810f6c4d353d390a6b506a282d699756dffa61e3a3004533",
+        "app/handson/home-view.tsx": "86d22c823337cfbdb30f2ed782dacd2466a3fa69521be9e33815d996388daa1a",
+        "app/handson/home.css": "afbb2450430e9f4ae1b4cb83badf86c68dc67792b63576f6649e56948eae12a6",
         "app/handson/home-format.ts": "f9b91ab34abb2ac9b4d15472c9fd4ad1b7da819fe195df08cbcd40a37a048d3f",
         "app/handson/home-parts.ts": "719b0679ee47b5634d5752a14063c17349c0a59c259dd2f5c2cb4c95dad3dd7d",
         "app/handson/engine.ts": "fc9241c3d80b9264b453fa9e18b513bf862d8443f1a04c780cf37225943bfc99",
         "app/handson/stick-look.ts": "4d8f9fa93a37364d15e1f8a8345161d208d37d245d76688a76917322df573438",
+        "app/handson/work/amounts.ts": "edef03b525ceb3ed19c8b74f5bee729b25e2bbf5f4de9118604c23281941bbfd",
+        "app/handson/work/parts.tsx": "4b95cbbe5c3555d02155da8ef8648ad9d306bf3ac6ccb2a073469f3ea8b4fc8c",
+        "app/handson/work/result.ts": "3d97be4e02f59374940cfb82082746409c2cc9788e5ea2dd1981b66bb9c8c192",
+        "app/handson/work/work.css": "93748259690f44c7d1d1e31e600dcff51d0e38181a1357635a2cd35a8936a05e",
         "app/handson/answer/page.tsx": "fa66894e07e79e0f7c2368acd521e6fbda2e2aaa997c9de207c6b26b62c82164",
         "app/handson/answer/answer-view.tsx": "ff576cc54b8a61a5eb285ed9b9234e38313310d55f32fbed21530d4aee7ce631",
         "app/handson/answer/answer-form.tsx": "35e1b89e9cfdc0a2d506441ea3e0371155c84048fbc38d7dee963ac304298d9e",
         "app/handson/answer/actions.ts": "072dd55dc315e350f212e826dabd470e5c8e536ebdca2f755b4b7400d523019f",
         "app/handson/answer/answer.css": "40706188a4d88b4a5d0bf4ac5677c4083eb82aa51b445591816fef3e58c3329c",
-        "app/(auth)/login/login-view.tsx": "18e5a1febedfb34e7e76baf8f68e0d5fe5d8bfa3ec58e06c94731c293148e989",
+        "app/(auth)/login/login-view.tsx": "321bfc70815c3f3aa9acda04635763109e4fb5eebbde4d1db644007538da08a9",
+        "app/(auth)/forgot-password/forgot-password-view.tsx": "84a9ef75240e17bfd57980e71b1507d0d78809aeee265505795a899894723ca5",
         "app/(auth)/register/register-view.tsx": "a0661057bb48b7f0b1d6c32e947e2e89d6e88f5a0fee79236fa5753bb0aa0985",
         "app/(auth)/register/page.tsx": "1c13ae17b2c39a2c936113492fa20e026d91048487cc0a26697a671643cdc318"
       },
@@ -372,6 +377,7 @@
         "app/(auth)/two-factor.ts": "1c7fec64e52db91dee6f138bed46b4e6d1f8be87c0b3a9429dce8bbf367def53",
         "app/(auth)/register-provision.ts": "e3440271dbb1cb03102cd2be6fc5546aac13beb64eb72f317f90520f00436fcf",
         "app/(auth)/auth.ts": "ce6af817abd946cf321b77675c56f5b4cbbd983651caecdb02910d5f3d75820b",
+        "app/(auth)/password-reset.ts": "b958cf8ba93edcce2595c448b7d631ac641d5436940473510f210fff5edddeea",
         "app/(auth)/register-link.ts": "5b257faca77e1e6edea0b7747b87d37c6e85b748c861ccf2900341f6ada5c620",
         "app/(auth)/register-provision-default.ts": "bc0137630730b1582c10392e01967f6323d88d2124d04f6d1f0ec673fb28e98c",
         "app/(auth)/platform-staff.ts": "aa0a8577a6a9fb68a76b26704a9f48d2f357fdd48a428cb4538507c1ca2356fb",
@@ -380,7 +386,8 @@
         "app/(auth)/tenant-link.ts": "80e12839cd76d433bc2dda29f92e2c7178275f6dc17a7e1f97ba064e8d92d8a8",
         "app/(auth)/signup-source.ts": "8eda00814f497a485375fb65e76abff3c5a07e391d6090cf99fc33d3ff888521",
         "app/(auth)/account-email.ts": "f704110d9af7a4a511fb87968dd69b5c9482178e05e045ac21e637decab92c0b",
-        "app/(auth)/forgot-password/page.tsx": "787282c04c077ab69ee693fe6302c3f0427ee7689acae56db94d55c57fcfc05c",
+        "app/(auth)/forgot-password/page.tsx": "6570dc0fee6c28def24f31f132982c89b9783c74c74732f727c183f89d5463cb",
+        "app/(auth)/forgot-password/use-password-reset.ts": "d5b9b584958ea2d2b607d9bddae9653447d6ff54e224c0bbf9382992517bbd69",
         "app/(auth)/api/auth/[...nextauth]/route.ts": "3d4520a2d80a714cab821f3dbff2bf928a48fdded6b41e36bae16a350341b26e",
         "app/(auth)/login/brand-heading.ts": "7b739aa647fca7f90b218870d8451fe3b8dc26ec635e8b5aabbee09c8f17da55",
         "app/(auth)/login/page.tsx": "d595d2bf35c6bd79ce47b13732e06dc501bf4c5146e1017258910e88b2f32cd8",
@@ -407,7 +414,7 @@
         "drizzle.config.ts": "fb1c10408be52bf938336da69c9feabf59d23494dc869c7ee200475861e7f2e9",
         "middleware.ts": "19052daec08d7291c3bd5dfacd104f776df06601d7ff1cd99936383ec84a9cc3",
         "types/next-auth.d.ts": "ceeda941c05335d0ff169b01a314a43596e5653059b9c7db75695205b2cb5524",
-        "app/lib/i18n/sdk/auth.json": "72d2af67ee1dfc80d96c8a8a4cd1d4a65820a798a165da2943818d4c482236ae"
+        "app/lib/i18n/sdk/auth.json": "cba676796c672fa7cdf5c7b2a3d1ad0f723a63bf3b9ab3927c47d3542ed8c2de"
       },
       "dependencies": {
         "next-auth": "5.0.0-beta.30",
@@ -489,6 +496,48 @@
           "target": "app/handson/home-parts.ts",
           "placeholder": "// @rokct-sdk-home-start",
           "replacement": "  () => import(\"./control/home-part\"),"
+        }
+      ]
+    },
+    "erp_sdk": {
+      "version": "1.2.0",
+      "files": {
+        "app/handson/books/pick.tsx": "c7d827e1176ae99e797b39c7858c065badddd0948c41e93fe26c480f6be217be",
+        "app/handson/books/actions.ts": "94967603e4fde528a55b8ef7fb28efdcedc8a13af85d7e6e6fe6b837ae135843",
+        "app/handson/books/steps.tsx": "d807eaee3fe3fa79c87bf0281f2b9a864f847e797c9f939cbc13038d5189b431",
+        "app/handson/books/page-of.tsx": "b6366c1376946ddb35fde4a65ecc92b8a26de8a15d9524ed58d987065dd8f0f8",
+        "app/handson/books/form.tsx": "abc7a038ff1f97554902ad6df4cb33d7599b87c91fdb297adefa02c6fd0d7c7f",
+        "app/handson/books/books.ts": "2dca8e9f67114b4c998f248e2118df9153c9cdb14a96f157f0de95a595cd6f17",
+        "app/handson/books/kinds.ts": "8253c5c1897908c49d43c89edde2f10796ded704a55d0fc1b48e023c4484c9d9",
+        "app/handson/customers/[[...at]]/page.tsx": "e8df1d756ff71edeeb7f8f803325576b200cea958696a825b1f7a2e102beb3f4",
+        "app/handson/quotes/[[...at]]/page.tsx": "042d91731aeb6bb9c00774614d162338c08f1f4a6e5d633b97cba2ac731be88a",
+        "app/handson/invoices/[[...at]]/page.tsx": "e86ad3f06caec43a302f3f2bdf2ee358b3bb1bb0ccbea5d0d02e0ed421e173b0",
+        "app/handson/products/[[...at]]/page.tsx": "9196dbac6546569731d28f53dd4d4e95bad400a26d80a88736a74fd858f66393",
+        "app/lib/i18n/sdk/erp.json": "654b5d1a4f9bdc4f1e4561ae01b60cf36d3b8634e1e35008f51b8bc8382f5fb0"
+      },
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/customers\", label: \"Customers\", add: { href: \"/handson/customers/new\", label: \"New customer\" } },\n  { href: \"/handson/quotes\", label: \"Quotes\", add: { href: \"/handson/quotes/new\", label: \"New quote\" } },\n  { href: \"/handson/invoices\", label: \"Invoices\", add: { href: \"/handson/invoices/new\", label: \"New invoice\" } },\n  { href: \"/handson/products\", label: \"Products\" },"
+        }
+      ]
+    },
+    "productivity_sdk": {
+      "version": "1.2.0",
+      "files": {
+        "app/handson/tasks/tasks.css": "81ac521d5a947e06951218782b2a173efac4d8fa31d428539c330c65be0d1553",
+        "app/handson/tasks/actions.ts": "16f27cd54ca5a16d8e86b4a15a33d552f22fc21228245911e352e6dc3735589c",
+        "app/handson/tasks/tasks.ts": "ccffa8cb9ce4142905002c7a8cc3eadcb6087eb3da919f14613666054100b5da",
+        "app/handson/tasks/task-parts.tsx": "e98b95e27307cdc9bb36b9bd8afd0fbc85501b580107c9734c2a59880e65413e",
+        "app/handson/tasks/[[...at]]/page.tsx": "c4cb1a871a932908254af6d7236bb2a72a57e2160a3314141a5f625d58bfdeb6",
+        "app/lib/i18n/sdk/productivity.json": "cbee839a06e4f49ee88c3e2f59cbd59f8953602a015f3ac6bed747b299bba327"
+      },
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/tasks\", label: \"Tasks\", add: { href: \"/handson/tasks\", label: \"New task\" } },"
         }
       ]
     }

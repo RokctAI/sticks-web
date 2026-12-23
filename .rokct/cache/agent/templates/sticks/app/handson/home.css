@@ -55,6 +55,12 @@ a.home-figure:hover{border-color:var(--ink)}
 .home-rows a span+span{font-size:14px;font-weight:600}
 .home-rows .home-count{border-radius:999px;padding:3px 11px;background:var(--ink);color:var(--paper);font-weight:800}
 .home-rows h2 span{font:600 14px/1 var(--body);letter-spacing:0;margin-left:6px}
+.home-do{display:grid;gap:12px}
+.home .home-do h2{font-size:19px}
+.home-do div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.home-do a{display:flex;align-items:center;gap:8px;padding:14px;font-weight:800;font-size:16px;min-height:58px}
+.home-do a:hover{border-color:var(--ink)}
+.home-do svg{width:22px;height:22px;flex:none}
 /* While a part loads (.shimmer is panel.css). */
 .home-now-loading{border-radius:24px;min-height:360px}
 .home-figure-loading{min-height:158px}
@@ -69,12 +75,6 @@ a.home-figure:hover{border-color:var(--ink)}
   .home-figure{padding:18px}
   .home-rows a{padding-left:22px;padding-right:18px}
 
-  /* The menu: the open page's tab is the page itself, reaching into the menu. */
-  .panel aside{overflow:visible}
-  .panel aside nav a[aria-current="page"]{position:relative;margin-right:-13px;border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);font-weight:800}
-  .panel aside nav a[aria-current="page"]::before,.panel aside nav a[aria-current="page"]::after{content:"";position:absolute;right:0;width:16px;height:16px}
-  .panel aside nav a[aria-current="page"]::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--paper) 16px)}
-  .panel aside nav a[aria-current="page"]::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--paper) 16px)}
 }
 /* Beside a tall Stick, once the page is wide enough for both. */
 @media(min-width:1024px){

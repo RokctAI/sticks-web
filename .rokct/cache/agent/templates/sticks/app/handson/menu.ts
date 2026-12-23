@@ -27,6 +27,8 @@ import { routeAllowed, type SdkList } from "@/components/custom/nav/sdk-access";
 export interface PanelPage {
   href: string;
   label: string;
+  /** What a business's home offers to add at once, e.g. { href: "/handson/quotes/new", label: "New quote" }. */
+  add?: { href: string; label: string };
 }
 
 export interface PanelPerson {

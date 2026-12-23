@@ -1,0 +1,33 @@
+{
+  "af": {
+    "__phrases": {
+      "New task": "Nuwe taak",
+      "Add task": "Voeg taak by",
+      "By": "Teen",
+      "By (you can leave it empty)": "Teen (jy kan dit leeg laat)",
+      "Can wait": "Kan wag",
+      "Done ({n})": "Klaar ({n})",
+      "Done: {task}": "Klaar: {task}",
+      "Everything is done.": "Alles is klaar.",
+      "How important": "Hoe belangrik",
+      "Important": "Belangrik",
+      "Leave it": "Los dit",
+      "Normal": "Gewoon",
+      "Notes": "Notas",
+      "Remove": "Verwyder",
+      "Removed.": "Verwyder.",
+      "Save": "Stoor",
+      "Saved.": "Gestoor.",
+      "Say what has to be done.": "Sê wat gedoen moet word.",
+      "Task": "Taak",
+      "Tasks": "Take",
+      "This didn't go through. Try again.": "Dit het nie deurgegaan nie. Probeer weer.",
+      "This task isn't there any more.": "Hierdie taak is nie meer daar nie.",
+      "This wasn't saved. You don't have the rights for it, or the business's plan has ended.": "Dit is nie gestoor nie. Jy het nie die regte daarvoor nie, of die besigheid se plan het verval.",
+      "What has to be done?": "Wat moet gedoen word?",
+      "Yes, remove it for good": "Ja, verwyder dit vir goed",
+      "You have no tasks here yet.": "Jy het nog geen take hier nie.",
+      "today": "vandag"
+    }
+  }
+}

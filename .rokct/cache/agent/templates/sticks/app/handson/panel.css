@@ -52,3 +52,12 @@
 .panel .shimmer{border-radius:18px;background:linear-gradient(100deg,var(--card) 35%,var(--line) 50%,var(--card) 65%) 0 0/250% 100%;animation:panel-shimmer 1.4s linear infinite}
 @keyframes panel-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
 @media (prefers-reduced-motion:reduce){.panel .shimmer{animation:none}}
+
+@media(min-width:768px){
+  /* The menu: the open page's tab is the page itself, reaching into the menu. */
+  .panel aside{overflow:visible}
+  .panel aside nav a[aria-current="page"]{position:relative;margin-right:-13px;border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);font-weight:800}
+  .panel aside nav a[aria-current="page"]::before,.panel aside nav a[aria-current="page"]::after{content:"";position:absolute;right:0;width:16px;height:16px}
+  .panel aside nav a[aria-current="page"]::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--paper) 16px)}
+  .panel aside nav a[aria-current="page"]::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--paper) 16px)}
+}

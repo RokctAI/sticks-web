@@ -24,7 +24,7 @@
 #                                      protocol composer and every SDK named by
 #                                      the registry template
 #                                      (.rokct/config/app_type ->
-#                                      core/utils/nextjs/composer/<app_type>.json)
+#                                      core/utils/nextjs/composer/<app_type>_web.json)
 #                                      or, when the protocol has no template
 #                                      for this app_type (every client site),
 #                                      by this shell's own composer.json,
@@ -451,12 +451,14 @@ def vendor_composer(protocol_dir):
 
 
 def registry_template(protocol_dir, app_type):
-    """The protocol's registry template for this app_type, or None. None is
+    """The protocol's registry template for this app_type, or None. A website's list ends in _web, a name without it is for
+    the server (Ray, 2026-12-23), so <app_type>_web.json is looked for first in the Next.js registry. None is
     the normal case for a client shell (Ray, 2026-10-31: no per-client
     compose templates): the shell's own committed composer.json - its
     sdks[], home_sdk and "data" mode - is then the composition, and
     sdk_composer.py composes from it as committed."""
-    candidates = [os.path.join(protocol_dir, rel, f"{app_type}.json") for rel in PROTOCOL_TEMPLATES_RELS]
+    candidates = [os.path.join(protocol_dir, PROTOCOL_TEMPLATES_RELS[0], f"{app_type}_web.json")]
+    candidates += [os.path.join(protocol_dir, rel, f"{app_type}.json") for rel in PROTOCOL_TEMPLATES_RELS]
     return next((c for c in candidates if os.path.exists(c)), None)
 
 
