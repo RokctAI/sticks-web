@@ -16,7 +16,7 @@
 
 import "server-only";
 
-import { auth as nextAuthSession } from "@/app/(auth)/auth";
+import { authWithKeys } from "@/app/(auth)/auth";
 
 // auth_sdk-installed session seam. The bare shell commits a neutral copy of
 // this module whose functions always resolve to null (no auth surface, no
@@ -27,12 +27,31 @@ import { auth as nextAuthSession } from "@/app/(auth)/auth";
 // seam — never "@/app/(auth)/..." directly — so the shell builds identically
 // with and without the auth surface installed.
 
+// The person's own keys to the backend (user.apiKey, user.apiSecret) are on
+// this session because the gateway signs every call with them. Pages also hand
+// this same session on to components that run in the browser (the site header),
+// so the keys are not enumerable: code that asks for user.apiKey gets it, and
+// everything that copies a session out (page props, JSON, a spread) leaves it
+// behind. In development React may warn that such a session is no plain object;
+// give the component the fields it needs instead.
+const KEYS = ["apiKey", "apiSecret"] as const;
+
+function hideKeys(session: any): any {
+  const user = session?.user;
+  if (!user) return session;
+  for (const key of KEYS) {
+    if (user[key] === undefined) continue;
+    Object.defineProperty(user, key, { value: user[key], enumerable: false });
+  }
+  return session;
+}
+
 /** The current NextAuth session, or null when unauthenticated. */
 export async function auth(): Promise<any> {
-  return nextAuthSession();
+  return hideKeys(await authWithKeys());
 }
 
 /** Alias kept for call sites that read as "session" rather than "auth". */
 export async function getCurrentSession(): Promise<any> {
-  return nextAuthSession();
+  return auth();
 }

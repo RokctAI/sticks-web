@@ -108,5 +108,6 @@ export const config = {
     "/login",
     "/register",
     "/handson/:path*",
+    "/admin/:path*",
   ],
 };

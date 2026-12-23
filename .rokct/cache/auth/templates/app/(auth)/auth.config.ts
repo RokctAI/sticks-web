@@ -28,6 +28,9 @@ import { RETURN_TO_PARAM, safeReturnPath } from "./return-to";
  */
 const SIGNED_IN_HOME = safeReturnPath(process.env.ROKCT_SIGNED_IN_HOME);
 
+/** Who the /admin pages are for: the roles the server answers their calls to. */
+const ADMIN_ROLES = ["admin", "System Manager", "Administrator"];
+
 export const authConfig = {
   pages: {
     signIn: "/login",
@@ -46,6 +49,8 @@ export const authConfig = {
         (session.user as any).platformAdmin = true;
         (session.user as any).homePage = token.homePage;
       }
+      // Their role, for the /admin pages below.
+      if (session.user && token.roles) (session.user as any).roles = token.roles;
       // The SDKs of the business's plan, for the pages below.
       if (session.user && token.sdks) (session.user as any).sdks = token.sdks;
       return session;
@@ -80,6 +85,17 @@ export const authConfig = {
         return Response.redirect(new URL("/handson", nextUrl));
       }
 
+      // The /admin pages open for an administrator only (queue item 584). The
+      // server refuses anyone else's calls, but the empty page used to open.
+      // A site with a signed-in home of its own has no such pages and says
+      // itself what the address answers (usesticks.com: page not found).
+      if (!SIGNED_IN_HOME && /^\/admin(\/|$)/.test(nextUrl.pathname)) {
+        if (!isLoggedIn) return false;
+        const roles: string[] = (auth?.user as any)?.roles ?? [];
+        if (roles.some((role) => ADMIN_ROLES.includes(role))) return true;
+        return Response.redirect(new URL("/", nextUrl));
+      }
+
       if (isOnChat) {
         if (isLoggedIn) {
           // We need to check if we should redirect based on role/homePage
@@ -110,7 +126,7 @@ export const authConfig = {
             // Fallback Role-based redirection
             const userRole = (auth?.user as any)?.roles?.[0]; // Assuming first role is primary
             if (
-              ["admin", "System Manager", "Administrator"].includes(userRole)
+              ADMIN_ROLES.includes(userRole)
             ) {
               return Response.redirect(new URL("/paas/admin", nextUrl));
             } else if (["seller", "manager", "Seller"].includes(userRole)) {
