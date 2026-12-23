@@ -23,8 +23,10 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
+  CHROME_STORE_URL,
   STICKS_RELEASES_PAGE,
   TOUR_FALLBACK,
+  chromeHref,
   downloadHref,
   missingDarkScreens,
   pickDownloads,
@@ -57,13 +59,14 @@ describe('pickDownloads: the newest release, never an invented link', () => {
     assert.equal(d.android?.sizeMb, 30);
     assert.equal(d.windows?.url, DL + 'sticks-windows-setup-v1.2.12.exe');
     assert.equal(d.windows?.sizeMb, null);
-    assert.equal(d.chrome, null, 'update_package.zip is not the Chrome extension');
   });
 
-  it('links the Teach a Stick Chrome extension zip when the release carries it', () => {
-    const zip = { name: 'teach-a-stick-v0.1.0.zip', browser_download_url: DL + 'teach-a-stick-v0.1.0.zip' };
-    const d = pickDownloads({ ...RELEASE, assets: [...RELEASE.assets, zip] });
-    assert.equal(d.chrome?.url, DL + 'teach-a-stick-v0.1.0.zip');
+  it('offers Chrome only with the extension\'s own page in the Chrome store', () => {
+    assert.equal(chromeHref(null), null);
+    assert.equal(chromeHref('https://chromewebstore.google.com/'), null, 'the store\'s front page is not the extension');
+    assert.equal(chromeHref('https://github.com/RokctAI/sticks/releases'), null);
+    assert.equal(chromeHref('https://chromewebstore.google.com/detail/teach-a-stick/abc'), '/download/chrome');
+    assert.equal(chromeHref(), CHROME_STORE_URL ? '/download/chrome' : null);
   });
 
   it('leaves out a platform the release does not carry', () => {
@@ -95,12 +98,11 @@ describe('pickDownloads: the newest release, never an invented link', () => {
 
   it('sends every download button to this site, never to the release file', () => {
     const file = { file: 'app-v1.2.12.apk', url: DL + 'app-v1.2.12.apk', sizeMb: 30 };
-    const ready = { ...pickDownloads({ assets: [] }), state: 'ready', android: file, windows: file, chrome: null } as const;
+    const ready = { ...pickDownloads({ assets: [] }), state: 'ready', android: file, windows: file } as const;
     assert.equal(downloadHref(ready, 'android'), '/download/android');
     assert.equal(downloadHref(ready, 'windows'), '/download/windows');
-    assert.equal(downloadHref(ready, 'chrome'), null);
     const unknown = pickDownloads(undefined);
-    for (const p of ['android', 'windows', 'chrome'] as const) assert.equal(downloadHref(unknown, p), `/download/${p}`);
+    for (const p of ['android', 'windows'] as const) assert.equal(downloadHref(unknown, p), `/download/${p}`);
   });
 });
 

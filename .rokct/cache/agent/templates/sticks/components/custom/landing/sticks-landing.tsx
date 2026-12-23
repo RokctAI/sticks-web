@@ -80,7 +80,7 @@ import {
   STICKS_RULES,
 } from "./sticks-landing-config";
 import { CardsReveal, FooterApps, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { chromeHref, downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadPriceRates, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
@@ -130,8 +130,8 @@ function DownloadRow({ downloads, onInk = false }: { downloads: Downloads; onInk
   const platforms = [
     { key: "android", label: STICKS_DOWNLOAD.android, icon: <RiAndroidFill />, href: downloadHref(downloads, "android"), cls: "btn btn-go" },
     { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <WindowsMark />, href: downloadHref(downloads, "windows"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
-    { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: downloadHref(downloads, "chrome"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
-  ];
+    { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: chromeHref(), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
+  ].filter((p) => p.key !== "chrome" || p.href); // no Chrome button before the store has the extension
   // Android on a phone shows the short label; the full one ran off the button (queue 56).
   const label = (p: (typeof platforms)[number]) =>
     p.key === "android" ? (
@@ -227,7 +227,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
   const appLinks = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
-    chrome: downloadHref(downloads, "chrome"),
+    chrome: chromeHref(),
   };
 
   return (

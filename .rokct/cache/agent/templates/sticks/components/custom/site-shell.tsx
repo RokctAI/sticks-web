@@ -33,6 +33,7 @@ import "@/components/custom/sticks-auth.css";
 
 import { SticksHeader } from "@/components/custom/landing/sticks-landing.client";
 import { sticksFontClassName } from "@/components/custom/landing/sticks-fonts";
+import { chromeHref } from "@/components/custom/landing/sticks-sources";
 
 export interface SiteShellProps {
   children: ReactNode;
@@ -42,7 +43,7 @@ export interface SiteShellProps {
   openSignupPopup?: () => void;
 }
 
-const LINKS = { android: "/download/android", windows: "/download/windows", chrome: "/download/chrome" };
+const LINKS = { android: "/download/android", windows: "/download/windows", chrome: chromeHref() };
 
 export function SiteShell({ children }: SiteShellProps) {
   return (

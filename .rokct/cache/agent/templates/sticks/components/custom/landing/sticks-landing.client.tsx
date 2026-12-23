@@ -111,7 +111,7 @@ function ChromeLogo() {
 
 export const APP_ICONS = { android: AndroidLogo, windows: WindowsLogo, chrome: ChromeLogo } as const;
 
-/** The Get the app menu: Android, Windows and Teach a Stick, each through /download/<platform>. */
+/** The Get the app menu: Android and Windows, and Teach a Stick once the Chrome store has it, each through /download/<platform>. */
 function GetAppMenu({ links }: { links: AppLinks }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -139,7 +139,7 @@ function GetAppMenu({ links }: { links: AppLinks }) {
       </button>
       {open && (
         <div className="getapp-menu">
-          {STICKS_HEADER.menu.map((m) => {
+          {STICKS_HEADER.menu.filter((m) => m.key !== "chrome" || links.chrome).map((m) => {
             const key = m.key as keyof AppLinks;
             const Icon = APP_ICONS[key];
             const href = links[key];
