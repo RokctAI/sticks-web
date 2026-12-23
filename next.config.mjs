@@ -32,20 +32,12 @@ const nextConfig = {
   // grants_q=..., equity_place=...) or a visitor who reads another language
   // (the rk-lang cookie, since the cached page is the English one).
   // beforeFiles, so it runs ahead of the /funding page itself.
-  //
-  // /admin and /manager: the old shop pages that base_sdk installs on every
-  // site. They are nobody's pages here: no header, no data, and anyone could
-  // open them. They answer the site's own "page not found" (/admin since
-  // 2026-12-22, on Ray's word; agent queue item 368). The shop SDKs bring
-  // /manager back inside the panel (item 354).
   async rewrites() {
     const kinds = ["tenders", "grants", "equity"];
     const params = kinds.flatMap((k) => [k, `${k}_q`, `${k}_place`, `${k}_type`]);
     const to = "/funding/filtered";
     return {
       beforeFiles: [
-        { source: "/admin/:path*", destination: "/not-a-page" },
-        { source: "/manager/:path*", destination: "/not-a-page" },
         ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
         { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
       ],
