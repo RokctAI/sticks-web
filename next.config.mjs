@@ -34,12 +34,25 @@ const nextConfig = {
   // beforeFiles, so it runs ahead of the /funding page itself.
   async rewrites() {
     const kinds = ["tenders", "grants", "equity"];
-    const params = kinds.flatMap((k) => [k, `${k}_q`, `${k}_place`, `${k}_type`]);
+    const params = kinds.flatMap((k) => [
+      k,
+      `${k}_q`,
+      `${k}_place`,
+      `${k}_type`,
+    ]);
     const to = "/funding/filtered";
     return {
       beforeFiles: [
-        ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
-        { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
+        ...params.map((key) => ({
+          source: "/funding",
+          has: [{ type: "query", key }],
+          destination: to,
+        })),
+        {
+          source: "/funding",
+          has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }],
+          destination: to,
+        },
         // Browsers ask for this one by themselves (a 404 in Ray's console, 2026-12-24).
         { source: "/favicon.ico", destination: "/sticks-icon.svg" },
       ],
