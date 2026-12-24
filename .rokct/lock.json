@@ -4,7 +4,7 @@
   "app_type": "sticks",
   "protocol": {
     "git": "https://github.com/RokctAI/The-Rokct-Protocol",
-    "ref": "d79d656c391bded9937582e10cce59a30e48069b",
+    "ref": "c11217f4d28ea3774b79356c790d686afa5f4a47",
     "vendored": ".rokct/cache/_composer",
     "files": {
       "sdk_composer.py": "731b5d975b9e2b9d5614558287e9ffae9090343e544e02886ab9829ba29fb2e8",
@@ -19,7 +19,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/telemetry/nextjs",
       "ref": "main",
-      "commit": "d98af9957b3d78d5b22dd714e25a52348dbc5c62",
+      "commit": "c62617dae893952353841781d37a7ab181737707",
       "version": "1.3.1",
       "install_py_sha256": "318d20eb7123ffaa549618d06b4530dfce5df9ba0b07df2328c0c6e1738e36c4",
       "content_sha256": "d8be1a47927d5fd456d38829642297a3024cae9174dd83bc8d133da13e320f91"
@@ -31,7 +31,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/base/nextjs",
       "ref": "main",
-      "commit": "d98af9957b3d78d5b22dd714e25a52348dbc5c62",
+      "commit": "c62617dae893952353841781d37a7ab181737707",
       "version": "1.82.0",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
       "content_sha256": "455e8ccadd178ce5acd404cc10c8bbca0ee31725436ef3851789442dba9dc1a4"
@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "acefb199bd7d9d9172b4eb0eac705bc548bd976e",
+      "commit": "1562aec64c02752e98629d75b2d232e01eb8d602",
       "version": "1.50.2",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "9efc41a6019c0a23e8dfc218f1fb9021a8b9f4942fb2019c407abc63ea0b7de3"
+      "content_sha256": "ef636cfc9775d84ce6e9a6d94e209062139cb4ae21450e01e29924f87013521e"
     },
     {
       "name": "control_sdk",
@@ -67,10 +67,10 @@
       "git": "https://github.com/RokctAI/control",
       "path": "../control/nextjs",
       "ref": "main",
-      "commit": "0e969e933df9fb412d96b574fc7108293570c1b0",
+      "commit": "62d76dc91562549a3967a3d315e2fbead3c1cc67",
       "version": "1.10.0",
       "install_py_sha256": "0574f6e826678d18b18ca34ce6bdc9907899d9f7d75840c2314bb276f3611cbf",
-      "content_sha256": "913fd7cfc334636e1d9515a4518acefb1f772d2d84061bf6d32807774873a5db"
+      "content_sha256": "e97e83e9d81bdf0237606441bf8be34b98ecad7d43586a7557e9458806e25105"
     },
     {
       "name": "erp_sdk",

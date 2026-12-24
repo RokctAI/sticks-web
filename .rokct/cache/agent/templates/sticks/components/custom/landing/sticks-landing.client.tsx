@@ -23,8 +23,9 @@
 //
 // Motion respects prefers-reduced-motion: the feed stands still on the
 // lines it starts with, and the CSS drops every animation and transition.
-// The header logo links to "/". No Log in or Sign up: Sticks has nothing
-// to sign in to on the web, and this shell composes no auth_sdk.
+// The header logo links to "/". The signed-in pages (app/handson) wear the
+// same header without its buttons: they pass who is signed in, the logo opens
+// their home, and Sign out stands where Sign in and Sign up were.
 
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -227,7 +228,7 @@ function ProductMenu() {
  * "Those don't need burger menu?"), the same button and sheet as the signed-in
  * pages. It holds what the wide header shows in its row, and the language.
  */
-function PhoneMenu() {
+function PhoneMenu({ person }: { person?: HeaderPerson }) {
   const [open, setOpen] = useState(false);
   const path = usePathname() ?? "";
   useEffect(() => {
@@ -237,7 +238,7 @@ function PhoneMenu() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
   const entry = (href: string, label: string, hint?: string) => (
-    <a className="phone-item" href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>
+    <a key={href} className="phone-item" href={href} aria-current={(person?.here ?? path) === href ? "page" : undefined} onClick={() => setOpen(false)}>
       {tx(label)}
       {hint && <span className="phone-hint">{tx(hint)}</span>}
     </a>
@@ -256,20 +257,56 @@ function PhoneMenu() {
       </button>
       {open && (
         <div className="phone-menu" id="phone-menu">
+          {person?.name && <b className="phone-name">{person.name}</b>}
           <nav aria-label={STICKS_HEADER.sections}>
-            {entry("/#pricing", "Pricing")}
-            {entry("/funding", "Funding")}
-            {entry(STICKS_SIGN_IN, "Sign in")}
-            {entry(STICKS_SIGN_UP, "Sign up", STICKS_HEADER.startHere)}
+            {person?.pages.map((page) => entry(page.href, page.label))}
+            {!person && entry("/#pricing", "Pricing")}
+            {!person && entry("/funding", "Funding")}
+            {!person && entry(STICKS_SIGN_IN, "Sign in")}
+            {!person && entry(STICKS_SIGN_UP, "Sign up", STICKS_HEADER.startHere)}
           </nav>
           <LanguageToggle className="lang" />
+          {person && (
+            <div className="phone-person">
+              <span>{person.email}</span>{/* their own, only once signed in; house-rules: allow no-plain-email */}
+              <SignOut leave={person.leave} />
+            </div>
+          )}
         </div>
       )}
     </div>
   );
 }
 
-export function SticksHeader({ links, country = "" }: { links: AppLinks; country?: string }) {
+/**
+ * Who is signed in, for the header of their own pages: the same header without
+ * the public pages' buttons (Ray 2026-12-24: "When I said same header I didn't
+ * mean use same buttons").
+ */
+export interface HeaderPerson {
+  /** Their pages, for the phone's menu; a computer has them beside the page. */
+  pages: { href: string; label: string }[];
+  /** The address of the page that is open. */
+  here: string;
+  /** Whose pages these are: their business's own address; "" for the people who run the platform, whose name the wordmark is. */
+  name: string;
+  email: string;
+  leave: () => Promise<void>;
+}
+
+function SignOut({ leave }: { leave: () => Promise<void> }) {
+  return (
+    <form action={leave}>
+      <button type="submit" className="sign-out">
+        {tx("Sign out")}
+      </button>
+    </form>
+  );
+}
+
+type HeaderProps = { country?: string } & ({ links: AppLinks; person?: undefined } | { links?: undefined; person: HeaderPerson });
+
+export function SticksHeader({ links, country = "", person }: HeaderProps) {
   // The country code sits right after the wordmark, small and raised, as
   // rokct.ai draws it (Ray, 2026-12-08). The edge's code first; else the
   // visitor's time zone; else nothing rather than a guess.
@@ -286,19 +323,21 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
 
   return (
     <header className={scrolled ? "top scrolled" : "top"}>
-      <div className="wrap bar">
-        <a className="brand" href="/" aria-label={STICKS_HEADER.home}>
+      <div className={person ? "wrap bar is-signed-in" : "wrap bar"}>
+        <a className="brand" href={person ? "/handson" : "/"} aria-label={STICKS_HEADER.home}>
           {tx(STICKS_SITE_NAME)}
           {code && <sup className="brand-cc">{code}</sup>}
         </a>
-        <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
-          <ProductMenu />
-          {STICKS_NAV.map((item) => (
-            <a key={item.href} href={item.href}>
-              {tx(item.label)}
-            </a>
-          ))}
-        </nav>
+        {!person && (
+          <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
+            <ProductMenu />
+            {STICKS_NAV.map((item) => (
+              <a key={item.href} href={item.href}>
+                {tx(item.label)}
+              </a>
+            ))}
+          </nav>
+        )}
         <div className="bar-end">
           <button
             type="button"
@@ -311,14 +350,22 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
             </i>
           </button>
           <LanguageToggle className="lang wide-only" />
-          <a className="sign-in" href={STICKS_SIGN_IN}>
-            {tx("Sign in")}
-          </a>
-          <a className="sign-in sign-up" href={STICKS_SIGN_UP}>
-            {tx("Sign up")}
-          </a>
-          <GetAppMenu links={links} />
-          <PhoneMenu />
+          {person ? (
+            <div className="wide-only">
+              <SignOut leave={person.leave} />
+            </div>
+          ) : (
+            <>
+              <a className="sign-in" href={STICKS_SIGN_IN}>
+                {tx("Sign in")}
+              </a>
+              <a className="sign-in sign-up" href={STICKS_SIGN_UP}>
+                {tx("Sign up")}
+              </a>
+            </>
+          )}
+          {links && <GetAppMenu links={links} />}
+          <PhoneMenu person={person} />
         </div>
       </div>
     </header>

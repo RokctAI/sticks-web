@@ -63,8 +63,11 @@ function Switch({ on, label, disabled, onChange }: { on: boolean; label: string;
   );
 }
 
+/** The last answer: opened again, the page shows it at once while the newest is on its way. */
+let kept: FeatureSwitches | null = null;
+
 export default function FeatureSwitchesPage() {
-  const [data, setData] = useState<FeatureSwitches | null>(null);
+  const [data, setData] = useState<FeatureSwitches | null>(kept);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("plans");
@@ -72,7 +75,7 @@ export default function FeatureSwitchesPage() {
 
   const load = useCallback(async () => {
     const out = await getFeatureSwitches();
-    setData(out.data);
+    setData((kept = out.data));
     setError(out.error ?? null);
   }, []);
 
@@ -124,7 +127,9 @@ export default function FeatureSwitchesPage() {
       </div>
 
       {error && <p className="hub-error" role="alert">{tx(error)}</p>}
-      {!data ? null : tab === "plans" ? (
+      {!data ? (
+        !error && <div className="shimmer h-96" role="status" aria-busy="true" />
+      ) : tab === "plans" ? (
         <section data-tour="feature-switches-plans" className="space-y-2 overflow-x-auto">
           <div className="grid items-center gap-2 px-4 hub-muted font-semibold" style={{ gridTemplateColumns: `minmax(220px,1fr) repeat(${data.plans.length}, 110px)` }}>
             <span>{tx("Feature")}</span>

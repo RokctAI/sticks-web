@@ -25,6 +25,18 @@
   read, so a person types it in and what Claude models cost since comes off.
   Where nothing says what businesses can still use, no "Enough" is claimed.
   The menu lines lose their `hint`: the home with a card per page is gone.
+* The platform's home also shows what customers paid for their plans, this month
+  and in the months before, less what was given back (queue item 481).
+* The phone numbers card no longer calls an empty list "Enough" (Ray 2026-12-23:
+  "it is not seeing lines"): it says that numbers come in from PortaOne once
+  that is connected.
+* Errors, Fleet and Feature switches opened again show their last answer at once,
+  while the newest is on its way (Ray 2026-12-23: "opening each page kinda slow").
+* Errors: an error's details open right under its row, and a second press closes
+  them. They opened under the whole list, out of sight (Ray 2026-12-23: "opens at
+  bottom of list"). Errors and Feature switches shimmer until the first answer;
+  Errors said "No errors. All quiet." before it had asked. Fleet's two reads go
+  side by side (Ray 2026-12-23: "opening each page kinda slow").
 * Built by Claude Duet.
 
 ## 1.9.0

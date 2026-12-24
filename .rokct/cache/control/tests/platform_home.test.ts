@@ -22,7 +22,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const g = globalThis as any;
-const { anthropicLeft, numbersToGet, PlatformHomeService } = await import("../templates/app/services/control/platform-home.ts");
+const { anthropicLeft, noNumbers, numbersToGet, PlatformHomeService } = await import("../templates/app/services/control/platform-home.ts");
 const { typeBalance } = await import("../templates/app/actions/handson/control/home/balance.ts");
 
 const stock = (codes: [string, number, number][], anywhere = 0) => {
@@ -38,6 +38,12 @@ test("numbers to get: the shortest code first, any code when only the total is s
   assert.deepEqual(numbersToGet(stock([["010", 1, 3], ["031", 0, 1], ["015", 8, 1]])), { n: 2, code: "010", codes: ["010", "031"] });
   assert.deepEqual(numbersToGet(stock([["010", 1, 1]], 2)), { n: 2, code: null, codes: [] });
   assert.equal(numbersToGet(stock([["010", 5, 1]])), null);
+});
+
+test("an empty list nobody waits for is no list yet, not enough numbers", () => {
+  assert.equal(noNumbers(stock([])), true);
+  assert.equal(noNumbers(stock([], 1)), false);
+  assert.equal(noNumbers(stock([["010", 5, 0]])), false);
 });
 
 test("what is left at Anthropic, and a verdict only where there is something to compare with", () => {

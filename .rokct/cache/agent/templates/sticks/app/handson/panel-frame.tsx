@@ -16,21 +16,27 @@
 
 "use client";
 
-// The panel's frame (see ./layout.tsx): a header across the top, the menu
-// beside the page (on a phone, behind the Menu button).
+// The panel's frame (see ./layout.tsx): the public pages' own header across
+// the top without its buttons (Ray 2026-12-23: "header should be same as when
+// logout"; 2026-12-24: "I didn't mean use same buttons"), with the light/dark switch and the scrollbar that come with it, and the menu beside
+// the page. On a phone the header's own menu holds the pages. A page that is
+// pressed is marked in the menu and shimmers at once, before the server has answered (Ray
+// 2026-12-23: "opening each page kinda slow").
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { RiCloseLine, RiMenuLine } from "@remixicon/react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 
-import { LanguageToggle } from "@/components/custom/language-toggle";
 import { HubTheme } from "@/components/custom/hub/hub-theme";
+import { SticksHeader } from "@/components/custom/landing/sticks-landing.client";
 import { tx } from "@/app/lib/i18n/phrases";
 
+import "@/components/custom/landing/sticks-landing.css";
 import "@/components/custom/sticks-theme.css";
+import "./home.css";
 import "./panel.css";
 import { currentPage, type PanelPage } from "./menu";
+import { PanelLoading } from "./panel-loading";
 
 export function PanelFrame({
   pages,
@@ -40,77 +46,61 @@ export function PanelFrame({
   children,
 }: {
   pages: PanelPage[];
+  /** Whose pages these are: the business's own address; "" for the people who run the platform, whose name the wordmark is. */
   name: string;
   email: string;
   leave: () => Promise<void>;
   children: ReactNode;
 }) {
   const path = usePathname() ?? "";
-  const [open, setOpen] = useState(false);
-  const here = currentPage(pages, path) ?? "/handson";
+  // The page that was pressed, until it is the one that is open.
+  const [going, setGoing] = useState<{ to: string; from: string } | null>(null);
+  const onTheWay = going && going.from === path && going.to !== path ? going.to : null;
+  const here = currentPage(pages, onTheWay ?? path) ?? "/handson";
+  /** Any link to another signed-in page, in the menu or on the page itself. */
+  const go = (e: MouseEvent) => {
+    const link = (e.target as Element).closest("a");
+    // Not for a press that opens another tab or window, or that saves a file.
+    if (!link || link.target || link.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const to = new URL(link.href);
+    if (to.origin === location.origin && /^\/handson(\/|$)/.test(to.pathname)) setGoing({ to: to.pathname, from: path });
+  };
+  const all = [{ href: "/handson", label: "Home" }, ...pages];
 
-  const entry = (href: string, label: string) => (
-    <Link
-      key={href}
-      href={href}
-      onClick={() => setOpen(false)}
-      aria-current={here === href ? "page" : undefined}
-      className={`rounded-xl px-4 py-3 font-semibold ${
-        here === href ? "bg-[var(--ink)] text-[var(--paper)]" : "hover:bg-[var(--line)]"
-      }`}
-    >
-      {tx(label)}
-    </Link>
-  );
-
-  const signOut = (
-    <form action={leave}>
-      <button type="submit" className="whitespace-nowrap py-2 text-sm font-bold underline underline-offset-4">
-        {tx("Sign out")}
-      </button>
-    </form>
-  );
+  // The menu starts under the header, whose height follows the width of the window.
+  const top = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+  useEffect(() => {
+    const bar = top.current;
+    if (!bar) return;
+    const seen = new ResizeObserver(() => setHeight(bar.offsetHeight));
+    seen.observe(bar);
+    return () => seen.disconnect();
+  }, []);
 
   return (
     <HubTheme className="panel sticks-theme min-h-dvh">
-      {/* The header is there at every width: whose panel this is, the language, who is signed in. */}
-      <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-[var(--line)] bg-[var(--card)] px-4 md:px-6">
-        <Link href="/handson" className="flex min-w-0 flex-1 items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/sticks-icon.svg" width={32} height={32} alt="" />
-          <span className="truncate text-lg font-bold [font-family:var(--display)]">{name}</span>
-        </Link>
-        {/* English unless the person picked Afrikaans; here they can change back. On a phone it is in the menu. */}
-        <LanguageToggle className="hidden shrink-0 border-[var(--line)] md:inline-flex" />
-        <span className="hub-muted hidden max-w-[240px] truncate text-sm md:block">{email}</span>
-        <div className="hidden md:block">{signOut}</div>
-        <button
-          type="button"
-          className="-mr-2 grid h-11 w-11 shrink-0 place-items-center md:hidden"
-          aria-expanded={open}
-          aria-controls="panel-menu"
-          aria-label={tx(open ? "Close menu" : "Open menu")}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <RiCloseLine className="h-6 w-6" /> : <RiMenuLine className="h-6 w-6" />}
-        </button>
-      </header>
-      <div className="md:grid md:grid-cols-[240px_minmax(0,1fr)]">
-        <aside
-          id="panel-menu"
-          className={`${open ? "flex" : "hidden"} fixed inset-x-0 bottom-0 top-16 z-30 flex-col overflow-y-auto border-[var(--line)] bg-[var(--card)] px-3 py-4 md:sticky md:bottom-auto md:flex md:h-[calc(100dvh-4rem)] md:border-r`}
-        >
-          <nav className="flex flex-1 flex-col gap-1">
-            {entry("/handson", "Home")}
-            {pages.map((page) => entry(page.href, page.label))}
-          </nav>
-          <LanguageToggle className="mx-4 my-4 self-start border-[var(--line)] md:hidden" />
-          <div className="flex items-center gap-3 border-t border-[var(--line)] px-4 pt-4 md:hidden">
-            <span className="hub-muted min-w-0 flex-1 truncate text-sm">{email}</span>
-            {signOut}
-          </div>
-        </aside>
-        <main className="min-w-0">{children}</main>
+      <div className="contents" onClickCapture={go}>
+        <div ref={top} className="stx panel-top">
+          <SticksHeader person={{ pages: all, here, name, email, leave }} />
+        </div>
+        <div className="panel-body" style={height ? ({ "--panel-top": `${height}px` } as CSSProperties) : undefined}>
+          <aside>
+            {name && <b className="panel-name">{name}</b>}
+            <nav>
+              {all.map((page) => (
+                <Link key={page.href} href={page.href} aria-current={here === page.href ? "page" : undefined}>
+                  {tx(page.label)}
+                </Link>
+              ))}
+            </nav>
+            <p className="hub-muted">{email}</p>
+          </aside>
+          <main className="min-w-0">
+            {onTheWay && <PanelLoading />}
+            <div hidden={!!onTheWay}>{children}</div>
+          </main>
+        </div>
       </div>
     </HubTheme>
   );

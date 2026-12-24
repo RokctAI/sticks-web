@@ -27,12 +27,12 @@ import { RiCheckLine } from "@remixicon/react";
 import { sticksHome } from "@/app/handson/engine";
 import { count, dayMonth, money, monthName } from "@/app/handson/home-format";
 import type { HomePart } from "@/app/handson/home-parts";
-import { HomeRows, type Figure } from "@/app/handson/home-view";
+import { FigureCard, HomeRows, type Figure } from "@/app/handson/home-view";
 import { currentLocale } from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
 import { ErrorBoardService } from "@/app/services/control/errors";
 import { FleetService } from "@/app/services/control/fleet";
-import { anthropicLeft, numbersToGet, PlatformHomeService, type PhoneStock, type PlatformHome } from "@/app/services/control/platform-home";
+import { anthropicLeft, noNumbers, numbersToGet, PlatformHomeService, type PhoneStock, type PlatformHome } from "@/app/services/control/platform-home";
 
 import { BalanceForm } from "./balance-form";
 
@@ -127,6 +127,14 @@ function Supplier({ name, enough, children }: { name: string; enough: boolean | 
 function PhoneNumbers({ stock }: { stock: PhoneStock }) {
   const get = numbersToGet(stock);
   const codes = stock.codes;
+  if (noNumbers(stock)) {
+    return (
+      <Supplier name={tx("Phone numbers")} enough={null}>
+        <p className="home-have">{tx("No numbers here yet")}</p>
+        <p className="hub-muted home-note">{tx("They come in from PortaOne once it is connected.")}</p>
+      </Supplier>
+    );
+  }
   return (
     <Supplier name={tx("Phone numbers")} enough={!stock.short}>
       <p className="home-have">
@@ -210,20 +218,48 @@ function Anthropic({ home, spent }: { home: PlatformHome; spent: number | null }
   );
 }
 
+/** What customers paid for their plans: this month in rand, other money beside it, and the months before. */
+function Plans({ plans }: { plans: NonNullable<PlatformHome["plans"]> }) {
+  const locale = currentLocale();
+  const rand = plans.this_month.find((m) => m.currency === "ZAR");
+  const payments = plans.this_month.reduce((sum, m) => sum + m.payments, 0);
+  const others = plans.this_month.filter((m) => m.currency !== "ZAR").map((m) => money(m.total, m.currency));
+  const note = payments === 0 ? tx("no payments yet") : payments === 1 ? tx("from 1 payment") : n("from {n} payments", payments);
+  // The line starts at the first money, not at months with none, and there is none before that.
+  const first = plans.months.findIndex((m) => m.total !== 0);
+  const shown = first < 0 ? [] : plans.months.slice(first);
+  return (
+    <HomeRows title={tx("Your plans")}>
+      <div className="home-plans">
+        <FigureCard
+          label={tx("Paid by customers this month")}
+          value={money(rand?.total ?? 0, "ZAR")}
+          note={others.length ? tx("and {money}, {payments}").replace("{money}", others.join(", ")).replace("{payments}", note) : note}
+          line={shown.length > 1 ? { points: shown.map((m) => m.total), from: monthName(shown[0].month, locale), to: monthName(shown[shown.length - 1].month, locale) } : undefined}
+        />
+      </div>
+    </HomeRows>
+  );
+}
+
 async function section() {
   const [home, stock] = await Promise.all([got("suppliers", readHome), got("phone numbers", () => PlatformHomeService.phoneStock())]);
   if (!home && !stock) return null;
+  const plans = home?.plans && <Plans plans={home.plans} />; // a hub that has no figure shows no R0
   const sticks = home?.anthropic ? await sticksHome(home.anthropic.typed_at) : null;
   const spent = sticks && typeof sticks !== "string" ? (sticks.platform?.claude_spent_usd ?? null) : null;
   const verdicts = [stock && !stock.short, home?.anthropic && spent !== null ? anthropicLeft(home.anthropic, spent, home.credits_left_usd).enough : null];
   const short = verdicts.filter((ok) => ok === false).length;
   return (
-    <HomeRows title={tx("Your suppliers")} note={short ? n("{n} running short", short) : verdicts.every(Boolean) ? tx("Enough for everyone") : undefined}>
-      <ul className="home-suppliers">
-        {stock && <PhoneNumbers stock={stock} />}
-        {home && <Anthropic home={home} spent={spent} />}
-      </ul>
-    </HomeRows>
+    <div className="home-sections">
+      {plans}
+      <HomeRows title={tx("Your suppliers")} note={short ? n("{n} running short", short) : verdicts.every(Boolean) ? tx("Enough for everyone") : undefined}>
+        <ul className="home-suppliers">
+          {stock && <PhoneNumbers stock={stock} />}
+          {home && <Anthropic home={home} spent={spent} />}
+        </ul>
+      </HomeRows>
+    </div>
   );
 }
 

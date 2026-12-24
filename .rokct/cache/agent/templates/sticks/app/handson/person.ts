@@ -16,10 +16,13 @@
 
 // The signed-in person, as the panel needs them: read from the session once,
 // here, so the menu and the home never disagree. Server only (auth()).
+// Once per page: the frame and the page ask together, and a sign-in older than
+// ten minutes costs a call to the server each time it is read.
 // Callers: ./layout.tsx, ./page.tsx, ./answer.
 
 import "server-only";
 
+import { cache } from "react";
 import { redirect } from "next/navigation";
 
 import { auth } from "@/app/(auth)/auth";
@@ -36,7 +39,7 @@ export interface Panel {
   pages: PanelPage[];
 }
 
-export async function getPanel(): Promise<Panel> {
+export const getPanel = cache(async (): Promise<Panel> => {
   const user = (await auth())?.user as Record<string, any> | undefined;
   if (!user) redirect("/login");
   const staff = isPlatformStaff(user);
@@ -50,4 +53,4 @@ export async function getPanel(): Promise<Panel> {
       sdks: user.sdks,
     }),
   };
-}
+});

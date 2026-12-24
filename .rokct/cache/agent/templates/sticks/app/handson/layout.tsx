@@ -15,8 +15,8 @@
  */
 
 // The frame around every page a signed-in person opens on usesticks.com: a
-// header at every width, the menu on the left (on a phone, behind the Menu
-// button) and the page beside it. For the people who run the platform and for businesses alike; what
+// header at every width, the public pages' own, the menu on the left (on a
+// phone, in the header's menu) and the page beside it. For the people who run the platform and for businesses alike; what
 // is in the menu depends on who signed in (./menu.ts). It lives in the Sticks
 // block because the panel is the site's; each page in it comes from the SDK
 // whose job it is (Ray 2026-12-22).
@@ -43,7 +43,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   const { staff, email, site, pages } = await getPanel();
   return (
     <>
-      <PanelFrame pages={pages} name={staff ? "Sticks Platforms" : site} email={email} leave={leave}>
+      <PanelFrame pages={pages} name={staff ? "" : site} email={email} leave={leave}>
         {!staff && (
           <Suspense fallback={null}>
             <PayAgain />

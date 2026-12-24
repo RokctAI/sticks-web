@@ -78,27 +78,37 @@ export function FigureCard({ label, value, note, href, line }: Figure) {
   );
 }
 
+/** A title longer than this is set smaller, so the button stays in sight. */
+const LONG_TITLE = 60;
+
 /** The large card: who or what it is about, the words, and the one thing to do. */
 export function NowCard({
   who,
   title,
+  small,
   facts = [],
+  rows = false,
   go,
   more,
   look,
 }: {
   who: string;
   title: string;
+  /** A quiet line under the title: a tender's number. */
+  small?: string;
+  /** The facts one under the other at every width, for long ones. */
+  rows?: boolean;
   facts?: { label: string; value: string }[];
   go?: { href: string; label: string };
   more?: { href: string; label: string };
   look: StickLook;
 }) {
   return (
-    <section className="home-now">
+    <section className={`home-now${title.length > LONG_TITLE ? " is-long" : ""}${rows ? " has-rows" : ""}`}>
       <div className="home-ask">
         <p className="home-who">{who}</p>
         <h2>{title}</h2>
+        {small && <p className="home-small">{small}</p>}
       </div>
       {facts.length > 0 && (
         <dl>

@@ -63,7 +63,13 @@ function Draft({ draft }: { draft: NonNullable<AskCard["draft"]> }) {
   );
 }
 
-export function AskView({ card, look, job, asked, answerBy, children }: { card: AskCard; look: StickLook; job: string; asked: string; answerBy?: string; children: ReactNode }) {
+/** What a Stick knows of a tender or grant it found, in lines, and what it asks. */
+export interface AskFind {
+  facts: { label: string; value: string }[];
+  question: string;
+}
+
+export function AskView({ card, look, job, asked, answerBy, find, children }: { card: AskCard; look: StickLook; job: string; asked: string; answerBy?: string; find?: AskFind; children: ReactNode }) {
   return (
     <article className="hub-card ask">
       <header className="ask-who">
@@ -78,8 +84,19 @@ export function AskView({ card, look, job, asked, answerBy, children }: { card: 
       </header>
       {card.said && <p className="ask-words hub-muted">{plain(card.said)}</p>}
       <h2 className="ask-question">{card.site ? tx("Can I open {site} to read it?").replace("{site}", card.site) : plain(card.full)}</h2>
+      {find && find.facts.length > 0 && (
+        <dl className="ask-facts">
+          {find.facts.map((f) => (
+            <div key={f.label}>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {card.detail && <p className="ask-words ask-detail">{plain(card.detail)}</p>}
       {card.draft && <Draft draft={card.draft} />}
+      {find && <p className="ask-take">{find.question}</p>}
       {children}
     </article>
   );

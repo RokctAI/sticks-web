@@ -767,6 +767,22 @@
           "to": "app/handson/home-format.ts"
         },
         {
+          "from": "templates/sticks/app/handson/tender-words.ts",
+          "to": "app/handson/tender-words.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/tender-find.ts",
+          "to": "app/handson/tender-find.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/finds.ts",
+          "to": "app/handson/finds.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/panel-loading.tsx",
+          "to": "app/handson/panel-loading.tsx"
+        },
+        {
           "from": "templates/sticks/app/handson/home-parts.ts",
           "to": "app/handson/home-parts.ts"
         },
