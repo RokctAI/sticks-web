@@ -128,7 +128,10 @@ async function send(prev: ActionState, fd: FormData): Promise<ActionState> {
 /** Why it didn't go through and what to do next, brought into view: on a phone the button is at the bottom. */
 function Refusal({ refusal }: { refusal: SignUpRefusal }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => box.current?.scrollIntoView({ block: "center" }), [refusal]);
+  // In braces: newer browsers answer a scroll with a promise, and React would call that as the clean-up at the next refusal.
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "center" });
+  }, [refusal]);
   return (
     <div ref={box} className="sx-refused" role="alert">
       <strong>{tx(refusal.head)}</strong>

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* Errors: opening a second error broke the page in newer browsers (Ray
+  2026-12-24: "click error it open then i click another and it breaks").
+  Their scroll call answers with a promise, and React called it as the
+  clean-up of the details that closed. The effect hands nothing back now.
 * The hub's pages are for usesticks.com (Ray 2026-12-22: "usesticks.com is
   frontend", "It's not only for me though it's for me and tenants"). A
   `sticks` block replaces the `rokctapp` one, which no site composes since

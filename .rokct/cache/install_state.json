@@ -337,7 +337,7 @@
         "app/handson/answer/answer.css": "18fd6f273fa3bdbbcba75526366c0cf2aabfc3eae217356d482a09ffb74c6c23",
         "app/(auth)/login/login-view.tsx": "321bfc70815c3f3aa9acda04635763109e4fb5eebbde4d1db644007538da08a9",
         "app/(auth)/forgot-password/forgot-password-view.tsx": "84a9ef75240e17bfd57980e71b1507d0d78809aeee265505795a899894723ca5",
-        "app/(auth)/register/register-view.tsx": "2f27608260a9a95ef7f20e0a1f024a2812a93a0d9255500974caca12d36db043",
+        "app/(auth)/register/register-view.tsx": "2a04ca832cd3dd528b15e72ee6838e4fbc1f73ee3672eb1d89c5c934f17eb58c",
         "app/(auth)/register/page.tsx": "1c13ae17b2c39a2c936113492fa20e026d91048487cc0a26697a671643cdc318"
       },
       "dependencies": {
@@ -470,7 +470,7 @@
         "app/actions/handson/control/feature-switches/feature-switches.ts": "a99a76cbe991b79a3292fff8d549c9538fa495f58c16ca1dc02cea1edc314a32",
         "app/services/control/feature-switches.ts": "35981ef4c0f518b920bce05acb5968d73eb0e7e3c497fa7cd65f5c5178ba6d80",
         "app/lib/i18n/sdk/control.json": "d585cca8c48b34ed80e412d60a4f6bd2fb6b60769129a796366c9599248aec3f",
-        "app/handson/control/errors/page.tsx": "216e3b44ad7b56f979518944ee490968aa61b3d2e5388599096619dc7ea03e6d",
+        "app/handson/control/errors/page.tsx": "752e7dacc9c63643730c892b41a83333dda03c9813b46d2aa880e06a1112d98c",
         "app/actions/handson/control/errors/errors.ts": "0823aab5e0da04acbe5cc2506ca3f50d6afb21c6fec9e12a698b924eb7222090",
         "app/services/control/errors.ts": "96ee541c129a5654e10979e3762045e7fca5bcd94e47d67546cba7a2531e4258",
         "app/services/control/platform-home.ts": "f9662ca8e89abeef257717feb1baf72ee8ec30bd9a17a51f99cbe52b31c2960f",
