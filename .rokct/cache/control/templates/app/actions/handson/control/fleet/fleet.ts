@@ -183,3 +183,9 @@ export async function getServerAgents(): Promise<
   );
   return { data, demo: false, source: "live" };
 }
+
+/** The board's two reads in one call: a page's calls are sent one after the other, the reads in here go side by side. */
+export async function getFleetPage() {
+  const [fleet, agents] = await Promise.all([getFleet(), getServerAgents()]);
+  return { fleet, agents };
+}

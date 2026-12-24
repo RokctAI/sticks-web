@@ -53,11 +53,26 @@
 @keyframes panel-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
 @media (prefers-reduced-motion:reduce){.panel .shimmer{animation:none}}
 
-@media(min-width:768px){
-  /* The menu: the open page's tab is the page itself, reaching into the menu. */
-  .panel aside{overflow:visible}
-  .panel aside nav a[aria-current="page"]{position:relative;margin-right:-13px;border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);font-weight:800}
-  .panel aside nav a[aria-current="page"]::before,.panel aside nav a[aria-current="page"]::after{content:"";position:absolute;right:0;width:16px;height:16px}
-  .panel aside nav a[aria-current="page"]::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--paper) 16px)}
-  .panel aside nav a[aria-current="page"]::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--paper) 16px)}
+.panel .panel-loading-head{height:72px;max-width:340px}
+.panel .panel-loading-body{height:min(60dvh,520px)}
+
+/* The public pages' header, alone at the top: none of the space a whole public page takes. */
+.panel .panel-top{position:sticky;top:0;z-index:40;min-height:0;overflow:visible}
+
+/* The menu beside the page, from the width where the header shows its own links. Below it the pages are in the header's
+   menu. The open page's tab is the page itself, reaching into the menu; the line is drawn inside so the tab covers it. */
+.panel aside{display:none}
+@media(min-width:900px){
+  .panel .panel-body{display:grid;grid-template-columns:240px minmax(0,1fr)}
+  .panel aside{position:sticky;top:var(--panel-top,76px);height:calc(100dvh - var(--panel-top,76px));display:flex;flex-direction:column;
+    padding:16px 0 16px 12px;background:var(--card);box-shadow:inset -1px 0 var(--line);overflow:hidden auto;scrollbar-width:thin}
+  .panel aside nav{flex:1 0 auto;display:flex;flex-direction:column;gap:4px;padding-top:4px}
+  .panel aside a{margin-right:12px;padding:12px 16px;border-radius:12px;font-weight:600}
+  .panel aside a:hover{background:var(--line)}
+  .panel aside p{margin:16px 12px 0 0;padding:14px 16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .panel .panel-name{padding:6px 24px 12px 16px;font:800 17px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+  .panel aside a[aria-current="page"]{position:relative;margin-right:0;border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);font-weight:800}
+  .panel aside a[aria-current="page"]::before,.panel aside a[aria-current="page"]::after{content:"";position:absolute;right:0;width:16px;height:16px}
+  .panel aside a[aria-current="page"]::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--paper) 16px)}
+  .panel aside a[aria-current="page"]::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--paper) 16px)}
 }

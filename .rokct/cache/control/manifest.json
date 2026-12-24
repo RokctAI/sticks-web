@@ -138,7 +138,7 @@
     }
   },
   "_comment": {
-    "about": "The web half of the hub: Fleet, Feature switches and Errors, for usesticks.com (RokctAI/sticks-web, app_type sticks; Ray 2026-12-22: \"usesticks.com is frontend\"). The panel's frame, menu and home are the site's own (agent_sdk's Sticks block, app/handson); this SDK adds one menu line per page, its part of the platform's home (home-part.tsx: businesses, errors, servers and what is left with each supplier) and closes everything under /handson/control to anyone who does not run the platform (layout.ts). Compose it after agent_sdk, which installs the menu file.",
+    "about": "The web half of the hub: Fleet, Feature switches and Errors, for usesticks.com (RokctAI/sticks-web, app_type sticks; Ray 2026-12-22: \"usesticks.com is frontend\"). The panel's frame, menu and home are the site's own (agent_sdk's Sticks block, app/handson); this SDK adds one menu line per page, its part of the platform's home (home-part.tsx: businesses, errors, servers, what the plans brought in and what is left with each supplier) and closes everything under /handson/control to anyone who does not run the platform (layout.ts). Compose it after agent_sdk, which installs the menu file.",
     "demo": "app/lib/fleet/demo.ts is only for a site built with ROKCT_DEMO_DATA=1. A hub that can't be read shows no servers."
   }
 }

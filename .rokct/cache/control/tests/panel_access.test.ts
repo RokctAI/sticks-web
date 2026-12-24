@@ -61,6 +61,7 @@ test("no action behind a platform page asks the hub anything for a business", as
     await assert.rejects(fleet.getFleet());
     await assert.rejects(fleet.getDockerDetail("d1"));
     await assert.rejects(fleet.getServerAgents());
+    await assert.rejects(fleet.getFleetPage());
     assert.equal(await fleetActions.canRunFleetActions(), false);
     assert.equal((await fleetActions.runFleetAction("docker_stop", { docker_id: "d1" })).ok, false);
     assert.deepEqual(g.__calls, []);

@@ -27,10 +27,13 @@ import { currentLocale } from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
 
 import { askCards, type AskCard } from "../engine";
-import { askedAt, dayMonth, jobOf } from "../home-format";
+import { findOf } from "../finds";
+import { askedAt, dayInYear, dayMonth, jobOf, plainDays } from "../home-format";
 import { getPanel } from "../person";
 import { lookOf } from "../stick-look";
 import { AnswerForm } from "./answer-form";
+import type { Find } from "../tender-find";
+import { plainCase } from "../tender-words";
 import { AlsoWaiting, AskView, OnlyInTheApp } from "./answer-view";
 
 function optionsOf(card: AskCard) {
@@ -50,7 +53,20 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
   const all = cards === "none" ? [] : cards;
   const card = all.find((c) => c.message === open) ?? all[0];
   const locale = currentLocale();
-  const when = card && askedAt(card.asked_at, new Date(), locale);
+  const now = new Date();
+  const when = card && askedAt(card.asked_at, now, locale);
+  // A tender or grant goes by what the work is; every other question keeps the Stick's own words.
+  const finds = new Map(await Promise.all(all.map(async (c) => [c, c.site ? null : await findOf(c.full || c.question)] as const)));
+  const find = card && finds.get(card);
+  const titleOf = (f: Find) => {
+    const grant = f.kind === "grant";
+    return f.title || `${tx(grant ? "Grant" : "Tender")} ${f.number}`;
+  };
+  const asks = (c: AskCard) => {
+    const f = finds.get(c);
+    if (c.site) return tx("Can I open {site} to read it?").replace("{site}", c.site);
+    return f ? titleOf(f) : plainDays(c.question, now, locale);
+  };
   return (
     <>
       {sent && (
@@ -65,7 +81,25 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
         <div className={all.length > 1 ? "ask-page has-more" : "ask-page"}>
           <AskView
             key={card.message}
-            card={card}
+            card={{
+              ...card,
+              said: plainDays(card.said, now, locale),
+              full: find ? titleOf(find) : plainDays(card.full, now, locale),
+              detail: plainDays(find ? card.detail.split("\n").map((line) => plainCase(line, find.from)).join("\n") : card.detail, now, locale),
+            }}
+            find={
+              find
+                ? {
+                    facts: [
+                      ...(find.business ? [{ label: tx("For"), value: find.business }] : []),
+                      ...(find.from ? [{ label: tx("From"), value: find.from }] : []),
+                      ...(find.closes ? [{ label: tx("Closes"), value: dayInYear(find.closes, now, locale) }] : []),
+                      ...(find.title && find.number ? [{ label: tx("Number"), value: find.number }] : []),
+                    ],
+                    question: tx("Should I take it on?"),
+                  }
+                : undefined
+            }
             look={lookOf(card.stick)}
             job={jobOf(card.stick.role)}
             asked={
@@ -75,7 +109,7 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
                   ? tx("asked {time} yesterday").replace("{time}", when!.time)
                   : tx("asked {time}").replace("{time}", `${when!.time}, ${when!.day}`)
             }
-            answerBy={card.answer_by ? tx("Answer by {day}").replace("{day}", dayMonth(card.answer_by, locale)) : undefined}
+            answerBy={card.answer_by && !find ? tx("Answer by {day}").replace("{day}", dayMonth(card.answer_by, locale)) : undefined}
           >
             {card.in_app ? <OnlyInTheApp /> : <AnswerForm message={card.message} options={optionsOf(card)} typed={card.typed} />}
           </AskView>
@@ -83,7 +117,7 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
             <AlsoWaiting
               rows={all
                 .filter((c) => c !== card)
-                .map((c) => ({ message: c.message, name: c.stick.name, question: c.site ? tx("Can I open {site} to read it?").replace("{site}", c.site) : c.question }))}
+                .map((c) => ({ message: c.message, name: c.stick.name, question: asks(c) }))}
             />
           )}
         </div>

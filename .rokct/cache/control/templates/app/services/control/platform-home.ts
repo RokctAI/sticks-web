@@ -27,10 +27,19 @@ import { isNotFound } from "@/app/services/control/errors";
 
 export interface PlatformHome {
   businesses: { total: number; joined: number; months: { month: string; total: number }[] };
+  /** What the plans brought in, less what was given back: this month per currency (rand first), and the last months in rand.
+   *  Null, or not there on an older hub, when it can't be read. */
+  plans?: { this_month: PlanMoney[]; months: { month: string; total: number }[] } | null;
   /** What the person typed in from Anthropic's own page. */
   anthropic: { usd: number; typed_at: string } | null;
   /** What businesses can still use before their next renewal; null while no plan gives a number of credits. */
   credits_left_usd: number | null;
+}
+
+export interface PlanMoney {
+  currency: string;
+  total: number;
+  payments: number;
 }
 
 export interface PhoneStock {
@@ -78,6 +87,12 @@ export function anthropicLeft(typed: { usd: number }, spent: number, canUse: num
     /** How much of it businesses could still use, or how much of the typed balance is used, 0 to 100. */
     share: Math.min(100, Math.round(((canUse === null ? spent / (typed.usd || 1) : canUse / (left || 1)) || 0) * 100)),
   };
+}
+
+/** The hub's own list is empty and nobody waits: that is no "enough" (Ray 2026-12-23: "it is not seeing lines"). The list
+ *  is filled from PortaOne, and only once that is connected. */
+export function noNumbers(stock: PhoneStock): boolean {
+  return stock.free === 0 && stock.waiting === 0;
 }
 
 /** How many numbers to ask for: of the shortest code, else of any code. */

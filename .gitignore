@@ -163,6 +163,7 @@ next-env.d.ts
 /app/handson/control/layout.ts
 /app/handson/customers/\[\[...at\]\]/page.tsx
 /app/handson/engine.ts
+/app/handson/finds.ts
 /app/handson/home-format.ts
 /app/handson/home-parts.ts
 /app/handson/home-view.tsx
@@ -172,6 +173,7 @@ next-env.d.ts
 /app/handson/menu.ts
 /app/handson/page.tsx
 /app/handson/panel-frame.tsx
+/app/handson/panel-loading.tsx
 /app/handson/panel.css
 /app/handson/pay-again.tsx
 /app/handson/person.ts
@@ -184,6 +186,8 @@ next-env.d.ts
 /app/handson/tasks/task-parts.tsx
 /app/handson/tasks/tasks.css
 /app/handson/tasks/tasks.ts
+/app/handson/tender-find.ts
+/app/handson/tender-words.ts
 /app/handson/work/amounts.ts
 /app/handson/work/parts.tsx
 /app/handson/work/result.ts

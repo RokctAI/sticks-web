@@ -40,6 +40,13 @@ export function dayMonth(day: string | Date, locale = "en"): string {
   return `${part({ day: "numeric" })} ${part({ month: "short" }).replace(".", "")}`;
 }
 
+/** 8 Jan 2027, and without the year when it is this one. */
+export const dayInYear = (day: string, now: Date, locale = "en") => (day.startsWith(dayOf(now).slice(0, 4)) ? dayMonth(day, locale) : `${dayMonth(day, locale)} ${day.slice(0, 4)}`);
+
+/** A Stick's words with each 2027-01-08 as 8 Jan 2027. A date inside a reference stays. */
+export const plainDays = (text: string, now: Date, locale = "en") =>
+  text.replace(/(?<![\w/-])\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?![\w/-])/g, (day) => dayInYear(day, now, locale));
+
 /** The month of 2026-05, short: May. */
 export const monthName = (month: string, locale = "en") => dayMonth(`${month}-15`, locale).replace(/^\d+ /, "");
 

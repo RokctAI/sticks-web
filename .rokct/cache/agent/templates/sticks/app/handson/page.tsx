@@ -30,7 +30,8 @@ import { PlatformGatewayError, platformCall } from "@/app/services/base/platform
 import { LOOKS } from "@/components/custom/landing/sticks-art";
 
 import { sticksHome, type WaitingQuestion } from "./engine";
-import { askedAt, count, dayMonth, jobOf, money, monthOfSales, type Sales } from "./home-format";
+import { findOf } from "./finds";
+import { askedAt, count, dayInYear, dayMonth, jobOf, money, monthOfSales, plainDays, type Sales } from "./home-format";
 import { platformParts, type HomePart } from "./home-parts";
 import { DoIt, FigureCard, FiguresLoading, InTheApp, NowCard, NowLoading, type Figure } from "./home-view";
 import { getPanel } from "./person";
@@ -58,20 +59,47 @@ async function from<T>(part: HomePart, give: (part: HomePart) => Promise<T> | un
 
 const loadParts = () => Promise.all(platformParts.map(async (load) => (await load()).default));
 
-function Question({ first, more }: { first: WaitingQuestion; more: number }) {
-  const { time, day } = askedAt(first.asked_at, new Date(), currentLocale());
+async function Question({ first, more }: { first: WaitingQuestion; more: number }) {
+  const now = new Date();
+  const locale = currentLocale();
+  const go = { href: `/handson/answer?ask=${encodeURIComponent(first.message)}`, label: tx("Answer") };
+  const others = more > 0 ? { href: "/handson/answer", label: tx("{n} more waiting").replace("{n}", count(more)) } : undefined;
+  const find = first.site ? null : await findOf(first.question);
+  if (find) {
+    const grant = find.kind === "grant";
+    const word = tx(grant ? "Grant" : "Tender");
+    const found = find.business
+      ? tx(grant ? "{name} found a grant for {business}" : "{name} found a tender for {business}")
+      : tx(grant ? "{name} found a grant for you" : "{name} found a tender for you");
+    return (
+      <NowCard
+        who={found.replace("{name}", first.stick.name).replace("{business}", find.business)}
+        title={find.title || `${word} ${find.number}`}
+        small={find.title && find.number ? `${word} ${find.number}` : undefined}
+        facts={[
+          ...(find.from ? [{ label: tx("From"), value: find.from }] : []),
+          ...(find.closes ? [{ label: tx("Closes"), value: dayInYear(find.closes, now, locale) }] : []),
+        ]}
+        go={go}
+        more={others}
+        look={lookOf(first.stick)}
+        rows
+      />
+    );
+  }
+  const { time, day } = askedAt(first.asked_at, now, locale);
   const asked = day === "today" ? tx("{time} today") : day === "yesterday" ? tx("{time} yesterday") : `{time}, ${day}`;
   return (
     <NowCard
       who={tx("{name} is waiting for you").replace("{name}", first.stick.name)}
-      title={first.site ? tx("Can I open {site} to read it?").replace("{site}", first.site) : first.question}
+      title={first.site ? tx("Can I open {site} to read it?").replace("{site}", first.site) : plainDays(first.question, now, locale)}
       facts={[
         ...(first.stick.role ? [{ label: tx("Job"), value: jobOf(first.stick.role) }] : []),
         { label: tx("Asked"), value: asked.replace("{time}", time) },
-        ...(first.answer_by ? [{ label: tx("Answer by"), value: dayMonth(first.answer_by, currentLocale()) }] : []),
+        ...(first.answer_by ? [{ label: tx("Answer by"), value: dayMonth(first.answer_by, locale) }] : []),
       ]}
-      go={{ href: `/handson/answer?ask=${encodeURIComponent(first.message)}`, label: tx("Answer") }}
-      more={more > 0 ? { href: "/handson/answer", label: tx("{n} more waiting").replace("{n}", count(more)) } : undefined}
+      go={go}
+      more={others}
       look={lookOf(first.stick)}
     />
   );

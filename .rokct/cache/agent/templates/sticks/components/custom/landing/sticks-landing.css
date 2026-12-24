@@ -473,6 +473,15 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .phone-hint{font:700 12px/17px var(--body);padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--paper);white-space:nowrap}
 .stx .phone-item[aria-current="page"] .phone-hint{background:var(--paper);color:var(--ink)}
 .stx .phone-menu .lang{align-self:flex-start;margin:16px}
+/* The same header on the signed-in pages, without the public buttons but as high: Sign out looks like Sign in, a phone shows the
+   light/dark switch in the row, and its menu ends in who is signed in. */
+.stx .is-signed-in .bar-end{min-height:36px}
+.stx .is-signed-in .icon-btn{display:inline-flex;align-items:center;justify-content:center}
+@media(min-width:900px){.stx .is-signed-in .bar-end{min-height:clamp(42px,3.64vw,52px)}}
+.stx .sign-out{font:700 15px var(--body);color:var(--ink);background:none;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;white-space:nowrap;cursor:pointer}
+.stx .phone-person{display:flex;align-items:center;gap:12px;padding:16px 16px 0;border-top:1px solid var(--line)}
+.stx .phone-person span{flex:1;min-width:0;font:600 14px/1.4 var(--body);color:var(--ink2);overflow-wrap:anywhere}
+.stx .phone-name{padding:4px 16px 12px;font:800 18px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
 html:has(.stx .phone-menu){overflow:hidden}
 @media(min-width:900px){.stx .phone-only{display:none}html:has(.stx .phone-menu){overflow:visible}}
 .stx .menu-list{width:max-content}

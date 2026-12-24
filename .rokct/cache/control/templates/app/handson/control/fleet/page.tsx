@@ -31,10 +31,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { tx } from "@/app/lib/i18n/phrases";
 
-import {
-  getFleet,
-  getServerAgents,
-} from "@/app/actions/handson/control/fleet/fleet";
+import { getFleetPage } from "@/app/actions/handson/control/fleet/fleet";
 import { canRunFleetActions } from "@/app/actions/handson/control/fleet/fleet-actions";
 import {
   deriveHealth,
@@ -65,15 +62,18 @@ type Filter = "all" | Health;
 
 const REFRESH_MS = 30_000;
 
+/** The last answer: opened again, the page shows it at once while the newest is on its way. */
+let kept: Awaited<ReturnType<typeof getFleetPage>> | null = null;
+
 export default function FleetBoardPage() {
-  const [dockers, setDockers] = useState<DockerRow[]>([]);
-  const [servers, setServers] = useState<ServerSummary[]>([]);
-  const [agents, setAgents] = useState<ServerAgentRow[] | null>([]);
-  const [source, setSource] = useState<FleetSource>("live");
+  const [dockers, setDockers] = useState<DockerRow[]>(kept?.fleet.data.dockers ?? []);
+  const [servers, setServers] = useState<ServerSummary[]>(kept?.fleet.data.servers ?? []);
+  const [agents, setAgents] = useState<ServerAgentRow[] | null>(kept ? kept.agents.data : []);
+  const [source, setSource] = useState<FleetSource>(kept?.fleet.source ?? "live");
   const [canAct, setCanAct] = useState(false);
-  const [demo, setDemo] = useState(false);
-  const [notice, setNotice] = useState<string | undefined>();
-  const [loading, setLoading] = useState(true);
+  const [demo, setDemo] = useState(kept?.fleet.demo ?? false);
+  const [notice, setNotice] = useState<string | undefined>(kept?.fleet.notice);
+  const [loading, setLoading] = useState(!kept);
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [now, setNow] = useState(() => Date.now());
@@ -81,10 +81,8 @@ export default function FleetBoardPage() {
   const fetchData = useCallback(async (quiet = false) => {
     quiet ? setRefreshing(true) : setLoading(true);
     try {
-      const [res, agentRes] = await Promise.all([
-        getFleet(),
-        getServerAgents(),
-      ]);
+      kept = await getFleetPage();
+      const { fleet: res, agents: agentRes } = kept;
       setDockers(res.data.dockers);
       setServers(res.data.servers);
       setAgents(agentRes.data);
@@ -104,7 +102,7 @@ export default function FleetBoardPage() {
   }, []);
 
   useEffect(() => {
-    fetchData();
+    fetchData(!!kept);
     const id = setInterval(() => fetchData(true), REFRESH_MS);
     return () => clearInterval(id);
   }, [fetchData]);
