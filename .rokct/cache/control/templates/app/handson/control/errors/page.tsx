@@ -16,68 +16,105 @@
 
 "use client";
 
-// Hub error dashboard (Ray 2026-11-22, render approved). Hub only: error rows
-// name our files, functions and lines, so tenants never see them. One line per
-// bug across all tenants; press one and its steps, request ID and version open
-// right under it (Ray 2026-12-23: they opened "at bottom of list").
+// The hub's Errors page (Ray 2026-11-22: hub only, error rows name our files),
+// in the look Ray saw on 2026-12-24 ("Renders are fine"): one row per bug
+// across all businesses in plain words, and beside the list the one that is
+// open, with how it got there. On a phone it comes up from the foot. The next
+// one opens in the same place, so nothing on the page moves.
 // Server half: app/actions/handson/control/errors/errors.ts.
-// Sidebar entry: the shell's app/handson/layout.tsx controlItems.
 
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { RiArrowDownSLine } from "@remixicon/react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { RiArrowRightSLine, RiCloseLine, RiSearchLine } from "@remixicon/react";
 
-import { HubTheme } from "@/components/custom/hub/hub-theme";
-import { tx } from "@/app/lib/i18n/phrases";
 import { getErrorBoard, markErrorSeen } from "@/app/actions/handson/control/errors/errors";
+import { PageHead } from "@/app/handson/home-view";
+import { tx } from "@/app/lib/i18n/phrases";
 import type { ErrorBoard, ErrorBug } from "@/app/services/control/errors";
 
+import "@/app/handson/work/work.css";
+import "../board.css";
+import { errorWords, fileOf, kindOf, saidOf } from "./error-words";
+
 const REFRESH_MS = 60_000;
+
+const say = (words: string, values: Record<string, string | number>) =>
+  Object.entries(values).reduce((all, [name, value]) => all.replace(`{${name}}`, String(value)), tx(words));
 
 function ago(when: string): string {
   const t = Date.parse(when.replace(" ", "T"));
   if (Number.isNaN(t)) return when;
   const mins = Math.max(0, Math.round((Date.now() - t) / 60_000));
-  if (mins < 60) return tx("{n} min ago").replace("{n}", String(mins));
+  if (mins < 60) return say("{n} min ago", { n: mins });
   const hours = Math.round(mins / 60);
-  if (hours < 48) return tx("{n} h ago").replace("{n}", String(hours));
-  return tx("{n} days ago").replace("{n}", String(Math.round(hours / 24)));
+  if (hours < 48) return say("{n} h ago", { n: hours });
+  return say("{n} days ago", { n: Math.round(hours / 24) });
 }
 
-function Tile({ label, value, tone }: { label: string; value: string | number; tone?: string }) {
-  return (
-    <div className="hub-card p-4">
-      <div className="hub-muted text-sm">{label}</div>
-      <div className={`mt-1 text-3xl font-semibold tabular-nums ${tone ?? ""}`}>{value}</div>
-    </div>
-  );
-}
+const titleOf = (bug: ErrorBug) => {
+  const { part, what } = errorWords(bug);
+  return `${tx(part)}: ${tx(what)}`;
+};
 
-function Details({ bug, onSeen }: { bug: ErrorBug; onSeen: () => void }) {
-  const box = useRef<HTMLDivElement>(null);
-  // A row pressed near the foot of the window: its details come into view. In braces, because newer browsers answer
-  // a scroll with a promise, and React would call that as the clean-up when the next row opens.
-  useEffect(() => {
-    box.current?.scrollIntoView({ block: "nearest" });
-  }, []);
+type Show = "all" | "new" | "seen";
+const FITS: Record<Show, (b: ErrorBug) => boolean> = { all: () => true, new: (b) => !b.seen, seen: (b) => b.seen };
+
+function Details({ bug, total, close, next, onSeen }: { bug: ErrorBug; total: number | null; close: () => void; next?: () => void; onSeen: () => void }) {
+  const said = saidOf(bug.error);
+  const facts: [string, string][] = [
+    ["Happened", say(bug.times === 1 ? "once, {when}" : "{n} times, last {when}", { n: bug.times, when: ago(bug.last_seen) })],
+    ["Businesses", say(total ? "{a} of {b}, shown by ID only" : "{a}, shown by ID only", { a: bug.tenants, b: total ?? "" })],
+    ["Version", `${bug.version ?? "?"}${bug.commit ? ` (${bug.commit.slice(0, 7)})` : ""}`],
+    ...(bug.request_id ? [["Request", bug.request_id] as [string, string]] : []),
+    ...(bug.path ? [["Path", bug.path] as [string, string]] : []),
+    ...(bug.reference ? [[bug.reference[0], bug.reference[1]] as [string, string]] : []),
+  ];
   return (
-    <div ref={box} className="scroll-mb-6 sticky left-0 w-[100cqw] space-y-2 break-words border-t p-5">
-      <div>
-        {bug.error}
-        {bug.request_id && <> · {tx("request")} <code>{bug.request_id}</code></>}
-        {bug.reference && <> · {bug.reference[0]} <code>{bug.reference[1]}</code> ({tx("ID only")})</>}
-      </div>
-      {bug.path && <div>{tx("Path")}: <code>{bug.path}</code></div>}
-      {bug.frames.length > 0 && (
+    <>
+      <header>
         <div>
-          {tx("Steps")}: {bug.frames.map((f) => `${f.file} : ${f.function} : ${f.line}`).join(" → ")}
+          <h2>{titleOf(bug)}</h2>
+          <p className="hub-muted">{said ? `${kindOf(bug.error)}: ${said}` : kindOf(bug.error)}</p>
         </div>
-      )}
-      {!bug.seen && (
-        <button type="button" className="hub-tab" aria-selected onClick={onSeen}>
-          {tx("Mark seen")}
+        <button type="button" className="board-close" aria-label={tx("Close")} onClick={close}>
+          <RiCloseLine aria-hidden="true" />
         </button>
-      )}
-    </div>
+      </header>
+      <div className="board-scroll">
+        <dl>
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{tx(label)}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <h3>{tx("How it got there")}</h3>
+        <ol>
+          {(bug.frames.length ? bug.frames.map((f) => [f.file, f.function, f.line] as const) : [bug.where.split(":")]).map(([file, fn, line], i) => (
+            <li key={i}>
+              <b>{file}</b>
+              <span>{[fn, line && say("line {n}", { n: line })].filter(Boolean).join(", ")}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <footer>
+        {bug.seen ? (
+          <span className="hub-muted">{tx("You have seen this one.")}</span>
+        ) : (
+          <button type="button" className="hub-btn" onClick={onSeen}>
+            {tx("Mark as seen")}
+          </button>
+        )}
+        {next && (
+          <button type="button" className="board-next" onClick={next}>
+            {tx("Next error")}
+            <RiArrowRightSLine aria-hidden="true" />
+          </button>
+        )}
+      </footer>
+    </>
   );
 }
 
@@ -85,12 +122,17 @@ function Details({ bug, onSeen }: { bug: ErrorBug; onSeen: () => void }) {
 let kept: ErrorBoard | null = null;
 
 export default function ErrorBoardPage() {
+  const router = useRouter();
   const [data, setData] = useState<ErrorBoard | null>(kept);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
+  const [show, setShow] = useState<Show>("all");
+  const [words, setWords] = useState("");
+  // The one that was pressed. Beside the list the first one stands open until then; on a phone nothing covers the list.
+  const [picked, setPicked] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const out = await getErrorBoard();
+    if (out.error && kept) return setError(out.error); // the last answer stays
     setData((kept = out.data));
     setError(out.error ?? null);
   }, []);
@@ -101,96 +143,92 @@ export default function ErrorBoardPage() {
     return () => clearInterval(id);
   }, [load]);
 
-  const seen = async (b: ErrorBug) => {
+  useEffect(() => {
+    if (!picked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPicked(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [picked]);
+
+  const mark = (rows: ErrorBug[], fingerprint: string, seen: boolean) => rows.map((r) => (r.fingerprint === fingerprint ? { ...r, seen } : r));
+  const onSeen = async (b: ErrorBug) => {
+    // It reads as seen at once, and goes back when the server refuses it.
+    const say = (seen: boolean) => setData((d) => d && (kept = { ...d, rows: mark(d.rows, b.fingerprint, seen) }));
+    say(true);
     const out = await markErrorSeen(b.fingerprint);
-    if (!out.success) setError(out.error ?? null);
-    await load();
+    setError(out.success ? null : (out.error ?? null));
+    if (!out.success) return say(false);
+    router.refresh(); // the number in the menu
   };
 
-  const tenants =
-    data?.tenants_total != null
-      ? tx("{a} of {b}").replace("{a}", String(data.tenants_affected)).replace("{b}", String(data.tenants_total))
-      : String(data?.tenants_affected ?? 0);
+  const all = data?.rows ?? [];
+  const typed = words.trim().toLowerCase();
+  const rows = all.filter((b) => (FITS[show](b) || b.fingerprint === picked) && (!typed || `${titleOf(b)} ${b.error} ${b.where} ${b.request_id ?? ""}`.toLowerCase().includes(typed)));
+  const at = Math.max(rows.findIndex((b) => b.fingerprint === picked), 0);
+  const open = rows[at];
+  const next = rows[at + 1];
+
+  const note = data && [
+    say(data.tenants_total != null ? "{n} in the last 24 hours, at {a} of {b} businesses." : "{n} in the last 24 hours, at {a} businesses.", { n: data.errors_24h, a: data.tenants_affected, b: data.tenants_total ?? "" }),
+    data.tenants_down ? say("Down now: {n}.", { n: data.tenants_down }) : data.tenants_down === 0 && tx("No business is down."),
+  ].filter(Boolean).join(" ");
 
   return (
-    <HubTheme className="min-h-full p-6 md:p-10 space-y-6">
-      <header className="space-y-2">
-        <div className="hub-kicker">{tx("Hub")}</div>
-        <h1 className="text-3xl md:text-4xl">{tx("Errors, all tenants")}</h1>
-        <p className="hub-muted">
-          {tx("Where each error happened, how often and on which version. Secrets and customer data are removed at the source; customers show by ID only.")}
-        </p>
-      </header>
-
-      {error && <div className="hub-error">{error}</div>}
-
-      {!data ? (
-        <div className="space-y-6" role="status" aria-busy="true">
-          <div className="shimmer h-24" />
-          <div className="shimmer h-80" />
+    <div className="board">
+      <PageHead title={tx("Errors")} note={<p className="hub-muted">{note ?? <span className="shimmer page-note-loading" />}</p>} />
+      <div className="work-find">
+        <div className="work-tabs">
+          {([["all", "All"], ["new", "New"], ["seen", "Seen"]] as const).map(([key, label]) => (
+            <button key={key} type="button" aria-pressed={show === key} onClick={() => { setShow(key); setPicked(null); }}>
+              {tx(label)} {data ? all.filter(FITS[key]).length : ""}
+            </button>
+          ))}
         </div>
+        <div className="work-search">
+          <RiSearchLine aria-hidden="true" />
+          <input type="search" className="hub-input" value={words} onChange={(e) => setWords(e.target.value)} placeholder={tx("Search errors")} aria-label={tx("Search errors")} />
+        </div>
+      </div>
+      {error && <p className="hub-error" role="alert">{tx(error)}</p>}
+      {!data ? (
+        <div className="shimmer board-loading" role="status" aria-busy="true" />
+      ) : !rows.length ? (
+        <p className="hub-card board-none">{tx(all.length ? "Nothing here fits that." : "No errors. All quiet.")}</p>
       ) : (
-        <>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <Tile label={tx("Errors in the last 24 hours")} value={data.errors_24h} tone="tone-alert tone-text" />
-            <Tile label={tx("Different bugs")} value={data.bugs} tone="tone-wait tone-text" />
-            <Tile label={tx("Tenants affected")} value={tenants} />
-            <Tile label={tx("Tenants down now")} value={data.tenants_down ?? 0} tone={data.tenants_down ? "tone-alert tone-text" : "tone-go tone-text"} />
+        <div className="board-two">
+          <div className="hub-card board-list">
+            <div className="board-names" aria-hidden="true">
+              <span>{tx("What went wrong")}</span>
+              <span>{tx("Times")}</span>
+              <span>{tx("Businesses")}</span>
+              <span>{tx("Last seen")}</span>
+            </div>
+            <ul>
+              {rows.map((b) => (
+                <li key={b.fingerprint}>
+                  <button type="button" aria-expanded={b === open} className={b === open ? "is-open" : undefined} onClick={() => setPicked(b.fingerprint)}>
+                    {!b.seen && <i title={tx("New")} />}
+                    <b>{titleOf(b)}</b>
+                    <small>{say("{kind} in {file}", { kind: kindOf(b.error), file: fileOf(b.where) })}</small>
+                    <span>
+                      {b.times}
+                      <em> {tx(b.times === 1 ? "time" : "times")}</em>
+                    </span>
+                    <span>{b.tenants}</span>
+                    <span>{ago(b.last_seen)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <div className="hub-card overflow-x-auto [container-type:inline-size]">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="hub-muted text-left">
-                  <th className="p-3">{tx("Where it happened (file : function : line)")}</th>
-                  <th className="p-3">{tx("Error")}</th>
-                  <th className="p-3">{tx("Tenants")}</th>
-                  <th className="p-3">{tx("Times")}</th>
-                  <th className="p-3">{tx("Last seen")}</th>
-                  <th className="p-3">{tx("Version")}</th>
-                  <th className="p-3" />
-                </tr>
-              </thead>
-              <tbody>
-                {data.rows.length === 0 && (
-                  <tr>
-                    <td className="p-3 hub-muted" colSpan={7}>{tx("No errors. All quiet.")}</td>
-                  </tr>
-                )}
-                {data.rows.map((b) => {
-                  const isOpen = b.fingerprint === open;
-                  return (
-                    <Fragment key={b.fingerprint}>
-                      <tr className={`cursor-pointer border-t ${isOpen ? "bg-[var(--line)]" : ""}`} onClick={() => setOpen(isOpen ? null : b.fingerprint)}>
-                        <td className="p-3">
-                          <button type="button" aria-expanded={isOpen} className="flex items-start gap-2 text-left">
-                            <RiArrowDownSLine aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 transition-transform ${isOpen ? "" : "-rotate-90"}`} />
-                            <code>{b.where.split(":").join(" : ")}</code>
-                          </button>
-                        </td>
-                        <td className="p-3">{b.error.split(":")[0]}</td>
-                        <td className="p-3 tabular-nums">{b.tenants}</td>
-                        <td className="p-3 tabular-nums">{b.times}</td>
-                        <td className="p-3">{ago(b.last_seen)}</td>
-                        <td className="p-3">{b.version ?? "?"}{b.commit ? ` (${b.commit.slice(0, 7)})` : ""}</td>
-                        <td className="p-3">{b.seen ? <span className="hub-muted">{tx("Seen")}</span> : <span className="hub-error">{tx("New")}</span>}</td>
-                      </tr>
-                      {isOpen && (
-                        <tr>
-                          <td colSpan={7} className="p-0">
-                            {/* As wide as what is in view, also where the table itself is wider and moves sideways. */}
-                            <Details bug={b} onSeen={() => seen(b)} />
-                          </td>
-                        </tr>
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </>
+          {picked && <div className="board-veil" onClick={() => setPicked(null)} />}
+          <aside className={picked ? "hub-card board-side is-picked" : "hub-card board-side"} aria-label={tx("The open error")}>
+            <Details key={open.fingerprint} bug={open} total={data.tenants_total} close={() => setPicked(null)} next={next && (() => setPicked(next.fingerprint))} onSeen={() => onSeen(open)} />
+          </aside>
+        </div>
       )}
-    </HubTheme>
+    </div>
   );
 }

@@ -165,11 +165,11 @@ export const sticksHome = cache((since?: string) =>
   read<SticksHome>(`/internal/home?${new URLSearchParams({ tz: ZONE, ...(since ? { since } : {}) })}`),
 );
 
-/** Every question that waits for this person, the oldest first. */
-export async function askCards(): Promise<AskCard[] | Missing> {
+/** Every question that waits for this person, the oldest first. Read once per page: the menu counts them, the home shows them. */
+export const askCards = cache(async (): Promise<AskCard[] | Missing> => {
   const got = await read<{ items: AskCard[] }>("/internal/waiting");
   return typeof got === "string" ? got : got.items;
-}
+});
 
 /** Sends one answer: an option of the question, or the person's own words. gone: it no longer waits. */
 export async function sendAnswer(answer: { message: string; option?: string; text?: string }): Promise<"sent" | "gone" | "failed"> {

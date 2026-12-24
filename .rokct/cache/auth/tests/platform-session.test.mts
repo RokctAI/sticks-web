@@ -136,8 +136,14 @@ test('a business\'s own sign-in is as before: its role, its plan, its SDK list',
   assert.equal(session.plan, 'Team');
   assert.deepEqual(session.sdks, ['crm']);
   assert.equal(session.homePage, '/');
-  await g.config.callbacks.jwt({ token: { ...token, sdksCheckedAt: 0 } });
+  // Ten minutes on the list is read again: once, however often the session is.
+  g.replies['api.system.my_sdks'] = { sdks: ['crm', 'erp'] };
+  const old = () => g.config.callbacks.jwt({ token: { ...token, sdksCheckedAt: 0 } });
+  for (const read of [...(await Promise.all([old(), old()])), await old()]) assert.deepEqual(read.sdks, ['crm', 'erp']);
   assert.equal(g.calls.length, 4);
+  // Somebody else's sign-in asks for its own.
+  await g.config.callbacks.jwt({ token: { ...token, apiSecret: 'another', sdksCheckedAt: 0 } });
+  assert.equal(g.calls.length, 5);
 });
 
 test('today\'s hub: a System Manager\'s sign-in is as before', async () => {

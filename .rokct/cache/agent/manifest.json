@@ -783,6 +783,26 @@
           "to": "app/handson/panel-loading.tsx"
         },
         {
+          "from": "templates/sticks/app/handson/panel-look.tsx",
+          "to": "app/handson/panel-look.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/panel-search.tsx",
+          "to": "app/handson/panel-search.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/home-new.tsx",
+          "to": "app/handson/home-new.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/find.tsx",
+          "to": "app/handson/work/find.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/answer/options.ts",
+          "to": "app/handson/answer/options.ts"
+        },
+        {
           "from": "templates/sticks/app/handson/home-parts.ts",
           "to": "app/handson/home-parts.ts"
         },

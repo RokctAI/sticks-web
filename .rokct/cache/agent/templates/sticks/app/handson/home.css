@@ -15,94 +15,96 @@
  */
 
 /* The signed-in home. No colours of its own: everything is the Sticks theme's
-   ink, paper, card and line. The large card is the theme turned round. */
-.home{padding:24px 20px 40px;display:grid;gap:24px;max-width:1240px}
-.home header{display:grid;gap:8px}
-.home-top{display:grid;gap:14px}
-.home-now{position:relative;overflow:hidden;border-radius:24px;padding:22px;background:var(--ink);color:var(--paper);display:grid;gap:20px;align-content:space-between}
-.home-ask{display:grid;gap:12px;align-content:start;min-height:118px}
-.home-who{font:800 15px/1.3 var(--body);opacity:.72;padding-right:70px}
-.home .home-now h2{font:800 25px/1.18 var(--display);letter-spacing:-.025em;text-wrap:balance;padding-right:70px}
-.home .home-now.is-long h2{font-size:21px;line-height:1.24}
-.home-small{font:600 13.5px/1.3 var(--body);opacity:.72;overflow-wrap:anywhere;padding-right:70px}
-.home-now dl{display:grid;gap:0;margin:0}
-.home-now dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent)}
-.home-now dt{font:600 14px/1.4 var(--body);opacity:.72}
-.home-now dd{margin:0;font:800 14px/1.4 var(--body)}
-.home-now.has-rows dt{flex:none}
-.home-now.has-rows dd{text-align:right;text-wrap:balance;overflow-wrap:anywhere}
-.home-act{display:flex;align-items:center;gap:18px}
-.home-act a:not(.home-go){font:800 15px/1 var(--body);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-.home-go{flex:1;text-align:center;border-radius:999px;padding:17px 34px;font:800 16px/1 var(--display);background:var(--paper);color:var(--ink)}
-.home-stick{position:absolute;top:18px;right:16px;height:122px;width:auto}
-.home-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.home-figure{container-type:inline-size;display:flex;flex-direction:column;padding:16px;min-width:0}
-a.home-figure:hover{border-color:var(--ink)}
-.home .home-figure h2{font:700 14px/1.3 var(--body);letter-spacing:0;color:var(--ink2)}
-/* A long amount gets smaller rather than leave its card: --n is how many signs it has. */
-.home-value{font:800 27px/1.1 var(--display);font-size:min(27px,calc(100cqi/(var(--n)*.68)));letter-spacing:-.03em;margin-top:8px;white-space:nowrap}
-.home-note{font-size:13.5px;line-height:1.35;margin-top:4px}
-.home-line{margin-top:auto;padding-top:16px}
-.home-plot{position:relative;height:44px;margin-right:4px}
-.home-plot svg{display:block;width:100%;height:100%;overflow:visible}
-.home-stroke{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.home-area{fill:var(--ink);opacity:.09}
-.home-plot i{position:absolute;right:-4px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
-.home-line p{display:flex;justify-content:space-between;margin-top:7px;font:600 12px/1 var(--body);color:var(--ink2)}
-.home-rows{display:grid;gap:12px}
-.home .home-rows h2{font-size:19px}
-.home-rows ul{overflow:hidden;list-style:none;margin:0;padding:0}
+   ink, paper, card and line. */
+.home{padding:20px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1160px;align-content:start}
+.stick-face,.page-face{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden}
+.stick-face{background:var(--ink)}
+html:not(.dark) .stick-face{background:var(--up)}
+.stick-face svg{display:block;width:118%;height:auto;margin:0 -9%}
+.page-face{display:grid;place-items:center;border-radius:12px;background:var(--up)}
+.page-face svg{width:20px;height:20px}
+
+/* What waits. */
+.waiting{padding:0 16px}
+.waiting-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;padding:13px 0}
+.waiting-row+*,.waiting-more+*{border-top:1px solid var(--line)}
+.waiting-words p{font-size:14.5px;line-height:1.35;color:var(--ink2)}
+.waiting-words h2{font:800 16px/1.3 var(--body);letter-spacing:0;overflow-wrap:anywhere;margin:1px 0}
+.waiting-words h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.waiting-do{grid-column:2;margin-top:10px;justify-self:start}
+.waiting-row.is-large{padding:18px 0}
+.waiting-row.is-large .stick-face{width:48px;height:48px;align-self:start}
+.waiting-row.is-large h2{font:800 17.5px/1.28 var(--display);letter-spacing:-.015em;margin:3px 0 4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.waiting-row.is-large .waiting-do{grid-column:1/-1;justify-self:stretch;margin-top:14px;display:grid}
+.waiting-more{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:800}
+.waiting-more svg{width:20px;height:20px}
+.quick-answer{display:flex;flex-direction:row;gap:8px}
+.quick-answer .hub-btn:not(.hub-btn-quiet){flex:1.6}
+.quick-answer .hub-btn-quiet{flex:1}
+.quick-answer{flex-wrap:wrap}
+.quick-answer p{flex-basis:100%;font-weight:800;color:color-mix(in srgb,var(--alert) 70%,var(--ink))}
+.waiting-loading{min-height:214px}
+
+/* The figures, one beside the other, with a line between them. */
+.figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
+.figures>*{container-type:inline-size;position:relative;display:grid;align-content:start;gap:3px;padding:14px 16px;min-width:0;box-shadow:1px 0 var(--line),0 1px var(--line)}
+.figures>:last-child:nth-child(odd){grid-column:1/-1}
+.figures>a:hover{background:var(--up)}
+.figures h2{font:700 14px/1.3 var(--body);letter-spacing:0;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* A long amount gets smaller rather than leave its place: --n is how many signs it has. */
+.figures b{font:800 23px/1.2 var(--display);font-size:min(23px,calc(100cqi/(var(--n)*.68)));letter-spacing:-.03em;white-space:nowrap}
+.figures small{font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.figures :has(>.figure-line) b{max-width:calc(100% - 66px);font-size:min(23px,calc((100cqi - 66px)/(var(--n)*.62)))}
+.figure-line{position:absolute;top:36px;right:14px;width:56px;height:24px;overflow:visible}
+.figure-line path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.figure-line circle{fill:var(--ink)}
+.figure-light{position:absolute;top:19px;right:18px;width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.figures-loading{min-height:112px}
+
+/* A card with a list in it. */
+.home-rows{padding:18px 16px 6px}
+.home-rows h2{font:800 17px/1.25 var(--display);letter-spacing:-.02em}
+.home-rows h2 span{font:700 14px/1 var(--body);letter-spacing:0;margin-left:4px}
+.home-rows ul{list-style:none;margin:6px 0 0;padding:0}
 .home-rows li+li{border-top:1px solid var(--line)}
-.home-rows a{display:flex;align-items:center;gap:12px;padding:15px 14px 15px 18px;font-weight:700}
-.home-rows a:hover{background:var(--line)}
-.home-rows a span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.home-rows a span+span{font-size:14px;font-weight:600}
-.home-rows .home-count{border-radius:999px;padding:3px 11px;background:var(--ink);color:var(--paper);font-weight:800}
-.home-rows h2 span{font:600 14px/1 var(--body);letter-spacing:0;margin-left:6px}
-.home-do{display:grid;gap:12px}
-.home .home-do h2{font-size:19px}
-.home-do div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.home-do a{display:flex;align-items:center;gap:8px;padding:14px;font-weight:800;font-size:16px;min-height:58px}
-.home-do a:hover{border-color:var(--ink)}
-.home-do svg{width:22px;height:22px;flex:none}
-/* While a part loads (.shimmer is panel.css). */
-.home-now-loading{border-radius:24px;min-height:360px}
-.home-figure-loading{min-height:158px}
-.home-section-loading{min-height:260px}
-.home-app{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px}
+.home-rows li>a{display:flex;align-items:center;gap:12px;padding:13px 0;font-weight:700}
+.home-section-loading{min-height:220px}
+
+.home-app{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px}
 .home-app p{flex:1 1 240px}
-.home-app div{display:flex;flex-wrap:wrap;gap:10px}
-.home-app .hub-btn{padding:12px 22px;font-size:15px}
+.home-app div{display:flex;flex-wrap:wrap;gap:8px}
 
-@media(min-width:768px){
-  .home{padding:36px 40px 48px;gap:28px}
-  .home-figure{padding:18px}
-  .home-rows a{padding-left:22px;padding-right:18px}
+/* New: what a person can make by hand. On a phone it is in the bar at the foot. */
+.home-new{display:none;position:relative}
+.home-new-list{position:absolute;z-index:20;right:0;top:calc(100% + 8px);min-width:200px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift)}
+.home-new-list a{display:block;padding:11px 12px;border-radius:11px;font:700 15px/1.2 var(--body);white-space:nowrap}
+.home-new-list a:hover{background:var(--up)}
 
+@media(min-width:700px){
+  .home{padding:28px 32px 48px;gap:16px}
+  .waiting{padding:0 20px}
+  .waiting-row{grid-template-columns:48px minmax(0,1fr) auto;gap:0 20px}
+  .waiting-row>:first-child{justify-self:center}
+  .waiting-row .waiting-do,.waiting-row.is-large .waiting-do{grid-column:3;margin:0;display:block;justify-self:end}
+  .waiting-row.is-large{padding:20px 0}
+  .quick-answer{flex-direction:row-reverse;justify-content:flex-start;flex-wrap:nowrap}
+  .quick-answer .hub-btn:not(.hub-btn-quiet),.quick-answer .hub-btn-quiet{flex:none}
+  .home-rows{padding:20px 20px 8px}
+  .home-app{padding:16px 20px}
 }
-/* Beside a tall Stick, once the page is wide enough for both. */
-@media(min-width:1024px){
-  .home-now{padding:32px;min-height:392px}
-  .home-now-loading{min-height:392px}
-  .home-ask{min-height:0}
-  .home-who{padding-right:210px;font-size:17px}
-  .home .home-now h2{font-size:33px;padding-right:200px}
-  .home-now dl{display:flex;gap:28px;padding-right:200px}
-  .home-now dl div{display:block;border-top:0;padding:0}
-  .home-now dt{font-size:14px}
-  .home-now dd{font-size:16px;margin-top:2px}
-  .home .home-now.is-long h2{font-size:23px}
-  .home-now.is-long,.home-now.has-rows{padding:28px 32px;gap:16px;min-height:360px}
-  .home-small{padding-right:210px;font-size:14px;margin-top:-4px}
-  .home-now.has-rows dl{display:grid;gap:0}
-  .home-now.has-rows dl div{display:flex;border-top:1px solid color-mix(in srgb,var(--paper) 16%,transparent);padding:8px 0}
-  .home-now.has-rows dd{font-size:15px;margin:0}
-  .home-go{flex:none}
-  .home-stick{top:auto;bottom:8px;right:26px;height:300px}
+@media(min-width:900px){.home-new{display:block}}
+@media(min-width:1020px){
+  .figures{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:18px 0}
+  .figures>*{padding:0 20px;box-shadow:1px 0 var(--line)}
+  .figures>:last-child:nth-child(odd){grid-column:auto}
+  .figures>a:hover{background:none}
+  .figures>a:hover h2{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .figure-line{top:22px;right:20px}
+  .figure-light{top:4px;right:20px}
 }
-/* In the light theme the card is dark, so the Stick's ink lines get a light ground. */
-html:not(.dark) .home-stick{background:var(--paper);border-radius:22px;padding:8px 6px 2px}
-@media(min-width:1200px){
-  .home-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-  .home-figures{gap:16px}
-}
+
+/* The line over every page while the plan isn't paid. */
+.pay-again{padding:16px 16px 0;max-width:1160px}
+.pay-again .hub-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 18px;border-color:color-mix(in srgb,var(--wait) 45%,var(--line))}
+.pay-again h2{font:800 16px/1.3 var(--body);letter-spacing:0}
+@media(min-width:700px){.pay-again{padding:20px 32px 0}}

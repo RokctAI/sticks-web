@@ -40,11 +40,11 @@ export async function PayAgain() {
   }
   if (!href) return null;
   return (
-    <section className="px-6 pt-6 md:px-10 md:pt-10">
-      <div className="hub-card flex flex-wrap items-center justify-between gap-4 p-6">
+    <section className="pay-again">
+      <div className="hub-card">
         <div>
-          <h2 className="text-xl">{tx("Your plan isn't paid")}</h2>
-          <p className="hub-muted mt-1">{tx("Pay again to keep your business open.")}</p>
+          <h2>{tx("Your plan isn't paid")}</h2>
+          <p className="hub-muted">{tx("Pay again to keep your business open.")}</p>
         </div>
         <a href={href} className="hub-btn">
           {tx("Pay again")}

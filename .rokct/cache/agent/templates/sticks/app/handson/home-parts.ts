@@ -23,7 +23,7 @@ import type { ReactNode } from "react";
 
 import type { Figure } from "./home-view";
 
-/** The next thing to look at when no Stick is asking anything. */
+/** One thing that waits for this person and that no Stick asks: a row on the home under the Sticks' questions. */
 export interface Attention {
   title: string;
   note: string;
@@ -33,11 +33,13 @@ export interface Attention {
 }
 
 export interface HomePart {
-  /** Small cards, the most important first. One that has no figure to give leaves its card out. */
+  /** One figure each, the most important first. One that has no figure to give is left out. */
   figures?: () => Promise<Figure[]>;
   attention?: () => Promise<Attention | null>;
-  /** A list under the cards. */
+  /** Cards under the figures. */
   section?: () => Promise<ReactNode>;
+  /** How many new things wait on a page, for the number beside it in the menu: { "/handson/control/errors": 2 }. */
+  counts?: () => Promise<Record<string, number>>;
 }
 
 // Everything here is for the people who run the platform; ./page.tsx asks no part for anyone else.
@@ -46,3 +48,15 @@ export const platformParts: (() => Promise<{ default: HomePart }>)[] = [
   // @rokct-sdk-home-start
   // @rokct-sdk-home-end
 ];
+
+/** What one part gives, or null: a part that fails leaves only its own place empty. */
+export async function from<T>(part: HomePart, give: (part: HomePart) => Promise<T> | undefined): Promise<T | null> {
+  try {
+    return (await give(part)) ?? null;
+  } catch (e) {
+    console.error("a part of the home was not read", e);
+    return null;
+  }
+}
+
+export const loadParts = () => Promise.all(platformParts.map(async (load) => (await load()).default));

@@ -139,6 +139,7 @@ next-env.d.ts
 /app/handson/answer/answer-form.tsx
 /app/handson/answer/answer-view.tsx
 /app/handson/answer/answer.css
+/app/handson/answer/options.ts
 /app/handson/answer/page.tsx
 /app/handson/books/actions.ts
 /app/handson/books/books.ts
@@ -151,6 +152,8 @@ next-env.d.ts
 /app/handson/business/page.tsx
 /app/handson/business/vat-number.tsx
 /app/handson/control/balance-form.tsx
+/app/handson/control/board.css
+/app/handson/control/errors/error-words.ts
 /app/handson/control/errors/page.tsx
 /app/handson/control/feature-switches/page.tsx
 /app/handson/control/fleet/\[docker\]/page.tsx
@@ -165,6 +168,7 @@ next-env.d.ts
 /app/handson/engine.ts
 /app/handson/finds.ts
 /app/handson/home-format.ts
+/app/handson/home-new.tsx
 /app/handson/home-parts.ts
 /app/handson/home-view.tsx
 /app/handson/home.css
@@ -174,6 +178,8 @@ next-env.d.ts
 /app/handson/page.tsx
 /app/handson/panel-frame.tsx
 /app/handson/panel-loading.tsx
+/app/handson/panel-look.tsx
+/app/handson/panel-search.tsx
 /app/handson/panel.css
 /app/handson/pay-again.tsx
 /app/handson/person.ts
@@ -189,6 +195,7 @@ next-env.d.ts
 /app/handson/tender-find.ts
 /app/handson/tender-words.ts
 /app/handson/work/amounts.ts
+/app/handson/work/find.tsx
 /app/handson/work/parts.tsx
 /app/handson/work/result.ts
 /app/handson/work/work.css

@@ -40,9 +40,15 @@ const nextConfig = {
       beforeFiles: [
         ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
         { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
+        // Browsers ask for this one by themselves (a 404 in Ray's console, 2026-12-24).
+        { source: "/favicon.ico", destination: "/sticks-icon.svg" },
       ],
     };
   },
+
+  // A page opened again within half a minute shows at once and asks nothing (Ray 2026-12-24: "its use is not smooth").
+  // Something saved or answered throws these copies away, so nobody sees an old figure after their own change.
+  experimental: { staleTimes: { dynamic: 30, static: 30 } },
 
   // Do not advertise the framework in responses.
   poweredByHeader: false,

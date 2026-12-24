@@ -21,7 +21,7 @@
 
 export function PanelLoading() {
   return (
-    <div className="home" role="status" aria-busy="true">
+    <div className="work panel-loading" role="status" aria-busy="true">
       <div className="shimmer panel-loading-head" />
       <div className="shimmer panel-loading-body" />
     </div>

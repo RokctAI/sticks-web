@@ -55,7 +55,7 @@ export function AnswerForm({ message, options, typed }: { message: string; optio
         <div className="ask-own">
           <label htmlFor="ask-text">{tx(options.length ? "Or answer in your own words" : "Your answer")}</label>
           <textarea id="ask-text" name="text" rows={3} maxLength={4000} defaultValue={state.words} />
-          <button type="submit" disabled={sending} onClick={() => setPressed("")} className={`ask-option${sending && !pressed ? " is-sending" : ""}`}>
+          <button type="submit" disabled={sending} onClick={() => setPressed("")} className={`ask-option${options.length ? "" : " is-main"}${sending && !pressed ? " is-sending" : ""}`}>
             {tx("Send")}
           </button>
         </div>

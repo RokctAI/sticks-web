@@ -151,7 +151,7 @@ export function StatePill({ state }: { state: string }) {
   return (
     <span
       className={cn(
-        "text-xs font-medium uppercase tracking-wider",
+        "text-sm font-bold",
         STATE_STYLE[state] || "text-muted-foreground",
       )}
     >
@@ -199,10 +199,10 @@ export function LifecyclePill({ state }: { state?: string | null }) {
 /** While the hub answers: the page's shape in a shimmer (Ray 2026-12-22: "no spinners, shimmers only"). */
 export function FleetLoading() {
   return (
-    <div className="space-y-8 p-6 md:p-10" aria-busy="true">
-      <div className="shimmer h-16 w-2/3 max-w-sm" />
-      <div className="shimmer h-40" />
-      <div className="shimmer h-56" />
+    <div className="work panel-loading" aria-busy="true">
+      <div className="shimmer panel-loading-head" />
+      <div className="shimmer h-28" />
+      <div className="shimmer h-72" />
     </div>
   );
 }

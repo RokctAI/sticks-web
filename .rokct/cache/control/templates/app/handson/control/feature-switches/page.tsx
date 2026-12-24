@@ -26,7 +26,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { HubTheme } from "@/components/custom/hub/hub-theme";
+import { PageHead } from "@/app/handson/home-view";
 import { tx } from "@/app/lib/i18n/phrases";
 import {
   getFeatureSwitches,
@@ -38,6 +38,9 @@ import type {
   FeatureSwitches,
   OverrideValue,
 } from "@/app/services/control/feature-switches";
+
+import "@/app/handson/work/work.css";
+import "../board.css";
 
 const LABELS: Record<FeatureKey, { title: string; hint: string }> = {
   plugin_building: { title: "Plugin building", hint: "Sticks can draft new plugins" },
@@ -108,60 +111,65 @@ export default function FeatureSwitchesPage() {
   const pickedOverrides = data?.overrides.find((o) => o.name === tenant)?.overrides ?? {};
 
   return (
-    <HubTheme className="min-h-full p-6 md:p-10 space-y-6">
-      <header className="space-y-2">
-        <div className="hub-kicker">{tx("Hub")} · Sticks</div>
-        <h1 className="text-3xl md:text-4xl">{tx("Feature switches")}</h1>
-        <p className="hub-muted">
-          {tx("Reaches each tenant on its next subscription check. A tenant that can't reach the hub keeps its last switches.")}
-        </p>
-      </header>
+    <div className="board">
+      <PageHead
+        title={tx("Feature switches")}
+        note={<p className="hub-muted">{tx("Reaches each business on its next plan check. One that can't reach the hub keeps its last switches.")}</p>}
+      />
 
-      <div className="hub-tabs" role="tablist">
-        <button type="button" role="tab" className="hub-tab" aria-selected={tab === "plans"} onClick={() => setTab("plans")}>
+      <div className="work-tabs">
+        <button type="button" aria-pressed={tab === "plans"} onClick={() => setTab("plans")}>
           {tx("By plan")}
         </button>
-        <button type="button" role="tab" className="hub-tab" aria-selected={tab === "tenants"} onClick={() => setTab("tenants")}>
-          {tx("Tenant overrides")}
+        <button type="button" aria-pressed={tab === "tenants"} onClick={() => setTab("tenants")}>
+          {tx("For one business")}
         </button>
       </div>
 
       {error && <p className="hub-error" role="alert">{tx(error)}</p>}
       {!data ? (
-        !error && <div className="shimmer h-96" role="status" aria-busy="true" />
+        !error && <div className="shimmer board-loading" role="status" aria-busy="true" />
       ) : tab === "plans" ? (
-        <section data-tour="feature-switches-plans" className="space-y-2 overflow-x-auto">
-          <div className="grid items-center gap-2 px-4 hub-muted font-semibold" style={{ gridTemplateColumns: `minmax(220px,1fr) repeat(${data.plans.length}, 110px)` }}>
-            <span>{tx("Feature")}</span>
-            {data.plans.map((p) => (
-              <span key={p.name}>{p.plan_name}</span>
-            ))}
-          </div>
-          {features.map((key) => (
-            <div key={key} className="hub-card grid items-center gap-2 p-4" style={{ gridTemplateColumns: `minmax(220px,1fr) repeat(${data.plans.length}, 110px)` }}>
-              <span>
-                <b style={{ fontFamily: "var(--display)" }}>{tx(LABELS[key].title)}</b>
-                <small className="block hub-muted">{tx(LABELS[key].hint)}</small>
-              </span>
-              {data.plans.map((p) => (
-                <Switch
-                  key={p.name}
-                  on={p.features[key]}
-                  label={`${tx(LABELS[key].title)}, ${p.plan_name}`}
-                  disabled={saving !== null}
-                  onChange={(v) => savePlan(p.name, key, v)}
-                />
+        <section data-tour="feature-switches-plans" className="hub-card board-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{tx("Feature")}</th>
+                {data.plans.map((p) => (
+                  <th key={p.name} scope="col">{p.plan_name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {features.map((key) => (
+                <tr key={key}>
+                  <td>
+                    <b>{tx(LABELS[key].title)}</b>
+                    <small>{tx(LABELS[key].hint)}</small>
+                  </td>
+                  {data.plans.map((p) => (
+                    <td key={p.name}>
+                      <small aria-hidden="true">{p.plan_name}</small>
+                      <Switch
+                        on={p.features[key]}
+                        label={`${tx(LABELS[key].title)}, ${p.plan_name}`}
+                        disabled={saving !== null}
+                        onChange={(v) => savePlan(p.name, key, v)}
+                      />
+                    </td>
+                  ))}
+                </tr>
               ))}
-            </div>
-          ))}
+            </tbody>
+          </table>
           {data.plans.length === 0 && <p className="hub-muted">{tx("No plans yet.")}</p>}
         </section>
       ) : (
-        <section data-tour="feature-switches-tenants" className="space-y-4">
-          <div className="hub-card p-4 space-y-3">
-            <label className="hub-label block" htmlFor="fs-tenant">{tx("Tenant")}</label>
+        <section data-tour="feature-switches-tenants">
+          <div className="hub-card board-pick">
+            <label htmlFor="fs-tenant">{tx("Business")}</label>
             <select id="fs-tenant" className="hub-input" value={tenant} onChange={(e) => setTenant(e.target.value)}>
-              <option value="">{tx("Pick a tenant")}</option>
+              <option value="">{tx("Pick a business")}</option>
               {data.tenants.map((t) => (
                 <option key={t.name} value={t.name}>
                   {(t.site_name || t.name) + (t.plan ? ` · ${t.plan}` : "")}
@@ -173,21 +181,20 @@ export default function FeatureSwitchesPage() {
                 const planOn = planOf.get(picked.plan ?? "")?.features[key] ?? true;
                 const value = (pickedOverrides[key] ?? "") as OverrideValue;
                 return (
-                  <div key={key} className="flex flex-wrap items-center justify-between gap-3 border-t pt-3" style={{ borderColor: "var(--line)" }}>
+                  <div key={key} className="board-pick-row">
                     <span>
-                      <b style={{ fontFamily: "var(--display)" }}>{tx(LABELS[key].title)}</b>
-                      <small className="block hub-muted">
+                      <b>{tx(LABELS[key].title)}</b>
+                      <small>
                         {tx("Plan")}: {planOn ? tx("On") : tx("Off")}
                       </small>
                     </span>
-                    <div className="hub-tabs" role="radiogroup" aria-label={tx(LABELS[key].title)}>
+                    <div className="work-tabs" role="radiogroup" aria-label={tx(LABELS[key].title)}>
                       {(["", "On", "Off"] as OverrideValue[]).map((v) => (
                         <button
                           key={v || "plan"}
                           type="button"
                           role="radio"
-                          className="hub-tab"
-                          aria-selected={value === v}
+                          aria-pressed={value === v}
                           aria-checked={value === v}
                           disabled={saving !== null}
                           onClick={() => saveTenant(picked.name, key, v)}
@@ -204,22 +211,23 @@ export default function FeatureSwitchesPage() {
       )}
 
       {data && (
-        <section className="hub-card p-5" data-tour="feature-switches-overrides">
-          <h2 className="text-lg">
-            {tx("Tenant overrides")} · {data.overrides.length}
+        <section className="hub-card home-rows" data-tour="feature-switches-overrides">
+          <h2>
+            {tx("Set for one business")} <span className="hub-muted">{data.overrides.length}</span>
           </h2>
-          {data.overrides.length === 0 && <p className="hub-muted pt-2">{tx("Every tenant follows its plan.")}</p>}
+          {data.overrides.length === 0 && <p className="hub-muted board-pick-row">{tx("Every business follows its plan.")}</p>}
           {data.overrides.map((o) =>
             (Object.entries(o.overrides) as [FeatureKey, "On" | "Off"][]).filter(([key]) => key in LABELS).map(([key, v]) => {
               const planOn = planOf.get(o.plan ?? "")?.features[key] ?? true;
               return (
-                <div key={`${o.name}:${key}`} className="flex flex-wrap justify-between gap-2 border-t py-3" style={{ borderColor: "var(--line)" }}>
+                <div key={`${o.name}:${key}`} className="board-pick-row">
                   <span>
-                    {o.site_name || o.name} <span className="hub-muted">· {o.plan}</span>
+                    <b>{tx(LABELS[key].title)}</b>
+                    <small>{[o.site_name || o.name, o.plan].filter(Boolean).join(", ")}</small>
                   </span>
-                  <span>
-                    {tx(LABELS[key].title)} <b className={v === "On" ? "hub-ok" : "hub-error"}>{tx(v)}</b>{" "}
-                    <span className="hub-muted">({tx("plan")}: {planOn ? tx("On") : tx("Off")})</span>
+                  <span className="board-set">
+                    <b className={v === "On" ? "tone-go tone-text" : "tone-alert tone-text"}>{tx(v)}</b>
+                    <small>{tx(planOn ? "The plan says on" : "The plan says off")}</small>
                   </span>
                 </div>
               );
@@ -227,6 +235,6 @@ export default function FeatureSwitchesPage() {
           )}
         </section>
       )}
-    </HubTheme>
+    </div>
   );
 }

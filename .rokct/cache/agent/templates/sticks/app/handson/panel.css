@@ -19,10 +19,11 @@
    the hub pages and the shared buttons and tables (components/ui) use. */
 .hub.panel,.panel .hub,.dark .hub.panel,.dark .panel .hub{
   --ring:var(--ink); --onring:var(--paper); --ink3:var(--ink2); --ok:var(--go); --no:var(--alert);
+  --up:color-mix(in srgb,var(--ink) 6%,var(--card)); --edge:color-mix(in srgb,var(--ink) 26%,var(--card));
 }
 /* components/ui reads its colours as hsl(var(--name)), so each one is written as the parts of a theme colour. */
 .panel{
-  --background:from var(--paper) h s l; --foreground:from var(--ink) h s l; --card-foreground:from var(--ink) h s l;
+  --background:from var(--card) h s l; --foreground:from var(--ink) h s l; --card-foreground:from var(--ink) h s l;
   --popover:from var(--card) h s l; --popover-foreground:from var(--ink) h s l;
   --primary:from var(--ink) h s l; --primary-foreground:from var(--paper) h s l;
   --secondary:from var(--line) h s l; --secondary-foreground:from var(--ink) h s l;
@@ -34,9 +35,25 @@
 /* --card is already the theme's own name for a whole colour. */
 .panel .bg-card{background:var(--card)}
 
-/* The same headings and small line above them as the public pages. */
-.panel h1{font-weight:900;letter-spacing:-.035em}
-.panel .hub-kicker{font:800 18px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink2)}
+/* Every page: one size of heading, a quiet line under it, cards and round buttons of one size. */
+.panel h1{font:800 26px/1.15 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
+.panel .hub-card{border-radius:20px}
+.panel .hub-btn{padding:0 18px;min-height:40px;font:800 15px/1.2 var(--body);border-width:1px;gap:6px;white-space:nowrap}
+.panel .hub-btn svg{width:18px;height:18px;margin-left:-4px;flex:none}
+.panel .hub-btn-quiet{border-color:var(--edge)}
+.panel .hub-btn:hover{opacity:.88}
+.panel .hub-btn-quiet:hover{opacity:1;background:var(--up)}
+.panel .hub-btn.is-busy{animation:panel-busy 1.1s ease-in-out infinite alternate}
+@keyframes panel-busy{to{opacity:.5}}
+.panel :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel .hub-input:focus-visible,.panel textarea:focus-visible{outline:none}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.page-head>div:first-child{min-width:0;display:grid;gap:4px}
+.page-head p{font-size:15.5px;line-height:1.4}
+.page-note-loading{display:inline-block;width:180px;height:18px;vertical-align:middle}
+/* A page comes in softly, never with a jump. */
+.panel main :is(.home,.work,.board):not(.panel-loading){animation:panel-in .18s ease-out}
+@keyframes panel-in{from{opacity:0;transform:translateY(4px)}}
 
 /* How something is doing: tone-go, tone-wait or tone-alert picks the colour, the next class says where it goes. */
 .panel .tone-go{--tone:var(--go)}
@@ -49,30 +66,73 @@
 .panel .tone-line,.panel .tone-note{border-color:color-mix(in srgb,var(--tone) 45%,transparent)}
 
 /* What a page shows while it loads: its shape, with a light passing over it. Never a spinner. */
-.panel .shimmer{border-radius:18px;background:linear-gradient(100deg,var(--card) 35%,var(--line) 50%,var(--card) 65%) 0 0/250% 100%;animation:panel-shimmer 1.4s linear infinite}
+.panel .shimmer{border-radius:20px;background:linear-gradient(100deg,var(--card) 35%,var(--line) 50%,var(--card) 65%) 0 0/250% 100%;animation:panel-shimmer 1.4s linear infinite}
 @keyframes panel-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
-@media (prefers-reduced-motion:reduce){.panel .shimmer{animation:none}}
-
-.panel .panel-loading-head{height:72px;max-width:340px}
-.panel .panel-loading-body{height:min(60dvh,520px)}
+.panel .panel-loading-head{height:34px;width:min(260px,60%);border-radius:12px}
+.panel .panel-loading-body{height:min(64dvh,560px)}
 
 /* The public pages' header, alone at the top: none of the space a whole public page takes. */
 .panel .panel-top{position:sticky;top:0;z-index:40;min-height:0;overflow:visible}
 
-/* The menu beside the page, from the width where the header shows its own links. Below it the pages are in the header's
-   menu. The open page's tab is the page itself, reaching into the menu; the line is drawn inside so the tab covers it. */
+/* A number of new things. */
+.panel-count{min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font:800 12px/1 var(--body);font-style:normal;background:var(--alert);color:var(--on)}
+
+/* The menu beside the page, from the width where the header has its switches. On a phone the bar at the foot takes its place. */
 .panel aside{display:none}
+.panel main{padding-bottom:88px}
 @media(min-width:900px){
-  .panel .panel-body{display:grid;grid-template-columns:240px minmax(0,1fr)}
+  .panel .panel-body{display:grid;grid-template-columns:236px minmax(0,1fr)}
+  .panel main{padding-bottom:0}
   .panel aside{position:sticky;top:var(--panel-top,76px);height:calc(100dvh - var(--panel-top,76px));display:flex;flex-direction:column;
-    padding:16px 0 16px 12px;background:var(--card);box-shadow:inset -1px 0 var(--line);overflow:hidden auto;scrollbar-width:thin}
-  .panel aside nav{flex:1 0 auto;display:flex;flex-direction:column;gap:4px;padding-top:4px}
-  .panel aside a{margin-right:12px;padding:12px 16px;border-radius:12px;font-weight:600}
-  .panel aside a:hover{background:var(--line)}
-  .panel aside p{margin:16px 12px 0 0;padding:14px 16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
-  .panel .panel-name{padding:6px 24px 12px 16px;font:800 17px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
-  .panel aside a[aria-current="page"]{position:relative;margin-right:0;border-radius:16px 0 0 16px;background:var(--paper);color:var(--ink);font-weight:800}
-  .panel aside a[aria-current="page"]::before,.panel aside a[aria-current="page"]::after{content:"";position:absolute;right:0;width:16px;height:16px}
-  .panel aside a[aria-current="page"]::before{bottom:100%;background:radial-gradient(circle at 0 0,transparent 15.5px,var(--paper) 16px)}
-  .panel aside a[aria-current="page"]::after{top:100%;background:radial-gradient(circle at 0 100%,transparent 15.5px,var(--paper) 16px)}
+    padding:16px 14px 14px;background:var(--card);box-shadow:inset -1px 0 var(--line);overflow:hidden auto;scrollbar-width:thin}
+  .panel-find{display:flex;align-items:center;gap:9px;flex:none;height:38px;padding:0 7px 0 11px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink2);font:600 15px/1 var(--body);text-align:left}
+  .panel-find:hover{border-color:var(--edge)}
+  .panel-find svg{width:18px;height:18px;flex:none}
+  .panel-find span{flex:1}
+  .panel-find kbd{padding:4px 8px;border-radius:6px;background:var(--up);font:800 12px/1 var(--body)}
+  .panel aside nav{flex:1 0 auto;display:flex;flex-direction:column;gap:2px;padding-top:14px}
+  .panel aside nav p{margin:14px 12px 4px;font:800 13px/1.2 var(--body);color:var(--ink2)}
+  .panel aside nav a{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px 0 12px;border-radius:11px;font:700 15px/1.2 var(--body);transition:background .12s}
+  .panel aside nav a svg{width:19px;height:19px;flex:none;color:var(--ink2)}
+  .panel aside nav a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .panel aside nav a:hover{background:var(--up)}
+  .panel aside nav a[aria-current="page"]{background:var(--ink);color:var(--paper);font-weight:800}
+  .panel aside nav a[aria-current="page"] svg{color:inherit}
+  .panel-who{display:flex;align-items:center;gap:10px;margin-top:16px;padding:14px 10px 0 12px;border-top:1px solid var(--line)}
+  .panel-who svg{width:20px;height:20px;flex:none;color:var(--ink2)}
+  .panel-who p{min-width:0;font:600 13px/1.35 var(--body);color:var(--ink2);overflow-wrap:anywhere}
+  .panel-who b{display:block;font-weight:800;font-size:14.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .panel-bar{display:none}
 }
+
+/* The bar at a phone's foot. */
+@media(max-width:899px){
+  .panel-bar{position:fixed;inset:auto 0 0;z-index:39;display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+  .panel-bar>*{flex:1;display:grid;justify-items:center;gap:3px;padding:2px 0;font:700 12.5px/1.2 var(--body);color:var(--ink2)}
+  .panel-bar>*>i{position:relative;display:grid;place-items:center;width:54px;height:30px;border-radius:15px}
+  .panel-bar svg{width:21px;height:21px}
+  .panel-bar [aria-current="page"]{color:var(--ink);font-weight:800}
+  .panel-bar [aria-current="page"]>i{background:var(--ink);color:var(--paper)}
+  .panel-bar .panel-count{position:absolute;top:-4px;right:2px}
+}
+
+/* A window over the page: the search, and on a phone the sheets of the bar. */
+.panel-over{border:0;padding:0;color:var(--ink);background:var(--card);max-width:none;max-height:none}
+.panel-over::backdrop{background:var(--veil)}
+.panel-over a{display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 14px;border-radius:12px;font:700 16px/1.3 var(--body)}
+.panel-over a svg{width:20px;height:20px;flex:none;color:var(--ink2)}
+.panel-over a span{flex:1;min-width:0;overflow-wrap:anywhere}
+.panel-over a:hover,.panel-over a.is-at,.panel-over a[aria-current="page"]{background:var(--up)}
+.panel-finder{width:min(560px,calc(100vw - 24px));margin:min(14dvh,120px) auto auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--lift)}
+.panel-finder form{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
+.panel-finder form svg{width:20px;height:20px;flex:none;color:var(--ink2)}
+.panel-finder input{flex:1;min-width:0;height:58px;border:0;background:none;color:inherit;font:600 17px/1 var(--body)}
+.panel .panel-finder input:focus-visible{outline:none} /* it is the only box there, and it always has the cursor */
+.panel-finder ul{list-style:none;margin:0;padding:8px;max-height:min(52dvh,430px);overflow-y:auto;scrollbar-width:thin}
+.panel-finder li.hub-muted{padding:14px}
+.panel-sheet{width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:22px 12px calc(16px + env(safe-area-inset-bottom))}
+.panel-sheet::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--edge)}
+.panel-sheet[open]{animation:panel-up .2s ease-out}
+@keyframes panel-up{from{transform:translateY(40%)}}
+
+@media(prefers-reduced-motion:reduce){.panel .shimmer,.panel main :is(.home,.work,.board),.panel-sheet[open],.panel .hub-btn.is-busy{animation:none}}

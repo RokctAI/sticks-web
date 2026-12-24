@@ -22,6 +22,7 @@
 .stx,.hub.sticks-theme,.sticks-theme .hub{
   --paper:#F6F5F2; --card:#FFFFFF; --ink:#1C1C1C; --ink2:#45423C; --line:#E2DED5;
   --go:#3A8F5C; --wait:#E0A21B; --alert:#D6453D; --on:#FFFFFF;
+  --veil:rgb(0 0 0/.45); --lift:0 16px 40px rgb(0 0 0/.28);
   --display:var(--font-stx-display),'Montserrat',ui-sans-serif,system-ui,sans-serif;
   --body:var(--font-stx-body),'Nunito',ui-sans-serif,system-ui,sans-serif;
 }
