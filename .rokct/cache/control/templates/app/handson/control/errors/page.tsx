@@ -54,8 +54,11 @@ function Tile({ label, value, tone }: { label: string; value: string | number; t
 
 function Details({ bug, onSeen }: { bug: ErrorBug; onSeen: () => void }) {
   const box = useRef<HTMLDivElement>(null);
-  // A row pressed near the foot of the window: its details come into view.
-  useEffect(() => box.current?.scrollIntoView({ block: "nearest" }), []);
+  // A row pressed near the foot of the window: its details come into view. In braces, because newer browsers answer
+  // a scroll with a promise, and React would call that as the clean-up when the next row opens.
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "nearest" });
+  }, []);
   return (
     <div ref={box} className="scroll-mb-6 sticky left-0 w-[100cqw] space-y-2 break-words border-t p-5">
       <div>
