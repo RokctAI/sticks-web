@@ -175,6 +175,7 @@ next-env.d.ts
 /app/handson/invoices/\[\[...at\]\]/page.tsx
 /app/handson/layout.tsx
 /app/handson/menu.ts
+/app/handson/own-space.ts
 /app/handson/page.tsx
 /app/handson/panel-frame.tsx
 /app/handson/panel-loading.tsx

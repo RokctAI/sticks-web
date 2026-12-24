@@ -20,6 +20,9 @@
 import "server-only";
 
 import { PlatformGatewayError, platformCall } from "@/app/services/base/platform-gateway";
+import { getPlatformSession } from "@/app/services/base/session";
+
+import { ownSpace, SPACE_HEADER } from "../own-space";
 
 /** "closed": this person may not open it. "gone": it isn't there (any more). "failed": the server could not be asked. */
 export type Refusal = "closed" | "gone" | "failed";
@@ -27,7 +30,10 @@ export type Refusal = "closed" | "gone" | "failed";
 /** One call. A refusal comes back as a word, so that every page can say what is the matter. */
 export async function ask<T extends object>(cmd: string, payload: Record<string, unknown>): Promise<T | Refusal> {
   try {
-    const out = await platformCall<T>(cmd, payload, { throwOnError: true, timeout: 30_000 });
+    const session = await getPlatformSession();
+    const space = await ownSpace(session);
+    const headers = space ? { [SPACE_HEADER]: space } : undefined;
+    const out = await platformCall<T>(cmd, payload, { session, headers, throwOnError: true, timeout: 30_000 });
     return out ?? "failed";
   } catch (e) {
     const status = e instanceof PlatformGatewayError ? e.status : undefined;
