@@ -34,10 +34,8 @@ export interface PanelPage {
 export const HOME: PanelPage = { href: "/handson", label: "Home" };
 
 export interface PanelPerson {
-  /** They run the platform (auth_sdk platform-staff.ts). */
+  /** They run the platform (auth_sdk platform-staff.ts), and work in its own business too (./own-space.ts). */
   staff: boolean;
-  /** Signed in at the platform address on the one site, so they are in no business. */
-  platformAdmin: boolean;
   /** The SDKs the business's plan gives it (session.user.sdks). */
   sdks?: SdkList;
 }
@@ -54,7 +52,7 @@ export function pagesFor(pages: readonly PanelPage[], person: PanelPerson): Pane
   return pages.filter(({ href }) =>
     isPlatformPage(href)
       ? person.staff
-      : !person.platformAdmin && routeAllowed(person.sdks, href),
+      : routeAllowed(person.sdks, href),
   );
 }
 

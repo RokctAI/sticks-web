@@ -37,6 +37,7 @@ import { getPlatformSession, sessionAuthorization } from "@/app/services/base/se
 import { normalizeSiteUrl } from "@/app/services/base/tenant-hosts";
 
 import { ZONE } from "./home-format";
+import { ownSpace } from "./own-space";
 
 export interface WaitingQuestion {
   question: string;
@@ -105,13 +106,6 @@ async function answerOf(res: Response): Promise<any> {
   return res.json();
 }
 
-/** At the platform's address a person names the business they work in: Sticks Platforms, first on their list. */
-async function ownSpace(user: Record<string, unknown>): Promise<string | undefined> {
-  if (user.platformAdmin !== true) return undefined;
-  const list = await platformCall<{ spaces?: { space?: string }[] }>("api.platform.spaces", {}, { throwOnError: true });
-  return list?.spaces?.[0]?.space;
-}
-
 async function newSession(engine: string, space: string | undefined) {
   let token: string | undefined;
   try {
@@ -144,7 +138,7 @@ async function call(path: string, body?: unknown): Promise<Response> {
       kept.delete(key); // ended early, by a new password for instance: sign in once more below
     }
   }
-  const fresh = await newSession(engine, await ownSpace(user));
+  const fresh = await newSession(engine, await ownSpace(session));
   if (kept.size >= MOST_KEPT) kept.delete(kept.keys().next().value!);
   kept.set(key, fresh);
   return send(engine + path, fresh.bearer, body);

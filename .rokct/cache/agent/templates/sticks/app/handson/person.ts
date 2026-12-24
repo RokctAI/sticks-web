@@ -63,7 +63,6 @@ export const getPanel = cache(async (): Promise<Panel> => {
     site: String(user.siteName ?? "").replace(/^https?:\/\//, ""),
     pages: pagesFor(sdkNavItems, {
       staff,
-      platformAdmin: user.platformAdmin === true,
       sdks: user.sdks,
     }),
   };

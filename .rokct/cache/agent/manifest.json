@@ -751,6 +751,10 @@
           "to": "app/handson/person.ts"
         },
         {
+          "from": "templates/sticks/app/handson/own-space.ts",
+          "to": "app/handson/own-space.ts"
+        },
+        {
           "from": "templates/sticks/app/handson/sidebar-client.tsx",
           "to": "app/handson/sidebar-client.tsx"
         },

@@ -24,7 +24,7 @@
 // 2026-12-23: "opening each page kinda slow", 2026-12-24: "its use is not
 // smooth").
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { RiAddLine, RiGroupLine, RiSearchLine, RiServerLine, RiStore2Line } from "@remixicon/react";
 
@@ -79,6 +79,13 @@ export function PanelFrame({
   const [sheet, setSheet] = useState<Sheet>(null);
   const shut = useCallback(() => setSheet(null), []);
   useSearchKey(() => setSheet("search"));
+
+  // Something was saved, sent or taken away: the pages kept for half a minute are thrown away, so that none shows it as it was.
+  const router = useRouter();
+  const done = useSearchParams()?.get("done");
+  useEffect(() => {
+    if (done) router.refresh();
+  }, [done, path, router]);
 
   useEffect(() => {
     if (!onTheWay) return;
