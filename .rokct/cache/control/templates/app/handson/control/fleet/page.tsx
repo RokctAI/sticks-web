@@ -17,7 +17,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
   RiArrowRightSLine,
   RiRefreshLine,
@@ -31,6 +31,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { tx } from "@/app/lib/i18n/phrases";
 
+import { PageHead } from "@/app/handson/home-view";
 import { getFleetPage } from "@/app/actions/handson/control/fleet/fleet";
 import { canRunFleetActions } from "@/app/actions/handson/control/fleet/fleet-actions";
 import {
@@ -57,6 +58,8 @@ import {
   TypeTag,
 } from "./fleet-ui";
 import { ServerAgentsCard } from "./fleet-records-ui";
+
+import "../board.css";
 
 type Filter = "all" | Health;
 
@@ -160,19 +163,15 @@ export default function FleetBoardPage() {
   }
 
   return (
-    <div className="space-y-8 p-6 md:p-10">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="hub-kicker">{tx("Hub")}</p>
-          <h1 className="mt-2 text-3xl md:text-4xl">{tx("Fleet")}</h1>
-          <p className="hub-muted mt-2">
-            {tx("Each docker the hub knows about: when it last checked in, and whether its settings are up to date.")}
-          </p>
-        </div>
+    <div className="board">
+      <PageHead
+        title={tx("Fleet")}
+        note={<p className="hub-muted">{tx("Each docker the hub knows about: when it last checked in, and whether its settings are up to date.")}</p>}
+      >
         <Button
           variant="outline"
           size="icon"
-          className="shrink-0"
+          className="shrink-0 rounded-full"
           onClick={() => fetchData(true)}
           title="Refresh"
           disabled={refreshing}
@@ -181,7 +180,7 @@ export default function FleetBoardPage() {
             className={cn("h-4 w-4", refreshing && "animate-pulse")}
           />
         </Button>
-      </div>
+      </PageHead>
 
       {demo && <DemoBanner />}
       {notice && (
@@ -192,7 +191,7 @@ export default function FleetBoardPage() {
 
       <div
         data-tour="fleet-summary"
-        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-5"
+        className="hub-card figures"
       >
         <Stat
           label="Dockers"
@@ -229,16 +228,16 @@ export default function FleetBoardPage() {
             : "No dockers match this filter."}
         </Card>
       ) : (
-        <div data-tour="fleet-list" className="space-y-6">
+        <div data-tour="fleet-list" className="space-y-4">
           {byServer.map(([server, rows]) => (
             <section
               key={server}
-              className="overflow-hidden rounded-xl border bg-background"
+              className="hub-card overflow-hidden"
             >
-              <header className="flex items-center justify-between border-b bg-muted/40 px-5 py-3">
+              <header className="flex items-center justify-between border-b px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <RiServerLine className="h-4 w-4 text-muted-foreground" />
-                  <span className="font-mono text-sm font-semibold">
+                  <span className="text-[15.5px] font-extrabold">
                     {server}
                   </span>
                 </div>
@@ -250,7 +249,7 @@ export default function FleetBoardPage() {
                   )}
                 </span>
               </header>
-              <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.6fr)_1.5rem] gap-4 px-5 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground md:grid">
+              <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.6fr)_1.5rem] gap-4 px-5 py-2 text-[13.5px] font-extrabold text-muted-foreground md:grid">
                 <span>Docker</span>
                 <span>State</span>
                 <span>Last beat</span>
@@ -271,7 +270,7 @@ export default function FleetBoardPage() {
                       >
                         <span className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
                           <HealthDot health={d.health} />
-                          <span className="truncate font-mono text-sm font-medium">
+                          <span className="truncate text-[15.5px] font-extrabold">
                             {d.docker_id || d.name}
                           </span>
                           <TypeTag type={d.docker_type} />
@@ -328,7 +327,7 @@ export default function FleetBoardPage() {
         onDone={() => fetchData(true)}
       />
 
-      <p className="text-xs text-muted-foreground">
+      <p className="board-foot">
         Health follows the last heartbeat: green within 3 beats, amber after 3
         to 10 missed, red beyond 10. Stopped and archived dockers do not beat.
         Drift marks a docker reporting sites the registry does not have; a red
@@ -356,21 +355,13 @@ function Stat({
 }) {
   const Comp = onClick ? "button" : "div";
   return (
-    <Comp
-      onClick={onClick}
-      className={cn(
-        "flex flex-col items-start gap-1 bg-background px-5 py-4 text-left transition-colors",
-        // The last one, Sites, isn't a filter; it fills the row on a phone.
-        onClick ? "hover:bg-muted/50" : "col-span-2 md:col-span-1",
-        active && "bg-muted/60",
-      )}
-    >
-      <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+    <Comp onClick={onClick} aria-pressed={onClick && !!active}>
+      <h2>
         {health && <HealthDot health={health} pulse={false} />}
         {label}
-      </span>
-      <span className="text-2xl font-semibold tabular-nums">{value}</span>
-      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+      </h2>
+      <b style={{ "--n": 5 } as CSSProperties}>{value}</b>
+      {hint && <small>{hint}</small>}
     </Comp>
   );
 }

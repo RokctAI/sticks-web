@@ -21,11 +21,13 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { RiArrowLeftLine, RiCheckLine, RiSearchLine } from "@remixicon/react";
+import { RiArrowLeftLine, RiCheckLine } from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
 import "./work.css";
+
+export { WorkFind } from "./find";
 
 export type Tone = "go" | "wait" | "alert" | "";
 export interface State {
@@ -55,43 +57,17 @@ export function WorkHead({ title, back, state, children }: { title: string; back
   return (
     <header className="work-head">
       {back && (
-        <Link href={back.href} className="hub-kicker">
-          <RiArrowLeftLine className="h-5 w-5" />
+        <Link href={back.href} className="work-back">
+          <RiArrowLeftLine aria-hidden="true" />
           {tx(back.label)}
         </Link>
       )}
       <div className="work-title">
-        <h1 className="text-3xl md:text-4xl">{title}</h1>
+        <h1>{title}</h1>
         {state && <StateTag {...state} />}
         {children}
       </div>
     </header>
-  );
-}
-
-/** A search box, and for documents the ways to narrow the list. Both live in the address, so Back works. */
-export function WorkFind({ path, search, tabs, show = "" }: { path: string; search: string; tabs?: { show: string; label: string }[]; show?: string }) {
-  const at = (to: string) => {
-    const q = new URLSearchParams({ ...(to ? { show: to } : {}), ...(search ? { search } : {}) }).toString();
-    return q ? `${path}?${q}` : path;
-  };
-  return (
-    <div className={tabs ? "work-find has-tabs" : "work-find"}>
-      <form action={path} role="search" className="work-search">
-        <RiSearchLine aria-hidden="true" />
-        <input type="search" name="search" defaultValue={search} placeholder={tx("Search")} aria-label={tx("Search")} className="hub-input" />
-        {show && <input type="hidden" name="show" value={show} />}
-      </form>
-      {tabs && (
-        <nav className="work-tabs" aria-label={tx("Show")}>
-          {tabs.map((t) => (
-            <Link key={t.show} href={at(t.show)} aria-current={t.show === show ? "true" : undefined}>
-              {tx(t.label)}
-            </Link>
-          ))}
-        </nav>
-      )}
-    </div>
   );
 }
 
@@ -102,9 +78,9 @@ export function WorkRows({ rows }: { rows: Row[] }) {
         <li key={r.key}>
           <Link href={r.href} className="work-row">
             <b>{r.title}</b>
-            <strong>{r.amount}</strong>
             <small>{r.note}</small>
             <span>{r.state && <StateTag {...r.state} />}</span>
+            <strong>{r.amount}</strong>
           </Link>
         </li>
       ))}
@@ -148,9 +124,12 @@ export function WorkDone({ words }: { words: string }) {
 /** While a list or a record loads: its shape, never a spinner. */
 export function WorkLoading({ list = false }: { list?: boolean }) {
   return list ? (
-    <div className="grid gap-3" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="shimmer work-row-loading" />
+    <div className="hub-card work-rows" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div key={i} className="work-row-loading">
+          <i className="shimmer" />
+          <i className="shimmer" />
+        </div>
       ))}
     </div>
   ) : (

@@ -22,10 +22,10 @@ import Link from "next/link";
 import { RiArrowRightSLine } from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
-import { StickFigure, type StickLook } from "@/components/custom/landing/sticks-art";
+import type { StickLook } from "@/components/custom/landing/sticks-art";
 
 import type { AskCard } from "../engine";
-import { HomeRows } from "../home-view";
+import { HomeRows, StickFace } from "../home-view";
 
 import "./answer.css";
 
@@ -73,9 +73,7 @@ export function AskView({ card, look, job, asked, answerBy, find, children }: { 
   return (
     <article className="hub-card ask">
       <header className="ask-who">
-        <div className="ask-stick">
-          <StickFigure look={look} id="ask" />
-        </div>
+        <StickFace look={look} id="ask" />
         <div>
           <p className="ask-name">{card.stick.name}</p>
           <p className="hub-muted">{[job, asked].filter(Boolean).join(", ")}</p>
@@ -123,7 +121,7 @@ export function OnlyInTheApp() {
 export function AlsoWaiting({ rows }: { rows: { message: string; name: string; question: string }[] }) {
   return (
     <HomeRows title={tx("Also waiting")} note={String(rows.length)}>
-      <ul className="hub-card">
+      <ul>
         {rows.map((r) => (
           <li key={r.message}>
             <Link href={`/handson/answer?ask=${encodeURIComponent(r.message)}`} className="ask-row">

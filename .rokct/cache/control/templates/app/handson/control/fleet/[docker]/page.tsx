@@ -64,6 +64,8 @@ import {
 import { FleetActions } from "../fleet-actions-ui";
 import { LinksCard, MovesCard } from "../fleet-records-ui";
 
+import "../../board.css";
+
 const when = (v?: string | null, fmt = "d MMM, HH:mm") => {
   const d = parseFrappeDate(v);
   return d ? format(d, fmt) : "—";
@@ -121,7 +123,7 @@ export default function DockerDetailPage() {
 
   if (!detail) {
     return (
-      <div className="space-y-4 p-6 md:p-10">
+      <div className="board">
         <BackLink />
         <p className="text-muted-foreground">
           {notice || `No docker named ${name} in the registry.`}
@@ -137,13 +139,13 @@ export default function DockerDetailPage() {
   const peakRequests = Math.max(1, ...usage.map((u) => u.requests || 0));
 
   return (
-    <div className="space-y-8 p-6 md:p-10">
-      <div className="space-y-4">
+    <div className="board">
+      <div className="space-y-3">
         <BackLink />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="font-mono text-3xl font-bold tracking-tight">
+              <h1>
                 {d.docker_id || d.name}
               </h1>
               <TypeTag type={d.docker_type} />
@@ -186,7 +188,7 @@ export default function DockerDetailPage() {
 
       <dl
         data-tour="fleet-detail-facts"
-        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border md:grid-cols-4"
+        className="hub-card grid grid-cols-2 gap-px overflow-hidden bg-border md:grid-cols-4"
       >
         <Fact label="State">
           <StatePill state={d.state} />

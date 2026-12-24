@@ -78,5 +78,11 @@ export function askedAt(iso: string, now: Date, locale = "en"): { time: string; 
   return { time, day: dayMonth(at, locale) };
 }
 
+/** Good morning until 12, good afternoon until 18, then good evening. */
+export function greetingAt(now: Date): "Good morning" | "Good afternoon" | "Good evening" {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", hourCycle: "h23" }).format(now));
+  return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+}
+
 /** A Stick's job without the pronouns its text ends in: "Sales (He/him)" is Sales. */
 export const jobOf = (role: string) => role.replace(/\s*\((?:he|she|they)\s*\/[^)]*\)/i, "").trim();

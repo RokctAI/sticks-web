@@ -19,6 +19,7 @@
 // Sends one answer to a Stick (./page.tsx). The Sticks server checks that the
 // question is this person's, still waits and offers that answer.
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { sendAnswer } from "../engine";
@@ -32,6 +33,9 @@ export async function answer(message: string, _: AnswerState, form: FormData): P
   const text = String(form.get("text") ?? "").trim();
   if (!option && !text) return { problem: "empty" };
   const out = await sendAnswer(option ? { message, option } : { message, text });
-  if (out === "sent") redirect("/handson/answer?sent=1");
+  if (out === "sent") {
+    revalidatePath("/handson", "layout"); // the number in the menu goes down too
+    redirect(form.get("from") === "home" ? "/handson?sent=1" : "/handson/answer?sent=1");
+  }
   return { problem: out, words: text };
 }

@@ -20,6 +20,10 @@
           "to": "app/handson/control/fleet"
         },
         {
+          "from": "templates/app/handson/control/board.css",
+          "to": "app/handson/control/board.css"
+        },
+        {
           "from": "templates/app/actions/handson/control/fleet",
           "to": "app/actions/handson/control/fleet"
         },

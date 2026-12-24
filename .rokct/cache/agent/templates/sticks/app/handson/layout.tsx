@@ -27,9 +27,12 @@ import { Toaster } from "sonner";
 
 import { signOut } from "@/app/(auth)/auth";
 
+import { sticksHome } from "./engine";
+import { from, loadParts } from "./home-parts";
+import { HOME } from "./menu";
 import { PanelFrame } from "./panel-frame";
 import { PayAgain } from "./pay-again";
-import { getPanel } from "./person";
+import { businessName, getPanel, PLATFORM_COMPANY } from "./person";
 
 // A signed-in person's own pages: never kept by a search engine.
 export const metadata: Metadata = { title: "Sticks", robots: { index: false, follow: false } };
@@ -39,11 +42,34 @@ async function leave() {
   await signOut({ redirectTo: "/" });
 }
 
+/** The numbers beside the menu's pages: the questions that wait, and what the SDKs count. The page doesn't wait for them. */
+async function countsOf(staff: boolean): Promise<Record<string, number>> {
+  const [home, ...parts] = await Promise.all([
+    sticksHome(),
+    ...(staff ? (await loadParts()).map((part) => from(part, (p) => p.counts?.())) : []),
+  ]);
+  return Object.assign({ [HOME.href]: typeof home === "string" ? 0 : home.waiting.count }, ...parts);
+}
+
+/** Whose pages these are, by name; the address stands there until the name comes. */
+async function Business({ site }: { site: string }) {
+  return <>{await businessName(site)}</>;
+}
+
 export default async function PanelLayout({ children }: { children: ReactNode }) {
-  const { staff, email, site, pages } = await getPanel();
+  const panel = await getPanel();
+  const { staff, email, site, pages } = panel;
+  const company = staff ? (
+    PLATFORM_COMPANY
+  ) : (
+    <Suspense fallback={site}>
+      <Business site={site} />
+    </Suspense>
+  );
+  const counts = countsOf(staff).catch(() => ({}));
   return (
     <>
-      <PanelFrame pages={pages} name={staff ? "" : site} email={email} leave={leave}>
+      <PanelFrame pages={pages} name={staff ? "" : company} company={company} email={email} counts={counts} leave={leave}>
         {!staff && (
           <Suspense fallback={null}>
             <PayAgain />

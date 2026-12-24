@@ -1,0 +1,128 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* The platform's own pages: a list with the open one beside it, and the
+   tables of Feature switches and Fleet. No colours of their own; the tabs,
+   the search box and the heading are agent_sdk's (work.css, panel.css). */
+.board{padding:20px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1160px;align-content:start}
+.board-loading{min-height:min(60dvh,520px)}
+.board-none{padding:26px 20px;font-weight:700}
+.board .hub-error{font-weight:700}
+.board-two{display:grid;gap:16px;align-items:start}
+.board-list{padding:6px 8px;min-width:0}
+.board-names{display:none}
+.board-list ul{list-style:none;margin:0;padding:0}
+.board-list li+li{border-top:1px solid var(--line)}
+.board-list li button{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name times" "note when";gap:2px 12px;align-items:center;text-align:left;padding:11px 10px 11px 28px;border-radius:12px;font:600 14px/1.35 var(--body);color:var(--ink2);transition:background .12s}
+.board-list li button:hover{background:var(--up)}
+.board-list i{position:absolute;left:11px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--alert)}
+.board-list b{grid-area:name;font:700 15.5px/1.35 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.board-list i+b{font-weight:800}
+.board-list small{grid-area:note;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-list span{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.board-list em{font-style:normal}
+.board-list li span:nth-of-type(1){grid-area:times;font-weight:800;color:var(--ink)}
+.board-list li span:nth-of-type(2){display:none}
+.board-list li span:nth-of-type(3){grid-area:when}
+
+.board-side{display:flex;flex-direction:column;min-width:0;padding:18px 20px 16px}
+.board-side header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:14px}
+.board-side header>div{min-width:0;display:grid;gap:4px}
+.board-side h2{font:800 18px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.board-side header p{font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.board-close{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-6px -8px 0 0;border-radius:50%;color:var(--ink2)}
+.board-close:hover{background:var(--up)}
+.board-close svg{width:20px;height:20px}
+.board-side dl{margin:0;padding:14px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 20px;font-size:14.5px}
+.board-side dl div{display:contents}
+.board-side dt{color:var(--ink2)}
+.board-side dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.board-side h3{font:800 15.5px/1.2 var(--display);letter-spacing:-.01em;margin:16px 0 12px}
+.board-side ol{list-style:none;margin:0;padding:0}
+.board-side ol li{position:relative;padding:0 0 14px 26px;display:grid;font-size:14px;line-height:1.4;color:var(--ink2)}
+.board-side ol li::before{content:"";position:absolute;left:4px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--ink2)}
+.board-side ol li:last-child::before{background:var(--alert)}
+.board-side ol li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:18px;bottom:-2px;width:1px;background:var(--edge)}
+.board-side ol b{font-size:15px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.board-side footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding-top:14px;border-top:1px solid var(--line)}
+.board-next{display:inline-flex;align-items:center;gap:2px;min-height:40px;font:800 15px/1 var(--body);margin-left:auto}
+.board-next:hover{text-decoration:underline;text-underline-offset:4px}
+.board-next svg{width:20px;height:20px}
+
+/* A phone: the open one comes up from the foot, over the bar. */
+@media(max-width:1079px){
+  .board-side{display:none}
+  .board-side.is-picked{display:flex;position:fixed;inset:auto 0 0;z-index:60;max-height:82dvh;border-radius:24px 24px 0 0;border-width:1px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation:board-up .2s ease-out}
+  .board-veil{position:fixed;inset:0;z-index:59;background:var(--veil)}
+  .board-scroll{overflow-y:auto;min-height:0}
+  .board-side footer .hub-btn{flex:1}
+}
+@keyframes board-up{from{transform:translateY(40%)}}
+
+/* Feature switches: one table, a row for each thing. */
+.board-table{overflow-x:auto;padding:6px 20px}
+.board-table table{width:100%;border-collapse:collapse}
+.board-table th{font:800 13.5px/1.2 var(--body);color:var(--ink2);text-align:left;padding:12px 16px 10px 0;white-space:nowrap}
+.board-table td{padding:12px 16px 12px 0;border-top:1px solid var(--line);min-width:88px}
+.board-table td:first-child{min-width:210px;width:100%}
+.board-table b{display:block;font:800 15.5px/1.35 var(--body)}
+.board-table small{font-size:14px;color:var(--ink2)}
+.board-pick{padding:16px;display:grid;gap:4px}
+.board-pick label{font-weight:800}
+.board-pick select{margin:6px 0 8px;max-width:420px}
+.board-pick-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border-top:1px solid var(--line);padding:12px 0}
+.board-pick-row b{display:block;font:800 15.5px/1.35 var(--body)}
+.board-pick-row small{font-size:14px;color:var(--ink2)}
+.board .hub-switch{width:42px;height:24px}
+.board-set{text-align:right}
+.home-rows h2+.board-pick-row{margin-top:12px}
+.board-table td:not(:first-child) small{display:none}
+/* A phone: what the switch does first, then the plans side by side under it. */
+@media(max-width:699px){
+  .board-table thead{display:none}
+  .board-table tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));padding:14px 0}
+  .board-table tr+tr{border-top:1px solid var(--line)}
+  .board-table td,.board-table td:first-child{min-width:0;padding:0;border:0}
+  .board-table td:first-child{grid-column:1/-1;padding-bottom:10px}
+  .board-table td:not(:first-child) small{display:block;margin-bottom:4px;font-weight:700}
+}
+
+/* Fleet: its numbers stand side by side like the home's. */
+.board .figures button{text-align:left}
+.board .figures [aria-pressed="true"] h2{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.board .figures h2{display:flex;align-items:center;gap:7px}
+.board .figures h2 span{border-radius:50%}
+.board .bg-card{border-radius:20px;box-shadow:none}
+.board .bg-card h3{font:800 17px/1.25 var(--display);letter-spacing:-.02em}
+.board .board-foot{font-size:13.5px;line-height:1.5;color:var(--ink2);max-width:80ch}
+
+@media(min-width:700px){
+  .board{padding:28px 32px 48px;gap:16px}
+  .board-list li button{grid-template-columns:minmax(0,1fr) 62px 86px 92px;grid-template-areas:"name times count when" "note times count when";padding-block:11px}
+  .board-list li span:nth-of-type(2){grid-area:count;display:block;font-weight:700;color:var(--ink);font-size:15px}
+  .board-list li span:nth-of-type(1){font-size:15px}
+  .board-list em{display:none}
+  .board-names{display:grid;grid-template-columns:minmax(0,1fr) 62px 86px 92px;gap:0 12px;padding:10px 10px 8px 28px;font:800 13.5px/1.2 var(--body);color:var(--ink2)}
+  .board-names span:first-child{text-align:left}
+  .board-pick{padding:20px}
+}
+@media(min-width:1080px){
+  .board-two{grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr)}
+  .board-side{position:sticky;top:calc(var(--panel-top,76px) + 16px);max-height:calc(100dvh - var(--panel-top,76px) - 32px)}
+  .board-side .board-close,.board-veil{display:none}
+  .board-scroll{overflow-y:auto;min-height:0;scrollbar-width:thin}
+}
+@media(prefers-reduced-motion:reduce){.board-side.is-picked{animation:none}}

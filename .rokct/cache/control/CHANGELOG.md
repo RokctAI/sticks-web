@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+* The platform's pages in the new look (Ray 2026-12-23: "do moden ui ux";
+  2026-12-24: "Renders are fine", "Start now"). Errors: each one is named in
+  plain words ("Payments: no answer in time"), and opens beside the list, on
+  a phone over it, with a way to the next one; the list never moves. All, New
+  and Seen, and a search. Marked as seen, it changes at once. Home: plans paid
+  this month is one of the figures, the suppliers share one card, and the menu
+  shows how many errors are new. Feature switches is one table, Fleet has the
+  same head and cards. Needs the agent_sdk of the same day.
 * Errors: opening a second error broke the page in newer browsers (Ray
   2026-12-24: "click error it open then i click another and it breaks").
   Their scroll call answers with a promise, and React called it as the

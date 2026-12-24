@@ -79,6 +79,35 @@ async function fetchSdks(
   return undefined;
 }
 
+/** How long an SDK list that did not come is not asked for again. */
+const SDKS_SILENCE_MS = 60_000;
+const SDKS_KEPT = 1_000;
+type SdksKept = Map<string, { until: number; sdks: ReturnType<typeof fetchSdks> }>;
+// On globalThis: Next builds this file once for the pages and again for the API routes.
+const shared = globalThis as typeof globalThis & { __authSdksKept?: SdksKept };
+const sdksKept: SdksKept = (shared.__authSdksKept ??= new Map());
+
+/**
+ * The same list for a sign-in older than SDKS_REFRESH_MS, asked for once and
+ * kept in this server's memory. A page can't write the renewed token back to
+ * the cookie, so each read of the session asked the server again, several
+ * times a page and one after the other (Ray 2026-12-23: "opening each page
+ * kinda slow").
+ */
+function sdksAgain(baseUrl: string, authorization: string): ReturnType<typeof fetchSdks> {
+  const key = `${baseUrl}\n${authorization}`;
+  const held = sdksKept.get(key);
+  if (held && held.until > Date.now()) return held.sdks;
+  const entry = { until: Date.now() + SDKS_REFRESH_MS, sdks: fetchSdks(baseUrl, authorization) };
+  void entry.sdks.then((sdks) => {
+    if (sdks === undefined) entry.until = Date.now() + SDKS_SILENCE_MS;
+  });
+  sdksKept.delete(key);
+  if (sdksKept.size >= SDKS_KEPT) sdksKept.delete(sdksKept.keys().next().value!);
+  sdksKept.set(key, entry);
+  return entry.sdks;
+}
+
 /**
  * A right password whose sign-in needs a two-factor code (queue item 253,
  * ./two-factor.ts). The login action catches it and shows the code step.
@@ -550,7 +579,7 @@ const options = {
       ) {
         token.sdksCheckedAt = Date.now();
         const site = String(token.siteName);
-        const sdks = await fetchSdks(
+        const sdks = await sdksAgain(
           site.startsWith("http") ? site : `https://${site}`,
           `token ${token.apiKey}:${token.apiSecret}`,
         );

@@ -14,164 +14,124 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The signed-in home of usesticks.com (Ray 2026-12-22: "Use what you can
-// borrow", "Build it"): one large card with the next thing that waits for this
-// person, small cards beside it with one figure each, and one list under them.
-// It draws what it is given; ./page.tsx reads the figures.
+// The pieces of the signed-in home, in the look Ray saw on 2026-12-24
+// ("Renders are fine"): what waits for this person on top, one figure beside
+// the other under it, and cards. They draw what they are given; ./page.tsx
+// reads it.
 
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { RiAddLine } from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 import { StickFigure, type StickLook } from "@/components/custom/landing/sticks-art";
 
 import "./home.css";
 
+/** A page's name with a quiet line under it, and what can be done there at the end. */
+export function PageHead({ title, note, children }: { title: string; note?: ReactNode; children?: ReactNode }) {
+  return (
+    <header className="page-head">
+      <div>
+        <h1>{title}</h1>
+        {note}
+      </div>
+      {children}
+    </header>
+  );
+}
+
+/** A Stick's face in a round frame: the same drawing as in the app, seen from the shoulders up. */
+export function StickFace({ look, id }: { look: StickLook; id: string }) {
+  return (
+    <span className="stick-face" aria-hidden="true">
+      <StickFigure look={look} id={id} />
+    </span>
+  );
+}
+
 export interface Figure {
   label: string;
   value: string;
   note: string;
   href?: string;
-  /** One point a day or a month, oldest first, with the words for its two ends. */
-  line?: { points: number[]; from: string; to: string };
+  /** One point a day or a month, oldest first. */
+  line?: number[];
+  /** A light instead of a line: go when all is well, alert when somebody has to look. */
+  light?: "go" | "alert";
 }
 
-/** The card's line: ink on the card, a dot on the newest point. */
-function Line({ points, from, to }: NonNullable<Figure["line"]>) {
-  const W = 200, H = 44, top = Math.max(...points), low = Math.min(0, ...points);
+/** A small line: ink on the card, a dot on the newest point. */
+function Line({ points }: { points: number[] }) {
+  const W = 60, H = 20, top = Math.max(...points), low = Math.min(0, ...points);
   const at = points.map((p, i) => [(i / (points.length - 1)) * W, H - ((p - low) / (top - low || 1)) * H] as const);
-  const path = at.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
-  const last = at[at.length - 1];
+  const [x, y] = at[at.length - 1];
   return (
-    <div className="home-line" aria-hidden="true">
-      <div className="home-plot">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
-          <path d={`${path}L${W} ${H}L0 ${H}Z`} className="home-area" />
-          <path d={path} className="home-stroke" />
-        </svg>
-        <i style={{ top: `${(last[1] / H) * 100}%` }} />
-      </div>
-      <p>
-        <span>{from}</span>
-        <span>{to}</span>
-      </p>
-    </div>
+    <svg viewBox={`-3 -4 ${W + 7} ${H + 8}`} className="figure-line" aria-hidden="true">
+      <path d={at.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)} ${py.toFixed(1)}`).join("")} />
+      <circle cx={x} cy={y} r="3.2" />
+    </svg>
   );
 }
 
-export function FigureCard({ label, value, note, href, line }: Figure) {
-  const inside = (
-    <>
-      <h2>{label}</h2>
-      <p className="home-value" style={{ "--n": Math.max(value.length, 4) } as CSSProperties}>{value}</p>
-      <p className="hub-muted home-note">{note}</p>
-      {line && line.points.length > 1 && <Line {...line} />}
-    </>
-  );
-  return href ? (
-    <Link href={href} className="hub-card home-figure">
-      {inside}
-    </Link>
-  ) : (
-    <div className="hub-card home-figure">{inside}</div>
-  );
-}
-
-/** A title longer than this is set smaller, so the button stays in sight. */
-const LONG_TITLE = 60;
-
-/** The large card: who or what it is about, the words, and the one thing to do. */
-export function NowCard({
-  who,
-  title,
-  small,
-  facts = [],
-  rows = false,
-  go,
-  more,
-  look,
-}: {
-  who: string;
-  title: string;
-  /** A quiet line under the title: a tender's number. */
-  small?: string;
-  /** The facts one under the other at every width, for long ones. */
-  rows?: boolean;
-  facts?: { label: string; value: string }[];
-  go?: { href: string; label: string };
-  more?: { href: string; label: string };
-  look: StickLook;
-}) {
+/** One card with every figure beside the other. */
+export function Figures({ figures }: { figures: Figure[] }) {
+  if (!figures.length) return null;
   return (
-    <section className={`home-now${title.length > LONG_TITLE ? " is-long" : ""}${rows ? " has-rows" : ""}`}>
-      <div className="home-ask">
-        <p className="home-who">{who}</p>
-        <h2>{title}</h2>
-        {small && <p className="home-small">{small}</p>}
-      </div>
-      {facts.length > 0 && (
-        <dl>
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {(go || more) && (
-        <p className="home-act">
-          {go && (
-            <Link href={go.href} className="home-go">
-              {go.label}
-            </Link>
-          )}
-          {more && <Link href={more.href}>{more.label}</Link>}
-        </p>
-      )}
-      <StickFigure look={look} id="now" className="home-stick" />
+    <section className="hub-card figures" data-count={figures.length}>
+      {figures.map(({ label, value, note, href, line, light }) => {
+        const inside = (
+          <>
+            <h2>{label}</h2>
+            <b style={{ "--n": Math.max(value.length, 5) } as CSSProperties}>{value}</b>
+            <small>{note}</small>
+            {line && line.length > 1 ? <Line points={line} /> : light && <i className={`figure-light tone-${light}`} aria-hidden="true" />}
+          </>
+        );
+        return href ? (
+          <Link key={label} href={href}>
+            {inside}
+          </Link>
+        ) : (
+          <div key={label}>{inside}</div>
+        );
+      })}
     </section>
   );
 }
 
-/** What the top of the home shows while it loads: its shape, never a spinner. */
-export const NowLoading = () => <div className="shimmer home-now-loading" aria-hidden="true" />;
+/** What waits for this person: the first one large, the others one row each. */
+export function WaitingCard({ children }: { children: ReactNode }) {
+  return <section className="hub-card waiting">{children}</section>;
+}
 
-export const FiguresLoading = () => (
-  <div className="home-figures" aria-hidden="true">
-    {[0, 1, 2, 3].map((i) => (
-      <div key={i} className="shimmer home-figure-loading" />
-    ))}
-  </div>
-);
+/** One row of it. `face` is a Stick, or the picture of a page; `children` are the buttons. */
+export function WaitingRow({ face, over, title, note, href, large = false, children }: { face: ReactNode; over?: string; title: string; note?: string; href?: string; large?: boolean; children?: ReactNode }) {
+  return (
+    <article className={large ? "waiting-row is-large" : "waiting-row"}>
+      {face}
+      <div className="waiting-words">
+        {over && <p>{over}</p>}
+        <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>
+        {note && <p>{note}</p>}
+      </div>
+      {children && <div className="waiting-do">{children}</div>}
+    </article>
+  );
+}
 
-/** A list under the cards. */
+/** What the home shows while it loads: its shape, never a spinner. */
+export const WaitingLoading = () => <div className="shimmer waiting-loading" aria-hidden="true" />;
+export const FiguresLoading = () => <div className="shimmer figures-loading" aria-hidden="true" />;
+
+/** A card with a list in it. */
 export function HomeRows({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
-    <section className="home-rows">
+    <section className="hub-card home-rows">
       <h2>
         {title} {note && <span className="hub-muted">{note}</span>}
       </h2>
       {children}
     </section>
-  );
-}
-
-/** The work a person can do here themselves, one press away (Ray 2026-12-23). */
-export function DoIt({ adds }: { adds: { href: string; label: string }[] }) {
-  return (
-    <nav className="home-do" aria-labelledby="home-do">
-      <h2 id="home-do">{tx("Do it yourself")}</h2>
-      <div>
-        {adds.map((a) => (
-          <Link key={a.href} href={a.href} className="hub-card">
-            <RiAddLine aria-hidden="true" />
-            {tx(a.label)}
-          </Link>
-        ))}
-      </div>
-    </nav>
   );
 }
 

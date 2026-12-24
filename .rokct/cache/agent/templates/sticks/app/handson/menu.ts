@@ -31,6 +31,8 @@ export interface PanelPage {
   add?: { href: string; label: string };
 }
 
+export const HOME: PanelPage = { href: "/handson", label: "Home" };
+
 export interface PanelPerson {
   /** They run the platform (auth_sdk platform-staff.ts). */
   staff: boolean;
@@ -54,6 +56,40 @@ export function pagesFor(pages: readonly PanelPage[], person: PanelPerson): Pane
       ? person.staff
       : !person.platformAdmin && routeAllowed(person.sdks, href),
   );
+}
+
+/** The menu in its two parts, each with its pages; a part with none is left out. */
+export function partsOf(pages: readonly PanelPage[]): { key: "business" | "platform"; label: string; pages: PanelPage[] }[] {
+  return [
+    { key: "business" as const, label: "Business", pages: pages.filter((p) => !isPlatformPage(p.href)) },
+    { key: "platform" as const, label: "Platform", pages: pages.filter((p) => isPlatformPage(p.href)) },
+  ].filter((part) => part.pages.length > 0);
+}
+
+/** The lists that take words to look for in their address (?search=). */
+const SEARCHED = ["/handson/customers", "/handson/quotes", "/handson/invoices", "/handson/products"];
+
+export interface Hit {
+  href: string;
+  /** page: opens it. add: makes something new. find: looks for the typed words in that list. */
+  kind: "page" | "add" | "find";
+  label: string;
+}
+
+/** What "Search anything" offers for the typed words: pages and new things by their name, then each list that can be searched. */
+export function hitsFor(pages: readonly PanelPage[], typed: string, say: (words: string) => string = (w) => w): Hit[] {
+  const words = typed.trim().toLowerCase();
+  const fits = (label: string) => label.toLowerCase().split(/\s+/).some((w) => w.startsWith(words)) || label.toLowerCase().startsWith(words);
+  const all: Hit[] = [
+    ...pages.map((p) => ({ href: p.href, kind: "page" as const, label: say(p.label) })),
+    ...pages.flatMap((p) => (p.add ? [{ href: p.add.href, kind: "add" as const, label: say(p.add.label) }] : [])),
+  ];
+  if (!words) return all;
+  const lists = pages.filter((p) => SEARCHED.includes(p.href));
+  return [
+    ...all.filter((h) => fits(h.label)),
+    ...lists.map((p) => ({ href: `${p.href}?${new URLSearchParams({ search: typed.trim().slice(0, 100) })}`, kind: "find" as const, label: say(p.label) })),
+  ];
 }
 
 /** The menu entry of the page at this path: the longest one that holds it. */

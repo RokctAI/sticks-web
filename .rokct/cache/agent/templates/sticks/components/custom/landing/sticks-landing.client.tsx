@@ -27,6 +27,7 @@
 // same header without its buttons: they pass who is signed in, the logo opens
 // their home, and Sign out stands where Sign in and Sign up were.
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
@@ -237,11 +238,12 @@ function PhoneMenu({ person }: { person?: HeaderPerson }) {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+  const At = person ? Link : "a"; // signed in, a page opens without loading the whole site again
   const entry = (href: string, label: string, hint?: string) => (
-    <a key={href} className="phone-item" href={href} aria-current={(person?.here ?? path) === href ? "page" : undefined} onClick={() => setOpen(false)}>
+    <At key={href} className="phone-item" href={href} aria-current={(person?.here ?? path) === href ? "page" : undefined} onClick={() => setOpen(false)}>
       {tx(label)}
       {hint && <span className="phone-hint">{tx(hint)}</span>}
-    </a>
+    </At>
   );
   return (
     <div className="phone-only">
@@ -288,8 +290,8 @@ export interface HeaderPerson {
   pages: { href: string; label: string }[];
   /** The address of the page that is open. */
   here: string;
-  /** Whose pages these are: their business's own address; "" for the people who run the platform, whose name the wordmark is. */
-  name: string;
+  /** Whose pages these are: their business's own name; "" for the people who run the platform, whose name the wordmark is. */
+  name: ReactNode;
   email: string;
   leave: () => Promise<void>;
 }
@@ -313,6 +315,7 @@ export function SticksHeader({ links, country = "", person }: HeaderProps) {
   const code = useVisitorCountry(country);
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
+  const At = person ? Link : "a";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -324,10 +327,10 @@ export function SticksHeader({ links, country = "", person }: HeaderProps) {
   return (
     <header className={scrolled ? "top scrolled" : "top"}>
       <div className={person ? "wrap bar is-signed-in" : "wrap bar"}>
-        <a className="brand" href={person ? "/handson" : "/"} aria-label={STICKS_HEADER.home}>
+        <At className="brand" href={person ? "/handson" : "/"} aria-label={STICKS_HEADER.home}>
           {tx(STICKS_SITE_NAME)}
           {code && <sup className="brand-cc">{code}</sup>}
-        </a>
+        </At>
         {!person && (
           <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
             <ProductMenu />

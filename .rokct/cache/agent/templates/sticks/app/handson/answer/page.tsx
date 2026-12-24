@@ -20,8 +20,7 @@
 // next question opens.
 
 import { Suspense } from "react";
-import Link from "next/link";
-import { RiArrowLeftLine, RiCheckLine } from "@remixicon/react";
+import { RiCheckLine } from "@remixicon/react";
 
 import { currentLocale } from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -31,21 +30,12 @@ import { findOf } from "../finds";
 import { askedAt, dayInYear, dayMonth, jobOf, plainDays } from "../home-format";
 import { getPanel } from "../person";
 import { lookOf } from "../stick-look";
+import { WorkHead } from "../work/parts";
 import { AnswerForm } from "./answer-form";
+import { optionsOf } from "./options";
 import type { Find } from "../tender-find";
 import { plainCase } from "../tender-words";
 import { AlsoWaiting, AskView, OnlyInTheApp } from "./answer-view";
-
-function optionsOf(card: AskCard) {
-  // A website a Stick wants to open: the same three answers as in the app.
-  const labels: Record<string, string> = card.site
-    ? { always: tx("Allow {site}").replace("{site}", card.site), allow: tx("Just this once"), deny: tx("No") }
-    : {};
-  const list = card.options.map((o) => ({ id: o.id, label: labels[o.id] ?? o.label }));
-  if (card.site) list.sort((a, b) => Object.keys(labels).indexOf(a.id) - Object.keys(labels).indexOf(b.id));
-  // "Leave it" is never the marked answer.
-  return list.map((o, i) => ({ ...o, main: i === 0 && o.id !== "leave" }));
-}
 
 async function Asks({ open, sent }: { open?: string; sent: boolean }) {
   const cards = await askCards();
@@ -71,7 +61,7 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
     <>
       {sent && (
         <p role="status" className="ask-sent">
-          <RiCheckLine className="h-5 w-5" />
+          <RiCheckLine aria-hidden="true" />
           {tx("Your answer is sent.")}
         </p>
       )}
@@ -111,7 +101,7 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
             }
             answerBy={card.answer_by && !find ? tx("Answer by {day}").replace("{day}", dayMonth(card.answer_by, locale)) : undefined}
           >
-            {card.in_app ? <OnlyInTheApp /> : <AnswerForm message={card.message} options={optionsOf(card)} typed={card.typed} />}
+            {card.in_app ? <OnlyInTheApp /> : <AnswerForm message={card.message} options={optionsOf(card, !!find)} typed={card.typed} />}
           </AskView>
           {all.length > 1 && (
             <AlsoWaiting
@@ -131,13 +121,7 @@ export default async function AnswerPage({ searchParams }: { searchParams: Promi
   const { ask, sent } = await searchParams;
   return (
     <div className="home">
-      <header>
-        <Link href="/handson" className="hub-kicker ask-back">
-          <RiArrowLeftLine className="h-5 w-5" />
-          {tx("Home")}
-        </Link>
-        <h1 className="text-3xl md:text-4xl">{tx("Waiting for you")}</h1>
-      </header>
+      <WorkHead title={tx("Waiting for you")} back={{ href: "/handson", label: "Home" }} />
       <Suspense key={`${ask}${sent}`} fallback={<div className="shimmer ask-loading" aria-hidden="true" />}>
         <Asks open={ask} sent={sent === "1"} />
       </Suspense>
