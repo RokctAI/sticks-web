@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbo",
-    "prebuild": "test -f app/lib/site-metadata.ts || bash scripts/compose.sh",
+    "prebuild": "(test -f app/lib/site-metadata.ts || bash scripts/compose.sh) && node scripts/site-shots-fetch.mjs RokctAI/sticks-web && node scripts/sticks-screens-fetch.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit"
