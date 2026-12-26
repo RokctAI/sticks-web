@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Active Next.js SDK list for the sticks-web shell (composed by The-Rokct-Protocol core/utils/nextjs/sdk_composer.py)",
   "_comment": "The Sticks website's composition (RokctAI/sticks-web, .rokct/config/app_type 'sticks'). Like southriver-web it has no backend and no registry template: this committed file IS the composition, and `scripts/compose.sh refresh` composes from it and re-pins every entry (SDK_ECOSYSTEM.md hard invariant 9: the kernel first). agent_sdk is home through its app_type.sticks block (\"common\": false, The-Rokct-Protocol's Next.js installer), so only the Sticks landing composes - none of rokct.ai's chat, register or opportunities. auth_sdk gives the site /login and /register (queue item 54, Ray 2026-12-14), in the Sticks frame and with the Sticks sign-up config agent_sdk's Sticks block registers; the single-tenant tenant link (next.config.mjs), so no database.",
+  "data": "hybrid",
+  "_data_comment": "base_sdk's site-data mode: the build bundles the data/ folder (package.json prebuild, lib/site-data/generate.mjs). Only data/legal/ comes there, the texts of /legal, and agent_sdk's Sticks block brings them.",
   "sdks": [
     {
       "name": "telemetry_sdk",
