@@ -17,7 +17,9 @@
 // How a Stick from the Sticks server is drawn on the home. The clothes are the
 // Stick's own colour, as in the app; the job picks what it holds, the
 // pronouns its text gives pick the figure, and with none the same Stick
-// always gets the same one.
+// always gets the same one. A Stick earns its v2 look with good jobs, and the
+// chief of staff always wears it (Ray 2026-12-25); the server does not tell
+// this page yet who else has earned it, so the others are drawn as they start.
 
 import { LOOKS, type StickLook } from "@/components/custom/landing/sticks-art";
 
@@ -42,5 +44,6 @@ export function lookOf(stick: { id: string; role: string; color: string | null; 
   const job = JOBS.find(([words]) => words.test(stick.role));
   const look: StickLook = LOOKS[job ? job[he ? 1 : 2] : he ? "castB" : "castC"];
   const own = stick.color && /^#[0-9a-f]{6}$/i.test(stick.color) ? stick.color : null;
-  return own ? { ...look, clothes: own, shade: shadeOf(own) } : look;
+  const v2 = /chief of staff/i.test(stick.role);
+  return own ? { ...look, clothes: own, shade: shadeOf(own), v2 } : { ...look, v2 };
 }

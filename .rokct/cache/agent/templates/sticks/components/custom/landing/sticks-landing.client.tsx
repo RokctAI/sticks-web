@@ -433,7 +433,7 @@ export function SticksFeed() {
         const Pill = e.pill ? PILL_ICONS[e.pill] : null;
         return (
           <li key={line.key}>
-            <StickHead stick={e.stick} size={40} />
+            <StickHead stick={e.stick} size={40} id={`feed-${line.key}`} />
             <div>
               <div className="who">
                 {tx(e.name)}
@@ -484,13 +484,13 @@ export function SticksAsk() {
             {tx(card.due)}
           </div>
         </div>
-        <StickHead stick="tumi" size={72} />
+        <StickHead stick="tumi" size={72} id="ask" />
       </div>
       <div className="chain" aria-label={card.chainLabel}>
         {card.chain.map((c) => (
           <span className="n-wrap" key={c.name}>
             <span className="n">
-              <StickHead stick={c.stick} size={38} />
+              <StickHead stick={c.stick} size={38} id={`chain-${c.stick}`} />
               {tx(c.name)}
               <small>{tx(c.did)}</small>
             </span>

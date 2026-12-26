@@ -328,7 +328,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               <div className="shifts">
                 {STICKS_FEED.team.map((t) => (
                   <div className={`shift ${t.state}`} key={t.name}>
-                    <StickHead stick={t.stick} size={44} mood={t.state === "off" ? "sleep" : "calm"} />
+                    <StickHead stick={t.stick} size={44} id={`shift-${t.stick}`} asleep={t.state === "off"} />
                     {tx(t.name)}
                     <span className="st">{tx(t.label)}</span>
                   </div>

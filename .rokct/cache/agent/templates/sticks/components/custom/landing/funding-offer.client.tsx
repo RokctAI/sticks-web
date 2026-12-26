@@ -55,7 +55,7 @@ export function FundingOffer({ ask }: { ask: string }) {
   if (!open) return null;
   return (
     <aside className="fund-offer" aria-label={tx("A Stick can help")}>
-      <StickHead stick="naledi" size={48} mood="happy" />
+      <StickHead stick="naledi" size={48} id="offer" />
       <div>
         <p className="fo-who">{tx("Naledi · a Stick")}</p>
         <p className="fo-ask">{tx(ask)}</p>

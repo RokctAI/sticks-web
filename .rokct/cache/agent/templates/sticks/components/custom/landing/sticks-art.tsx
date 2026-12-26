@@ -14,24 +14,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The Sticks drawings (agent_sdk 1.25.0; whole Sticks and the splash scene
-// since 1.35.0): the logo mark, the ball-head portraits in the feed and the
-// ask, the whole Stick figures of the ad-style page (ported from the app's
-// stick_figure.dart, same 200 x 270 drawing) and the splash coffee scene in
-// the hero (login_hero.dart). Server-safe and directive-free.
-//
-// The portraits are the concept's: a white ball head with an ink outline,
-// ink eyes and mouth, a soft grey shine, and each Stick's hair - ink for
-// most, Tumi's green cap - the same in both themes, as the concept keeps
-// them. Heads only and no props, so a role is never told by an object.
+// The Sticks drawings: the logo mark, the looks the pages draw, the round heads in the feed and the ask, and the whole
+// Sticks. Every Stick starts as v1 and earns v2 for good (Ray 2026-12-25), so a look says which it wears, as in the app:
+// v2 (./stick-v2.tsx) on every picture the website draws itself, v1 here for the Sticks that v2 pushes in the opening
+// and for a Stick in the signed-in pages that has not earned it yet. Server-safe and directive-free.
 
-
-import type { ReactNode } from "react";
 import type { StickKey } from "./sticks-landing-config";
+import { HeadV2, ROUND, StickV2 } from "./stick-v2";
 
 const INK = "#1B1916";
 const FACE = "#FFFFFF";
-const SHINE = "#BDB8B0";
 
 /** The Sticks mark: a ball head with a smile, the one who looks up. */
 export function SticksMark({ className }: { className?: string }) {
@@ -45,85 +37,31 @@ export function SticksMark({ className }: { className?: string }) {
   );
 }
 
-type FrontHair = "cap" | "flat" | "bun" | "long" | "puffs";
-
-/** Each Stick's hair and its colour, as the concept draws them. */
-export const STICK_HAIR: Record<StickKey, { style: FrontHair; colour: string }> = {
-  thandi: { style: "bun", colour: "#1E1A17" },
-  tumi: { style: "cap", colour: "#4E8F3A" },
-  kabelo: { style: "flat", colour: "#1E1A17" },
-  naledi: { style: "long", colour: "#1E1A17" },
-  lindiwe: { style: "puffs", colour: "#1E1A17" },
-  sipho: { style: "cap", colour: "#1E1A17" },
+// The team in the feed, the ask and the funding offer. Tumi keeps the green she wore as a cap.
+const HEADS: Record<StickKey, StickLook> = {
+  thandi: { clothes: "#D9A62B", shade: "#B3871C", hair: "#1E1A17", dress: true, hairStyle: 3, prop: "none", v2: true },
+  tumi: { clothes: "#5AA05A", shade: "#438544", hair: "#1E1A17", dress: true, hairStyle: 5, prop: "none", v2: true },
+  kabelo: { clothes: "#4C72B0", shade: "#3A5B93", hair: "#1E1A17", dress: false, hairStyle: 6, prop: "none", v2: true },
+  naledi: { clothes: "#8A5CC0", shade: "#7047A3", hair: "#1E1A17", dress: true, hairStyle: 2, prop: "none", v2: true },
+  lindiwe: { clothes: "#D9647E", shade: "#B44A63", hair: "#1E1A17", dress: true, hairStyle: 7, prop: "none", v2: true },
+  sipho: { clothes: "#2F9C95", shade: "#237A74", hair: "#1E1A17", dress: false, hairStyle: 5, prop: "none", v2: true },
 };
 
-function frontHair(style: FrontHair) {
-  switch (style) {
-    case "flat":
-      return (
-        <>
-          <path d="M9 20a15 15 0 0 1 30 0l0 1q-15-4-30 0z" />
-          <rect x="14" y="7" width="20" height="5" rx="2" />
-        </>
-      );
-    case "bun":
-      return (
-        <>
-          <circle cx="24" cy="6" r="4.5" />
-          <path d="M8 23a16 16 0 0 1 32 0q-6-8-16-8t-16 8z" />
-        </>
-      );
-    case "long":
-      return <path d="M6 34V22a18 18 0 0 1 36 0v12h-4V24q-14-8-28 0v10z" />;
-    case "puffs":
-      return (
-        <>
-          <circle cx="10" cy="9" r="5" />
-          <circle cx="38" cy="9" r="5" />
-          <path d="M8 22a16 16 0 0 1 32 0q-16-6-32 0z" />
-        </>
-      );
-    default:
-      return <path d="M8 22a16 16 0 0 1 32 0q-16-7-32 0z" />;
-  }
-}
-
-export type Mood = "calm" | "happy" | "sleep";
-
-/** A ball-head portrait: face, hair, eyes and mouth. No body, no props. */
-export function StickHead({ stick, size, mood = "calm" }: { stick: StickKey; size: number; mood?: Mood }) {
-  const hair = STICK_HAIR[stick];
+/** A Stick's head in a round frame of its own colour, as the app's rows draw it. */
+export function StickHead({ stick, size, id, asleep = false }: { stick: StickKey; size: number; id: string; asleep?: boolean }) {
+  const look = HEADS[stick];
   return (
-    <svg viewBox="0 0 48 48" width={size} height={size} className="head" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="25" r="16" fill={FACE} stroke={INK} strokeWidth="2.6" />
-      <g fill={hair.colour}>{frontHair(hair.style)}</g>
-      <circle cx="24" cy="25" r="16" fill="none" stroke={INK} strokeWidth="2.6" />
-      {mood === "sleep" ? (
-        <>
-          <path d="M16 23q3 2 6 0M26 23q3 2 6 0" fill="none" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M22 31h4" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <circle cx="19" cy="24" r="2" fill={INK} />
-          <circle cx="29" cy="24" r="2" fill={INK} />
-          {mood === "happy" ? (
-            <path d="M19 30q5 4 10 0" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-          ) : (
-            <path d="M21 31h6" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-          )}
-        </>
-      )}
-      <path d="M34 31a11 11 0 0 1-4 4" fill="none" stroke={SHINE} strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
+    <span className="head" aria-hidden="true" style={{ width: size, height: size, background: `color-mix(in srgb,${look.clothes} 22%,#FFFFFF)` }}>
+      <HeadV2 look={look} mood={asleep ? "asleep" : "happy"} id={id} />
+    </span>
   );
 }
 
-// ---- Whole Sticks ------------------------------------------------------
+// ---- v1: the Stick every Stick starts as -------------------------------
 // A port of the app's StickFigure (agent/dart/.../stick_figure.dart): the
 // same 200 x 270 drawing, feet on y 262, head centred on (100, 80). Only
-// what the web page draws is ported: standing with a prop, the push and the
-// pushed poses, the side-on head, and the moods the page uses.
+// what the web pages draw is ported: standing with a prop, being pushed, the
+// side-on head, and the moods they use.
 
 const BODY_INK = "#141414";
 const SHADE_LINE = "#9A9A9A";
@@ -132,7 +70,7 @@ const TROUSERS = ["#3B3F47", "#2E3A55", "#B59E74"] as const;
 
 export type StickProp = "none" | "folder" | "phone" | "laptop" | "notebook" | "clipboard" | "coffee" | "headset";
 export type BodyMood = "neutral" | "happy" | "worried" | "focus" | "glad" | "surprised";
-export type StickPose = "stand" | "push" | "pushed" | "back";
+export type StickPose = "stand" | "pushed";
 
 export interface StickLook {
   clothes: string;
@@ -145,28 +83,34 @@ export interface StickLook {
   /** Trousers colour index, for a Stick without a dress. */
   trousers?: 0 | 1 | 2;
   prop: StickProp;
+  /** It wears the look a Stick earns with good jobs and keeps. */
+  v2?: boolean;
 }
 
 const HAIR = "#1E1A17";
 
-/** The looks the page draws: hero, pain, the six roles and the splash cast. */
+/** The looks the pages draw: the owner, the roles, and the plain ones a business's own Stick starts from. */
 export const LOOKS = {
-  tenders: { clothes: "#D9647E", shade: "#B44A63", hair: HAIR, dress: true, hairStyle: 2, prop: "folder" },
-  owner: { clothes: "#4C72B0", shade: "#3A5B93", hair: HAIR, dress: false, glasses: true, hairStyle: 0, trousers: 0, prop: "laptop" },
-  secretary: { clothes: "#D9A62B", shade: "#B3871C", hair: HAIR, dress: true, hairStyle: 7, prop: "phone" },
-  tendersOfficer: { clothes: "#4C72B0", shade: "#3A5B93", hair: HAIR, dress: false, glasses: true, hairStyle: 4, trousers: 0, prop: "folder" },
-  accounts: { clothes: "#D9647E", shade: "#B44A63", hair: HAIR, dress: true, hairStyle: 1, prop: "notebook" },
-  sales: { clothes: "#9B3B49", shade: "#7C2D39", hair: HAIR, dress: false, hairStyle: 5, trousers: 2, prop: "headset" },
-  marketing: { clothes: "#E8704F", shade: "#C25636", hair: HAIR, dress: true, hairStyle: 7, prop: "laptop" },
-  operations: { clothes: "#8A8F3A", shade: "#6D712B", hair: HAIR, dress: false, hairStyle: 6, trousers: 1, prop: "clipboard" },
-  care: { clothes: "#3F8FB8", shade: "#2F7193", hair: HAIR, dress: true, hairStyle: 2, prop: "headset" },
-  hr: { clothes: "#6B4F9E", shade: "#553E80", hair: HAIR, dress: false, glasses: true, hairStyle: 6, trousers: 2, prop: "clipboard" },
-  payroll: { clothes: "#2E7D5B", shade: "#226046", hair: HAIR, dress: true, glasses: true, hairStyle: 3, prop: "notebook" },
-  stock: { clothes: "#B5652B", shade: "#93501F", hair: HAIR, dress: false, hairStyle: 4, trousers: 1, prop: "clipboard" },
-  books: { clothes: "#5C6670", shade: "#47505A", hair: HAIR, dress: false, glasses: true, hairStyle: 0, trousers: 0, prop: "laptop" },
+  tenders: { clothes: "#D9647E", shade: "#B44A63", hair: HAIR, dress: true, hairStyle: 2, prop: "folder", v2: true },
+  owner: { clothes: "#4C72B0", shade: "#3A5B93", hair: HAIR, dress: false, glasses: true, hairStyle: 0, trousers: 0, prop: "laptop", v2: true },
+  secretary: { clothes: "#D9A62B", shade: "#B3871C", hair: HAIR, dress: true, hairStyle: 7, prop: "phone", v2: true },
+  tendersOfficer: { clothes: "#4C72B0", shade: "#3A5B93", hair: HAIR, dress: false, glasses: true, hairStyle: 4, trousers: 0, prop: "folder", v2: true },
+  accounts: { clothes: "#D9647E", shade: "#B44A63", hair: HAIR, dress: true, hairStyle: 1, prop: "notebook", v2: true },
+  sales: { clothes: "#9B3B49", shade: "#7C2D39", hair: HAIR, dress: false, hairStyle: 5, trousers: 2, prop: "headset", v2: true },
+  marketing: { clothes: "#E8704F", shade: "#C25636", hair: HAIR, dress: true, hairStyle: 7, prop: "laptop", v2: true },
+  operations: { clothes: "#8A8F3A", shade: "#6D712B", hair: HAIR, dress: false, hairStyle: 6, trousers: 1, prop: "clipboard", v2: true },
+  care: { clothes: "#3F8FB8", shade: "#2F7193", hair: HAIR, dress: true, hairStyle: 2, prop: "headset", v2: true },
+  hr: { clothes: "#6B4F9E", shade: "#553E80", hair: HAIR, dress: false, glasses: true, hairStyle: 6, trousers: 2, prop: "clipboard", v2: true },
+  payroll: { clothes: "#2E7D5B", shade: "#226046", hair: HAIR, dress: true, glasses: true, hairStyle: 3, prop: "notebook", v2: true },
+  stock: { clothes: "#B5652B", shade: "#93501F", hair: HAIR, dress: false, hairStyle: 4, trousers: 1, prop: "clipboard", v2: true },
+  books: { clothes: "#5C6670", shade: "#47505A", hair: HAIR, dress: false, glasses: true, hairStyle: 0, trousers: 0, prop: "laptop", v2: true },
   castA: { clothes: "#2F9C95", shade: "#237A74", hair: HAIR, dress: true, hairStyle: 3, prop: "coffee" },
   castB: { clothes: "#8A5CC0", shade: "#7047A3", hair: HAIR, dress: false, hairStyle: 0, trousers: 1, prop: "none" },
   castC: { clothes: "#5AA05A", shade: "#438544", hair: HAIR, dress: true, hairStyle: 2, prop: "none" },
+  // The opening, as in the app: he, in v2, pushes her off the screen (Ray 2026-12-25: "I would push v1 out of screen").
+  coffee: { clothes: "#D9647E", shade: "#B44A63", hair: HAIR, dress: true, glasses: true, hairStyle: 3, prop: "coffee" },
+  newcomer: { clothes: "#2F9C95", shade: "#237A74", hair: HAIR, dress: true, hairStyle: 7, prop: "none" },
+  pusher: { clothes: "#8A8F3A", shade: "#6D712B", hair: HAIR, dress: false, hairStyle: 5, trousers: 0, prop: "none", v2: true },
 } satisfies Record<string, StickLook>;
 
 function Line({ d, w = 4, c = BODY_INK }: { d: string; w?: number; c?: string }) {
@@ -179,56 +123,6 @@ function Shape({ d, fill, w = 4 }: { d: string; fill: string; w?: number }) {
 
 function Dot({ x, y, r = 4.5 }: { x: number; y: number; r?: number }) {
   return <circle cx={x} cy={y} r={r} fill={BODY_INK} />;
-}
-
-/**
- * An open waving hand (Ray, 2026-12-08: "wave with fingers open"; three
- * fingers, 2026-12-11), drawn like the HR card's raised hand. Only the waving
- * arm gets it; resting hands stay a dot.
- */
-function OpenHand({ x, y, side }: { x: number; y: number; side: "l" | "r" }) {
-  // The HR card's hand (Ray, 2026-12-11: "this is the right hand"): the normal
-  // hand dot with three short fingers fanned straight up, mirrored for the left arm.
-  const m = side === "l" ? -1 : 1;
-  const f = (dx: number, dy: number, lx: number, ly: number) => `M${x + m * dx} ${y + dy} l${m * lx} ${ly}`;
-  return (
-    <>
-      <Dot x={x} y={y} />
-      <Line d={[f(-3, -3, -3, -7), f(1, -4, 0, -8), f(5, -2, 3, -7)].join(" ")} w={3} />
-    </>
-  );
-}
-
-/**
- * A waving arm (Ray, 2026-12-08: "let the hand go up and open"). At rest it
- * is the normal hanging arm with a closed hand. The wave swaps in a raised
- * arm bent at the elbow, forearm up and hand open, and the forearm sways
- * from the elbow. CSS (sx-down / sx-up / sx-fore) times the swap.
- */
-function WaveArm({ on, side, d, x, y }: { on: boolean; side: "l" | "r"; d: string; x: number; y: number }) {
-  const down = (
-    <>
-      <Line d={d} />
-      <Dot x={x} y={y} />
-    </>
-  );
-  if (!on) return down;
-  const s = side === "l" ? -1 : 1;
-  const sx = side === "l" ? 76 : 124;
-  const ex = sx + s * 40, ey = 150;
-  const hx = ex - s * 2, hy = 110;
-  return (
-    <>
-      <g className={`sx-g sx-down`}>{down}</g>
-      <g className={`sx-g sx-up`}>
-        <Line d={`M${sx} 134 Q${sx + s * 22} 150 ${ex} ${ey}`} />
-        <g className={`sx-g sx-fore-${side}`}>
-          <Line d={`M${ex} ${ey} L${hx} ${hy + 6}`} />
-          <OpenHand x={hx} y={hy} side={side} />
-        </g>
-      </g>
-    </>
-  );
 }
 
 /** The app's two-tone fill: the colour, then its shade on the last 30%. */
@@ -293,6 +187,17 @@ function Torso({ look, id }: { look: StickLook; id: string }) {
   );
 }
 
+/** The takeaway cup, in her hand and falling from it. */
+export function CoffeeCup() {
+  return (
+    <>
+      <Shape d="M140 150 L156 150 L154 170 L142 170 Z" fill="#FBF7EF" w={3} />
+      <Shape d="M139 150 L157 150 L156 145 L140 145 Z" fill="#6B4A33" w={3} />
+      <rect x="141" y="156" width="14" height="7" fill="#C98F5A" />
+    </>
+  );
+}
+
 function Prop({ prop, label }: { prop: StickProp; label?: string }) {
   switch (prop) {
     case "folder":
@@ -341,45 +246,13 @@ function Prop({ prop, label }: { prop: StickProp; label?: string }) {
         </>
       );
     case "coffee":
-      return (
-        <>
-          <Shape d="M140 150 L156 150 L154 170 L142 170 Z" fill="#FBF7EF" w={3} />
-          <Shape d="M139 150 L157 150 L156 145 L140 145 Z" fill="#6B4A33" w={3} />
-          <rect x="141" y="156" width="14" height="7" fill="#C98F5A" />
-        </>
-      );
+      return <CoffeeCup />;
     default:
       return null;
   }
 }
 
-/** Wraps one arm in a group the landing CSS can move about its shoulder (role cards). */
-function G({ on, k, children }: { on: boolean; k: string; children: ReactNode }) {
-  return on ? <g className={`sx-g sx-${k}`}>{children}</g> : <>{children}</>;
-}
-
-function Arms({ look, pose, gesture = false }: { look: StickLook; pose: StickPose; gesture?: boolean }) {
-  const g = gesture;
-  if (pose === "push") {
-    return (
-      <>
-        <Line d="M76 134 Q120 150 176 140" />
-        <Dot x={178} y={140} />
-        <Line d="M124 134 Q156 136 182 128" />
-        <Dot x={184} y={127} />
-      </>
-    );
-  }
-  if (pose === "back") {
-    return (
-      <>
-        <Line d="M76 134 Q66 168 70 194" />
-        <Dot x={70} y={195} />
-        <Line d="M124 134 Q134 168 130 194" />
-        <Dot x={130} y={195} />
-      </>
-    );
-  }
+function Arms({ look, pose }: { look: StickLook; pose: StickPose }) {
   if (pose === "pushed") {
     return (
       <>
@@ -395,21 +268,20 @@ function Arms({ look, pose, gesture = false }: { look: StickLook; pose: StickPos
     case "laptop":
       return (
         <>
-          <G on={g} k="type">
-            <Prop prop={look.prop} />
-            <Line d="M76 134 Q62 156 64 170" />
-            <Dot x={64} y={170} />
-            <Line d="M124 134 Q138 156 128 168" />
-            <Dot x={128} y={168} />
-          </G>
+          <Prop prop={look.prop} />
+          <Line d="M76 134 Q62 156 64 170" />
+          <Dot x={64} y={170} />
+          <Line d="M124 134 Q138 156 128 168" />
+          <Dot x={128} y={168} />
         </>
       );
     case "phone":
       return (
         <>
-          <WaveArm on={g} side="l" d="M76 134 Q62 160 68 186" x={68} y={187} />
+          <Line d="M76 134 Q62 160 68 186" />
+          <Dot x={68} y={187} />
           <Line d="M124 134 Q152 128 148 102" />
-        <Dot x={148} y={100} />
+          <Dot x={148} y={100} />
           <Prop prop="phone" />
         </>
       );
@@ -418,8 +290,9 @@ function Arms({ look, pose, gesture = false }: { look: StickLook; pose: StickPos
         <>
           <Prop prop="notebook" />
           <Line d="M76 134 Q64 158 66 170" />
-        <Dot x={66} y={171} />
-          <WaveArm on={g} side="r" d="M124 134 Q130 168 128 196" x={128} y={197} />
+          <Dot x={66} y={171} />
+          <Line d="M124 134 Q130 168 128 196" />
+          <Dot x={128} y={197} />
         </>
       );
     case "clipboard":
@@ -427,27 +300,27 @@ function Arms({ look, pose, gesture = false }: { look: StickLook; pose: StickPos
         <>
           <Prop prop="clipboard" />
           <Line d="M76 134 Q64 158 66 170" />
-        <Dot x={66} y={171} />
-          <G on={g} k="write">
-            <Line d="M124 132 Q158 124 166 96" />
-            <Dot x={167} y={93} />
-            <Line d="M164 90 l-3 -7 M168 89 l0 -8 M172 91 l3 -7" w={3} />
-          </G>
+          <Dot x={66} y={171} />
+          <Line d="M124 132 Q158 124 166 96" />
+          <Dot x={167} y={93} />
+          <Line d="M164 90 l-3 -7 M168 89 l0 -8 M172 91 l3 -7" w={3} />
         </>
       );
     case "coffee":
       return (
         <>
-          <WaveArm on={g} side="l" d="M76 134 Q66 168 72 196" x={72} y={197} />
+          <Line d="M76 134 Q66 168 72 196" />
+          <Dot x={72} y={197} />
           <Line d="M124 134 Q134 160 142 160" />
-        <Dot x={143} y={160} />
+          <Dot x={143} y={160} />
           <Prop prop="coffee" />
         </>
       );
     default:
       return (
         <>
-          <WaveArm on={g} side="l" d="M76 134 Q70 168 72 196" x={72} y={197} />
+          <Line d="M76 134 Q70 168 72 196" />
+          <Dot x={72} y={197} />
           <Line d="M124 134 Q130 168 128 196" />
           <Dot x={128} y={197} />
         </>
@@ -542,18 +415,13 @@ function Head({ look, mood, side, id }: { look: StickLook; mood: BodyMood; side:
   );
 }
 
-/**
- * One whole Stick, as a group in the app's 200 x 270 drawing space. Use
- * `StickFigure` for a standalone picture, or place this group in a scene.
- */
+/** One whole v1 Stick, as a group in the app's 200 x 270 drawing space, to place in a scene. */
 export function StickBody({
   look,
   mood = "happy",
   pose = "stand",
   facing = 0,
   walk,
-  hunch = 0,
-  gesture = false,
   id,
 }: {
   look: StickLook;
@@ -562,29 +430,19 @@ export function StickBody({
   facing?: -1 | 0 | 1;
   /** Walk phase in radians: the legs swing (stick_figure.dart `walk`). */
   walk?: number;
-  /** Bends everything above the hips forward, in radians. */
-  hunch?: number;
-  /** Role cards: one arm waves, types or writes, and the head nods (landing CSS .sx-*). */
-  gesture?: boolean;
   id: string;
 }) {
-  const side = facing !== 0 ? facing : pose === "push" ? 1 : pose === "back" ? -1 : 0;
-  const bend = hunch ? `rotate(${((hunch * (side < 0 ? -1 : 1) * 180) / Math.PI).toFixed(2)} 100 200)` : undefined;
   return (
     <g>
       <Legs look={look} walk={walk} />
-      <g transform={bend}>
-        <Torso look={look} id={id} />
-        <Arms look={look} pose={pose} gesture={gesture} />
-        <G on={gesture} k="head">
-          <Head look={look} mood={mood} side={side} id={id} />
-        </G>
-      </g>
+      <Torso look={look} id={id} />
+      <Arms look={look} pose={pose} />
+      <Head look={look} mood={mood} side={facing} id={id} />
     </g>
   );
 }
 
-/** A standalone Stick picture: the whole figure, decorative. */
+/** A standalone Stick picture: the whole figure, decorative, in the look it wears. */
 export function StickFigure({
   look,
   mood = "happy",
@@ -596,12 +454,20 @@ export function StickFigure({
   mood?: BodyMood;
   id: string;
   className?: string;
+  /** Role cards: a free arm waves, a desk Stick works, and every head nods (landing CSS .sx-*). */
   gesture?: boolean;
 }) {
+  if (look.v2)
+    return (
+      <svg viewBox={gesture ? "24 8 552 818" : "108 8 444 818"} className={className} aria-hidden="true" focusable="false" {...ROUND}>
+        <ellipse cx="300" cy="807" rx={look.dress ? 100 : 106} ry="13" fill="#000" opacity=".13" />
+        <StickV2 look={look} mood={mood} id={id} gesture={gesture} />
+      </svg>
+    );
   return (
-    <svg viewBox={gesture ? "8 14 184 260" : "36 14 148 260"} className={className} aria-hidden="true" focusable="false">
+    <svg viewBox="36 14 148 260" className={className} aria-hidden="true" focusable="false">
       <ellipse cx="100" cy="267" rx="40" ry="6" fill="#000" opacity=".12" />
-      <StickBody look={look} mood={mood} id={id} gesture={gesture} />
+      <StickBody look={look} mood={mood} id={id} />
     </svg>
   );
 }
