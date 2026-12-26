@@ -384,8 +384,18 @@ next-env.d.ts
 /public/brand/marks/google-play.svg
 /public/brand/marks/windows.svg
 /public/sticks-icon.svg
+/scripts/site-shots-fetch.mjs
+/scripts/sticks-screens-fetch.mjs
 /types/next-auth.d.ts
 # @rokct-composed-end
 
 # Written by scripts/compose.sh on every compose (SDK copy registry).
 app/lib/i18n/sdk-registry.ts
+
+# This site's own pictures, fetched by scripts/site-shots-fetch.mjs on every build.
+/public/site-shots/
+/public/site-shots.new/
+
+# The app screens, fetched by scripts/sticks-screens-fetch.mjs on every build.
+/public/screens/
+/public/screens.new/

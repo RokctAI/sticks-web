@@ -68,7 +68,7 @@ const nextConfig = {
         ],
       },
       {
-        // The screens route serves remote SVG. Render it as a picture only: no script, no external loads, no framing.
+        // The app screens are SVG from the app's repo. Render it as a picture only: no script, no external loads, no framing.
         source: "/screens/:file",
         headers: [
           {
@@ -76,6 +76,8 @@ const nextConfig = {
             value: "default-src 'none'; style-src 'unsafe-inline'; sandbox",
           },
           { key: "X-Content-Type-Options", value: "nosniff" },
+          // Plain files since agent_sdk 1.51.0's sticks-screens-fetch.mjs: browsers keep them an hour, as before.
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" },
         ],
       },
     ];

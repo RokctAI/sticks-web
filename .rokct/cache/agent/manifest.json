@@ -491,6 +491,10 @@
           "to": "app/screens/[file]/route.ts"
         },
         {
+          "from": "templates/sticks/scripts/sticks-screens-fetch.mjs",
+          "to": "scripts/sticks-screens-fetch.mjs"
+        },
+        {
           "from": "templates/sticks/app/icon.svg",
           "to": "app/icon.svg"
         },
