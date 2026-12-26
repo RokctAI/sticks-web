@@ -21,6 +21,7 @@
 .stick-face{background:var(--ink)}
 html:not(.dark) .stick-face{background:var(--up)}
 .stick-face svg{display:block;width:118%;height:auto;margin:0 -9%}
+.stick-face.is-v2 svg{width:100%;margin:0}
 .page-face{display:grid;place-items:center;border-radius:12px;background:var(--up)}
 .page-face svg{width:20px;height:20px}
 

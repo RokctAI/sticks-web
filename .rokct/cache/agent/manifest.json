@@ -559,6 +559,14 @@
           "to": "components/custom/landing/sticks-art.tsx"
         },
         {
+          "from": "templates/sticks/components/custom/landing/stick-v2.tsx",
+          "to": "components/custom/landing/stick-v2.tsx"
+        },
+        {
+          "from": "templates/sticks/components/custom/landing/splash-man.tsx",
+          "to": "components/custom/landing/splash-man.tsx"
+        },
+        {
           "from": "templates/sticks/components/custom/landing/splash-scene.client.tsx",
           "to": "components/custom/landing/splash-scene.client.tsx"
         },

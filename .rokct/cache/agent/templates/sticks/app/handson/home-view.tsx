@@ -23,6 +23,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 
 import { tx } from "@/app/lib/i18n/phrases";
+import { HeadV2 } from "@/components/custom/landing/stick-v2";
 import { StickFigure, type StickLook } from "@/components/custom/landing/sticks-art";
 
 import "./home.css";
@@ -43,8 +44,8 @@ export function PageHead({ title, note, children }: { title: string; note?: Reac
 /** A Stick's face in a round frame: the same drawing as in the app, seen from the shoulders up. */
 export function StickFace({ look, id }: { look: StickLook; id: string }) {
   return (
-    <span className="stick-face" aria-hidden="true">
-      <StickFigure look={look} id={id} />
+    <span className={look.v2 ? "stick-face is-v2" : "stick-face"} aria-hidden="true">
+      {look.v2 ? <HeadV2 look={look} mood="happy" id={id} /> : <StickFigure look={look} id={id} />}
     </span>
   );
 }
