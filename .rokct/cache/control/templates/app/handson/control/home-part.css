@@ -22,6 +22,7 @@
 .home-have{font:800 21px/1.2 var(--display);letter-spacing:-.03em;margin-top:4px}
 .home-meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:12px}
 .home-meter i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.home-meter~.home-note{margin-top:10px}
 .home-suppliers table{width:100%;margin-top:12px;border-collapse:collapse;font-size:14.5px}
 .home-suppliers th{font:600 13px/1.3 var(--body);color:var(--ink2);text-align:right;padding:4px 0}
 .home-suppliers td{text-align:right;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ink2)}

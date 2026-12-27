@@ -62,6 +62,8 @@ export interface Book extends Brief {
   vat_change?: "add" | "remove" | "number" | null;
   sent?: { to: string; at: string } | null;
   payments?: { name: string; date: string; amount: number; how: "bank" | "cash" }[];
+  /** What a customer still owes from before the business came to Sticks. */
+  before?: { owed: number; date: string };
   documents?: (Brief & { kind: Kind })[];
 }
 
@@ -82,6 +84,22 @@ export interface Business {
   vat_rate: number;
   can_change: boolean;
 }
+
+/** What a business whose plan isn't paid reads where it can't go on (Ray 2026-12-23). */
+export const PAY_FIRST = {
+  quotes: "You've made your 2 quotes. Pay again to make more.",
+  invoices: "Pay again to make invoices.",
+  customers: "Pay again to add a customer.",
+  products: "Pay again to add a product.",
+  toInvoice: "Pay again to turn this quote into an invoice.",
+  quote: "Pay again to change or send this quote.",
+  invoice: "Pay again to send, download or change this invoice.",
+  record: "Pay again to change this.",
+};
+
+/** The line over the quotes while the plan isn't paid. */
+export const quotesLeftWords = (left: number) =>
+  left > 1 ? "You can make 2 quotes until you pay." : left === 1 ? "You can make 1 more quote until you pay." : PAY_FIRST.quotes;
 
 /** Why a step wasn't taken, when the server gave no words of its own. */
 export const NOT_DONE = {

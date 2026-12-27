@@ -69,7 +69,8 @@ export interface TaskLine {
   done: boolean;
 }
 
-export function TaskRow({ task }: { task: TaskLine }) {
+/** locked: a business whose plan isn't paid only reads. */
+export function TaskRow({ task, locked = false }: { task: TaskLine; locked?: boolean }) {
   const [busy, start] = useTransition();
   const [problem, setProblem] = useState<string>();
   // the tick shows at once and goes back when the server refuses it
@@ -83,7 +84,7 @@ export function TaskRow({ task }: { task: TaskLine }) {
           role="checkbox"
           aria-checked={done}
           aria-label={tx("Done: {task}").replace("{task}", task.title)}
-          disabled={busy}
+          disabled={busy || locked}
           onClick={() => {
             setPressed(!task.done);
             setProblem(undefined);

@@ -1,3 +1,11 @@
+## 1.19.4
+
+* The sign-in no longer reads the server's refresh token out of its answer: nothing on a website kept or used it (agent queue item 586). Built by Claude Duet.
+
+## 1.19.3
+
+* A site that takes no new accounts shows no "Sign up" on its sign-in page: the link only led back to that page. Built by Claude Duet.
+
 ## 1.19.2
 
 * Somebody who guesses at passwords, codes or sign-ups on a website is held up alone, and no longer everybody who signs in there (Ray 2026-12-23: "should block that person not everyone"). Signing in, registering and its code go with the visitor's own address. Needs base_sdk 1.78.0, so base goes first (agent queue item 697). Built by Claude Duet.
@@ -7,6 +15,8 @@
 * The small spinners (pressed buttons, uploads, refresh and saving lines) shimmer instead, in the colour of the text beside them (Ray 2026-12-22: "no spinners, shimmers only"). Uses `ShimmerMark` from base. Built by Claude Duet.
 
 ## Unreleased
+
+* feat(login): the page a new person's link opens, /join (agent queue item 514; Ray 2026-12-23: "Yes"). The owner of a business adds somebody by email; the link shows the business and the email, asks for a name and a password, and signs them in. It works once, for 7 days. The calls are in app/(auth)/invite.ts, the steps in app/(auth)/join/use-join.ts, and a home SDK may install its own join-view.tsx. New words auth.join_* (English, Afrikaans). Needs core's half (api.user.invite, api.user.accept_invite) first. Version left for the coordinator to set. Built by Claude Duet.
 
 * fix(session): a signed-in page no longer waits several times for the same answer (Ray 2026-12-23: "opening each page kinda slow"). From ten minutes after the sign-in every read of the session asked `api.system.my_sdks` again, because a page can't renew the cookie; the frame, the page and each call to the server read it. The list is now asked for once in ten minutes per sign-in, and one that doesn't come once a minute. Built by Claude Duet.
 

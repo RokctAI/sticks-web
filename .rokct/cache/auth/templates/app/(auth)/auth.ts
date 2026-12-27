@@ -286,7 +286,6 @@ const options = {
           let authData: any = {};
           let apiKey = null;
           let apiSecret = null;
-          let refreshToken: string | null = null;
           let roles: string[] = [];
           let name = "";
           let homePage = "/"; // Default to root (Chat)
@@ -324,8 +323,6 @@ const options = {
           if (authData.access_token) {
             [apiKey, apiSecret] = authData.access_token.split(":");
           }
-          // Kept so refreshTokens() (actions.ts) can renew the session.
-          refreshToken = authData.refresh_token || null;
           if (authData.user) {
             name = authData.user.firstname || (email as string).split("@")[0];
             if (authData.user.role) roles = [authData.user.role];
@@ -459,7 +456,6 @@ const options = {
             name: name,
             apiKey: apiKey,
             apiSecret: apiSecret,
-            refreshToken: refreshToken,
             homePage: homePage,
             siteName: siteName || new URL(baseUrl).hostname,
             roles: roles,

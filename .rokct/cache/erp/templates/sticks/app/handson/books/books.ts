@@ -27,4 +27,10 @@ export const listBooks = (kind: Kind, q: { search?: string; show?: string; start
 
 export const readBook = (kind: Kind, name: string): Promise<Book | Refusal> => ask<Book>("api.erp.by_hand.get", { kind, name });
 
+/** The number to offer when this person should be asked where to start; null when there is nothing to ask. */
+export async function firstNumber(kind: "quotes" | "invoices"): Promise<string | null> {
+  const out = await ask<{ ask: boolean; suggest: string }>("api.erp.numbers.first", { kind });
+  return typeof out !== "string" && out.ask ? out.suggest : null;
+}
+
 export const readBusiness = (): Promise<Business | Refusal> => ask<Business>("api.erp.by_hand.business", {});

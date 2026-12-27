@@ -50,6 +50,9 @@ export interface PayAgainInfo {
   cycle: string;
   /** The business can only be read until the plan is paid. */
   closed: boolean;
+  /** AI credits of one month of this plan, and how many they start with when they pay now. Not there while credits aren't counted. */
+  credits?: number;
+  credits_today?: number;
 }
 
 export type CardCheckout =

@@ -43,6 +43,7 @@ describe('safeReturnPath', () => {
     assert.equal(safeReturnPath('/login'), null);
     assert.equal(safeReturnPath('/register?next=/x'), null);
     assert.equal(safeReturnPath('/forgot-password'), null);
+    assert.equal(safeReturnPath('/join?key=k'), null);
     assert.equal(safeReturnPath('/registered-users'), '/registered-users');
   });
 });

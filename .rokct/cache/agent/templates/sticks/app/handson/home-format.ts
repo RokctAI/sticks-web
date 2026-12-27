@@ -47,6 +47,12 @@ export const dayInYear = (day: string, now: Date, locale = "en") => (day.startsW
 export const plainDays = (text: string, now: Date, locale = "en") =>
   text.replace(/(?<![\w/-])\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?![\w/-])/g, (day) => dayInYear(day, now, locale));
 
+/** 30 January, for a day that something depends on. */
+export const dayInFull = (day: string, locale = "en") => {
+  const part = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale === "af" ? "af" : "en-US", { timeZone: ZONE, ...options }).format(new Date(`${day}T12:00:00Z`));
+  return `${part({ day: "numeric" })} ${part({ month: "long" })}`;
+};
+
 /** The month of 2026-05, short: May. */
 export const monthName = (month: string, locale = "en") => dayMonth(`${month}-15`, locale).replace(/^\d+ /, "");
 

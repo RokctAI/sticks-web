@@ -122,6 +122,8 @@ const agentRegisterProvisioner: RegisterProvisioner = {
           voucherCode,
           domain,
           profileType,
+          agreed: values.agreed ?? "",
+          terms: values.terms ?? "",
         };
         const result = servicePlan
           ? await provisionServiceSubscription(input)

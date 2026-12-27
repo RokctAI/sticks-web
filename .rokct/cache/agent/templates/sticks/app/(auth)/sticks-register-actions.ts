@@ -34,13 +34,17 @@ export interface SticksPlanChoice {
   /** The hub's cost for the month or the year, in `currency`; 0 for a free plan. */
   cost: number;
   currency: string;
+  trialDays: number;
+  /** AI credits a month and in the free trial; null while the hub doesn't count them. */
+  credits: number | null;
+  trialCredits: number | null;
 }
 
 /** The Sticks plans as the landing's pricing lists them (register/register-view.tsx prices them). */
 export async function sticksPlanChoices(): Promise<SticksPlanChoice[]> {
   const plans = (await loadSticksPlans(SIGN_UP_PRICE_MS)).filter((p) => p.name);
   return [
-    ...plans.map((p) => ({ name: p.name, plan: p.name, yearly: false, cost: p.free ? 0 : p.cost, currency: p.currency })),
-    ...plans.flatMap((p) => (p.year ? [{ name: yearlyPlan(p.name), plan: p.name, yearly: true, cost: p.year.cost, currency: p.currency }] : [])),
+    ...plans.map((p) => ({ name: p.name, plan: p.name, yearly: false, cost: p.free ? 0 : p.cost, currency: p.currency, trialDays: p.trialDays, credits: p.credits, trialCredits: p.trialCredits })),
+    ...plans.flatMap((p) => (p.year ? [{ name: yearlyPlan(p.name), plan: p.name, yearly: true, cost: p.year.cost, currency: p.currency, trialDays: p.year.trialDays, credits: p.year.credits, trialCredits: p.trialCredits }] : [])),
   ];
 }

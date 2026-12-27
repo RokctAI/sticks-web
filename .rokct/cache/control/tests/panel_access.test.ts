@@ -97,3 +97,22 @@ test("a docker that never beat is only alarming when the hub says so", async () 
   assert.equal(deriveHealth({ ...hub, heartbeat_status: "red" }), "red");
   assert.equal(deriveHealth({ ...hub, heartbeat_status: "green", last_heartbeat_at: "2020-01-01 00:00:00" }), "red");
 });
+
+test("a server that just spoke is green in every time zone", async () => {
+  const { canRollbackMove, deriveHealth } = await import("../templates/app/lib/fleet/types.ts");
+  const now = Date.UTC(2026, 11, 22, 22, 0, 30); // half a minute past midnight in Musina
+  const was = process.env.TZ;
+  try {
+    for (const zone of ["UTC", "Africa/Johannesburg", "America/New_York"]) {
+      process.env.TZ = zone;
+      const docker = { name: "a", docker_id: "a", docker_type: "engine", server: "s", state: "Running" };
+      assert.equal(deriveHealth({ ...docker, last_heartbeat_at: "2026-12-22 22:00:00" }, now), "green", zone);
+      assert.equal(deriveHealth({ ...docker, last_heartbeat_at: "2026-12-22 20:00:00" }, now), "red", zone);
+      const move = { state: "switched", red_kept_until: "2026-12-22 22:30:00" } as any;
+      assert.deepEqual([canRollbackMove(move, now), canRollbackMove(move, now + 1800_000)], [true, false], zone);
+    }
+  } finally {
+    if (was === undefined) delete process.env.TZ;
+    else process.env.TZ = was;
+  }
+});

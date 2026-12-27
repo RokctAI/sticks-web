@@ -23,7 +23,9 @@ import { Suspense } from "react";
 import { tx } from "@/app/lib/i18n/phrases";
 
 import { readBusiness } from "../books/books";
+import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
+import { getUnpaid } from "../unpaid";
 import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
 import { REFUSALS } from "../work/result";
 import { VatNumber } from "./vat-number";
@@ -35,7 +37,7 @@ const DONE: Record<string, string> = {
 };
 
 async function Business({ done }: { done?: string }) {
-  const b = await readBusiness();
+  const [b, unpaid] = await Promise.all([readBusiness(), getUnpaid()]);
   if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
   return (
     <>
@@ -53,7 +55,7 @@ async function Business({ done }: { done?: string }) {
             {tx(b.vat_number ? "VAT is added on top of your prices, and your invoices say Tax Invoice." : "Only a business that is registered for VAT may charge it. Your prices are what your customers pay.")}
           </p>
         </section>
-        <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />
+        {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />}
       </div>
     </>
   );

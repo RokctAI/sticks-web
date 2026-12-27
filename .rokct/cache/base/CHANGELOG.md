@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.87.0
+
+* The landing page and every framed public page write only a signed-in person's name and email into the page for the header and the sections, no longer the rest of the session (their roles, plan and site). The keys to the server were never in it. New `visitorOf` in `components/custom/landing/site-frame.ts` (agent queue item 586). Built by Claude Duet.
+
+## 1.84.0
+
+* The times the server stored are read on its own clock, UTC, and shown on the reader's, no longer two hours early in South Africa: new `app/lib/stored-time.ts` (`storedMoment`), which every SDK's pages use for a creation, a change or any "..._at", and `components/ui/stored-time.tsx` (`StoredTime`) for a page the website's server draws. A time somebody typed stays as it is. The blog, the settings pages and the backup page use it (queue item 550). Built by Claude Duet.
+
+## 1.83.0
+
+* A site can fetch its own first-screen pictures while it is built and serve them as plain files (Ray 2026-12-26: "Why don't those pictures not fetch during build and keep as files not in memory?", "Do them all"). `scripts/site-shots-fetch.mjs`, run from a shell's npm `prebuild` with the shell's repo as its argument, writes `public/site-shots/`. The addresses, the bytes and the manifest are the ones the route answers, so the Cortex portfolio reads them as before. A site that doesn't run it keeps the route. Built by Claude Duet.
+
 ## 1.82.0
 
 * Email addresses on public pages are hidden from the programs that collect them for spam (Ray 2026-12-23: "Hide emails everywhere then so all sites have it hidden to bots", "add it as rule in SDK ecosystem"). `HiddenEmail` for one address, `EmailText` and `EmailHtml` for words and HTML that may hold some: the page and its scripts carry the two parts, the visitor's browser makes the address and the mail link. Nothing changes on a site until a page draws with them. `docs/hidden-email.md` says how. Built by Claude Duet.

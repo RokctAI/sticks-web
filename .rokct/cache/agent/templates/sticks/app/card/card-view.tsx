@@ -22,9 +22,11 @@
 import { useState } from "react";
 
 import { tx } from "@/app/lib/i18n/phrases";
+import { postTo } from "@/components/custom/post-to";
 import { STICKS_PRICING, fill, moneyText, pricePer } from "@/components/custom/landing/sticks-landing-config";
 
 import { cardCheckout, type CardInfo, type PayAgainInfo } from "./card-actions";
+import { payAgainOffer } from "./offer";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -47,21 +49,6 @@ export function cardPrice(price: string, currency: string, cycle: string): strin
   return pricePer(cardMoney(price, currency), tx(cycle === "Yearly" ? STICKS_PRICING.per.Year : STICKS_PRICING.per.Month));
 }
 
-function post(url: string, fields: Record<string, string>) {
-  const f = document.createElement("form");
-  f.method = "POST";
-  f.action = url;
-  for (const [k, v] of Object.entries(fields)) {
-    const i = document.createElement("input");
-    i.type = "hidden";
-    i.name = k;
-    i.value = v;
-    f.appendChild(i);
-  }
-  document.body.appendChild(f);
-  f.submit();
-}
-
 /** What the page says for each kind of link: its words, the two facts, the button and the small print. */
 function wordsFor(info: Exclude<CardInfo, { ok: false }>) {
   if (info.pay_again) return payAgainWords(info);
@@ -74,6 +61,7 @@ function wordsFor(info: Exclude<CardInfo, { ok: false }>) {
     next: { label: tx("First charge"), day: cardDay(info.first_charge_on) },
     button: tx("Save my card"),
     notes: [CARD_NOTE],
+    offer: "",
   };
 }
 
@@ -91,6 +79,7 @@ function payAgainWords(info: PayAgainInfo) {
     next: { label: tx("After that"), day: "" },
     button: fill(tx("Pay {price}"), { price: today }),
     notes: ["This card replaces the one you paid with before.", CARD_NOTE],
+    offer: payAgainOffer(info, today, tx),
   };
 }
 
@@ -125,7 +114,7 @@ export function CardView({ t, info }: { t: string; info: CardInfo }) {
     setError("");
     const out = await cardCheckout(t);
     if (out.ok) {
-      post(out.payment.url, out.payment.fields);
+      postTo(out.payment.url, out.payment.fields);
       return;
     }
     setBusy(false);
@@ -150,6 +139,7 @@ export function CardView({ t, info }: { t: string; info: CardInfo }) {
           </dd>
         </div>
       </dl>
+      {words.offer && <p className="sx-auth-sub">{words.offer}</p>}
       <button className="sx-submit" type="button" onClick={go} disabled={busy}>
         {words.button}
       </button>

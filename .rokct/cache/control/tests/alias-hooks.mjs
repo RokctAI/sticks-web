@@ -27,6 +27,7 @@ const templates = path.resolve(here, "../templates");
 const STUBS = {
   "@/app/(auth)/auth": "auth.ts",
   "@/app/(auth)/platform-staff": "platform-staff.ts",
+  "@/app/lib/stored-time": "stored-time.ts",
   "@/app/services/base/platform-gateway": "platform-gateway.ts",
   "@/app/services/base/tenant-hosts": "tenant-hosts.ts",
   "next/navigation": "navigation.ts",

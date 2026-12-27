@@ -1,0 +1,42 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* People: the lists of ../work/work.css with a person's letters before each
+   name. No colours of its own. */
+.people-sub{margin-top:-10px}
+.people-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;text-align:left;border-radius:12px}
+button.people-row:hover{background:var(--up)}
+.people-disc{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--up);color:var(--ink2);font:800 14px/1 var(--display)}
+button.people-row:hover .people-disc{background:var(--line)}
+.people-disc svg{width:18px;height:18px}
+.people-who{flex:1;min-width:0;display:grid;gap:2px}
+.people-who b{font:800 15.5px/1.35 var(--body);overflow-wrap:anywhere}
+.people-who small{font-size:14px;line-height:1.35;color:var(--ink2)}
+.people-arrow{font:800 20px/1 var(--display);color:var(--ink2)}
+.people-invited{display:grid;gap:10px}
+.work .people-invited h2{font:800 15px/1.2 var(--body);color:var(--ink2)}
+.people-off{display:grid;gap:12px;padding:10px 10px 16px}
+.work .people-off h2{font:800 17px/1.25 var(--display);letter-spacing:-.01em}
+.people-off p,.people-new p{line-height:1.5}
+.people-choice{display:flex;flex-wrap:wrap;gap:10px}
+.panel .people-red{background:var(--alert);border-color:var(--alert);color:var(--on)}
+.people-new .work-field{max-width:420px}
+/* On a phone an email needs the whole line, so "Take back" stands under it. */
+@media(max-width:699px){
+  .people-invited .people-row{flex-wrap:wrap}
+  .people-invited .people-who{flex-basis:calc(100% - 52px)}
+  .people-invited .people-pill{margin-left:52px}
+}

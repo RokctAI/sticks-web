@@ -26,7 +26,7 @@
 // days nothing is charged that day, PayFast only saves the card, so the page
 // never says "payment" there. As soon as the
 // account is made the page goes on to the email code
-// (./agent-verify-pin-step.tsx) and then to AccountReady, as a free sign-up does.
+// (./sticks-email-code-step.tsx) and then to AccountReady, as a free sign-up does.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -36,7 +36,7 @@ import { withReturnPath } from "@/app/(auth)/return-to";
 import { paidSignupState, type PaidSignupState } from "@/app/(auth)/agent-paid-signup";
 import { forgetHeldForm } from "@/components/custom/auth/agent-held-form";
 import { fillIn } from "@/components/custom/auth/agent-sign-up-refusal";
-import AgentVerifyPinStep from "@/components/custom/auth/agent-verify-pin-step";
+import SticksEmailCodeStep from "@/components/custom/auth/sticks-email-code-step";
 import { HiddenEmail } from "@/components/custom/hidden-email.client";
 import { STICKS_HELP } from "@/components/custom/landing/sticks-landing-config";
 import { tx } from "@/app/lib/i18n/phrases";
@@ -124,7 +124,7 @@ export default function SticksPaidSignup() {
 
   if (verified) return <AccountReady />;
   if (state.status === "ready") {
-    return <AgentVerifyPinStep next={finish} skip={finish} email={state.email} siteName={null} />;
+    return <SticksEmailCodeStep next={finish} skip={finish} email={state.email} siteName={null} />;
   }
 
   if (state.status === "withdrawn" && !state.free) {

@@ -24,7 +24,7 @@
 export const RETURN_TO_PARAM = "next";
 
 const MAX_LENGTH = 512;
-const AUTH_PATHS = ["/login", "/register", "/forgot-password"];
+const AUTH_PATHS = ["/login", "/register", "/forgot-password", "/join"];
 
 /** The same-site path in `raw`, or null when there is none to honour. */
 export function safeReturnPath(raw: string | string[] | null | undefined): string | null {

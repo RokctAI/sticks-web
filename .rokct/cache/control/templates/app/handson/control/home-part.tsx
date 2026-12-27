@@ -32,7 +32,9 @@ import { currentLocale } from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
 import { ErrorBoardService } from "@/app/services/control/errors";
 import { FleetService } from "@/app/services/control/fleet";
-import { anthropicLeft, noNumbers, numbersToGet, PlatformHomeService, type PhoneStock, type PlatformHome } from "@/app/services/control/platform-home";
+import {
+  anthropicLeft, anthropicSpent, anthropicTrouble, engineFrom, noNumbers, numbersToGet, PlatformHomeService, type PhoneStock, type PlatformHome, type RealSpend,
+} from "@/app/services/control/platform-home";
 
 import { BalanceForm } from "./balance-form";
 
@@ -198,7 +200,20 @@ function PhoneNumbers({ stock }: { stock: PhoneStock }) {
   );
 }
 
-function Anthropic({ home, spent }: { home: PlatformHome; spent: number | null }) {
+/** Whose count comes off, how far Anthropic's goes, and what is wrong when it stopped. */
+function countedBy(real: RealSpend, sticks: boolean): string {
+  const trouble = anthropicTrouble(real);
+  const why = trouble === "refused" ? tx("Anthropic refused the key.") : trouble === "no_access" ? tx("The key can't read what Anthropic charged.") : trouble && tx("Anthropic didn't answer.");
+  const day = real.upto && dayMonth(real.upto, currentLocale());
+  const how = day
+    ? tx(sticks ? "Anthropic's own count up to {day}, then what your Sticks used." : "Anthropic's own count up to {day}.").replace("{day}", day)
+    : real.state === "wait"
+      ? tx("Only what your Sticks used, until Anthropic's own count comes in about a day after you typed.")
+      : tx("Only what your Sticks used, nothing else you use at Anthropic.");
+  return why ? `${why} ${how}` : how;
+}
+
+function Anthropic({ home, spent, sticks }: { home: PlatformHome; spent: number | null; sticks: boolean }) {
   const typed = home.anthropic;
   if (!typed) {
     return (
@@ -230,6 +245,8 @@ function Anthropic({ home, spent }: { home: PlatformHome; spent: number | null }
       <div className="home-meter" aria-hidden="true">
         <i style={{ width: `${share}%` }} />
       </div>
+      {spent > typed.usd && <p className="home-todo">{tx("More was used than you typed in. Type in the new balance.")}</p>}
+      {typed.real && <p className="hub-muted home-note">{countedBy(typed.real, sticks)}</p>}
       <BalanceForm typed note={note} />
     </Supplier>
   );
@@ -238,14 +255,15 @@ function Anthropic({ home, spent }: { home: PlatformHome; spent: number | null }
 async function section() {
   const [home, stock] = await Promise.all([got("suppliers", readHome), got("phone numbers", () => PlatformHomeService.phoneStock())]);
   if (!home && !stock) return null;
-  const sticks = home?.anthropic ? await sticksHome(home.anthropic.typed_at) : null;
-  const spent = sticks && typeof sticks !== "string" ? (sticks.platform?.claude_spent_usd ?? null) : null;
+  const sticks = home?.anthropic ? await sticksHome(engineFrom(home.anthropic)) : null;
+  const engine = sticks && typeof sticks !== "string" ? (sticks.platform?.claude_spent_usd ?? null) : null;
+  const spent = home?.anthropic ? anthropicSpent(home.anthropic, engine) : null;
   const verdicts = [stock && !stock.short, home?.anthropic && spent !== null ? anthropicLeft(home.anthropic, spent, home.credits_left_usd).enough : null];
   const short = verdicts.filter((ok) => ok === false).length;
   return (
     <HomeRows title={tx("Your suppliers")} note={short ? n("{n} running short", short) : verdicts.every(Boolean) ? tx("Enough for everyone") : undefined}>
       <ul className="home-suppliers">
-        {home && <Anthropic home={home} spent={spent} />}
+        {home && <Anthropic home={home} spent={spent} sticks={engine !== null} />}
         {stock && <PhoneNumbers stock={stock} />}
       </ul>
     </HomeRows>

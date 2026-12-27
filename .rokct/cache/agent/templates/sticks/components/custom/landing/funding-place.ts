@@ -66,6 +66,16 @@ export function seenAs(address: string): string {
   return address.replace(/^\/funding\/filtered(?=\?|$)/, SEEN);
 }
 
+/** The address a move in place asks for, from a link people see: the route that draws it, without the #part. */
+export function movedTo(href: string): string {
+  return drawnBy(withoutPart(href));
+}
+
+/** What the address bar should say after a filter changed, or null when it says so already. */
+export function addressAfter(here: string, part: string, list: string | null): string | null {
+  return here === seenAs(here) ? null : `${seenAs(here)}${list ? `#${list}` : part}`;
+}
+
 /** The kept place, when this list on this address is what it was kept for. */
 export function placeHere(place: FundingPlace | null, list: string, here: string): FundingPlace | null {
   return place && place.list === list && sameAddress(place.to, seenAs(here)) ? place : null;

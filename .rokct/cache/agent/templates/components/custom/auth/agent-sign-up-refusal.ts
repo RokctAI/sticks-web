@@ -36,13 +36,14 @@ export interface SignUpRefusal {
   why: string;
   next: string;
   values: Record<string, string>;
+  /** Not a refusal but a question: the word sent back in `agreed`, and the button that says yes to it. */
+  agree?: string;
+  go?: string;
 }
 
 export const REFUSED = "Your sign-up didn't go through";
 const UNSURE = "We can't tell if your sign-up went through";
 
-const OTHER_COMPANY = "If it's yours, sign in. If not, use a slightly different company name.";
-const OTHER_PERSON = "If it's yours, sign in. If not, add a middle name or an initial to your name.";
 const NO_COUPON = "Use another coupon, or clear the box to sign up without one.";
 export const NOT_SET_UP = "We couldn't set up your account just now.";
 const LATER = "Please try again in a few minutes.";
@@ -53,10 +54,6 @@ type Rule = [RegExp, string, string, string?];
 const RULES: Rule[] = [
   [/(user|customer account) with this email address already exists|email works at Sticks Platforms/i,
     "That email already has an account.", "Sign in with it, or use another email address."],
-  [/^A subscription for '(?<name>.*)' already exists/s, "There is already an account called {name}.", OTHER_COMPANY],
-  [/already had a trial period/, "That name has already had its free days.", OTHER_COMPANY],
-  [/^'(?<name>.*)' does not give a usable site name/s, "We can't make a web address from {name}.",
-    "Use a name with plain letters or numbers in it."],
   [/^That coupon code is not valid/, "We don't know that coupon code.", "Check it for a typing mistake, or clear the box to sign up without one."],
   [/^That coupon is no longer active/, "That coupon no longer works.", NO_COUPON],
   [/^That coupon has expired/, "That coupon has expired.", NO_COUPON],
@@ -81,13 +78,30 @@ const RULES: Rule[] = [
     "Try again in a minute. If it then says that your email has an account, sign in: the first try worked.", UNSURE],
 ];
 
-/** `life`: a Personal sign-up, whose account is named after the person. */
-export function signUpRefusal(said: string | null | undefined, life = false): SignUpRefusal {
+/** What the hub asks before it goes on (queue item 665): nothing was made or charged yet. */
+const ASKS: [RegExp, Omit<SignUpRefusal, "values">][] = [
+  [/^A business called '(?<name>.*)' is already here/s, {
+    head: "There's already a business called {name}",
+    why: "If it's yours, sign in.",
+    next: "If it's another business, go on. Two businesses can have the same name, and each sees only its own work.",
+    agree: "same_name", go: "Go on with this name" }],
+  [/^You have had your free days\. You pay (?<today>.+) today, then (?<each>.+) a (?<period>month|year)\.$/, {
+    head: "Welcome back",
+    why: "You had your free days last time, so your plan starts today. You pay {today} now, then {each} a {period}.",
+    next: "Your new business starts empty.",
+    agree: "pay_today", go: "Go to payment" }],
+];
+
+export function signUpRefusal(said: string | null | undefined): SignUpRefusal {
   const text = (said ?? "").trim() || OUR_FAULT;
+  for (const [pattern, ask] of ASKS) {
+    const hit = pattern.exec(text);
+    if (hit) return { ...ask, values: { ...hit.groups } };
+  }
   for (const [pattern, why, next, head = REFUSED] of RULES) {
     const hit = pattern.exec(text);
     if (!hit) continue;
-    return { head, why, next: life && next === OTHER_COMPANY ? OTHER_PERSON : next, values: { ...hit.groups } };
+    return { head, why, next, values: { ...hit.groups } };
   }
   return { head: REFUSED, why: text, next: "Check what you typed, then try again.", values: {} };
 }
@@ -102,10 +116,10 @@ export const STOPPED: SignUpRefusal = {
 
 /** Every phrase this file can show, for the test that each has its Afrikaans. */
 export const REFUSAL_PHRASES: string[] = [
-  ...new Set([REFUSED, UNSURE, OTHER_PERSON, STOPPED.head, STOPPED.why, STOPPED.next, signUpRefusal("?").next, ...RULES.flatMap(([, why, next]) => [why, next])]),
+  ...new Set([REFUSED, UNSURE, STOPPED.head, STOPPED.why, STOPPED.next, signUpRefusal("?").next, ...RULES.flatMap(([, why, next]) => [why, next]), ...ASKS.flatMap(([, ask]) => [ask.head, ask.why, ask.next, ask.go ?? ""])]),
 ];
 
-/** Put the values into a translated reason. */
+/** Put the values into a translated reason. "month" and "year" are words themselves, so translate them first. */
 export function fillIn(text: string, values: Record<string, string>): string {
   return text.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole);
 }

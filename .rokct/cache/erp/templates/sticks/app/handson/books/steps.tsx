@@ -27,6 +27,7 @@ import { tx } from "@/app/lib/i18n/phrases";
 
 import { cash, typed } from "../work/amounts";
 import { pdfOf, take } from "./actions";
+import { chosenNumber, FirstNumber } from "./first-number";
 import { hrefOf, type Kind, type Step } from "./kinds";
 
 interface OnPage {
@@ -68,25 +69,27 @@ function download(file: string, base64: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-export function Steps({ kind, book, today }: { kind: Kind; book: OnPage; today: string }) {
+/** can: what may be made or downloaded; a business whose plan isn't paid makes few quotes and no invoices. */
+export function Steps({ kind, book, today, can, first = null }: { kind: Kind; book: OnPage; today: string; can: { quote: boolean; invoice: boolean }; first?: string | null }) {
   const [open, setOpen] = useState<Step | null>(null);
   const [problem, setProblem] = useState("");
   const [busy, start] = useTransition();
-  const paper = kind === "quotes" || kind === "invoices";
+  const paper = kind === "quotes" || (kind === "invoices" && can.invoice);
 
-  const go = (step: Step, values: Record<string, unknown> = {}) => {
+  const go = (step: Step, values: Record<string, unknown> = {}, number: string | null = null) => {
     setProblem("");
     start(async () => {
-      const out = await take(kind, book.name, step, values);
+      const out = await take(kind, book.name, step, values, number);
       if (out?.problem) setProblem(out.problem);
     });
   };
-  const press = (step: Step) => (step === "invoice" || step === "decline" ? go(step) : (setProblem(""), setOpen(open === step ? null : step)));
+  const press = (step: Step) => ((step === "invoice" && !first) || step === "decline" ? go(step) : (setProblem(""), setOpen(open === step ? null : step)));
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!open) return;
     const form = new FormData(e.currentTarget);
     if (open === "send") return go("send", { email: String(form.get("email") ?? "").trim() });
+    if (open === "invoice") return go("invoice", {}, chosenNumber(form));
     if (open !== "paid") return go(open);
     const amount = typed(String(form.get("amount") ?? ""));
     if (!(amount > 0)) return setProblem(tx("The amount is not a number we can use."));
@@ -103,22 +106,23 @@ export function Steps({ kind, book, today }: { kind: Kind; book: OnPage; today: 
 
   const big = book.steps.filter((s) => BIG.includes(s));
   const quiet = book.steps.filter((s) => !BIG.includes(s) && s !== "edit");
-  const label = (s: Step) => tx(s === "send" && book.sent ? "Send again" : NAMES[s]);
+  if (!paper && !book.steps.length && !(kind === "customers" && can.quote)) return null;
+  const label = (s: Step) => tx(s === "send" && book.sent ? "Send again" : s === "paid" && kind === "customers" ? "Paid from before" : NAMES[s]);
   return (
     <section className="hub-card work-card" aria-label={tx("What you can do")}>
       <div className="work-steps">
-        {kind === "customers" && (
-          <>
-            <Link href={`${hrefOf("invoices", "new")}?customer=${encodeURIComponent(book.name)}`} className="hub-btn">
-              {tx("New invoice")}
-            </Link>
-            <Link href={`${hrefOf("quotes", "new")}?customer=${encodeURIComponent(book.name)}`} className="hub-btn hub-btn-quiet">
-              {tx("New quote")}
-            </Link>
-          </>
+        {kind === "customers" && can.invoice && (
+          <Link href={`${hrefOf("invoices", "new")}?customer=${encodeURIComponent(book.name)}`} className="hub-btn">
+            {tx("New invoice")}
+          </Link>
+        )}
+        {kind === "customers" && can.quote && (
+          <Link href={`${hrefOf("quotes", "new")}?customer=${encodeURIComponent(book.name)}`} className={`hub-btn${can.invoice ? " hub-btn-quiet" : ""}`}>
+            {tx("New quote")}
+          </Link>
         )}
         {big.map((s, i) => (
-          <button key={s} type="button" disabled={busy} aria-expanded={s === "invoice" ? undefined : open === s} onClick={() => press(s)} className={`hub-btn${i ? " hub-btn-quiet" : ""}${busy && s === "invoice" && !open ? " is-busy" : ""}`}>
+          <button key={s} type="button" disabled={busy} aria-expanded={s === "invoice" && !first ? undefined : open === s} onClick={() => press(s)} className={`hub-btn${i || kind === "customers" ? " hub-btn-quiet" : ""}${busy && s === "invoice" && !open ? " is-busy" : ""}`}>
             {label(s)}
           </button>
         ))}
@@ -139,6 +143,7 @@ export function Steps({ kind, book, today }: { kind: Kind; book: OnPage; today: 
               </div>
             </>
           )}
+          {open === "invoice" && first && <FirstNumber kind="invoices" suggest={first} />}
           {open === "paid" && (
             <>
               <div className="work-pair">
@@ -166,7 +171,7 @@ export function Steps({ kind, book, today }: { kind: Kind; book: OnPage; today: 
           )}
           {LOOK[open] && <p>{tx(LOOK[open]!.words)}</p>}
           <button type="submit" disabled={busy} className={`hub-btn${busy ? " is-busy" : ""}`}>
-            {tx(open === "send" ? "Send it now" : open === "paid" ? "Save the payment" : LOOK[open]!.go)}
+            {tx(open === "send" ? "Send it now" : open === "paid" ? "Save the payment" : open === "invoice" ? NAMES.invoice : LOOK[open]!.go)}
           </button>
         </form>
       )}

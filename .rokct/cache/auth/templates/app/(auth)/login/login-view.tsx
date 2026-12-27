@@ -32,7 +32,7 @@ import React from "react";
 
 import t from "@/app/lib/i18n";
 /** `next`: the same-site path to land on once signed in (auth_sdk 1.9.0). */
-export function LoginView({ next = null }: { next?: string | null } = {}) {
+export function LoginView({ next = null, signup = true }: { next?: string | null; signup?: boolean } = {}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [state, formAction] = useActionState<ActionState, FormData>(login, {
@@ -119,14 +119,16 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
               it back in the same commit that adds the first provider button.
             */}
             <div className={twoFactor ? "hidden" : "mt-6"}>
-              <div className="text-center text-sm">
-                <Link
-                  href={withReturnPath("/register", next)}
-                  className="font-semibold text-primary hover:text-primary/80"
-                >
-                  {t("auth.create_an_account")}
-                </Link>
-              </div>
+              {signup && (
+                <div className="text-center text-sm">
+                  <Link
+                    href={withReturnPath("/register", next)}
+                    className="font-semibold text-primary hover:text-primary/80"
+                  >
+                    {t("auth.create_an_account")}
+                  </Link>
+                </div>
+              )}
               <div className="mt-2 text-center text-xs">
                 <Link
                   href={withReturnPath("/forgot-password", next)}

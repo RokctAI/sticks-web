@@ -27,6 +27,7 @@ import { tx } from "@/app/lib/i18n/phrases";
 
 import { cash, daysOn, howMany, lineTotal, typed } from "../work/amounts";
 import { save } from "./actions";
+import { chosenNumber, FirstNumber } from "./first-number";
 import { hrefOf, type Book, type Kind } from "./kinds";
 import { Pick, type Choice } from "./pick";
 
@@ -52,7 +53,7 @@ function Field({ label, hint, children, id }: { label: string; hint?: string; ch
   );
 }
 
-export function BookForm({ kind, book, customer, customers, products, currency, vatRate, today }: {
+export function BookForm({ kind, book, customer, customers, products, currency, vatRate, today, first = null }: {
   kind: Kind;
   book: Book | null;
   /** The customer whose page this was opened from. */
@@ -63,6 +64,8 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
   /** What VAT adds, as a percentage; 0 for a business without a VAT number. */
   vatRate: number;
   today: string;
+  /** The number to offer when this is the first one and this person is asked. */
+  first?: string | null;
 }) {
   const from = book?.customer ?? customers.find((c) => c.name === customer)?.name ?? null;
   const [who, setWho] = useState({ name: from, title: book?.title ?? customers.find((c) => c.name === from)?.title ?? "" });
@@ -103,7 +106,7 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
     }
     setProblem("");
     start(async () => {
-      const out = await save(kind, book?.name ?? null, values);
+      const out = await save(kind, book?.name ?? null, values, chosenNumber(form));
       if (out?.problem) setProblem(out.problem);
     });
   };
@@ -153,6 +156,11 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
       )}
       {paper && (
         <>
+          {first && (
+            <div className="hub-card work-card work-fields">
+              <FirstNumber kind={kind as "quotes" | "invoices"} suggest={first} />
+            </div>
+          )}
           <div className="hub-card work-card work-fields">
             <Field label="Customer">
               <Pick

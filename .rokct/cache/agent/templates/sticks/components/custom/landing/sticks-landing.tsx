@@ -53,10 +53,10 @@ import {
 } from "@remixicon/react";
 import type { CSSProperties, ReactNode } from "react";
 
+import { FootLinks } from "./foot-links";
 import { LOOKS, StickFigure, StickHead } from "./sticks-art";
 import { SplashScene } from "./splash-scene.client";
 import { GalleryScroll } from "./gallery-scroll.client";
-import { HiddenEmail } from "@/components/custom/hidden-email.client";
 import "@/app/styles/rokct-marquee.css";
 import { SiteCredit } from "@/components/custom/site-credit";
 import {
@@ -67,14 +67,13 @@ import {
   STICKS_DOWNLOAD,
   STICKS_FEED,
   STICKS_FOOTER,
-  STICKS_FOOTER_LINKS,
-  STICKS_HELP,
   STICKS_GALLERY,
   STICKS_HERO,
   STICKS_HOW,
   STICKS_MEET,
   STICKS_PAIN,
   STICKS_PRICING,
+  creditCount,
   STICKS_UNDER,
   fill,
   planSignUpHref,
@@ -507,7 +506,12 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                       {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
                     </a>
                   );
-                  const trial = (days: number) => days > 0 && <p className="plan-trial">{fill(tx(STICKS_PRICING.trial), { days: String(days) })}</p>;
+                  const trial = (days: number) => days > 0 && (
+                    <p className="plan-trial">
+                      {fill(tx(p.credits && p.trialCredits ? STICKS_PRICING.trialCredits : STICKS_PRICING.trial), { days: String(days), n: String(p.trialCredits) })}
+                    </p>
+                  );
+                  const credits = (n: number | null, period = "") => n !== null && <li className={period || undefined}>{fill(tx(STICKS_PRICING.credits), { n: creditCount(n) })}</li>;
                   return (
                     <li className="plan rise" key={p.name}>
                       <h3>{tx(p.name)}</h3>
@@ -526,7 +530,9 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                         </div>
                       )}
                       <ul className="plan-facts">
-                        {!p.free && <li>{tx(STICKS_PRICING.shared)}</li>}
+                        {!p.free && <li>{tx(p.credits ? STICKS_PRICING.unlimited : STICKS_PRICING.shared)}</li>}
+                        {credits(p.credits, p.year ? "by-month" : "")}
+                        {p.year && credits(p.year.credits, "by-year")}
                         {p.storageGb !== null && <li>{fill(tx(STICKS_PRICING.storage), { gb: String(p.storageGb) })}</li>}
                         {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
                       </ul>
@@ -536,6 +542,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                   );
                 })}
               </ul>
+              {plans.some((p) => p.credits) && <p className="plans-note">{tx(STICKS_PRICING.whatCredits)}</p>}
             </PlanPeriod>
           </Frame>
         )}
@@ -553,14 +560,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         <div className="wrap">
           <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} className="credit" />
           <FooterApps links={appLinks} />
-          <nav className="foot-links" aria-label={tx(STICKS_FOOTER.siteName)}>
-            {STICKS_FOOTER_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>
-                {tx(l.label)}
-              </a>
-            ))}
-            <HiddenEmail {...STICKS_HELP} />
-          </nav>
+          <FootLinks />
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>
       </footer>
