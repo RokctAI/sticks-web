@@ -1,0 +1,33 @@
+{
+  "af": {
+    "__phrases": {
+      "Add a website": "Voeg 'n webwerf by",
+      "Add it": "Voeg dit by",
+      "Added.": "Bygevoeg.",
+      "Down": "Af",
+      "Down since": "Af sedert",
+      "Email boxes": "E-posbusse",
+      "It is off your list.": "Dit is van jou lys af.",
+      "Last backup": "Laaste rugsteun",
+      "Last look": "Laas gekyk",
+      "Like sunnybakery.co.za. We open it every hour to see whether it works.": "Soos sunnybakery.co.za. Ons maak dit elke uur oop om te sien of dit werk.",
+      "My websites": "My webwerwe",
+      "Not looked at yet": "Nog nie na gekyk nie",
+      "Open the website": "Maak die webwerf oop",
+      "Room used": "Spasie gebruik",
+      "Safe lock (https)": "Veilige slot (https)",
+      "Take it off the list": "Haal dit van die lys af",
+      "The website itself stays as it is. We stop looking at it.": "Die webwerf self bly soos dit is. Ons hou op om daarna te kyk.",
+      "Website": "Webwerf",
+      "What is its address?": "Wat is sy adres?",
+      "Works": "Werk",
+      "Works since": "Werk sedert",
+      "You have no websites here yet. Add yours, and you see here when it stops working.": "Jy het nog geen webwerwe hier nie. Voeg joune by, en jy sien hier wanneer dit ophou werk.",
+      "ended {day}": "het geëindig {day}",
+      "good until {day}": "goed tot {day}",
+      "looked at {when}": "gekyk {when}",
+      "none yet": "nog geen",
+      "since {when}": "sedert {when}"
+    }
+  }
+}

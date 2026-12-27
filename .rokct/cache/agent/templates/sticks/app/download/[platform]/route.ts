@@ -14,48 +14,18 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// GET /download/<platform>: the newest Sticks build for that platform, as a
-// 302 (Ray, 2026-12-07: hide the direct GitHub link the way Supacharge's
-// /download/<platform> does). The landing's buttons point here, so a
-// visitor sees usesticks.com/download/android, never the release URL. The
-// release read is loadDownloads(), cached for an hour. No file for the
-// platform (or GitHub unreadable) sends the visitor to the releases page;
-// an unknown platform is a 404. A prefetch gets 204, never a download.
-// Chrome goes to the extension's page in the Chrome store; before it has one
-// no button leads here, and an old link opens the home page.
+// GET /download/chrome: the extension's page in the Chrome store; before it
+// has one no button leads here, and an old link opens the home page. Android
+// and Windows have pages of their own beside this (./android, ./windows),
+// which lead to the file (./[platform]/file). Anything else is a 404.
 
 import { NextResponse } from "next/server";
 
 import { CHROME_STORE_URL, chromeHref } from "@/components/custom/landing/sticks-sources";
-import { loadDownloads } from "@/components/custom/landing/sticks-sources.server";
 
-const PLATFORMS = ["android", "windows", "chrome"] as const;
-type Platform = (typeof PLATFORMS)[number];
-
-function isPrefetch(request: Request): boolean {
-  const h = request.headers;
-  return (
-    h.get("next-router-prefetch") === "1" ||
-    h.get("rsc") === "1" ||
-    h.get("purpose") === "prefetch" ||
-    (h.get("sec-purpose") ?? "").includes("prefetch")
-  );
-}
-
-export async function GET(request: Request, context: { params: Promise<{ platform: string }> }) {
+export async function GET(_request: Request, context: { params: Promise<{ platform: string }> }) {
   const { platform } = await context.params;
-  if (!(PLATFORMS as readonly string[]).includes(platform)) {
-    return NextResponse.json({ error: "Unknown platform" }, { status: 404 });
-  }
-  if (isPrefetch(request)) return new NextResponse(null, { status: 204 });
-  if (platform === "chrome") {
-    const to = chromeHref() && CHROME_STORE_URL ? CHROME_STORE_URL : "/";
-    return new NextResponse(null, { status: 302, headers: { location: to, "cache-control": "no-store" } });
-  }
-  const downloads = await loadDownloads();
-  const link = downloads[platform as Exclude<Platform, "chrome">];
-  return NextResponse.redirect(link ? link.url : downloads.releaseUrl, {
-    status: 302,
-    headers: { "cache-control": "no-store" },
-  });
+  if (platform !== "chrome") return NextResponse.json({ error: "Unknown platform" }, { status: 404 });
+  const to = chromeHref() && CHROME_STORE_URL ? CHROME_STORE_URL : "/";
+  return new NextResponse(null, { status: 302, headers: { location: to, "cache-control": "no-store" } });
 }

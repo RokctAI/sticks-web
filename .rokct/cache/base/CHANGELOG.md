@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.88.0
+
+* The menu knows whose pages a business's bills, stock count, enquiries, bookings, leave, customer problems and websites on usesticks.com are, so a plan without that part doesn't show them (agent queue items 346, 347 and 896; Ray 2026-12-27: "Yes"). Built by Claude Duet.
+
 ## 1.87.0
 
 * The landing page and every framed public page write only a signed-in person's name and email into the page for the header and the sections, no longer the rest of the session (their roles, plan and site). The keys to the server were never in it. New `visitorOf` in `components/custom/landing/site-frame.ts` (agent queue item 586). Built by Claude Duet.

@@ -1,6 +1,6 @@
 {
   "name": "erp_sdk",
-  "version": "1.6.0",
+  "version": "1.8.0",
   "installs": [
     {
       "from": "templates/app/handson/all/accounting",
@@ -539,6 +539,14 @@
           "to": "app/handson/business"
         },
         {
+          "from": "templates/sticks/app/handson/bills",
+          "to": "app/handson/bills"
+        },
+        {
+          "from": "templates/sticks/app/handson/stock",
+          "to": "app/handson/stock"
+        },
+        {
           "from": "templates/sticks/app/lib/i18n/sdk/erp.json",
           "to": "app/lib/i18n/sdk/erp.json"
         }
@@ -547,18 +555,21 @@
         {
           "target": "app/handson/sidebar-client.tsx",
           "placeholder": "// @rokct-sdk-nav-start",
-          "replacement": "  { href: \"/handson/customers\", label: \"Customers\", add: { href: \"/handson/customers/new\", label: \"New customer\" } },\n  { href: \"/handson/quotes\", label: \"Quotes\", add: { href: \"/handson/quotes/new\", label: \"New quote\", unpaid: \"quotes\" } },\n  { href: \"/handson/invoices\", label: \"Invoices\", add: { href: \"/handson/invoices/new\", label: \"New invoice\", unpaid: \"pay\" } },\n  { href: \"/handson/products\", label: \"Products\" },\n  { href: \"/handson/business\", label: \"Your business\" },"
+          "replacement": "  { href: \"/handson/customers\", label: \"Customers\", add: { href: \"/handson/customers/new\", label: \"New customer\" } },\n  { href: \"/handson/quotes\", label: \"Quotes\", add: { href: \"/handson/quotes/new\", label: \"New quote\", unpaid: \"quotes\" } },\n  { href: \"/handson/invoices\", label: \"Invoices\", add: { href: \"/handson/invoices/new\", label: \"New invoice\", unpaid: \"pay\" } },\n  { href: \"/handson/products\", label: \"Products\" },\n  { href: \"/handson/business\", label: \"Your business\" },\n  { href: \"/handson/bills\", label: \"Bills to pay\" },\n  { href: \"/handson/stock\", label: \"Stock count\" },"
         }
       ],
       "requires": [
         "app/handson/home-format.ts",
         "app/handson/pay-again.tsx",
         "app/handson/person.ts",
-        "app/handson/unpaid.ts",
         "app/handson/sidebar-client.tsx",
+        "app/handson/unpaid.ts",
         "app/handson/work/amounts.ts",
+        "app/handson/work/ask.tsx",
         "app/handson/work/parts.tsx",
+        "app/handson/work/place.ts",
         "app/handson/work/result.ts",
+        "app/handson/work/when.ts",
         "app/handson/work/work.css",
         "app/lib/i18n/index.ts",
         "app/lib/i18n/phrases.ts"

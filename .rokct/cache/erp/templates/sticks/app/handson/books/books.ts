@@ -20,7 +20,7 @@
 import "server-only";
 
 import { ask, type Refusal } from "../work/result";
-import type { Book, Business, Kind, Listed } from "./kinds";
+import type { Book, Business, Kind, Listed, OwnBank } from "./kinds";
 
 export const listBooks = (kind: Kind, q: { search?: string; show?: string; start?: number; limit?: number } = {}): Promise<Listed | Refusal> =>
   ask<Listed>("api.erp.by_hand.list", { kind, ...q });
@@ -34,3 +34,9 @@ export async function firstNumber(kind: "quotes" | "invoices"): Promise<string |
 }
 
 export const readBusiness = (): Promise<Business | Refusal> => ask<Business>("api.erp.by_hand.business", {});
+
+/** Where customers pay; null for who may not see it, and from a server that doesn't know it yet. */
+export async function readOwnBank(): Promise<OwnBank | null> {
+  const out = await ask<OwnBank>("api.erp.own_bank.get", {});
+  return typeof out === "string" ? null : out;
+}

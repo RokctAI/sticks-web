@@ -1,0 +1,48 @@
+{
+  "name": "hrms_sdk",
+  "version": "1.0.0",
+  "installs": [],
+  "dependencies": {},
+  "devDependencies": {},
+  "integrations": [],
+  "requires": [],
+  "_comment": {
+    "about": "The HR module's own pages. The older ones (/handson/all/hrms) still come with erp_sdk's Next.js half."
+  },
+  "app_type": {
+    "sticks": {
+      "_comment": "usesticks.com (RokctAI/sticks-web), work done by hand (Ray 2026-12-27: \"Yes\" to building the pages; agent queue items 346 and 861). They draw with agent_sdk's work pages (app/handson/work) and call api.hr.leave.*, which decides who may see and do what.",
+      "common": false,
+      "installs": [
+        {
+          "from": "templates/sticks/app/handson/leave",
+          "to": "app/handson/leave"
+        },
+        {
+          "from": "templates/sticks/app/lib/i18n/sdk/hrms.json",
+          "to": "app/lib/i18n/sdk/hrms.json"
+        }
+      ],
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/leave\", label: \"Leave\" },"
+        }
+      ],
+      "requires": [
+        "app/handson/home-format.ts",
+        "app/handson/person.ts",
+        "app/handson/sidebar-client.tsx",
+        "app/handson/work/amounts.ts",
+        "app/handson/work/ask.tsx",
+        "app/handson/work/parts.tsx",
+        "app/handson/work/place.ts",
+        "app/handson/work/result.ts",
+        "app/handson/work/when.ts",
+        "app/lib/i18n/index.ts",
+        "app/lib/i18n/phrases.ts"
+      ]
+    }
+  }
+}

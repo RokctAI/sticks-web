@@ -31,15 +31,16 @@ import { getPanel } from "../person";
 import { getUnpaid, type Unpaid } from "../unpaid";
 import { cash } from "../work/amounts";
 import { Facts, WorkDone, WorkFind, WorkHead, WorkLoading, WorkNone, WorkRows, type Row } from "../work/parts";
-import { REFUSALS } from "../work/result";
+import { placeOf } from "../work/place";
+import { ask, REFUSALS } from "../work/result";
 import { firstNumber, listBooks, readBook, readBusiness } from "./books";
 import { BookForm } from "./form";
-import { hrefOf, KINDS, PAY_FIRST, placeOf, quotesLeftWords, stateOf, type Book, type Brief, type Kind } from "./kinds";
+import { hrefOf, KINDS, PAY_FIRST, quotesLeftWords, stateOf, type Book, type Brief, type Kind } from "./kinds";
 import { Steps } from "./steps";
 
 export interface At {
   params: Promise<{ at?: string[] }>;
-  searchParams: Promise<{ search?: string; show?: string; more?: string; done?: string; customer?: string }>;
+  searchParams: Promise<{ search?: string; show?: string; more?: string; done?: string; customer?: string; enquiry?: string }>;
 }
 
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(new Date());
@@ -255,7 +256,13 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
   );
 }
 
-async function Form({ kind, name, customer }: { kind: Kind; name?: string; customer?: string }) {
+/** Somebody who asked and is no customer yet: a quote for them makes them none. */
+async function whoAsked(name?: string | null) {
+  const e = name ? await ask<{ name: string; title: string }>("api.crm.enquiries.get", { name }) : null;
+  return e && typeof e !== "string" ? { name: e.name, title: e.title } : null;
+}
+
+async function Form({ kind, name, customer, enquiry }: { kind: Kind; name?: string; customer?: string; enquiry?: string }) {
   const unpaid = await getUnpaid();
   if (unpaid && !name && !(kind === "quotes" && quotesLeft(unpaid) > 0)) return <PayFirst unpaid={unpaid} words={PAY_FIRST[kind]} />;
   const paper = kind === "quotes" || kind === "invoices";
@@ -268,6 +275,7 @@ async function Form({ kind, name, customer }: { kind: Kind; name?: string; custo
   ]);
   if (typeof book === "string") return <WorkNone words={REFUSALS[book]} />;
   if (typeof people === "string") return <WorkNone words={REFUSALS[people]} />;
+  const asked = kind === "quotes" ? await whoAsked(book ? book.enquiry : enquiry) : null;
   if (unpaid && book && !book.steps.includes("edit")) return <PayFirst unpaid={unpaid} words={PAY_FIRST.record} />;
   if (book && !book.steps.includes("edit")) return <WorkNone words="It is confirmed already, so it can't be changed. Cancel it and make a new one." />;
   const products = goods && typeof goods !== "string" ? goods.rows : [];
@@ -276,6 +284,7 @@ async function Form({ kind, name, customer }: { kind: Kind; name?: string; custo
       kind={kind}
       book={book}
       customer={customer}
+      enquiry={asked}
       customers={(people?.rows ?? []).map((c) => ({ name: c.name, title: c.title }))}
       products={products.map((p) => ({ name: p.name, title: p.title, price: p.amount }))}
       vatRate={business && typeof business !== "string" ? business.vat_rate : 0}
@@ -330,7 +339,7 @@ export async function BookPage({ kind, params, searchParams }: At & { kind: Kind
         back={place.name ? { href: hrefOf(kind, place.name), label: k.one } : { href: hrefOf(kind), label: k.many }}
       />
       <Suspense fallback={<WorkLoading />}>
-        <Form kind={kind} name={place.name} customer={q.customer} />
+        <Form kind={kind} name={place.name} customer={q.customer} enquiry={q.enquiry} />
       </Suspense>
     </div>
   );

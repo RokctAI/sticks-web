@@ -1,6 +1,6 @@
 {
   "name": "agent_sdk",
-  "version": "1.51.1",
+  "version": "1.52.0",
   "_comment_version_1_51_1": "1.51.0 -> 1.51.1 (agent queue item 556): the chips, Clear and Apply on usesticks.com/funding ask for the route that draws the page, as Show more does, so they work at the first press.",
   "_comment_version_1_51_0": "1.50.2 -> 1.51.0 (Ray 2026-12-26: \"Why don't those pictures not fetch during build and keep as files not in memory?\", \"Do them all\"): app_type sticks gains scripts/sticks-screens-fetch.mjs. sticks-web runs `node scripts/sticks-screens-fetch.mjs` in its npm prebuild, after scripts/compose.sh, and gets the landing's app screens as plain files in public/screens/ (add /public/screens/ to its .gitignore). app/screens/[file]/route.ts stays and answers for a screen that has no file. Built by Claude Duet.",
   "_comment_version_1_50_1": "1.50.0 -> 1.50.1 (Ray 2026-12-19: \"Chief of staff can hire but it hire an HR stick that then hire sticks as being told. Also a stick is like human with all labour rights except it can't go on holiday or call in for sick leave\"): the What's underneath team card says the chief of staff takes on an HR Stick and HR hires the rest as told, and that a Stick is employed like a person; the last card is Never on leave (no leave, never calls in sick). English and Afrikaans. No install or floor change.",
@@ -494,6 +494,26 @@
           "to": "app/download/[platform]/route.ts"
         },
         {
+          "from": "templates/sticks/app/download/[platform]/file/route.ts",
+          "to": "app/download/[platform]/file/route.ts"
+        },
+        {
+          "from": "templates/sticks/app/download/android/page.tsx",
+          "to": "app/download/android/page.tsx"
+        },
+        {
+          "from": "templates/sticks/app/download/windows/page.tsx",
+          "to": "app/download/windows/page.tsx"
+        },
+        {
+          "from": "templates/sticks/components/custom/landing/get-app.tsx",
+          "to": "components/custom/landing/get-app.tsx"
+        },
+        {
+          "from": "templates/sticks/components/custom/landing/get-app-words.ts",
+          "to": "components/custom/landing/get-app-words.ts"
+        },
+        {
           "from": "templates/sticks/app/screens/[file]/route.ts",
           "to": "app/screens/[file]/route.ts"
         },
@@ -876,6 +896,18 @@
         {
           "from": "templates/sticks/app/handson/stick-look.ts",
           "to": "app/handson/stick-look.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/ask.tsx",
+          "to": "app/handson/work/ask.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/place.ts",
+          "to": "app/handson/work/place.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/work/when.ts",
+          "to": "app/handson/work/when.ts"
         },
         {
           "from": "templates/sticks/app/handson/work/amounts.ts",
