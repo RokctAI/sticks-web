@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "6ab04dcfccd686c9b741d90072dfaacb567f645e",
+      "commit": "bb40c17f4f1f7280fa0bd8f144a66f2df9f3c7f2",
       "version": "1.51.1",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "fa14fde9e22c5b1d88a04e6a00db9d3cda9896bf68c2571c3adbd855ab606be8"
+      "content_sha256": "9d91f1e1e876a433838905f97bbe7bb781c3fa1970f16b6c141de54edd89fb2d"
     },
     {
       "name": "control_sdk",

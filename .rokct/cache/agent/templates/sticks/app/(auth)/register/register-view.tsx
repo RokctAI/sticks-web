@@ -24,7 +24,8 @@
 // Personal and the plan's name only on Business ("Pro, yearly" for the year), where Company name shares
 // its row (queue 80),
 // Company name (Business only; Ray 2026-12-15: Personal says nothing more),
-// Name, Email, Password, a full-width "Create account" pill
+// Name, Email, Password, Country (preselected from where the visitor is; it
+// decides the business's money, clock and tax), a full-width "Create account" pill
 // and "Have an account? Sign in". Under Password, "Have a coupon?" opens a
 // Coupon code box (Ray 2026-12-19: coupons from the hub's super admin give
 // free access to chosen plans); a ?coupon= link opens it already filled.
@@ -64,6 +65,7 @@ import {
   type SignUpRefusal,
 } from "@/components/custom/auth/agent-sign-up-refusal";
 import { AccountReady } from "@/components/custom/auth/sticks-paid-signup";
+import { SIGN_UP_COUNTRIES, signUpCountry } from "@/components/custom/auth/agent-sign-up-countries";
 import { forgetHeldForm, holdForm, readHeldForm } from "@/components/custom/auth/agent-held-form";
 import {
   loadRegisterConfig,
@@ -179,6 +181,9 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     return initialPlans.find((c) => c.name === "Pro")?.name ?? (initialPlans[0]?.name ?? asked);
   });
   const [company, setCompany] = useState("");
+  // The one picked, else the one they are in, else South Africa, as every sign-up was before.
+  const [picked, setPicked] = useState("");
+  const place = picked || (signUpCountry(code)?.code ?? "ZA");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [noPlans, setNoPlans] = useState(false);
@@ -210,6 +215,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     if (!held) return;
     setKind(held.kind);
     setCompany(held.company);
+    setPicked(held.country);
     setName(held.name);
     setEmail(held.email);
     if (!prefilled.plan && held.plan) setPlan(held.plan);
@@ -248,7 +254,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
 
   useEffect(() => {
     if (state.status === "payment" && state.payment) {
-      holdForm({ kind, plan, company, name, email, coupon });
+      holdForm({ kind, plan, company, country: place, name, email, coupon });
       postTo(state.payment.url, state.payment.fields);
     }
     // Once per answer: what was typed is read as it stands then.
@@ -363,6 +369,9 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
             </div>
           )}
           </div>
+        </div>
+        {/* The country stands beside the company's name: it decides the money and tax, so it has to be seen. */}
+        <div className="sx-row">
           {kind === "business" && (
             <label className="sx-field">
               <span>{tx("Company name")}</span>
@@ -375,6 +384,16 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
               />
             </label>
           )}
+          <label className="sx-field">
+            <span>{tx("Country")}</span>
+            <select name="country_code" autoComplete="country" required value={place} onChange={(e) => setPicked(e.target.value)}>
+              {SIGN_UP_COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         <div className="sx-row">
           <label className="sx-field">
