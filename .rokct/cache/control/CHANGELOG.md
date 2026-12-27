@@ -14,6 +14,9 @@
   2026-12-24: "click error it open then i click another and it breaks").
   Their scroll call answers with a promise, and React called it as the
   clean-up of the details that closed. The effect hands nothing back now.
+* Fleet and Errors read the hub's stored times on the server's clock, not two
+  hours early (queue item 550): in South Africa every healthy server would have
+  shown red, its last sign of life read as two hours old. Needs base_sdk 1.84.0.
 * The hub's pages are for usesticks.com (Ray 2026-12-22: "usesticks.com is
   frontend", "It's not only for me though it's for me and tenants"). A
   `sticks` block replaces the `rokctapp` one, which no site composes since
@@ -49,6 +52,9 @@
   bottom of list"). Errors and Feature switches shimmer until the first answer;
   Errors said "No errors. All quiet." before it had asked. Fleet's two reads go
   side by side (Ray 2026-12-23: "opening each page kinda slow").
+* What Anthropic really charged comes off the typed balance, once the hub can
+  read it, and then what the Sticks used; a line says which count it is and up
+  to which day (Ray 2026-12-23: "Yes, build it").
 * Built by Claude Duet.
 
 ## 1.9.0

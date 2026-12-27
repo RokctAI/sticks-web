@@ -26,13 +26,15 @@ import { currentLocale } from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
 
 import { dayMonth, ZONE } from "../home-format";
+import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
+import { getUnpaid, type Unpaid } from "../unpaid";
 import { cash } from "../work/amounts";
 import { Facts, WorkDone, WorkFind, WorkHead, WorkLoading, WorkNone, WorkRows, type Row } from "../work/parts";
 import { REFUSALS } from "../work/result";
-import { listBooks, readBook, readBusiness } from "./books";
+import { firstNumber, listBooks, readBook, readBusiness } from "./books";
 import { BookForm } from "./form";
-import { hrefOf, KINDS, placeOf, stateOf, type Book, type Brief, type Kind } from "./kinds";
+import { hrefOf, KINDS, PAY_FIRST, placeOf, quotesLeftWords, stateOf, type Book, type Brief, type Kind } from "./kinds";
 import { Steps } from "./steps";
 
 export interface At {
@@ -188,6 +190,7 @@ function Person({ b }: { b: Book }) {
         </div>
         <Facts
           facts={[
+            ...(b.before ? [{ label: "From before Sticks", value: cash(b.before.owed, b.currency) }] : []),
             { label: "Email", value: b.email ? <a href={`mailto:${b.email}`}>{b.email}</a> : tx("none yet") },
             { label: "Phone", value: b.phone ? <a href={`tel:${b.phone.replace(/\s/g, "")}`}>{b.phone}</a> : tx("none yet") },
           ]}
@@ -200,8 +203,17 @@ function Person({ b }: { b: Book }) {
   );
 }
 
+/** What stands in the way of the next step on this record, for a business whose plan isn't paid. */
+function payFirstFor(kind: Kind, b: Book) {
+  if (kind === "invoices") return PAY_FIRST.invoice;
+  if (kind !== "quotes") return PAY_FIRST.record;
+  return b.steps.length && b.state === "open" ? PAY_FIRST.toInvoice : b.steps.length ? null : PAY_FIRST.quote;
+}
+
+const quotesLeft = (unpaid: Unpaid | null) => (unpaid ? unpaid.quotes_left : Infinity);
+
 async function Record({ kind, name, done }: { kind: Kind; name: string; done?: string }) {
-  const b = await readBook(kind, name);
+  const [b, unpaid] = await Promise.all([readBook(kind, name), getUnpaid()]);
   const back = { href: hrefOf(kind), label: KINDS[kind].many };
   if (typeof b === "string") {
     return (
@@ -212,6 +224,8 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
     );
   }
   const paper = kind === "quotes" || kind === "invoices";
+  const payFirst = unpaid && payFirstFor(kind, b);
+  const first = kind === "quotes" && b.steps.includes("invoice") ? await firstNumber("invoices") : null;
   const words = done === "send" && b.sent ? tx("Sent to {to}.").replace("{to}", b.sent.to) : done && DONE[done] && tx(DONE[done]);
   return (
     <>
@@ -233,7 +247,8 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
           )}
         </div>
         <div className="work-side">
-          <Steps kind={kind} book={{ name: b.name, steps: b.steps, state: b.state, email: b.email, owed: b.owed ?? 0, currency: b.currency, sent: !!b.sent }} today={today()} />
+          <Steps kind={kind} book={{ name: b.name, steps: b.steps, state: b.state, email: b.email, owed: b.before?.owed ?? b.owed ?? 0, currency: b.currency, sent: !!b.sent }} today={today()} can={{ quote: quotesLeft(unpaid) > 0, invoice: !unpaid }} first={first} />
+          {payFirst && <PayFirst unpaid={unpaid} words={payFirst} />}
         </div>
       </div>
     </>
@@ -241,15 +256,19 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
 }
 
 async function Form({ kind, name, customer }: { kind: Kind; name?: string; customer?: string }) {
+  const unpaid = await getUnpaid();
+  if (unpaid && !name && !(kind === "quotes" && quotesLeft(unpaid) > 0)) return <PayFirst unpaid={unpaid} words={PAY_FIRST[kind]} />;
   const paper = kind === "quotes" || kind === "invoices";
-  const [book, people, goods, business] = await Promise.all([
+  const [book, people, goods, business, first] = await Promise.all([
     name ? readBook(kind, name) : null,
     paper ? listBooks("customers", { limit: 100 }) : null,
     paper ? listBooks("products", { limit: 100 }) : null,
     paper ? readBusiness() : null,
+    paper && !name ? firstNumber(kind) : null,
   ]);
   if (typeof book === "string") return <WorkNone words={REFUSALS[book]} />;
   if (typeof people === "string") return <WorkNone words={REFUSALS[people]} />;
+  if (unpaid && book && !book.steps.includes("edit")) return <PayFirst unpaid={unpaid} words={PAY_FIRST.record} />;
   if (book && !book.steps.includes("edit")) return <WorkNone words="It is confirmed already, so it can't be changed. Cancel it and make a new one." />;
   const products = goods && typeof goods !== "string" ? goods.rows : [];
   return (
@@ -262,6 +281,7 @@ async function Form({ kind, name, customer }: { kind: Kind; name?: string; custo
       vatRate={business && typeof business !== "string" ? business.vat_rate : 0}
       currency={book?.currency ?? people?.currency ?? "ZAR"}
       today={today()}
+      first={first}
     />
   );
 }
@@ -275,13 +295,17 @@ export async function BookPage({ kind, params, searchParams }: At & { kind: Kind
   if (place.page === "list") {
     const search = String(q.search ?? "").slice(0, 100);
     const show = k.tabs?.some((t) => t.show === q.show) ? q.show! : "";
+    const unpaid = await getUnpaid();
     return (
       <div className="work">
         <WorkHead title={tx(k.many)}>
-          <Link href={hrefOf(kind, "new")} className="hub-btn">
-            {tx(k.add)}
-          </Link>
+          {(!unpaid || (kind === "quotes" && unpaid.quotes_left > 0)) && (
+            <Link href={hrefOf(kind, "new")} className="hub-btn">
+              {tx(k.add)}
+            </Link>
+          )}
         </WorkHead>
+        {unpaid && !unpaid.by_hand && !unpaid.cleared && kind === "quotes" && <p className="work-note">{tx(quotesLeftWords(unpaid.quotes_left))}</p>}
         {q.done === "removed" && <WorkDone words={tx(DONE.removed)} />}
         <WorkFind key={search} path={hrefOf(kind)} search={search} show={show} tabs={k.tabs} />
         <Suspense key={`${search}|${show}|${q.more}`} fallback={<WorkLoading list />}>

@@ -1,6 +1,6 @@
 {
   "name": "productivity_sdk",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "installs": [
     {
       "from": "templates/app/handson/all/projects",
@@ -120,7 +120,8 @@
     "components/ui/table.tsx",
     "components/ui/tabs.tsx",
     "components/ui/textarea.tsx",
-    "lib/utils.ts"
+    "lib/utils.ts",
+    "app/lib/stored-time.ts"
   ],
   "app_type": {
     "sticks": {
@@ -145,7 +146,9 @@
       ],
       "requires": [
         "app/handson/home-format.ts",
+        "app/handson/pay-again.tsx",
         "app/handson/person.ts",
+        "app/handson/unpaid.ts",
         "app/handson/sidebar-client.tsx",
         "app/handson/work/amounts.ts",
         "app/handson/work/parts.tsx",

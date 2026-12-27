@@ -36,7 +36,7 @@ import "@/components/custom/landing/sticks-landing.css";
 import "@/components/custom/sticks-theme.css";
 import "./home.css";
 import "./panel.css";
-import { currentPage, HOME, partsOf, type PanelPage } from "./menu";
+import { addsFor, currentPage, HOME, partsOf, PEOPLE, type PanelPage } from "./menu";
 import { PanelLoading } from "./panel-loading";
 import { Count, PageIcon, PanelLink, type Counts } from "./panel-look";
 import { Over, SearchAnything, useSearchKey } from "./panel-search";
@@ -49,7 +49,9 @@ const GIVE_UP_MS = 12_000;
 type Sheet = "search" | "business" | "platform" | "new" | null;
 
 export function PanelFrame({
-  pages,
+  pages: known,
+  later,
+  quotesLeft,
   name,
   company,
   email,
@@ -58,6 +60,10 @@ export function PanelFrame({
   children,
 }: {
   pages: PanelPage[];
+  /** Pages that the server has to be asked about; the menu doesn't wait for them. */
+  later: Promise<PanelPage[]>;
+  /** How many quotes a business can still make whose plan isn't paid; null for one that pays. */
+  quotesLeft: Promise<number | null>;
   /** Whose pages these are: the business's own name; "" for the people who run the platform, whose name the wordmark is. */
   name: ReactNode;
   /** The same in the menu's foot, where the company that runs the platform has its name too. */
@@ -68,6 +74,23 @@ export function PanelFrame({
   children: ReactNode;
 }) {
   const path = usePathname() ?? "";
+  const [more, setMore] = useState<PanelPage[]>([]);
+  useEffect(() => {
+    let on = true;
+    void later.then((found) => on && setMore(found));
+    return () => {
+      on = false;
+    };
+  }, [later]);
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    let on = true;
+    void quotesLeft.then((n) => on && setLeft(n));
+    return () => {
+      on = false;
+    };
+  }, [quotesLeft]);
+  const pages = [...known, ...more];
   // The page that was pressed, until it is the one that is open.
   const [going, setGoing] = useState<{ to: string; from: string } | null>(null);
   const [slow, setSlow] = useState(false);
@@ -75,7 +98,7 @@ export function PanelFrame({
   if (going && going.from !== path) setGoing(null);
   const onTheWay = going && going.from === path && going.to !== path ? going.to : null;
   const all = [HOME, ...pages];
-  const here = currentPage(all, onTheWay ?? path) ?? HOME.href;
+  const here = currentPage([...all, PEOPLE], onTheWay ?? path) ?? HOME.href;
   const [sheet, setSheet] = useState<Sheet>(null);
   const shut = useCallback(() => setSheet(null), []);
   useSearchKey(() => setSheet("search"));
@@ -122,7 +145,7 @@ export function PanelFrame({
   }, []);
 
   const parts = partsOf(pages);
-  const adds = pages.flatMap((p) => p.add ?? []);
+  const adds = addsFor(pages, left);
   const entry = (page: PanelPage) => (
     <PanelLink key={page.href} href={page.href} aria-current={here === page.href ? "page" : undefined}>
       <PageIcon href={page.href} />
@@ -209,7 +232,10 @@ export function PanelFrame({
           {adds.map((a) => (
             <PanelLink key={a.href} href={a.href}>
               <RiAddLine aria-hidden="true" />
-              <span>{tx(a.label)}</span>
+              <span>
+                {tx(a.label)}
+                {a.note && <small>{tx(a.note).replace("{n}", String(left))}</small>}
+              </span>
             </PanelLink>
           ))}
         </Over>

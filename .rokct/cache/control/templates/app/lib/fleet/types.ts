@@ -19,6 +19,8 @@
  * used by the server actions, the demo fixtures and both board pages.
  */
 
+import { storedMoment } from "@/app/lib/stored-time";
+
 export type Health = "green" | "amber" | "red" | "unknown";
 
 export interface DockerRow {
@@ -122,7 +124,7 @@ export const MOVE_ABORTABLE = ["planned", "freezing", "copying", "verifying"];
 export function canRollbackMove(m: MoveJobRow, now = Date.now()): boolean {
   if (m.state !== "switched") return false;
   if (!m.red_kept_until) return true;
-  const until = Date.parse(m.red_kept_until.replace(" ", "T"));
+  const until = storedMoment(m.red_kept_until).getTime();
   return Number.isNaN(until) || now < until;
 }
 
@@ -204,7 +206,7 @@ export function deriveHealth(d: DockerRow, now: number = Date.now()): Health {
   if (["Stopped", "Archived", "Removed"].includes(d.state)) return "unknown";
   if (d.heartbeat_status === "red") return "red";
   if (!d.last_heartbeat_at) return "unknown";
-  const ts = new Date(d.last_heartbeat_at.replace(" ", "T")).getTime();
+  const ts = storedMoment(d.last_heartbeat_at).getTime();
   if (Number.isNaN(ts)) return "unknown";
   const missed = (now - ts) / 1000 / BEAT_SECONDS;
   if (missed <= 3) return "green";
@@ -225,6 +227,6 @@ export function revisionSync(d: DockerRow): RevisionSync {
 
 export function parseFrappeDate(v?: string | null): Date | null {
   if (!v) return null;
-  const d = new Date(v.replace(" ", "T"));
+  const d = storedMoment(v);
   return Number.isNaN(d.getTime()) ? null : d;
 }

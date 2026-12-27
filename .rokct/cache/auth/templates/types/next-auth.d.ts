@@ -68,8 +68,6 @@ declare module "next-auth" {
     /** Signed in at the platform address (one site): the platform's own staff, in no business. */
     platformAdmin?: boolean;
     allowed_models?: string[];
-    /** Returned by authorize; kept nowhere. */
-    refreshToken?: string | null;
     /** The subscription call failed at login; the defaults above are provisional. */
     subscriptionPending?: boolean;
     location?: string | null;

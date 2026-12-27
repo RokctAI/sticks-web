@@ -157,6 +157,10 @@ export interface ProvisionInput {
   domain: string | null;
   /** "business" or "life" (Company Subscription profile_type at the hub). */
   profileType: "business" | "life";
+  /** What the visitor said yes to when the hub asked first (agent-sign-up-refusal.ts ASKS), comma separated. */
+  agreed: string;
+  /** The legal texts the form says are accepted, each with its day; "" where the form says nothing of them. */
+  terms: string;
 }
 
 export type ProvisionResult =
@@ -286,6 +290,8 @@ export async function provisionNewTenant(
       industry: input.industry,
       voucher_code: input.voucherCode,
       profile_type: input.profileType,
+      agreed: input.agreed,
+      terms: input.terms,
     },
     { headers: authorization(input.admin), timeout: PROVISIONING_TIMEOUT_MS },
   );

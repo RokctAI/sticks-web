@@ -88,9 +88,13 @@ export interface SticksPlan {
   trialDays: number;
   storageGb: number | null;
   tenders: boolean;
+  /** AI credits a month; null while the hub doesn't count them (queue item 772). */
+  credits: number | null;
+  /** AI credits for the whole free trial. */
+  trialCredits: number | null;
   free: boolean;
   /** The same plan paid by the year, when the hub sells one (Ray 2026-12-23: "i dont see annual prices"). */
-  year: { cost: number; trialDays: number } | null;
+  year: { cost: number; trialDays: number; credits: number | null } | null;
 }
 
 /** The visitor's country code (ISO 2), from the edge headers rokct.ai reads; "" when unknown. */
@@ -200,6 +204,7 @@ async function fetchSticksPlans(): Promise<SticksPlan[]> {
     const sold = rows.filter((r: Record<string, unknown>) => Number(r.allow_self_subscription ?? 1) === 1);
     const by = (cycle: string) => sold.filter((r: Record<string, unknown>) => String(r.billing_cycle ?? "Monthly") === cycle);
     const years = by("Yearly");
+    const credits = (r: Record<string, unknown>) => (Number(r.credits_a_month) > 0 ? Number(r.credits_a_month) : null);
     return by("Monthly")
       .map((r: Record<string, unknown>) => {
         const cost = Number(r.cost);
@@ -212,8 +217,10 @@ async function fetchSticksPlans(): Promise<SticksPlan[]> {
           trialDays: Number(r.trial_period_days ?? 0) || 0,
           storageGb: Number(r.storage_quota_gb) > 0 ? Number(r.storage_quota_gb) : null,
           tenders: Number(r.enable_tenders) === 1,
+          credits: credits(r),
+          trialCredits: Number(r.trial_credits) > 0 ? Number(r.trial_credits) : null,
           free: Number(r.is_free_plan) === 1 || cost === 0,
-          year: y ? { cost: Number(y.cost), trialDays: Number(y.trial_period_days ?? 0) || 0 } : null,
+          year: y ? { cost: Number(y.cost), trialDays: Number(y.trial_period_days ?? 0) || 0, credits: credits(y) } : null,
         };
       })
       .filter((p) => p.name && Number.isFinite(p.cost));

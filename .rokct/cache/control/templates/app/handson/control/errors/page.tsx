@@ -31,6 +31,7 @@ import { getErrorBoard, markErrorSeen } from "@/app/actions/handson/control/erro
 import { PageHead } from "@/app/handson/home-view";
 import { tx } from "@/app/lib/i18n/phrases";
 import type { ErrorBoard, ErrorBug } from "@/app/services/control/errors";
+import { storedMoment } from "@/app/lib/stored-time";
 
 import "@/app/handson/work/work.css";
 import "../board.css";
@@ -42,7 +43,7 @@ const say = (words: string, values: Record<string, string | number>) =>
   Object.entries(values).reduce((all, [name, value]) => all.replace(`{${name}}`, String(value)), tx(words));
 
 function ago(when: string): string {
-  const t = Date.parse(when.replace(" ", "T"));
+  const t = storedMoment(when).getTime();
   if (Number.isNaN(t)) return when;
   const mins = Math.max(0, Math.round((Date.now() - t) / 60_000));
   if (mins < 60) return say("{n} min ago", { n: mins });

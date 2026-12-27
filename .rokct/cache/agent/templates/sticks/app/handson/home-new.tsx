@@ -28,7 +28,7 @@ import { tx } from "@/app/lib/i18n/phrases";
 import { answer, type AnswerState } from "./answer/actions";
 import { PanelLink } from "./panel-look";
 
-export function NewButton({ adds }: { adds: { href: string; label: string }[] }) {
+export function NewButton({ adds }: { adds: { href: string; label: string; note?: string }[] }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -55,6 +55,7 @@ export function NewButton({ adds }: { adds: { href: string; label: string }[] })
           {adds.map((a) => (
             <PanelLink key={a.href} href={a.href}>
               {tx(a.label)}
+              {a.note && <small>{a.note}</small>}
             </PanelLink>
           ))}
         </div>

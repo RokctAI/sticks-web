@@ -66,6 +66,8 @@ export const STICKS_HELP = { name: "help", site: "usesticks.com" } as const;
 /** Blog lives in the footer, not the header (Ray 2026-12-14, queue 55: more header buttons cut things off). */
 export const STICKS_FOOTER_LINKS = [
   { href: "/blog", label: "Blog" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/privacy", label: "Privacy" },
 ] as const;
 
 export const STICKS_HEADER = {
@@ -256,6 +258,16 @@ export const STICKS_PRICING = {
   storage: "{gb} GB for photos and files",
   tenders: "Finds and drafts tenders",
   shared: "Unlimited Sticks, one shared credit pool",
+  /** Once credits are counted (queue item 772): how many, on the card and at the sign-up. */
+  unlimited: "Unlimited Sticks",
+  credits: "{n} credits a month, shared by all",
+  trialCredits: "{days}-day free trial, {n} credits",
+  whatCredits: "Credits are what your Sticks think with. New ones come every month, and you can top up any time.",
+  /** Under the sign-up's plan box (queue item 687): PayFast takes rand, whatever currency the page shows. */
+  payRand: "{price}, paid in rand.",
+  payRandTrial: "{days} days free, then {price}, paid in rand.",
+  signUpCredits: "{n} credits a month for your Sticks.",
+  signUpCreditsTrial: "{trial} credits for the free days, then {n} a month.",
 };
 
 export const STICKS_FEED = {
@@ -438,6 +450,9 @@ export function moneyText(amount: number, currency: string, decimals = 0): strin
     .replace(/\d+/, (whole) => whole.replace(/\B(?=(\d{3})+$)/g, "\u00a0"))
     .replace(/,(?=\d+$)/, ".");
 }
+
+/** 1,200 credits, as the signed-in pages write them. */
+export const creditCount = (n: number) => n.toLocaleString("en-US");
 
 /** What joins a price to its period: "$20/pm", but "$5 a week". */
 export function perGap(per: string): string {

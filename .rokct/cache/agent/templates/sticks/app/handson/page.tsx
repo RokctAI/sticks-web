@@ -31,17 +31,18 @@ import { PlatformGatewayError, platformCall } from "@/app/services/base/platform
 import { LOOKS } from "@/components/custom/landing/sticks-art";
 
 import { optionsOf } from "./answer/options";
-import { askCards, sticksHome, type AskCard } from "./engine";
+import { askCards, creditPacks, creditsNow, sticksHome, type AskCard, type CreditsNow } from "./engine";
 import { findOf } from "./finds";
 import { count, dayInYear, greetingAt, jobOf, money, monthOfSales, plainDays, type Sales } from "./home-format";
 import { NewButton, QuickAnswer } from "./home-new";
 import { from, loadParts, type Attention } from "./home-parts";
 import { Figures, FiguresLoading, InTheApp, PageHead, StickFace, WaitingCard, WaitingLoading, WaitingRow, type Figure } from "./home-view";
-import { currentPage } from "./menu";
+import { addsFor, currentPage } from "./menu";
 import { PageIcon } from "./panel-look";
 import { getPanel, type Panel } from "./person";
 import { lookOf } from "./stick-look";
 import type { Find } from "./tender-find";
+import { getUnpaid, quotesLeft } from "./unpaid";
 
 /** The month's sales, or null where this person or this plan has no invoices to read. */
 async function homeSales(): Promise<Sales | null> {
@@ -139,8 +140,46 @@ function Opportunities({ all, large }: { all: { card: AskCard; find: Find }[]; l
   );
 }
 
+/** The business's credits are used up, or soon will be. sale: this website has packs to sell; without any there is no Top up. */
+function CreditsRow({ now, sale }: { now: CreditsNow; sale: boolean }) {
+  const out = now.state === "out";
+  const day = now.renews_at && dayInYear(now.renews_at, new Date(), currentLocale());
+  return (
+    <WaitingRow
+      face={<StickFace look={LOOKS.accounts} id="face-credits" />}
+      large={out}
+      over={out ? tx("Your Sticks have stopped") : undefined}
+      title={out ? tx("You have used all your credits. Your work so far is saved.") : tx("Your credits run out soon")}
+      note={day ? tx("New credits come on {day}").replace("{day}", day) : undefined}
+      href="/handson/credits"
+    >
+      {sale && (
+        <Link href="/handson/credits" className={`hub-btn${out ? "" : " hub-btn-quiet"}`}>
+          {tx("Top up")}
+        </Link>
+      )}
+    </WaitingRow>
+  );
+}
+
+/** Nobody buys credits for the platform's own Sticks, so its people aren't told about any. */
+async function shortOfCredits(panel: Panel): Promise<{ now: CreditsNow; sale: boolean } | null> {
+  if (panel.staff) return null;
+  const now = await creditsNow();
+  if (typeof now === "string" || (now.state !== "out" && now.state !== "low")) return null;
+  const packs = await creditPacks();
+  return { now, sale: typeof packs !== "string" && packs.length > 0 };
+}
+
+/** A business whose plan has stopped: its Sticks ask nothing, and the card above says how to open it again. */
+const Stopped = () => (
+  <WaitingCard>
+    <WaitingRow face={<StickFace look={LOOKS.secretary} id="face-stopped" />} title={tx("Your Sticks have stopped until your plan is open again")} />
+  </WaitingCard>
+);
+
 async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | null> }) {
-  const [asks, others] = await Promise.all([askCards(), otherThings(panel, sales)]);
+  const [asks, others, credits] = await Promise.all([askCards(), otherThings(panel, sales), shortOfCredits(panel)]);
   const cards = typeof asks === "string" ? [] : asks;
   const read = await Promise.all(cards.map(async (card) => ({ card, find: card.site ? null : await findOf(card.full || card.question) })));
   const found = read.filter((r): r is { card: AskCard; find: Find } => r.find !== null);
@@ -151,9 +190,11 @@ async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | 
   const pageOf = (href: string) => currentPage(panel.pages, href.split("?")[0]) ?? "";
   return (
     <WaitingCard>
-      {shown.map(({ card, find }, i) =>
-        several && find ? <Opportunities key="opportunities" all={found} large={i === 0} /> : <Question key={card.message} card={card} find={find} large={i === 0} />,
-      )}
+      {credits?.now.state === "out" && <CreditsRow {...credits} />}
+      {shown.map(({ card, find }, i) => {
+        const large = i === 0 && credits?.now.state !== "out";
+        return several && find ? <Opportunities key="opportunities" all={found} large={large} /> : <Question key={card.message} card={card} find={find} large={large} />;
+      })}
       {more > 0 && (
         <Link href="/handson/answer" className="waiting-more">
           {tx("{n} more waiting").replace("{n}", count(more))}
@@ -163,6 +204,7 @@ async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | 
       {asks === "unreachable" && (
         <WaitingRow face={<StickFace look={LOOKS.operations} id="face-away" />} title={tx("We couldn't reach your Sticks. Open this page again in a minute.")} />
       )}
+      {credits?.now.state === "low" && <CreditsRow {...credits} />}
       {others.map((a) => (
         <WaitingRow key={a.title} face={<span className="page-face"><PageIcon href={pageOf(a.href)} /></span>} title={a.title} note={a.note}>
           <Link href={a.href} className="hub-btn hub-btn-quiet">
@@ -170,7 +212,7 @@ async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | 
           </Link>
         </WaitingRow>
       ))}
-      {!cards.length && !others.length && asks !== "unreachable" && (
+      {!cards.length && !others.length && !credits && asks !== "unreachable" && (
         <WaitingRow face={<StickFace look={LOOKS.secretary} id="face-none" />} title={tx("Nothing is waiting for your answer")} note={tx("Your Sticks tell you here when they need you.")} />
       )}
     </WaitingCard>
@@ -179,22 +221,23 @@ async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | 
 
 /** The quiet line under the greeting: how many things wait. */
 async function HowMany({ panel, sales }: { panel: Panel; sales: Promise<Sales | null> }) {
-  const [asks, others] = await Promise.all([askCards(), otherThings(panel, sales)]);
-  const n = (typeof asks === "string" ? 0 : asks.length) + others.length;
+  const [asks, others, credits] = await Promise.all([askCards(), otherThings(panel, sales), shortOfCredits(panel)]);
+  const n = (typeof asks === "string" ? 0 : asks.length) + others.length + (credits ? 1 : 0);
   if (asks === "unreachable" && !n) return null;
   return <>{n === 0 ? tx("Nothing waits for you.") : n === 1 ? tx("1 thing waits for you.") : tx("{n} things wait for you.").replace("{n}", count(n))}</>;
 }
 
-async function AllFigures({ staff, sales }: { staff: boolean; sales: Promise<Sales | null> }) {
-  const [home, books, parts] = await Promise.all([
+async function AllFigures({ staff, stopped, sales }: { staff: boolean; stopped: boolean; sales: Promise<Sales | null> }) {
+  const [home, now, books, parts] = await Promise.all([
     sticksHome(),
+    staff || stopped ? null : creditsNow(), // a pack of credits doesn't open a stopped plan
     sales,
     staff ? loadParts().then((all) => Promise.all(all.map((part) => from(part, (p) => p.figures?.())))) : [],
   ]);
   const sticks = typeof home === "string" ? null : home;
   const used = staff ? (sticks?.platform?.credits ?? sticks?.credits) : sticks?.credits;
   const credits: Figure[] = used?.days.length
-    ? [{ label: tx("Credits used"), value: count(used.total), note: tx("in 30 days"), line: used.days.map((d) => d.credits) }]
+    ? [{ label: tx("Credits used"), value: count(used.total), note: tx("in 30 days"), href: now && typeof now !== "string" && now.balance !== undefined ? "/handson/credits" : undefined, line: used.days.map((d) => d.credits) }]
     : [];
   if (staff) {
     const [first, second, ...rest] = parts.flatMap((f) => f ?? []);
@@ -211,7 +254,7 @@ async function AllFigures({ staff, sales }: { staff: boolean; sales: Promise<Sal
           ? [{
               label: tx("Open tasks"),
               value: count(sticks.tasks.open),
-              note: sticks.tasks.doing ? tx("Sticks are busy with {n}").replace("{n}", count(sticks.tasks.doing)) : tx("no Stick is busy now"),
+              note: stopped ? tx("your Sticks have stopped") : sticks.tasks.doing ? tx("Sticks are busy with {n}").replace("{n}", count(sticks.tasks.doing)) : tx("no Stick is busy now"),
             }]
           : []),
       ]}
@@ -227,18 +270,22 @@ async function Sections(): Promise<ReactNode> {
 export default async function PanelHome({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
   const [panel, { sent }] = await Promise.all([getPanel(), searchParams]);
   const { staff, pages } = panel;
-  const adds = pages.flatMap((p) => p.add ?? []);
+  const unpaid = staff ? null : await getUnpaid();
+  const left = quotesLeft(unpaid);
+  const adds = addsFor(pages, left).map((a) => ({ ...a, note: a.note && tx(a.note).replace("{n}", String(left)) }));
   const sales = staff ? Promise.resolve(null) : homeSales();
   return (
     <div className="home">
       <PageHead
         title={tx(greetingAt(new Date()))}
         note={
-          <p className="hub-muted">
-            <Suspense fallback={<span className="shimmer page-note-loading" />}>
-              <HowMany panel={panel} sales={sales} />
-            </Suspense>
-          </p>
+          unpaid ? undefined : (
+            <p className="hub-muted">
+              <Suspense fallback={<span className="shimmer page-note-loading" />}>
+                <HowMany panel={panel} sales={sales} />
+              </Suspense>
+            </p>
+          )
         }
       >
         <NewButton adds={adds} />
@@ -249,11 +296,15 @@ export default async function PanelHome({ searchParams }: { searchParams: Promis
           {tx("Your answer is sent.")}
         </p>
       )}
-      <Suspense fallback={<WaitingLoading />}>
-        <Waiting panel={panel} sales={sales} />
-      </Suspense>
+      {unpaid ? (
+        <Stopped />
+      ) : (
+        <Suspense fallback={<WaitingLoading />}>
+          <Waiting panel={panel} sales={sales} />
+        </Suspense>
+      )}
       <Suspense fallback={<FiguresLoading />}>
-        <AllFigures staff={staff} sales={sales} />
+        <AllFigures staff={staff} stopped={!!unpaid} sales={sales} />
       </Suspense>
       {staff ? (
         <Suspense fallback={<div className="shimmer home-section-loading" aria-hidden="true" />}>

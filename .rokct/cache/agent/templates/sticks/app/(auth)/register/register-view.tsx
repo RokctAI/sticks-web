@@ -72,12 +72,13 @@ import {
   type RegisterStepProps,
 } from "@/components/custom/auth/register-registry";
 import { HiddenEmail } from "@/components/custom/hidden-email.client";
+import { postTo } from "@/components/custom/post-to";
 import { STICKS_HELP } from "@/components/custom/landing/sticks-landing-config";
 import { SiteShell } from "@/components/custom/site-shell";
 import { sticksPlanChoices, type SticksPlanChoice } from "@/app/(auth)/sticks-register-actions";
 import { tx } from "@/app/lib/i18n/phrases";
 import { useVisitorCountry } from "@/components/custom/landing/sticks-landing.client";
-import { STICKS_PRICING, fill, moneyText, pricePer } from "@/components/custom/landing/sticks-landing-config";
+import { STICKS_PRICING, creditCount, fill, moneyText, pricePer } from "@/components/custom/landing/sticks-landing-config";
 import type { PriceRates } from "@/components/custom/landing/sticks-sources";
 
 /**
@@ -92,6 +93,26 @@ export function planLabel(p: SticksPlanChoice, rates: PriceRates, code: string, 
   const amount = local ? Math.round(p.cost * local.fromUsd) : p.cost;
   const shown = local ? local.currency : p.currency;
   return `${p.plan} · ${pricePer(moneyText(amount, shown), tx(p.yearly ? STICKS_PRICING.per.Year : STICKS_PRICING.per.Month))}`;
+}
+
+/**
+ * The lines under the plan box. What PayFast takes, for whoever doesn't read it in rand above: a visitor whose page
+ * shows another currency, and a business, whose box has no price (queue item 687). And the plan's AI credits (772).
+ */
+export function planNotes(p: SticksPlanChoice | undefined, rates: PriceRates, code: string, business: boolean): string[] {
+  if (!p || !(p.cost > 0)) return [];
+  const notes: string[] = [];
+  const rand = p.currency === "ZAR" ? 1 : p.currency === "USD" && rates.ZA?.currency === "ZAR" ? rates.ZA.fromUsd : 0;
+  const inRand = (p.currency === "USD" ? rates[code]?.currency : p.currency) === "ZAR";
+  if (rand > 0 && (business || !inRand)) {
+    const price = pricePer(moneyText(Math.round(p.cost * rand), "ZAR"), tx(p.yearly ? STICKS_PRICING.per.Year : STICKS_PRICING.per.Month));
+    notes.push(fill(tx(p.trialDays > 0 ? STICKS_PRICING.payRandTrial : STICKS_PRICING.payRand), { days: String(p.trialDays), price }));
+  }
+  if (p.credits) {
+    const trial = p.trialDays > 0 && p.trialCredits;
+    notes.push(fill(tx(trial ? STICKS_PRICING.signUpCreditsTrial : STICKS_PRICING.signUpCredits), { trial: String(p.trialCredits), n: creditCount(p.credits) }));
+  }
+  return notes;
 }
 
 export interface RegisterViewProps {
@@ -127,19 +148,22 @@ async function send(prev: ActionState, fd: FormData): Promise<ActionState> {
 
 /** Why it didn't go through and what to do next, brought into view: on a phone the button is at the bottom. */
 function Refusal({ refusal }: { refusal: SignUpRefusal }) {
+  const values = refusal.values.period ? { ...refusal.values, period: tx(refusal.values.period) } : refusal.values;
   const box = useRef<HTMLDivElement>(null);
   // In braces: newer browsers answer a scroll with a promise, and React would call that as the clean-up at the next refusal.
   useEffect(() => {
     box.current?.scrollIntoView({ block: "center" });
   }, [refusal]);
   return (
-    <div ref={box} className="sx-refused" role="alert">
-      <strong>{tx(refusal.head)}</strong>
-      <p>{fillIn(tx(refusal.why), refusal.values)}</p>
+    <div ref={box} className={refusal.agree ? "sx-refused sx-asks" : "sx-refused"} role="alert">
+      <strong>{fillIn(tx(refusal.head), values)}</strong>
+      <p>{fillIn(tx(refusal.why), values)}</p>
       <p>{tx(refusal.next)}</p>
-      <p>
-        {tx("Still stuck? Write to")} <HiddenEmail {...STICKS_HELP} />
-      </p>
+      {!refusal.agree && (
+        <p>
+          {tx("Still stuck? Write to")} <HiddenEmail {...STICKS_HELP} />
+        </p>
+      )}
     </div>
   );
 }
@@ -225,18 +249,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
   useEffect(() => {
     if (state.status === "payment" && state.payment) {
       holdForm({ kind, plan, company, name, email, coupon });
-      const f = document.createElement("form");
-      f.method = "POST";
-      f.action = state.payment.url;
-      for (const [k, v] of Object.entries(state.payment.fields)) {
-        const i = document.createElement("input");
-        i.type = "hidden";
-        i.name = k;
-        i.value = v;
-        f.appendChild(i);
-      }
-      document.body.appendChild(f);
-      f.submit();
+      postTo(state.payment.url, state.payment.fields);
     }
     // Once per answer: what was typed is read as it stands then.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -245,11 +258,23 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
   const refusal = useMemo(() => {
     if (stopped) return STOPPED;
     if (state.status === "user_exists") return signUpRefusal(HAS_ACCOUNT);
-    if (state.status === "failed" || state.status === "invalid_data") return signUpRefusal(state.error, kind === "life");
+    if (state.status === "failed" || state.status === "invalid_data") return signUpRefusal(state.error);
     return noPlans ? signUpRefusal(NO_PLANS) : null;
     // `kind` as it was sent: switching it later must not reword the answer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stopped, state, noPlans]);
+
+  // What was asked is about the name, email and plan as they were sent: another one asks afresh.
+  const [agreed, setAgreed] = useState<string[]>([]);
+  const [changed, setChanged] = useState(false);
+  useEffect(() => setChanged(false), [state]);
+  const retype = (set: (value: string) => void) => (value: string) => {
+    set(value);
+    setChanged(true);
+    setAgreed([]);
+  };
+  const asks = refusal?.agree && !changed ? refusal : null;
+  const shown = refusal?.agree ? asks : refusal;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     // Not a form action: React empties the boxes after one, refused or not.
@@ -260,9 +285,14 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
     fd.delete("full_name");
     fd.set("first_name", first);
     fd.set("last_name", last);
+    const yes = asks?.agree ? [...new Set([...agreed, asks.agree])] : agreed;
+    setAgreed(yes);
+    fd.set("agreed", yes.join(","));
     setStopped(false);
     startTransition(() => formAction(fd));
   };
+
+  const notes = planNotes(plans.find((p) => p.name === plan), rates, code, kind === "business");
 
   if (verified) {
     return (
@@ -307,22 +337,32 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
           ))}
         </div>
         <div className="sx-row">
-          <label className="sx-field">
-            <span>{tx("Plan")}</span>
-            <select name="plan" required value={plan} onChange={(e) => setPlan(e.target.value)}>
-              {plans.length === 0 && <option value={plan}>{plan || tx(noPlans ? "No plans" : "Loading plans…")}</option>}
-              {[false, true].map((yearly) => {
-                const list = plans.filter((p) => p.yearly === yearly);
-                const options = list.map((p) => (
-                  <option key={p.name} value={p.name}>
-                    {planLabel(p, rates, code, kind !== "business")}
-                  </option>
-                ));
-                if (list.length === 0 || list.length === plans.length) return options;
-                return <optgroup key={String(yearly)} label={tx(yearly ? STICKS_PRICING.yearly : STICKS_PRICING.monthly)}>{options}</optgroup>;
-              })}
-            </select>
-          </label>
+          <div className="sx-field">
+            <label className="sx-field">
+              <span>{tx("Plan")}</span>
+              <select name="plan" required value={plan} onChange={(e) => retype(setPlan)(e.target.value)}>
+                {plans.length === 0 && <option value={plan}>{plan || tx(noPlans ? "No plans" : "Loading plans…")}</option>}
+                {[false, true].map((yearly) => {
+                  const list = plans.filter((p) => p.yearly === yearly);
+                  const options = list.map((p) => (
+                    <option key={p.name} value={p.name}>
+                      {planLabel(p, rates, code, kind !== "business")}
+                    </option>
+                  ));
+                  if (list.length === 0 || list.length === plans.length) return options;
+                  return <optgroup key={String(yearly)} label={tx(yearly ? STICKS_PRICING.yearly : STICKS_PRICING.monthly)}>{options}</optgroup>;
+                })}
+              </select>
+            </label>
+          {/* A coupon has its own free days and credits, so with one typed neither line would be sure to hold. */}
+          {notes.length > 0 && !coupon.trim() && (
+            <div className="sx-plan-notes">
+              {notes.map((note) => (
+                <p key={note}>{note}</p>
+              ))}
+            </div>
+          )}
+          </div>
           {kind === "business" && (
             <label className="sx-field">
               <span>{tx("Company name")}</span>
@@ -331,7 +371,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
                 autoComplete="organization"
                 required
                 value={company}
-                onChange={(e) => setCompany(e.target.value)}
+                onChange={(e) => retype(setCompany)(e.target.value)}
               />
             </label>
           )}
@@ -349,7 +389,7 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
               autoComplete="email"
               required
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => retype(setEmail)(e.target.value)}
             />
           </label>
         </div>
@@ -375,10 +415,14 @@ export function RegisterView({ copy, prefilled, plans: initialPlans = [], rates 
             {tx("Have a coupon?")}
           </button>
         )}
-        {refusal && !pending && <Refusal refusal={refusal} />}
+        {shown && !pending && <Refusal refusal={shown} />}
         <button className="sx-submit" type="submit" disabled={pending}>
-          {tx("Create account")}
+          {tx(asks?.go && !pending ? asks.go : "Create account")}
         </button>
+        <p className="sx-auth-terms">
+          {tx("By creating an account you accept the")} <a href="/legal/terms" target="_blank">{tx("Terms")}</a> {tx("and the")}{" "}
+          <a href="/legal/privacy" target="_blank">{tx("Privacy policy")}</a>.
+        </p>
         <p className="sx-auth-alt">
           {tx(copy.signInPrompt)} <a href={withReturnPath("/login", next)}>{tx(copy.signInLabel)}</a>
         </p>

@@ -20,6 +20,7 @@
 // next question opens.
 
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { RiCheckLine } from "@remixicon/react";
 
 import { currentLocale } from "@/app/lib/i18n";
@@ -29,6 +30,7 @@ import { askCards, type AskCard } from "../engine";
 import { findOf } from "../finds";
 import { askedAt, dayInYear, dayMonth, jobOf, plainDays } from "../home-format";
 import { getPanel } from "../person";
+import { getUnpaid } from "../unpaid";
 import { lookOf } from "../stick-look";
 import { WorkHead } from "../work/parts";
 import { AnswerForm } from "./answer-form";
@@ -117,7 +119,8 @@ async function Asks({ open, sent }: { open?: string; sent: boolean }) {
 }
 
 export default async function AnswerPage({ searchParams }: { searchParams: Promise<{ ask?: string; sent?: string }> }) {
-  await getPanel(); // signed in, or on to the sign-in page
+  const { staff } = await getPanel(); // signed in, or on to the sign-in page
+  if (!staff && (await getUnpaid())) redirect("/handson"); // a Stick that has stopped can't act on an answer
   const { ask, sent } = await searchParams;
   return (
     <div className="home">

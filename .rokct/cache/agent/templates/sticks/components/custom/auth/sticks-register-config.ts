@@ -92,7 +92,7 @@ const STICKS_REGISTER_CONFIG: RegisterConfig = {
       id: "verify_email",
       label: "Verify your email",
       skippable: false,
-      load: () => import("@/components/custom/auth/agent-verify-pin-step"),
+      load: () => import("@/components/custom/auth/sticks-email-code-step"),
     },
   ],
 };

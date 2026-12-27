@@ -28,10 +28,21 @@ export interface PanelPage {
   href: string;
   label: string;
   /** What a business's home offers to add at once, e.g. { href: "/handson/quotes/new", label: "New quote" }. */
-  add?: { href: string; label: string };
+  add?: Add;
+}
+
+export interface Add {
+  href: string;
+  label: string;
+  /** What a business whose plan isn't paid can still do with it: some "quotes", or nothing before it pays ("pay"). Without
+   *  it the home leaves the offer out then. */
+  unpaid?: "quotes" | "pay";
 }
 
 export const HOME: PanelPage = { href: "/handson", label: "Home" };
+
+/** Only for the owner of a business that can have people, which the server knows (./people/people.ts). */
+export const PEOPLE: PanelPage = { href: "/handson/people", label: "People" };
 
 export interface PanelPerson {
   /** They run the platform (auth_sdk platform-staff.ts), and work in its own business too (./own-space.ts). */
@@ -88,6 +99,15 @@ export function hitsFor(pages: readonly PanelPage[], typed: string, say: (words:
     ...all.filter((h) => fits(h.label)),
     ...lists.map((p) => ({ href: `${p.href}?${new URLSearchParams({ search: typed.trim().slice(0, 100) })}`, kind: "find" as const, label: say(p.label) })),
   ];
+}
+
+/** What the home offers to add, with a note on each while the plan isn't paid. quotesLeft: null for a business that pays. */
+export function addsFor(pages: readonly PanelPage[], quotesLeft: number | null): (Add & { note?: string })[] {
+  const adds = pages.flatMap((p) => p.add ?? []);
+  if (quotesLeft === null) return adds;
+  return adds
+    .filter((a) => a.unpaid)
+    .map((a) => ({ ...a, note: a.unpaid === "quotes" && quotesLeft > 0 ? "{n} left" : "Pay again first" }));
 }
 
 /** The menu entry of the page at this path: the longest one that holds it. */

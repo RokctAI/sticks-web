@@ -25,7 +25,7 @@
 // neither goes to any other address. A session is kept in memory for the
 // sign-in it was made for, so opening a page does not sign in again.
 //
-// Server only. Callers: ./page.tsx, ./answer, control_sdk's part of the platform's home.
+// Server only. Callers: ./page.tsx, ./answer, ./credits, control_sdk's part of the platform's home.
 
 import "server-only";
 
@@ -159,6 +159,18 @@ export const sticksHome = cache((since?: string) =>
   read<SticksHome>(`/internal/home?${new URLSearchParams({ tz: ZONE, ...(since ? { since } : {}) })}`),
 );
 
+/** The Sticks each person of the business works with, by the person's sign-in name. Null when they can't be read, or the Sticks server is too old to name them. */
+export async function sticksOfPeople(): Promise<Map<string, string[]> | null> {
+  const got = await read<{ assignments?: { person: string; botName?: string }[] }>("/internal/assignments/mine");
+  if (typeof got === "string") return null;
+  const all = new Map<string, string[]>();
+  for (const { person, botName } of got.assignments ?? []) {
+    if (!botName) return null;
+    all.set(person.toLowerCase(), [...(all.get(person.toLowerCase()) ?? []), botName]);
+  }
+  return all;
+}
+
 /** Every question that waits for this person, the oldest first. Read once per page: the menu counts them, the home shows them. */
 export const askCards = cache(async (): Promise<AskCard[] | Missing> => {
   const got = await read<{ items: AskCard[] }>("/internal/waiting");
@@ -176,4 +188,62 @@ export async function sendAnswer(answer: { message: string; option?: string; tex
     console.error("an answer did not reach the Sticks server", e);
   }
   return "failed";
+}
+
+/** Where the business's credits stand, from GET /internal/credits. No balance: nothing counts its credits. */
+export interface CreditsNow {
+  /** out: its Sticks stopped, nothing is left. low: they run out soon. back: there are new ones since they stopped. */
+  state: "ok" | "low" | "out" | "back";
+  balance?: number;
+  /** How much of the credits is used, 0 to 100. */
+  percent?: number;
+  renews_at?: string;
+}
+
+/** A pack of credits on sale. Without a price in rand only the app sells it. */
+export interface CreditPack {
+  product_id: string;
+  credits: number;
+  web_price_zar?: string;
+}
+
+export const creditsNow = cache(() => read<CreditsNow>("/internal/credits"));
+
+/** The packs this website can sell, the smallest first. */
+export const creditPacks = cache(async (): Promise<(CreditPack & { web_price_zar: string })[] | Missing> => {
+  const got = await read<{ packs: CreditPack[] }>("/internal/credits/packs");
+  if (typeof got === "string") return got;
+  return got.packs
+    .filter((p): p is CreditPack & { web_price_zar: string } => Number(p.web_price_zar) > 0)
+    .sort((a, b) => a.credits - b.credits);
+});
+
+export interface PackPayment {
+  order: string;
+  checkout: { url: string; fields: Record<string, string> };
+}
+
+/** PayFast's page for one pack. owner: only the business's owner pays. Nothing is charged here. */
+export async function payForPack(product: string): Promise<PackPayment | "owner" | "failed"> {
+  try {
+    const res = await call("/internal/credits/checkout", { product_id: product });
+    if (res.ok) return (await res.json()) as PackPayment;
+    console.error(`the Sticks server answered ${res.status} to a pack's checkout`);
+  } catch (e) {
+    if (e instanceof Refused) return "owner";
+    console.error("a pack's checkout did not reach the Sticks server", e);
+  }
+  return "failed";
+}
+
+/** Whether a paid pack is in the business's credits. Asking again never adds it twice. */
+export async function packArrived(product: string, order: string): Promise<boolean> {
+  try {
+    const res = await call("/internal/credits/top_up", { product_id: product, purchase_token: order });
+    // Already used: the platform added it by itself before this page asked.
+    return res.ok || (await res.json().catch(() => ({}))).reason === "purchase_already_used";
+  } catch (e) {
+    console.error("a paid pack was not asked for", e);
+    return false;
+  }
 }

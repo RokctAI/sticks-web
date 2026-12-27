@@ -36,13 +36,24 @@ async function tell(cmd: string, payload: Record<string, unknown>): Promise<Answ
   return typeof out === "string" ? { problem: NOT_DONE[out === "failed" ? "unsure" : out] } : out;
 }
 
-export async function save(kind: Kind, name: string | null, values: Record<string, unknown>): Promise<Saved> {
+/** The first quote or invoice gets this number. Asking twice for the same one is fine until it is used. */
+async function startAt(kind: Kind, number: string | null): Promise<string | undefined> {
+  if (number === null) return undefined;
+  if (!number) return "Type the next number, like INV-1042.";
+  return (await tell("api.erp.numbers.start", { kind, number })).problem;
+}
+
+export async function save(kind: Kind, name: string | null, values: Record<string, unknown>, number: string | null = null): Promise<Saved> {
+  const refused = await startAt(kind, number);
+  if (refused) return { problem: refused };
   const out = await tell("api.erp.by_hand.save", { kind, name, values });
   if (out.problem || !out.name) return { problem: out.problem ?? NOT_DONE.failed };
   redirect(`${hrefOf(kind, out.name)}?done=${name ? "saved" : "added"}`);
 }
 
-export async function take(kind: Kind, name: string, step: Step, values: Record<string, unknown> = {}): Promise<Saved> {
+export async function take(kind: Kind, name: string, step: Step, values: Record<string, unknown> = {}, number: string | null = null): Promise<Saved> {
+  const refused = step === "invoice" ? await startAt("invoices", number) : undefined;
+  if (refused) return { problem: refused };
   const out = await tell("api.erp.by_hand.do", { kind, name, step, values });
   if (out.problem) return { problem: out.problem };
   if (out.gone) redirect(`${hrefOf(kind)}?done=removed`);

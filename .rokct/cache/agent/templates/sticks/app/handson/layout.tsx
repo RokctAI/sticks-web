@@ -29,10 +29,12 @@ import { signOut } from "@/app/(auth)/auth";
 
 import { sticksHome } from "./engine";
 import { from, loadParts } from "./home-parts";
-import { HOME } from "./menu";
+import { HOME, PEOPLE } from "./menu";
 import { PanelFrame } from "./panel-frame";
 import { PayAgain } from "./pay-again";
+import { hasPeople } from "./people/people";
 import { businessName, getPanel, PLATFORM_COMPANY } from "./person";
+import { getUnpaid, quotesLeft } from "./unpaid";
 
 // A signed-in person's own pages: never kept by a search engine.
 export const metadata: Metadata = { title: "Sticks", robots: { index: false, follow: false } };
@@ -67,9 +69,12 @@ export default async function PanelLayout({ children }: { children: ReactNode })
     </Suspense>
   );
   const counts = countsOf(staff).catch(() => ({}));
+  // Asked beside the page, so that it comes into the menu a moment later and holds nothing up.
+  const later = staff ? Promise.resolve([]) : hasPeople().then((yes) => (yes ? [PEOPLE] : []), () => []);
+  const left = staff ? Promise.resolve(null) : getUnpaid().then(quotesLeft);
   return (
     <>
-      <PanelFrame pages={pages} name={staff ? "" : company} company={company} email={email} counts={counts} leave={leave}>
+      <PanelFrame pages={pages} later={later} quotesLeft={left} name={staff ? "" : company} company={company} email={email} counts={counts} leave={leave}>
         {!staff && (
           <Suspense fallback={null}>
             <PayAgain />

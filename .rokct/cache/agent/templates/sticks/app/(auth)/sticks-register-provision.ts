@@ -20,8 +20,10 @@
 // into the hub's catalogue name. The landing and the dropdown show plans
 // as the hub lists them minus the " (Monthly)" suffix (a yearly one keeps
 // its " (Yearly)"); the provisioner looks plans up by their full plan_name.
+// It also names the texts that the form says are accepted (sticks-accepted-terms.ts).
 
 import agentRegisterProvisioner from "@/app/(auth)/agent-register-provision";
+import { acceptedTerms } from "@/app/(auth)/sticks-accepted-terms";
 import type { RegisterOutcome, RegisterProvisioner, RegisterSubmission } from "@/app/(auth)/register-provision";
 import { getSubscriptionPlans } from "@/lib/actions/getSubscriptionPlans";
 import { NO_NAME } from "@/components/custom/auth/agent-sign-up-refusal";
@@ -54,7 +56,7 @@ const sticksRegisterProvisioner: RegisterProvisioner = {
       return { status: "invalid_data", error: NO_NAME };
     }
     const plan = await hubPlanName(shown);
-    return agentRegisterProvisioner.provision({ ...submission, values: { ...submission.values, plan } });
+    return agentRegisterProvisioner.provision({ ...submission, values: { ...submission.values, plan, terms: acceptedTerms() } });
   },
 };
 

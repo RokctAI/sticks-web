@@ -23,7 +23,9 @@ import { currentLocale } from "@/app/lib/i18n";
 import { tx } from "@/app/lib/i18n/phrases";
 
 import { dayMonth, ZONE } from "../../home-format";
+import { PayFirst } from "../../pay-again";
 import { getPanel } from "../../person";
+import { getUnpaid } from "../../unpaid";
 import { WorkDone, WorkHead, WorkLoading, WorkNone } from "../../work/parts";
 import { REFUSALS } from "../../work/result";
 import { AddTask, TaskForm, TaskRow } from "../task-parts";
@@ -33,12 +35,13 @@ import "../tasks.css";
 const DONE: Record<string, string> = { saved: "Saved.", removed: "Removed." };
 
 async function List() {
-  const tasks = await myTasks();
+  const [tasks, unpaid] = await Promise.all([myTasks(), getUnpaid()]);
   if (typeof tasks === "string") return <WorkNone words={REFUSALS[tasks]} />;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE }).format(new Date());
   const row = (t: Task) => (
     <TaskRow
       key={t.id}
+      locked={!!unpaid}
       task={{
         id: t.id,
         title: t.title,
@@ -67,6 +70,18 @@ async function One({ id }: { id: string }) {
   const tasks = await myTasks();
   if (typeof tasks === "string") return <WorkNone words={REFUSALS[tasks]} />;
   const task = tasks.find((t) => t.id === id);
+  const unpaid = await getUnpaid();
+  if (task && unpaid) {
+    return (
+      <>
+        <section className="hub-card work-card">
+          <h2>{task.title}</h2>
+          {task.note && <p className="work-words">{task.note}</p>}
+        </section>
+        <PayFirst unpaid={unpaid} words="Pay again to change this." />
+      </>
+    );
+  }
   return task ? <TaskForm task={{ id: task.id, title: task.title, note: task.note, due: task.due, priority: task.priority }} /> : <WorkNone words="This task isn't there any more." />;
 }
 
@@ -84,11 +99,12 @@ export default async function TasksPage({ params, searchParams }: { params: Prom
       </div>
     );
   }
+  const unpaid = await getUnpaid();
   return (
     <div className="work">
       <WorkHead title={tx("Tasks")} />
       {done && DONE[done] && <WorkDone words={tx(DONE[done])} />}
-      <AddTask />
+      {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to add tasks or tick them off." /> : <AddTask />}
       <Suspense fallback={<WorkLoading list />}>
         <List />
       </Suspense>

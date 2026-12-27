@@ -29,11 +29,10 @@
 // address in the browser stays /funding?... and every link below is
 // unchanged.
 
-import Link from "next/link";
 import { Fragment } from "react";
 
 import { FundingCard, FundingFrame, FundingPitch, FUNDING_WORDS } from "@/components/custom/landing/funding";
-import { FundingFilterForm } from "@/components/custom/landing/funding-filter.client";
+import { FundingFilterForm, FundingFilterOff } from "@/components/custom/landing/funding-filter.client";
 import { FundingMore } from "@/components/custom/landing/funding-more.client";
 import { FundingNew } from "@/components/custom/landing/funding-new.client";
 import { cardPart } from "@/components/custom/landing/funding-place";
@@ -189,9 +188,9 @@ export async function FundingList({ params }: { params: FundingParams }) {
                   {([["q", filters.q], ["place", filters.place], ["type", filters.type]] as const)
                     .filter(([, v]) => v)
                     .map(([key, v]) => (
-                      <Link key={key} className="fund-pick" href={dropHref(kind, key)} scroll={false} aria-label={`${tx("Remove")} ${v}`}>
+                      <FundingFilterOff key={key} kind={kind} className="fund-pick" href={dropHref(kind, key)} label={`${tx("Remove")} ${v}`}>
                         <b>{key === "q" ? `“${v}”` : v}</b> <span aria-hidden="true">×</span>
-                      </Link>
+                      </FundingFilterOff>
                     ))}
                   <label htmlFor={`fund-f-${kind}`} className="btn btn-line btn-sm" role="button">{tx("Filter")}</label>
                 </div>
@@ -209,7 +208,7 @@ export async function FundingList({ params }: { params: FundingParams }) {
                   </select>
                 ) : null}
                 <button className="btn btn-ink btn-sm" type="submit">{tx("Apply")}</button>
-                {filters.on ? <Link className="fund-clear" href={clearHref(kind)} scroll={false}>{tx("Clear")}</Link> : null}
+                {filters.on ? <FundingFilterOff kind={kind} className="fund-clear" href={clearHref(kind)}>{tx("Clear")}</FundingFilterOff> : null}
               </FundingFilterForm>
               {items.length === 0 ? (
                 <p className="fund-empty">{tx("Nothing open right now. A Stick would tell you the day one opens.")}</p>

@@ -28,6 +28,7 @@ import { RiArrowDownSLine, RiShareLine } from "@remixicon/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { FootLinks } from "./foot-links";
 import { LOOKS, StickFigure } from "./sticks-art";
 import { STICKS_FOOTER } from "./sticks-landing-config";
 import { FooterApps, SticksHeader } from "./sticks-landing.client";
@@ -62,6 +63,7 @@ export async function FundingFrame({ children }: { children: ReactNode }) {
         <div className="wrap">
           <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} className="credit" />
           <FooterApps links={links} />
+          <FootLinks />
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>
       </footer>

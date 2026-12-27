@@ -31,9 +31,17 @@ export interface PlatformHome {
    *  Null, or not there on an older hub, when it can't be read. */
   plans?: { this_month: PlanMoney[]; months: { month: string; total: number }[] } | null;
   /** What the person typed in from Anthropic's own page. */
-  anthropic: { usd: number; typed_at: string } | null;
+  anthropic: { usd: number; typed_at: string; real?: RealSpend } | null;
   /** What businesses can still use before their next renewal; null while no plan gives a number of credits. */
   credits_left_usd: number | null;
+}
+
+/** What Anthropic charged from the typed moment up to `upto`, about a day ago; both null until the hub has read it. Not
+ *  there on an older hub. `state` is how the last try went; "none": the hub has no key to ask with. */
+export interface RealSpend {
+  state: "ok" | "wait" | "none" | "refused" | "no_access" | "no_answer";
+  usd: number | null;
+  upto: string | null;
 }
 
 export interface PlanMoney {
@@ -77,7 +85,24 @@ export class PlatformHomeService {
 /** Running short from here down, while nothing says what businesses can still use. */
 const LOW_SHARE = 0.2;
 
-/** What is left at Anthropic: the typed balance less what Claude models cost since. */
+/** From when on the engine's own count is needed: where Anthropic's ends, so that nothing comes off twice. */
+export const engineFrom = (typed: { typed_at: string; real?: RealSpend }) => typed.real?.upto ?? typed.typed_at;
+
+/** Everything used since the balance was typed in: Anthropic's count, then the engine's. null: neither could be read. */
+export function anthropicSpent(typed: { real?: RealSpend }, engine: number | null): number | null {
+  const real = typed.real?.usd ?? null;
+  return real === null ? engine : Math.round((real + (engine ?? 0)) * 100) / 100;
+}
+
+const LATE_MS = 3 * 86_400_000;
+
+/** Whether to say why Anthropic's count doesn't come in: a refused key at once, no answer only once the count is old. */
+export function anthropicTrouble(real: RealSpend, now = new Date()): "refused" | "no_access" | "no_answer" | null {
+  if (real.state === "refused" || real.state === "no_access") return real.state;
+  return real.state === "no_answer" && (!real.upto || now.getTime() - Date.parse(real.upto) > LATE_MS) ? real.state : null;
+}
+
+/** What is left at Anthropic: the typed balance less what was used since. */
 export function anthropicLeft(typed: { usd: number }, spent: number, canUse: number | null) {
   const left = Math.max(typed.usd - spent, 0);
   return {

@@ -22,7 +22,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const g = globalThis as any;
-const { anthropicLeft, noNumbers, numbersToGet, PlatformHomeService } = await import("../templates/app/services/control/platform-home.ts");
+const { anthropicLeft, anthropicSpent, anthropicTrouble, engineFrom, noNumbers, numbersToGet, PlatformHomeService } = await import("../templates/app/services/control/platform-home.ts");
 const { typeBalance } = await import("../templates/app/actions/handson/control/home/balance.ts");
 
 const stock = (codes: [string, number, number][], anywhere = 0) => {
@@ -53,6 +53,31 @@ test("what is left at Anthropic, and a verdict only where there is something to 
   assert.equal(anthropicLeft({ usd: 500 }, 420, null).enough, false);
   assert.deepEqual(anthropicLeft({ usd: 50 }, 80, null), { left: 0, enough: false, share: 100 });
   assert.deepEqual(anthropicLeft({ usd: 0 }, 0, 0), { left: 0, enough: false, share: 0 });
+});
+
+test("Anthropic's own count comes off first and the engine's only from where it ends", () => {
+  const typed_at = "2026-12-20T10:30:45Z", upto = "2026-12-22T15:00:00Z";
+  const real = { state: "ok" as const, usd: 12.34, upto };
+  assert.equal(engineFrom({ typed_at, real }), upto);
+  assert.equal(anthropicSpent({ real }, 0.1), 12.44);
+  assert.equal(anthropicSpent({ real }, null), 12.34); // the engine didn't answer: the real count still counts
+  // Nothing read yet, no key, or an older hub: as before, everything from the engine.
+  for (const typed of [{ typed_at }, { typed_at, real: { state: "none" as const, usd: null, upto: null } }]) {
+    assert.equal(engineFrom(typed), typed_at);
+    assert.equal(anthropicSpent(typed, 5), 5);
+    assert.equal(anthropicSpent(typed, null), null);
+  }
+});
+
+test("a refused key is said at once, no answer only once the count is old", () => {
+  const now = new Date("2026-12-23T15:00:00Z");
+  const at = (state: any, upto: string | null) => anthropicTrouble({ state, usd: upto ? 1 : null, upto }, now);
+  assert.equal(at("refused", "2026-12-22T15:00:00Z"), "refused");
+  assert.equal(at("no_access", null), "no_access");
+  assert.equal(at("no_answer", "2026-12-22T15:00:00Z"), null);
+  assert.equal(at("no_answer", "2026-12-20T14:00:00Z"), "no_answer");
+  assert.equal(at("no_answer", null), "no_answer");
+  for (const state of ["ok", "wait", "none"]) assert.equal(at(state, null), null);
 });
 
 test("a hub with no phone line has no phone numbers to show; any other failure is one", async () => {
@@ -93,7 +118,7 @@ test("every word of it has its Afrikaans", () => {
   const read = (path: string) => readFileSync(new URL(`../templates/app/${path}`, import.meta.url), "utf8");
   const book = JSON.parse(read("lib/i18n/sdk/control.json")).af.__phrases;
   const files = ["handson/control/home-part.tsx", "handson/control/balance-form.tsx"];
-  const words = files.flatMap((f) => [...read(f).matchAll(/\b(?:tx|n)\(([^()]*?)[),]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((w) => w[1])));
+  const words = files.flatMap((f) => [...read(f).matchAll(/\b(?:tx|n)\(((?:"[^"]*"|[^()"])*?)[),]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((w) => w[1])));
   words.push(...[...read("actions/handson/control/home/balance.ts").matchAll(/problem: "([^"]+)"/g)].map((m) => m[1]));
   assert.ok(words.length > 40, String(words.length));
   assert.deepEqual(words.filter((w) => !(w in book)), []);

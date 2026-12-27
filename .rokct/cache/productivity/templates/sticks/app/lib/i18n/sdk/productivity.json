@@ -27,7 +27,9 @@
       "What has to be done?": "Wat moet gedoen word?",
       "Yes, remove it for good": "Ja, verwyder dit vir goed",
       "You have no tasks here yet.": "Jy het nog geen take hier nie.",
-      "today": "vandag"
+      "today": "vandag",
+      "Pay again to change this.": "Betaal weer om dit te verander.",
+      "Pay again to add tasks or tick them off.": "Betaal weer om take by te voeg of af te merk."
     }
   }
 }

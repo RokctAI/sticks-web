@@ -34,7 +34,7 @@ import { SiteShell } from "@/components/custom/site-shell";
 import { TwoFactorStep, type TwoFactorPending } from "@/components/custom/two-factor-step";
 import { tx } from "@/app/lib/i18n/phrases";
 
-export function LoginView({ next = null }: { next?: string | null } = {}) {
+export function LoginView({ next = null, signup = true }: { next?: string | null; signup?: boolean } = {}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [state, formAction, pending] = useActionState<ActionState, FormData>(login, { status: "idle" });
@@ -101,9 +101,11 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
           )}
           <div className="sx-auth-links">
             <a href={withReturnPath("/forgot-password", next)}>{tx("Forgot password?")}</a>
-            <span>
-              {tx("New here?")} <a href={withReturnPath("/register", next)}>{tx("Sign up")}</a>
-            </span>
+            {signup && (
+              <span>
+                {tx("New here?")} <a href={withReturnPath("/register", next)}>{tx("Sign up")}</a>
+              </span>
+            )}
           </div>
         </form>
       )}

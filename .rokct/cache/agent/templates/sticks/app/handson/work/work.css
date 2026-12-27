@@ -83,6 +83,9 @@
 .work-ask{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:16px}
 .work-ask p{font-weight:700}
 
+.work-points{margin:0;padding:0 0 0 20px;display:grid;gap:8px;line-height:1.5;list-style:disc}
+.work-note{font-weight:700}
+
 /* A form. */
 .work-form{display:grid;gap:18px;max-width:760px}
 .work-fields{display:grid;gap:16px}
