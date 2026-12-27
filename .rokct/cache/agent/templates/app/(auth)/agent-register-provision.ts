@@ -57,6 +57,7 @@ import type {
   RegisterSubmission,
 } from "@/app/(auth)/register-provision";
 
+import { signUpCountry } from "@/components/custom/auth/agent-sign-up-countries";
 import { NOT_OPEN, OUR_FAULT } from "@/components/custom/auth/agent-sign-up-refusal";
 
 import {
@@ -80,10 +81,14 @@ const agentRegisterProvisioner: RegisterProvisioner = {
     const industry = life ? "Personal" : values.industry ?? "";
     const voucherCode = values.voucher_code || null;
     const plan = values.plan ?? "";
-    const countryInput = values.country || DEFAULT_COUNTRY;
     const domain = values.domain || null;
 
-    const { country, currency } = await resolveRegisterLocale(countryInput);
+    // A country picked from the list brings its own money with it. The hub's answer is for prices: where it knows no
+    // exchange rate (Kenya's shilling) it names the plans' currency, and that business would keep its books in rand.
+    const picked = signUpCountry(values.country_code);
+    const { country, currency } = picked
+      ? { country: picked.name, currency: picked.currency }
+      : await resolveRegisterLocale(values.country || DEFAULT_COUNTRY);
 
     if (!process.env.ROKCT_BASE_URL) {
       console.error("Registration Error: ROKCT_BASE_URL is not set");

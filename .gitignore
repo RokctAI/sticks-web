@@ -287,6 +287,7 @@ next-env.d.ts
 /components/custom/app-sidebar.tsx
 /components/custom/auth-form.tsx
 /components/custom/auth/agent-held-form.ts
+/components/custom/auth/agent-sign-up-countries.ts
 /components/custom/auth/agent-sign-up-refusal.ts
 /components/custom/auth/header-auth-buttons.tsx
 /components/custom/auth/register-registry.ts

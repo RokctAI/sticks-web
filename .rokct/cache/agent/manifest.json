@@ -134,6 +134,10 @@
       "to": "app/(auth)/agent-register-provision.ts"
     },
     {
+      "from": "templates/components/custom/auth/agent-sign-up-countries.ts",
+      "to": "components/custom/auth/agent-sign-up-countries.ts"
+    },
+    {
       "from": "templates/app/(auth)/agent-register-helpers.ts",
       "to": "app/(auth)/agent-register-helpers.ts"
     },
@@ -720,6 +724,10 @@
         {
           "from": "templates/components/custom/auth/agent-held-form.ts",
           "to": "components/custom/auth/agent-held-form.ts"
+        },
+        {
+          "from": "templates/components/custom/auth/agent-sign-up-countries.ts",
+          "to": "components/custom/auth/agent-sign-up-countries.ts"
         },
         {
           "from": "templates/app/(auth)/agent-register-actions.ts",

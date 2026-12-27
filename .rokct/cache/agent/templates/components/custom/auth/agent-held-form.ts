@@ -25,6 +25,8 @@ export interface HeldForm {
   kind: "business" | "life";
   plan: string;
   company: string;
+  /** The country picked, as two letters. */
+  country: string;
   name: string;
   email: string;
   coupon: string;
@@ -47,6 +49,7 @@ export function readHeldForm(): HeldForm | null {
       kind: kept.kind === "life" ? "life" : "business",
       plan: text(kept.plan),
       company: text(kept.company),
+      country: text(kept.country),
       name: text(kept.name),
       email: text(kept.email),
       coupon: text(kept.coupon),
