@@ -194,6 +194,7 @@ function Person({ b }: { b: Book }) {
             ...(b.before ? [{ label: "From before Sticks", value: cash(b.before.owed, b.currency) }] : []),
             { label: "Email", value: b.email ? <a href={`mailto:${b.email}`}>{b.email}</a> : tx("none yet") },
             { label: "Phone", value: b.phone ? <a href={`tel:${b.phone.replace(/\s/g, "")}`}>{b.phone}</a> : tx("none yet") },
+            ...(b.vat_number ? [{ label: "VAT number", value: b.vat_number }] : []),
           ]}
         />
       </section>

@@ -1,6 +1,6 @@
 {
   "name": "erp_sdk",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "installs": [
     {
       "from": "templates/app/handson/all/accounting",

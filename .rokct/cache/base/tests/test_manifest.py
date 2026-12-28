@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDK_ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
@@ -4325,6 +4326,29 @@ class TestSiteShotsFetch(unittest.TestCase):
         run = self.fetch("Acme/young")
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertFalse(os.path.exists(self.out))
+
+    def test_no_tidying_in_the_background_and_no_stop_when_the_folder_stays(self):
+        """28 December 2026: a build of usesticks.com stopped after its pictures were ready. git still wrote in the temporary
+        clone while the script took it away."""
+        self.repo("shop")
+        real, tools = shutil.which("git"), os.path.join(self.host, "tools")
+        os.makedirs(tools)
+        with open(os.path.join(tools, "git"), "w", encoding="utf-8") as f:
+            f.write(f'#!/bin/sh\necho "$@" >> "{self.host}/asked"\nexec "{real}" "$@"\n')
+        os.chmod(os.path.join(tools, "git"), 0o755)
+        # A removal that fails as it did there, for the temporary clone only.
+        with open(os.path.join(self.host, "stuck.mjs"), "w", encoding="utf-8") as f:
+            f.write('import fs from "node:fs/promises"; import { syncBuiltinESMExports } from "node:module";\n'
+                    'const rm = fs.rm; fs.rm = async (at, how) => { if (/site-shots-[^/]+$/.test(at)) throw Object.assign('
+                    'new Error("ENOTEMPTY: directory not empty"), { code: "ENOTEMPTY" }); return rm(at, how); }; syncBuiltinESMExports();\n')
+        with unittest.mock.patch.dict(os.environ, {"PATH": tools + os.pathsep + os.environ["PATH"], "TMPDIR": self.host,
+                                                   "NODE_OPTIONS": "--import " + os.path.join(self.host, "stuck.mjs")}):
+            run = self.fetch("Acme/shop")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("is left behind", run.stderr)
+        self.assertEqual(len(os.listdir(self.out)), 7)
+        asked = read(os.path.join(self.host, "asked")).splitlines()
+        self.assertTrue(asked and all("maintenance.auto=false" in line and "gc.auto=0" in line for line in asked), asked)
 
     def test_an_unreadable_repo_or_no_name_stops_the_build(self):
         for repo in (["Acme/gone"], []):

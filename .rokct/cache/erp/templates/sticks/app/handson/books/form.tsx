@@ -100,7 +100,7 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
         note: text("note"),
       };
     } else if (kind === "customers") {
-      values = { title: text("title"), company: form.get("company") === "1", email: text("email"), phone: text("phone") };
+      values = { title: text("title"), company: form.get("company") === "1", email: text("email"), phone: text("phone"), vat_number: text("vat_number") };
     } else {
       const price = typed(text("price") || "0");
       if (Number.isNaN(price)) return setProblem(tx("The price is not a number we can use."));
@@ -140,6 +140,9 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
           </Field>
           <Field label="Phone" id="phone">
             <input id="phone" name="phone" type="tel" maxLength={40} defaultValue={book?.phone} className="hub-input" autoComplete="off" />
+          </Field>
+          <Field label="VAT number" id="vat_number" hint="If they are registered for VAT. It goes on their invoices.">
+            <input id="vat_number" name="vat_number" maxLength={40} defaultValue={book?.vat_number} className="hub-input" autoComplete="off" />
           </Field>
         </div>
       )}

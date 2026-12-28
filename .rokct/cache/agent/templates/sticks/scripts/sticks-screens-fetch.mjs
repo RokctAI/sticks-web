@@ -72,7 +72,10 @@ const pause = Number(process.env.STICKS_SCREENS_RETRY_MS) || 3000;
 
 const run = promisify(execFile);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const git = (...args) => run("git", args, { timeout: 120000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } });
+// git may tidy a clone up in the background once a command is done (`git maintenance run --auto --detach`). Then it still
+// writes there while the folder is taken away below, and one build in a few stopped on that (28 December 2026).
+const NO_TIDYING = ["-c", "maintenance.auto=false", "-c", "gc.auto=0"];
+const git = (...args) => run("git", [...NO_TIDYING, ...args], { timeout: 120000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } });
 const text = (file) => readFile(file, "utf8").catch(() => null);
 
 async function checkout(dir) {
@@ -143,5 +146,6 @@ try {
   console.error(`[sticks] The app screens could not be fetched, so this build stops and the live site stays as it is.\n[sticks] ${error instanceof Error ? error.message : error}`);
   process.exitCode = 1;
 } finally {
-  await rm(dir, { recursive: true, force: true });
+  // The pictures are in place by now: a temporary folder that won't go is no reason to stop the build.
+  await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch((error) => console.warn(`[sticks] ${dir} is left behind: ${error.message}`));
 }

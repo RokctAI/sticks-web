@@ -52,6 +52,8 @@ export interface Book extends Brief {
   steps: Step[];
   email?: string;
   phone?: string;
+  /** The customer's own VAT number, for their invoices. A server from before it says nothing of it. */
+  vat_number?: string;
   company?: boolean;
   price?: number;
   customer?: string;

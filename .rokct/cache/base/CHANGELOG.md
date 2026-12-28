@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.89.1
+
+* A site's build no longer stops when git still tidies the temporary clone of the site's own pictures while it is being taken away: git is told not to tidy, and a folder that won't go is only said (seen with usesticks.com's own script on 28 December 2026). Built by Claude Duet.
+
 ## 1.89.0
 
 * A chat on a site (Ray 2026-12-26: "Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge", "Yes, build it"; "It should not eat tokens when visitor open it and not send anything"; "you must take details from them", "Yes, use this form"). A home SDK registers one module in `components/custom/landing/site-chat.ts`; the theme seam draws the "Ask us" button, the sheet and the form. It shows only once the owner has switched the chat on in the Sticks app. Opening it sends nothing: the first thing that leaves the page is a question together with a name and an email address or phone number. What the Stick may know is `/website-chat.json`, the site's own public words. `docs/site-chat.md` says how. Built by Claude Duet.
