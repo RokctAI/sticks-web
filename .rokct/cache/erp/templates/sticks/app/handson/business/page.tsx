@@ -17,13 +17,15 @@
 // /handson/business: what the papers know about the business itself. For now
 // that is its VAT number (Ray 2026-12-20: "Vat we need vat number"): without
 // one no quote or invoice has VAT on it. And where customers pay, which stands
-// on every invoice (agent queue item 1168).
+// on every invoice (agent queue item 1168). And the way to bring its lists over
+// from another system (1082).
 
 import { Suspense } from "react";
+import Link from "next/link";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
-import { readBusiness, readOwnBank } from "../books/books";
+import { mayBringOver, readBusiness, readOwnBank } from "../books/books";
 import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
 import { getUnpaid } from "../unpaid";
@@ -40,7 +42,7 @@ const DONE: Record<string, string> = {
 };
 
 async function Business({ done }: { done?: string }) {
-  const [b, unpaid, bank] = await Promise.all([readBusiness(), getUnpaid(), readOwnBank()]);
+  const [b, unpaid, bank, bring] = await Promise.all([readBusiness(), getUnpaid(), readOwnBank(), mayBringOver()]);
   if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
   return (
     <>
@@ -88,6 +90,15 @@ async function Business({ done }: { done?: string }) {
             )
           )}
         </div>
+      )}
+      {bring && (
+        <section className="hub-card work-card">
+          <h2>{tx("Did you run on another system before?")}</h2>
+          <p className="hub-muted">{tx("Bring your customers, suppliers, products and people over from an Excel or CSV file. You look it over before anything is added.")}</p>
+          <div className="work-quiet">
+            <Link href="/handson/bring">{tx("Bring your lists over")}</Link>
+          </div>
+        </section>
       )}
     </>
   );

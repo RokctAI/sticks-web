@@ -61,7 +61,7 @@ export async function GetApp({ platform }: { platform: GetAppPlatform }) {
           <div>
             <dt>{tx("Then open Sticks and sign in")}</dt>
             <dd>
-              {tx("Use the email you signed up with. We'll send it a code the first time, so look in spam too. Then type your password.")} {tx("New here?")} <a href={STICKS_SIGN_UP}>{tx("Sign up")}</a>
+              {tx("Use the email and password you signed up with.")} {tx("New here?")} <a href={STICKS_SIGN_UP}>{tx("Sign up")}</a>
             </dd>
           </div>
         </dl>

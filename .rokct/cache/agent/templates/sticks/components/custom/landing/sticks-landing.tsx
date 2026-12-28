@@ -83,7 +83,7 @@ import {
   STICKS_RULES,
 } from "./sticks-landing-config";
 import { CardsReveal, FooterApps, PlanPeriod, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { chromeHref, downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { chromeHref, downloadHref, tourHas, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadPriceRates, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
@@ -93,8 +93,8 @@ function I({ children }: { children: ReactNode }) {
 }
 
 function Phone({ shot, alt, eager }: { shot: TourScreen; alt: string; eager?: boolean }) {
-  // Plain <img>s: the screens are the app's tour captures on GitHub, so they
-  // follow every merge of the app without a rebuild of this site. The light
+  // Plain <img>s: the screens are the app's tour captures, fetched while
+  // the site is built (scripts/sticks-screens-fetch.mjs). The light
   // and the dark capture are both in the markup and the theme class picks
   // one (.l / .d in the CSS); a step with no dark capture yet shows its
   // light one in both themes. `eager` is for the gallery, whose row scrolls
@@ -223,10 +223,9 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
   const country = await visitorCountry();
   const [downloads, tour, plans, rates] = await Promise.all([loadDownloads(), loadTourScreens(), loadSticksPlans(), loadPriceRates(country)]);
   const screen = (step: string) => tourScreen(step, tour);
-  // A step the app's tour no longer captures (its listing is known and does
-  // not name it) is left out of the gallery, rather than drawn as a broken
-  // picture.
-  const listed = (step: string) => Object.keys(tour.light).length === 0 || step in tour.light;
+  // A step the app's tour no longer captures is left out, rather than drawn
+  // as an old or a broken picture.
+  const listed = (step: string) => tourHas(step, tour);
   const appLinks = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
@@ -380,7 +379,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               </ul>
             </div>
             <div className="bw-phones rise">
-              {STICKS_BETWEEN.screens.map((s) => (
+              {STICKS_BETWEEN.screens.filter((s) => listed(s.step)).map((s) => (
                 <figure key={s.step}>
                   <Phone shot={screen(s.step)} alt={s.alt} />
                   <figcaption>{tx(s.caption)}</figcaption>

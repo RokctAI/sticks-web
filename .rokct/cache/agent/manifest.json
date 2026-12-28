@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.52.0",
+  "version": "1.54.1",
+  "_comment_version_1_54_0": "1.53.0 -> 1.54.0 (built by Claude Duet; Ray 2026-12-26: \"Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge\", \"Yes, build it\"): app_type sticks registers usesticks.com's chat (components/custom/landing/sticks-site-chat.ts) with base_sdk 1.89.0: its greeting, colours, facts from the page itself and rules. Nobody sees it until the owner switches it on in the Sticks app.",
   "_comment_version_1_51_1": "1.51.0 -> 1.51.1 (agent queue item 556): the chips, Clear and Apply on usesticks.com/funding ask for the route that draws the page, as Show more does, so they work at the first press.",
   "_comment_version_1_51_0": "1.50.2 -> 1.51.0 (Ray 2026-12-26: \"Why don't those pictures not fetch during build and keep as files not in memory?\", \"Do them all\"): app_type sticks gains scripts/sticks-screens-fetch.mjs. sticks-web runs `node scripts/sticks-screens-fetch.mjs` in its npm prebuild, after scripts/compose.sh, and gets the landing's app screens as plain files in public/screens/ (add /public/screens/ to its .gitignore). app/screens/[file]/route.ts stays and answers for a screen that has no file. Built by Claude Duet.",
   "_comment_version_1_50_1": "1.50.0 -> 1.50.1 (Ray 2026-12-19: \"Chief of staff can hire but it hire an HR stick that then hire sticks as being told. Also a stick is like human with all labour rights except it can't go on holiday or call in for sick leave\"): the What's underneath team card says the chief of staff takes on an HR Stick and HR hires the rest as told, and that a Stick is employed like a person; the last card is Never on leave (no leave, never calls in sick). English and Afrikaans. No install or floor change.",
@@ -614,6 +615,10 @@
           "to": "components/custom/landing/sticks-site-metadata.ts"
         },
         {
+          "from": "templates/sticks/components/custom/landing/sticks-site-chat.ts",
+          "to": "components/custom/landing/sticks-site-chat.ts"
+        },
+        {
           "from": "templates/sticks/components/custom/landing/sticks-back-to-top.ts",
           "to": "components/custom/landing/sticks-back-to-top.ts"
         },
@@ -1035,6 +1040,11 @@
           "replacement": "  { id: \"sticks-site-metadata\", load: () => import(\"@/components/custom/landing/sticks-site-metadata\") },"
         },
         {
+          "target": "components/custom/landing/site-chat.ts",
+          "placeholder": "// @rokct-sdk-site-chat-start",
+          "replacement": "  { id: \"sticks-site-chat\", load: () => import(\"@/components/custom/landing/sticks-site-chat\") },"
+        },
+        {
           "target": "components/custom/landing/back-to-top-style.ts",
           "placeholder": "// @rokct-sdk-back-to-top-style-start",
           "replacement": "  { id: \"sticks-back-to-top\", load: () => import(\"@/components/custom/landing/sticks-back-to-top\") },"
@@ -1070,6 +1080,7 @@
         "components/custom/site-credit.tsx",
         "components/custom/landing/site-credit.ts",
         "components/custom/landing/site-metadata.ts",
+        "components/custom/landing/site-chat.ts",
         "components/custom/landing/back-to-top-style.ts",
         "components/custom/landing/back-to-top.ts",
         "components/custom/theme-provider.tsx",

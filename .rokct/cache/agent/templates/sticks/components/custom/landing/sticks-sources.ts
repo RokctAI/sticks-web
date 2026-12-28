@@ -186,6 +186,22 @@ export function tourScreenUrl(step: string, files: Record<string, string> = {}):
 export interface TourFiles {
   light: Record<string, string>;
   dark: Record<string, string>;
+  /** Step id -> print of its picture, when the build fetched them (scripts/sticks-screens-fetch.mjs): then these are all there are. */
+  built?: Record<string, string>;
+}
+
+/** `built` from public/screens/index.json; undefined when it isn't such a file. */
+export function builtScreens(index: unknown): Record<string, string> | undefined {
+  const screens = index && typeof index === "object" ? (index as { screens?: unknown }).screens : undefined;
+  if (!screens || typeof screens !== "object") return undefined;
+  const known = Object.entries(screens).filter(([step, print]) => step in SCREEN_RENDERS && typeof print === "string" && /^[a-f0-9]{6,64}$/.test(print));
+  return known.length ? Object.fromEntries(known) : undefined;
+}
+
+/** Whether the app's newest tour has this step. Without any answer a step counts as there. */
+export function tourHas(step: string, files: TourFiles): boolean {
+  if (files.built && step in SCREEN_RENDERS) return step in files.built;
+  return Object.keys(files.light).length === 0 || step in files.light;
 }
 
 export interface TourScreen {
@@ -241,7 +257,9 @@ export function tourScreen(
   renders: Partial<Record<string, { light: string; dark?: string }>> = SCREEN_RENDERS,
 ): TourScreen {
   const render = renders[step];
-  if (render) return { light: render.light, dark: render.dark ?? null };
+  // The picture's print behind its address: a new picture is a new address, so no browser shows the one it kept.
+  const print = files.built?.[step];
+  if (render) return { light: print ? `${render.light}?v=${print}` : render.light, dark: render.dark ?? null };
   const dark = files.dark[step];
   return {
     light: tourScreenUrl(step, files.light),

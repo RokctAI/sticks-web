@@ -164,6 +164,10 @@ next-env.d.ts
 /app/handson/books/page-of.tsx
 /app/handson/books/pick.tsx
 /app/handson/books/steps.tsx
+/app/handson/bring/\[\[...at\]\]/page.tsx
+/app/handson/bring/actions.ts
+/app/handson/bring/lists.ts
+/app/handson/bring/parts.tsx
 /app/handson/business/actions.ts
 /app/handson/business/bank-account.tsx
 /app/handson/business/page.tsx
@@ -302,11 +306,14 @@ next-env.d.ts
 /app/services/control/global_settings.ts
 /app/services/control/platform-home.ts
 /app/services/public/opportunities.ts
+/app/site-chat/head/\[key\]/route.ts
+/app/site-chat/route.ts
 /app/site-shots/\[file\]/route.ts
 /app/styles/rokct-marquee.css
 /app/styles/rokct-rise.css
 /app/styles/rokct-scroll.css
 /app/twitter-image.tsx
+/app/website-chat.json/route.ts
 /components/admin/GenericReport.tsx
 /components/custom/app-sidebar.tsx
 /components/custom/auth-form.tsx
@@ -374,6 +381,9 @@ next-env.d.ts
 /components/custom/landing/page-sections.ts
 /components/custom/landing/plans-query.ts
 /components/custom/landing/platform-glyphs.tsx
+/components/custom/landing/site-chat-desk.ts
+/components/custom/landing/site-chat-heads.ts
+/components/custom/landing/site-chat.ts
 /components/custom/landing/site-credit.ts
 /components/custom/landing/site-frame.ts
 /components/custom/landing/site-metadata.ts
@@ -388,6 +398,7 @@ next-env.d.ts
 /components/custom/landing/sticks-landing.client.tsx
 /components/custom/landing/sticks-landing.css
 /components/custom/landing/sticks-landing.tsx
+/components/custom/landing/sticks-site-chat.ts
 /components/custom/landing/sticks-site-metadata.ts
 /components/custom/landing/sticks-sources.server.ts
 /components/custom/landing/sticks-sources.ts
@@ -407,6 +418,9 @@ next-env.d.ts
 /components/custom/paas-login.tsx
 /components/custom/post-to.ts
 /components/custom/site-back-to-top.ts
+/components/custom/site-chat.client.tsx
+/components/custom/site-chat.css
+/components/custom/site-chat.tsx
 /components/custom/site-credit.tsx
 /components/custom/site-frame.tsx
 /components/custom/site-shell.tsx

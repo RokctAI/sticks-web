@@ -1,6 +1,6 @@
 {
   "name": "erp_sdk",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "installs": [
     {
       "from": "templates/app/handson/all/accounting",
@@ -545,6 +545,10 @@
         {
           "from": "templates/sticks/app/handson/stock",
           "to": "app/handson/stock"
+        },
+        {
+          "from": "templates/sticks/app/handson/bring",
+          "to": "app/handson/bring"
         },
         {
           "from": "templates/sticks/app/lib/i18n/sdk/erp.json",

@@ -154,4 +154,17 @@ fieldset.work-field{border:0;margin:0;padding:0}
 @media(min-width:1080px){
   .work-record{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px}
 }
+/* Steps that stand above a long list on a phone, and beside it on a wide screen */
+@media(max-width:1079px){.work-side.is-first{order:-1}}
+/* A card whose rest opens at a press */
+.work-open>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+.work-open>summary::-webkit-details-marker{display:none}
+.work-open>summary h2{margin:0}
+.work-open>summary::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+.work-open[open]>summary::after{transform:rotate(225deg)}
+/* A line of a list with its tick */
+.work-row.work-tick{grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"tick name state" "tick note note";gap:2px 12px;cursor:pointer}
+.work-tick input{grid-area:tick;align-self:center;width:20px;height:20px;accent-color:var(--ink)}
+.work-tick input:disabled{opacity:.4}
+.work-tick small{white-space:normal;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.work .is-busy{animation:none;opacity:.6}}

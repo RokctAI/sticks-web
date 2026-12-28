@@ -40,3 +40,9 @@ export async function readOwnBank(): Promise<OwnBank | null> {
   const out = await ask<OwnBank>("api.erp.own_bank.get", {});
   return typeof out === "string" ? null : out;
 }
+
+/** Whether this person may bring lists over from another system; false from a server that doesn't know it yet. */
+export async function mayBringOver(): Promise<boolean> {
+  const out = await ask<{ can?: boolean }>("api.bring_over.state", {});
+  return typeof out !== "string" && out.can === true;
+}
