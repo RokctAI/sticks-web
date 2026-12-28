@@ -28,10 +28,11 @@ import { RiArrowDownSLine, RiShareLine } from "@remixicon/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { FootLinks } from "./foot-links";
 import { LOOKS, StickFigure } from "./sticks-art";
 import { STICKS_FOOTER } from "./sticks-landing-config";
 import { FooterApps, SticksHeader } from "./sticks-landing.client";
-import { downloadHref } from "./sticks-sources";
+import { chromeHref, downloadHref } from "./sticks-sources";
 import { loadDownloads } from "./sticks-sources.server";
 import { sticksFontClassName } from "./sticks-fonts";
 
@@ -52,7 +53,7 @@ export async function FundingFrame({ children }: { children: ReactNode }) {
   const links = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
-    chrome: downloadHref(downloads, "chrome"),
+    chrome: chromeHref(),
   };
   return (
     <div className={`stx fund ${sticksFontClassName}`}>
@@ -62,6 +63,7 @@ export async function FundingFrame({ children }: { children: ReactNode }) {
         <div className="wrap">
           <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} className="credit" />
           <FooterApps links={links} />
+          <FootLinks />
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>
       </footer>
@@ -109,7 +111,7 @@ export function shortDate(iso: string, now: Date = new Date()): string {
   return Number(m[1]) === now.getFullYear() ? day : `${day} ${m[1]}`;
 }
 
-export function FundingCard({ item }: { item: OpportunitySummary }) {
+export function FundingCard({ item, id }: { item: OpportunitySummary; id?: string }) {
   const href = opportunityHref(item.kind, item.slug);
   // Ray 2026-12-10 "not consistent": the closing date always gets its own line.
   const meta = item.kind === "equity" ? [item.reference] : [item.organization];
@@ -121,7 +123,7 @@ export function FundingCard({ item }: { item: OpportunitySummary }) {
   const long = rest.length > 50;
   const openId = `fund-open-${item.kind}-${item.slug}`.replace(/[^A-Za-z0-9_-]/g, "-");
   return (
-    <article className="match fund-card">
+    <article id={id} className="match fund-card">
       {long ? <input type="checkbox" id={openId} className="fund-more-toggle" hidden /> : null}
       <span className="kind">
         {tx(FUNDING_WORDS[item.kind].one)}

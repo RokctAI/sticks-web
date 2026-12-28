@@ -14,6 +14,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
+@import "../sticks-theme.css";
+
 /* The Sticks landing at `/` (agent_sdk 1.25.0; the ad-style page since
    1.35.0, Ray approved the renders on 2026-12-08: sticks-web
    docs/redesign-ad-style, web_landing.dart is the size and colour spec).
@@ -24,8 +26,9 @@
    working green #3A8F5C, waiting yellow #E0A21B, alert red #D6453D. The
    stickers on the end card wear the Sticks' shirt colours.
 
-   Scoped to .stx so nothing leaks into the shell's other routes. Light
-   tokens on .stx; dark ones follow the shell's next-themes class on
+   Scoped to .stx so nothing leaks into the shell's other routes. The
+   colours and faces are in ../sticks-theme.css, shared with the signed-in
+   pages. Light tokens on .stx; dark ones follow the shell's next-themes class on
    <html> (light is the approved theme; dark keeps working). The paper and
    ink are also set on <html> while the landing is on the page, so the
    scrollbar and base's root Back to top button wear them.
@@ -47,12 +50,8 @@ html:has(.stx)::-webkit-scrollbar-track{background:var(--stx-paper)}
 html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:999px;border:3px solid var(--stx-paper)}
 
 .stx{
-  --paper:#F6F5F2; --card:#FFFFFF; --ink:#1C1C1C; --ink2:#45423C; --line:#E2DED5;
-  --go:#3A8F5C; --wait:#E0A21B; --alert:#D6453D; --on:#FFFFFF;
   --k-green:#3A8F5C; --k-red:#D6453D; --k-yellow:#E0A21B; --k-blue:#4C72B0; --k-plum:#8A5CC0; --k-orange:#E8704F;
   --stx-city:rgba(0,0,0,.14); --stx-sky:rgba(0,0,0,.3); --stx-crowd:#CFCBC2; --stx-ledge:rgba(214,210,200,.7); --stx-scene-ink:rgba(29,29,29,.7);
-  --display:var(--font-stx-display),'Montserrat',ui-sans-serif,system-ui,sans-serif;
-  --body:var(--font-stx-body),'Nunito',ui-sans-serif,system-ui,sans-serif;
   --gut:20px; --h1:52px; --h2:40px; --sm:18px; --pad:48px;
   color-scheme:light;
   background:var(--paper);color:var(--ink);font:700 var(--sm)/1.4 var(--body);
@@ -61,7 +60,6 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 @media(min-width:900px){.stx{--gut:56px;--h1:88px;--h2:64px;--sm:22px;--pad:88px}}
 @media(min-width:1280px){.stx{--gut:96px;--h1:120px;--h2:88px;--sm:28px;--pad:110px}}
 .dark .stx{
-  --paper:#141414; --card:#232220; --ink:#F3F1EC; --ink2:#C2BDB3; --line:#34322E;
   --stx-city:rgba(255,255,255,.14); --stx-sky:rgba(255,255,255,.3); --stx-crowd:#3C3C3C; --stx-ledge:rgba(58,58,58,.7); --stx-scene-ink:rgba(217,214,207,.7);
   color-scheme:dark;
 }
@@ -99,7 +97,7 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .cta-row{display:flex;flex-wrap:wrap;gap:14px 14px}
 /* The hero downloads stay on one row from tablet width up (Ray, 2026-12-08). */
 @media(min-width:640px){.stx .hero .cta-row{flex-wrap:nowrap}.stx .hero .cta-row .btn{white-space:nowrap}}
-.dark .stx .splash .sx-fig{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.85))}
+.dark .stx .splash .sx-fig,.dark .stx .t-paper .fig{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.85))}
 .stx .dl-note{margin-top:12px;font-size:15px}
 .stx .dl-note a{text-decoration:underline}
 
@@ -173,7 +171,6 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .match .work li.done i{color:var(--go)}
 .stx .match .work li.now i{color:#E0A21B}
 .stx .match .work li.todo i{color:#D4D0C8}
-.stx .match .work li.now i svg{animation:sx-spin 1s linear infinite}
 .stx .match .call-ask{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#FFF6E0;border-radius:16px;padding:12px 14px;font-size:clamp(14px,1.3vw,17px);animation:sx-fade .3s ease both}
 .stx .match .call-ask>i{display:flex;font-size:1.2em;color:#E0A21B}
 .stx .match .call-ask>span:first-of-type{flex:1 1 200px}
@@ -181,7 +178,6 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .match .call-ask.is-press .m-yes{transform:scale(.94);background:#22543A}
 .stx .match .call-ask.is-done{background:#EAF4EE}
 .stx .match .call-ask.is-done>i{color:var(--go)}
-@keyframes sx-spin{to{transform:rotate(360deg)}}
 
 /* ---- roles ---- */
 /* Hire for the job: one row of tall cards that scrolls by itself (Ray, 2026-12-08: supacharge's tutor cards) */
@@ -211,6 +207,8 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .role-card:focus-visible .role-back{outline:3px solid #1C1C1C;outline-offset:3px}
 .dark .stx .role-back{background:#232220;color:#FFFFFF}
 .dark .stx .role-back li{color:rgba(255,255,255,.82)}
+/* The sixth card's colour is a dark grey, too dark for words on the dark back. */
+.dark .stx .role-card.k5 .role-back{--k:#C2BDB3}
 @media (prefers-reduced-motion:reduce){.stx .role-flip{transition:none}}
 .stx .role-card.k0{--k:var(--k-blue)}.stx .role-card.k1{--k:var(--k-plum)}.stx .role-card.k2{--k:var(--k-green)}
 .stx .role-card.k3{--k:var(--k-orange)}.stx .role-card.k4{--k:var(--k-red)}.stx .role-card.k5{--k:#45423C}
@@ -385,39 +383,46 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .foot .credit{font-size:calc(var(--sm) * .7);color:rgba(255,255,255,.7)}
 .stx .foot .credit a{color:#FFFFFF;font-weight:800}
 /* Pricing (live plans) */
+.stx .plan-choice{display:inline-grid;grid-template-columns:1fr 1fr;margin-top:clamp(20px,2.6vw,36px);padding:5px;border:2px solid #1C1C1C;border-radius:999px;background:#FFFFFF}
+.stx .plan-choice button{font:800 17px/1 var(--body);padding:14px 26px;border:0;border-radius:999px;background:transparent;color:#1C1C1C;cursor:pointer}
+.stx .plan-choice button[aria-pressed=true]{background:#1C1C1C;color:#FFFFFF}
+.stx .plan-choice button:focus-visible{outline-color:#1C1C1C}
+.stx .plan-choice + .plans{margin-top:clamp(18px,2vw,28px)}
+.stx .plan > div{display:contents}
+.stx .plans-by[data-per=month] .by-year,.stx .plans-by[data-per=year] .by-month{display:none}
 .stx .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:clamp(24px,3.4vw,48px) 0 0;padding:0;list-style:none}
-.stx .plan{background:#FFFFFF;color:#1C1C1C;border-radius:28px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:10px}
+/* A plan's card is white in both themes, so its button keeps the light theme's ink and paper. */
+.stx .plan{--ink:#1C1C1C;--paper:#F6F5F2;container-type:inline-size;background:#FFFFFF;color:#1C1C1C;border-radius:28px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:10px}
 .stx .plan h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
-.stx .plan-price b{font:900 clamp(36px,4vw,56px)/1 var(--display);letter-spacing:-.03em}
-.stx .plan-price span{color:#45423C;font-size:16px}
+/* One row: the price gives way to its card, leaving room for "/pm" (PlanPrice sets both numbers). */
+.stx .plan-price{white-space:nowrap}
+.stx .plan-price b{font:900 min(clamp(36px,4vw,56px),calc((100cqi - var(--per-room,34px))/var(--price-ems,4)))/1 var(--display);letter-spacing:-.03em}
+.stx .plan-price span{color:#45423C;font-size:16px;margin-left:3px}
 .stx .plan-trial{color:var(--go);font-weight:700}
+/* One row on every card: it gives way to a narrow one. */
+.stx .plan-year{font:700 min(17px,7cqi)/1.3 var(--body);white-space:nowrap}
 .stx .plan .btn{margin-top:auto;align-self:flex-start;max-width:100%;white-space:normal;overflow-wrap:break-word;text-align:center;justify-content:center;line-height:1.15}
 .stx .plan-facts{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:6px;font-size:15px;color:#45423C}
+.stx .plans-note{margin:clamp(18px,2vw,28px) 0 0;font-weight:700;max-width:44ch}
 .stx .plan-facts li::before{content:"✓";color:var(--go);font-weight:900;margin-right:8px}
 .stx .brand-cc{font-size:.28em;font-weight:300;letter-spacing:0;position:relative;top:-.2em;vertical-align:baseline;margin-left:.05em}
+/* A Stick's head in a round frame of its own colour (sticks-art.tsx StickHead). */
+.stx .head{display:block;flex:none;border-radius:50%;overflow:hidden}
+.stx .head svg{display:block;width:100%;height:100%}
 /* Role cards: each Stick moves its body (Ray 2026-12-08: "raise a hand to wave"). A free arm
-   waves, desk Sticks type, clipboard Sticks write, and every head nods. Turns about the shoulder
-   or neck in the 200 x 270 drawing; a pause between rounds; each card starts at its own time. */
+   waves, desk Sticks work, and every head nods. Each part turns about its own shoulder, elbow or
+   neck (stick-v2.tsx `moves`); a pause between rounds; each card starts at its own time. */
 .stx .sx-g{transform-box:view-box}
 .stx .sx-up{opacity:0}
-.stx .sx-fore-l{transform-origin:36px 150px}
-.stx .sx-fore-r{transform-origin:164px 150px}
-.stx .sx-write{transform-origin:124px 132px}
-.stx .sx-type{transform-origin:100px 150px}
-.stx .sx-head{transform-origin:100px 132px}
 @keyframes sx-down{0%,9%,47%,100%{opacity:1}10%,46%{opacity:0}}
 @keyframes sx-up{0%,9%,47%,100%{opacity:0}10%,46%{opacity:1}}
-@keyframes sx-fore-l{0%,12%,44%,100%{transform:rotate(0)}17%,27%,37%{transform:rotate(-16deg)}22%,32%,42%{transform:rotate(12deg)}}
-@keyframes sx-fore-r{0%,12%,44%,100%{transform:rotate(0)}17%,27%,37%{transform:rotate(16deg)}22%,32%,42%{transform:rotate(-12deg)}}
-@keyframes sx-write{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-7deg) translate(2px,2px)}20%,40%{transform:rotate(5deg)}}
-@keyframes sx-type{0%,60%,100%{transform:translateY(0)}8%,24%,40%{transform:translateY(-4px)}16%,32%,48%{transform:translateY(2px)}}
+@keyframes sx-fore{0%,12%,44%,100%{transform:rotate(0)}17%,27%,37%{transform:rotate(16deg)}22%,32%,42%{transform:rotate(-12deg)}}
+@keyframes sx-type{0%,60%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(1.6deg)}16%,32%,48%{transform:rotate(-1.2deg)}}
 @keyframes sx-nod{0%,56%,100%{transform:rotate(0)}14%{transform:rotate(-6deg)}28%{transform:rotate(4deg)}42%{transform:rotate(-3deg)}}
 @media (prefers-reduced-motion:no-preference){
   .stx .role-card .sx-down{animation:sx-down 4.2s step-end infinite}
   .stx .role-card .sx-up{animation:sx-up 4.2s step-end infinite}
-  .stx .role-card .sx-fore-l{animation:sx-fore-l 4.2s ease-in-out infinite}
-  .stx .role-card .sx-fore-r{animation:sx-fore-r 4.2s ease-in-out infinite}
-  .stx .role-card .sx-write{animation:sx-write 2.4s ease-in-out infinite}
+  .stx .role-card .sx-fore{animation:sx-fore 4.2s ease-in-out infinite}
   .stx .role-card .sx-type{animation:sx-type 2s ease-in-out infinite}
   .stx .role-card .sx-head{animation:sx-nod 4.2s ease-in-out infinite}
   .stx .role-card.k1 .sx-g{animation-delay:-.7s}.stx .role-card.k2 .sx-g{animation-delay:-1.4s}
@@ -428,11 +433,8 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 .stx .sign-up{background:var(--ink);color:var(--paper,#fff)}@media(max-width:600px){.stx .sign-in:not(.sign-up){display:none}}
 .stx .nav-links a{white-space:nowrap}
 @media(min-width:900px){.stx .nav-links{gap:24px}}
-.stx .mob-links{display:flex;gap:22px;padding-top:4px;padding-bottom:10px;font:700 15px var(--body)}
-.stx .mob-links a{color:var(--ink);text-decoration:none;white-space:nowrap}
-.stx .foot-links{display:flex;gap:18px;font:700 15px var(--body)}
+.stx .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;font:700 15px var(--body)}
 .stx .foot-links a{color:inherit;text-decoration:none}
-@media(min-width:900px){.stx .mob-links{display:none}}
 @media(max-width:899px){.stx .sign-in{display:none}}
 .stx .apps-row{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin-top:clamp(24px,3vw,44px)}
 .stx .apps-stack{display:flex;list-style:none;margin:0;padding:0}
@@ -449,21 +451,32 @@ html:has(.stx)::-webkit-scrollbar-thumb{background:var(--stx-ink);border-radius:
 @media(min-width:900px){.stx .narrow-only{display:none!important}}
 @media(max-width:899px){.stx .cta-row:has(.dl-logo){flex-wrap:nowrap;align-items:center;gap:8px}.stx .cta-row:has(.dl-logo) .btn{padding-inline:18px;white-space:nowrap;min-width:0}.stx .cta-row .dl-logo{width:40px;height:40px;font-size:18px}}
 
-/* The Product menu, the phone account button and the folding language switch (Ray 2026-12-14, queue 63 to 65). */
+/* The Product menu (Ray 2026-12-14, queue 63). */
 .stx .menu-pop{position:relative;display:inline-block}
 .stx .menu-btn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
 .stx .menu-list{position:absolute;top:calc(100% + 12px);left:-12px;right:auto;min-width:220px;padding:6px}
 .stx .menu-item{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font:700 16px var(--body);white-space:nowrap}
 .stx .menu-item:hover,.stx .menu-item:focus-visible{background:rgba(0,0,0,.06)}
-.stx .menu-cta{background:var(--ink);color:var(--paper,#fff);text-align:center;margin-top:4px}
-.stx .menu-cta:hover{background:var(--ink);opacity:.9}
-.stx .account-list{left:0;right:auto;min-width:200px}
-.stx .account-hint{position:absolute;top:calc(100% + 6px);right:-4px;background:#FF6600;color:#fff;font:700 12px var(--body);padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none}
-@media(min-width:900px){.stx .account{display:none}}
-@media(max-width:899px){
-  .stx .lang-fold.folded .lang>span{display:none}
-  .stx .lang-fold.folded .lang button[aria-pressed="false"]{display:none}
-  .stx .lang-fold.folded .lang{width:auto}
-}
-.stx .account-btn{display:inline-flex;align-items:center;justify-content:center}
+/* The phone menu: the signed-in pages' burger and sheet. The header stays at the top, so the sheet hangs from it. */
+.stx .burger{display:grid;place-items:center;width:44px;height:44px;margin:-4px -10px -4px -4px;padding:0;background:none;border:0;color:var(--ink);font-size:24px;cursor:pointer}
+.stx .phone-menu{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 100%);overflow-y:auto;display:flex;flex-direction:column;
+  padding:16px 12px 24px;background:var(--card);border-top:1px solid var(--line)}
+.stx .phone-menu nav{flex:1;display:flex;flex-direction:column;gap:4px}
+.stx .phone-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;text-decoration:none;font:700 17px/1.5 var(--body)}
+.stx .phone-item:hover{background:var(--line)}
+.stx .phone-item[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.stx .phone-hint{font:700 12px/17px var(--body);padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--paper);white-space:nowrap}
+.stx .phone-item[aria-current="page"] .phone-hint{background:var(--paper);color:var(--ink)}
+.stx .phone-menu .lang{align-self:flex-start;margin:16px}
+/* The same header on the signed-in pages, without the public buttons but as high: Sign out looks like Sign in, a phone shows the
+   light/dark switch in the row, and its menu ends in who is signed in. */
+.stx .is-signed-in .bar-end{min-height:36px}
+.stx .is-signed-in .icon-btn{display:inline-flex;align-items:center;justify-content:center}
+@media(min-width:900px){.stx .is-signed-in .bar-end{min-height:clamp(42px,3.64vw,52px)}}
+.stx .sign-out{font:700 15px var(--body);color:var(--ink);background:none;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;white-space:nowrap;cursor:pointer}
+.stx .phone-person{display:flex;align-items:center;gap:12px;padding:16px 16px 0;border-top:1px solid var(--line)}
+.stx .phone-person span{flex:1;min-width:0;font:600 14px/1.4 var(--body);color:var(--ink2);overflow-wrap:anywhere}
+.stx .phone-name{padding:4px 16px 12px;font:800 18px/1.25 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+html:has(.stx .phone-menu){overflow:hidden}
+@media(min-width:900px){.stx .phone-only{display:none}html:has(.stx .phone-menu){overflow:visible}}
 .stx .menu-list{width:max-content}

@@ -32,8 +32,6 @@ declare module "next-auth" {
   interface Session {
     user: {
       id: string;
-      apiKey?: string;
-      apiSecret?: string;
       roles?: string[];
       siteName?: string;
       isPaaS?: boolean;
@@ -45,6 +43,8 @@ declare module "next-auth" {
       modules?: string[];
       /** The business's SDK list on the one site (Pulsar api.system.my_sdks); "*" for every SDK. */
       sdks?: string[] | "*";
+      /** Signed in at the platform address (one site): the platform's own staff, in no business. */
+      platformAdmin?: boolean;
       allowed_models?: string[];
       location?: string | null;
       company?: CompanyContext;
@@ -65,9 +65,9 @@ declare module "next-auth" {
     modules?: string[];
     /** The business's SDK list on the one site (Pulsar api.system.my_sdks); "*" for every SDK. */
     sdks?: string[] | "*";
+    /** Signed in at the platform address (one site): the platform's own staff, in no business. */
+    platformAdmin?: boolean;
     allowed_models?: string[];
-    /** Returned by authorize; read by the jwt callback and refreshTokens(). */
-    refreshToken?: string | null;
     /** The subscription call failed at login; the defaults above are provisional. */
     subscriptionPending?: boolean;
     location?: string | null;
@@ -91,6 +91,8 @@ declare module "next-auth/jwt" {
     modules?: string[];
     /** The business's SDK list on the one site (Pulsar api.system.my_sdks); "*" for every SDK. */
     sdks?: string[] | "*";
+    /** Signed in at the platform address (one site): the platform's own staff, in no business. */
+    platformAdmin?: boolean;
     allowed_models?: string[];
     /** True while the subscription is unconfirmed (see the jwt callback). */
     subscriptionPending?: boolean;

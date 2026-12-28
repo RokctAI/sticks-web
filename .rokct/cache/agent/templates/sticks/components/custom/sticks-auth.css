@@ -8,6 +8,7 @@
 .stx .sx-auth-kicker{font:800 18px/1.2 var(--body);color:var(--ink2);margin:0 0 14px}
 .stx .sx-auth-sub{margin:12px 0 28px;font:600 clamp(17px,1.6vw,20px)/1.4 var(--body);color:var(--ink2)}
 .stx .sx-auth-form{display:grid;gap:18px}
+.stx .sx-split-copy + .sx-auth-form{margin-top:28px}
 .stx .sx-row{display:grid;gap:18px;grid-template-columns:1fr}
 .stx .sx-field{display:grid;gap:8px}
 .stx .sx-field span{font:800 15px/1.2 var(--body)}
@@ -22,7 +23,18 @@
 .stx .sx-submit{margin-top:10px;width:100%;font:900 clamp(18px,1.6vw,22px)/1 var(--display);padding:20px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);cursor:pointer}
 .stx .sx-submit:disabled{opacity:.6;cursor:progress}
 .stx .sx-error{margin:0;font:700 15px var(--body);color:var(--alert)}
+/* A sign-up that did not go through (queue item 396): the heading in the theme's red, the reason and the next step in ink. */
+.stx .sx-refused{display:grid;gap:6px;padding:16px 18px;border:1.5px solid var(--alert);border-radius:16px;background:var(--card)}
+.stx .sx-refused strong{font:800 17px/1.3 var(--body);color:var(--alert)}
+.stx .sx-refused p{margin:0;font:600 16px/1.45 var(--body);overflow-wrap:anywhere}
+.stx .sx-refused p + p{color:var(--ink2)}
+/* A question before it goes on (queue item 665): nothing went wrong, so no red. */
+.stx .sx-asks{border-color:var(--ink)}
+.stx .sx-asks strong{color:var(--ink);overflow-wrap:anywhere}
+.stx .sx-refused a,.stx .sx-help a{font-weight:800;color:var(--ink);text-decoration:underline;overflow-wrap:anywhere}
 .stx .sx-auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 17px var(--body)}
+.stx .sx-auth-terms{margin:0;font:600 14px/1.45 var(--body);opacity:.8}
+.stx .sx-auth-terms a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .stx .sx-auth-alt{margin:0;font:600 17px var(--body)}
 .stx .sx-auth-form a{font-weight:800;text-decoration:underline;color:var(--ink)}
 
@@ -32,6 +44,7 @@
   .stx .sx-split{display:grid;grid-template-columns:1fr minmax(420px,520px);gap:64px;align-items:start}
   .stx .sx-split-copy{position:sticky;top:120px;padding-top:8px}
   .stx .sx-split .sx-auth-h{font-size:var(--h1)}
+  .stx .sx-split-copy + .sx-auth-form{margin-top:0}
   .stx .sx-row{grid-template-columns:1fr 1fr;transition:grid-template-columns .2s}
   /* The box being typed in gets the wider share. Before 1.46.1 only Email was named for the right-hand
      share, so typing in Company name (Plan's row) gave Company the narrow one and it shrank (queue 80). */
@@ -41,6 +54,10 @@
   .stx .sx-split .sx-auth-kicker{font-size:var(--sm)}
   .stx .sx-split .sx-auth-sub{font-size:var(--sm);max-width:18ch;margin-bottom:0}
 }
+/* Under the plan box: what PayFast takes, in rand, and the plan's credits. */
+.stx .sx-row{align-items:start}
+.stx .sx-plan-notes{display:grid;gap:2px;font:600 15px/1.45 var(--body);opacity:.8}
+.stx .sx-plan-notes p{margin:0}
 /* "Have a coupon?" under Password (Ray 2026-12-19): a quiet text button that opens the Coupon code box. */
 .stx .sx-coupon-open{justify-self:start;margin:0;padding:0;border:0;background:none;color:inherit;opacity:.7;
   font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -53,4 +70,32 @@
 .stx .sx-card-facts > div + div{border-top:1.5px solid var(--line)}
 .stx .sx-card-facts dt{font:800 15px/1.3 var(--body);color:var(--ink2)}
 .stx .sx-card-facts dd{margin:0;font:800 16px/1.3 var(--body);text-align:right}
+/* usesticks.com/register/paid (queue item 396): what happens next for someone who paid, and the wait before it. */
+.stx .sx-next{margin:0;display:grid;border:1.5px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.stx .sx-next > div{display:grid;gap:4px;padding:16px 20px}
+.stx .sx-next > div + div{border-top:1.5px solid var(--line)}
+.stx .sx-next dt{font:800 17px/1.3 var(--body)}
+.stx .sx-next dd{margin:0;font:600 16px/1.45 var(--body);color:var(--ink2);overflow-wrap:anywhere}
+.stx .sx-next a{font-weight:800;color:var(--ink);text-decoration:underline}
+.stx .sx-shimmers{display:grid;gap:18px}
+.stx .sx-shimmer{height:62px;border-radius:16px;background:linear-gradient(100deg,var(--card) 35%,var(--line) 50%,var(--card) 65%) 0 0/250% 100%;animation:sx-shimmer 1.4s linear infinite}
+.stx .sx-shimmer:last-child{border-radius:999px}
+@keyframes sx-shimmer{from{background-position:125% 0}to{background-position:-125% 0}}
+@media (prefers-reduced-motion:reduce){.stx .sx-shimmer{animation:none}}
+.stx .sx-price{white-space:nowrap}
 .stx .sx-card-note{margin:0;font:600 14px/1.45 var(--body);color:var(--ink2)}
+/* The code after the password (auth_sdk's two-factor step) in the page's own boxes and pill. */
+.stx .sx-code{height:auto;font:800 28px/1 var(--body);letter-spacing:.4em;text-align:center;padding:18px 20px;border:2px solid var(--line);
+  border-radius:16px;background:var(--card);color:var(--ink)}
+.stx .sx-code:focus{outline:none;border-color:var(--ink)}
+.stx .sx-code-step h2{font:900 clamp(32px,4vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:6px 0}
+.stx a.sx-submit{display:block;text-align:center;text-decoration:none}
+/* "Forgot password?" (queue item 446): the sign-in's boxes and pill, with a line of explanation above them. */
+.stx .sx-reset-note{margin:0;font:600 17px/1.45 var(--body);color:var(--ink2)}
+.stx .sx-field input.sx-code{font:800 28px/1 var(--body);letter-spacing:.4em;text-align:center}
+.stx .sx-auth-links button{padding:0;border:0;background:none;font:800 17px var(--body);color:var(--ink);text-decoration:underline;cursor:pointer}
+.stx .sx-auth-links button:disabled{opacity:.6;cursor:progress}
+.stx .sx-auth-form a.sx-reset-done{color:var(--paper);font-weight:900;text-decoration:none}
+/* The emailed code after sign-up (queue items 407 and 552): one quiet line under the box, the links in two corners. */
+.stx .sx-code-to{color:var(--ink);font-weight:800;overflow-wrap:anywhere}
+.stx .sx-code-note{margin:0;font:600 16px/1.45 var(--body);color:var(--ink2)}

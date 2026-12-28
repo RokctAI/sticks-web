@@ -1,0 +1,66 @@
+name: Funding lists keep your place
+
+# Builds the site as it goes live and presses "Show more" and "Show less" on
+# /funding in a real browser (Ray 2026-12-22: "if they come below why it takes
+# me to top of the list?"). Runs when a pull request changes that page, the
+# two routes behind it or Next itself.
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.rokct/cache/agent/templates/sticks/app/funding/**'
+      - '.rokct/cache/agent/templates/sticks/components/custom/landing/funding*'
+      - 'next.config.mjs'
+      - 'package-lock.json'
+      - 'scripts/check-funding.mjs'
+      - '.github/workflows/funding-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: funding-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Show more in ${{ matrix.engine }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [ chromium, webkit ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - run: npm ci --no-audit --no-fund
+      - run: bash scripts/compose.sh
+      - run: npm run build
+
+      - name: Install the browser
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          echo '{"name":"tools","private":true}' > package.json
+          npm install --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps "$ENGINE"
+
+      - name: Press the buttons
+        env:
+          ENGINES: ${{ matrix.engine }}
+        run: |
+          AUTH_SECRET="$(openssl rand -hex 32)" AUTH_TRUST_HOST=true \
+            node node_modules/next/dist/bin/next start -p 3000 > "$RUNNER_TEMP/next.log" 2>&1 &
+          for _ in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:3000/robots.txt && break; sleep 1; done
+          TOOLS="$RUNNER_TEMP/tools" node scripts/check-funding.mjs
+
+      - name: The site's own words, if it failed
+        if: failure()
+        run: tail -60 "$RUNNER_TEMP/next.log"

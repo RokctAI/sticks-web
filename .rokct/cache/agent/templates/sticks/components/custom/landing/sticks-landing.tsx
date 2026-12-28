@@ -53,6 +53,7 @@ import {
 } from "@remixicon/react";
 import type { CSSProperties, ReactNode } from "react";
 
+import { FootLinks } from "./foot-links";
 import { LOOKS, StickFigure, StickHead } from "./sticks-art";
 import { SplashScene } from "./splash-scene.client";
 import { GalleryScroll } from "./gallery-scroll.client";
@@ -66,21 +67,23 @@ import {
   STICKS_DOWNLOAD,
   STICKS_FEED,
   STICKS_FOOTER,
-  STICKS_FOOTER_LINKS,
   STICKS_GALLERY,
   STICKS_HERO,
   STICKS_HOW,
   STICKS_MEET,
   STICKS_PAIN,
   STICKS_PRICING,
+  creditCount,
   STICKS_UNDER,
   fill,
   planSignUpHref,
+  yearInMonths,
+  yearlyPlan,
   roleSignUpHref,
   STICKS_RULES,
 } from "./sticks-landing-config";
-import { CardsReveal, FooterApps, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
-import { downloadHref, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
+import { CardsReveal, FooterApps, PlanPeriod, PlanPrice, SticksAsk, SticksEndCard, SticksFeed, SticksHeader, TenderAccept } from "./sticks-landing.client";
+import { chromeHref, downloadHref, tourHas, tourScreen, type Downloads, type TourScreen } from "./sticks-sources";
 import { loadDownloads, loadPriceRates, loadSticksPlans, loadTourScreens, visitorCountry } from "./sticks-sources.server";
 
 import { tx } from "@/app/lib/i18n/phrases";
@@ -90,8 +93,8 @@ function I({ children }: { children: ReactNode }) {
 }
 
 function Phone({ shot, alt, eager }: { shot: TourScreen; alt: string; eager?: boolean }) {
-  // Plain <img>s: the screens are the app's tour captures on GitHub, so they
-  // follow every merge of the app without a rebuild of this site. The light
+  // Plain <img>s: the screens are the app's tour captures, fetched while
+  // the site is built (scripts/sticks-screens-fetch.mjs). The light
   // and the dark capture are both in the markup and the theme class picks
   // one (.l / .d in the CSS); a step with no dark capture yet shows its
   // light one in both themes. `eager` is for the gallery, whose row scrolls
@@ -130,8 +133,8 @@ function DownloadRow({ downloads, onInk = false }: { downloads: Downloads; onInk
   const platforms = [
     { key: "android", label: STICKS_DOWNLOAD.android, icon: <RiAndroidFill />, href: downloadHref(downloads, "android"), cls: "btn btn-go" },
     { key: "windows", label: STICKS_DOWNLOAD.windows, icon: <WindowsMark />, href: downloadHref(downloads, "windows"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
-    { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: downloadHref(downloads, "chrome"), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
-  ];
+    { key: "chrome", label: STICKS_DOWNLOAD.chrome, icon: <RiChromeFill />, href: chromeHref(), cls: onInk ? "btn btn-line on-ink" : "btn btn-line" },
+  ].filter((p) => p.key !== "chrome" || p.href); // no Chrome button before the store has the extension
   // Android on a phone shows the short label; the full one ran off the button (queue 56).
   const label = (p: (typeof platforms)[number]) =>
     p.key === "android" ? (
@@ -220,14 +223,13 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
   const country = await visitorCountry();
   const [downloads, tour, plans, rates] = await Promise.all([loadDownloads(), loadTourScreens(), loadSticksPlans(), loadPriceRates(country)]);
   const screen = (step: string) => tourScreen(step, tour);
-  // A step the app's tour no longer captures (its listing is known and does
-  // not name it) is left out of the gallery, rather than drawn as a broken
-  // picture.
-  const listed = (step: string) => Object.keys(tour.light).length === 0 || step in tour.light;
+  // A step the app's tour no longer captures is left out, rather than drawn
+  // as an old or a broken picture.
+  const listed = (step: string) => tourHas(step, tour);
   const appLinks = {
     android: downloadHref(downloads, "android"),
     windows: downloadHref(downloads, "windows"),
-    chrome: downloadHref(downloads, "chrome"),
+    chrome: chromeHref(),
   };
 
   return (
@@ -324,7 +326,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               <div className="shifts">
                 {STICKS_FEED.team.map((t) => (
                   <div className={`shift ${t.state}`} key={t.name}>
-                    <StickHead stick={t.stick} size={44} mood={t.state === "off" ? "sleep" : "calm"} />
+                    <StickHead stick={t.stick} size={44} id={`shift-${t.stick}`} asleep={t.state === "off"} />
                     {tx(t.name)}
                     <span className="st">{tx(t.label)}</span>
                   </div>
@@ -377,7 +379,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
               </ul>
             </div>
             <div className="bw-phones rise">
-              {STICKS_BETWEEN.screens.map((s) => (
+              {STICKS_BETWEEN.screens.filter((s) => listed(s.step)).map((s) => (
                 <figure key={s.step}>
                   <Phone shot={screen(s.step)} alt={s.alt} />
                   <figcaption>{tx(s.caption)}</figcaption>
@@ -494,24 +496,53 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         {plans.length > 0 && (
           <Frame id="pricing" tone="yellow" labelledBy="price-h">
             <Words id="price-h" title={STICKS_PRICING.title} body={STICKS_PRICING.body} />
-            <ul className="plans">
-              {plans.map((p) => (
-                <li className="plan rise" key={p.name}>
-                  <h3>{tx(p.name)}</h3>
-                  <PlanPrice cost={p.cost} currency={p.currency} rates={rates} country={country}
-                    per={tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)} />
-                  {p.trialDays > 0 && <p className="plan-trial">{tx(fill(STICKS_PRICING.trial, { days: String(p.trialDays) }))}</p>}
-                  <ul className="plan-facts">
-                    {!p.free && <li>{tx(STICKS_PRICING.shared)}</li>}
-                    {p.storageGb !== null && <li>{tx(fill(STICKS_PRICING.storage, { gb: String(p.storageGb) }))}</li>}
-                    {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
-                  </ul>
-                  <a className="btn btn-ink" href={planSignUpHref(p.name)}>
-                    {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <PlanPeriod choice={plans.some((p) => p.year)}>
+              <ul className="plans">
+                {plans.map((p) => {
+                  const months = p.year ? yearInMonths(p.cost, p.year.cost) : null;
+                  const button = (plan: string, period = "") => (
+                    <a className={`btn btn-ink ${period}`.trim()} href={planSignUpHref(plan)}>
+                      {tx(p.free ? STICKS_PRICING.ctaFree : STICKS_PRICING.cta)}
+                    </a>
+                  );
+                  const trial = (days: number) => days > 0 && (
+                    <p className="plan-trial">
+                      {fill(tx(p.credits && p.trialCredits ? STICKS_PRICING.trialCredits : STICKS_PRICING.trial), { days: String(days), n: String(p.trialCredits) })}
+                    </p>
+                  );
+                  const credits = (n: number | null, period = "") => n !== null && <li className={period || undefined}>{fill(tx(STICKS_PRICING.credits), { n: creditCount(n) })}</li>;
+                  return (
+                    <li className="plan rise" key={p.name}>
+                      <h3>{tx(p.name)}</h3>
+                      {/* A plan without a yearly price keeps its monthly one whatever is picked. */}
+                      <div className={p.year ? "by-month" : undefined}>
+                        <PlanPrice cost={p.cost} top={Math.max(...plans.map((x) => x.cost))} currency={p.currency} rates={rates} country={country}
+                          per={tx(STICKS_PRICING.per[p.interval] ?? STICKS_PRICING.per.Month)} />
+                        {trial(p.trialDays)}
+                      </div>
+                      {p.year && (
+                        <div className="by-year">
+                          <PlanPrice cost={p.year.cost} top={Math.max(...plans.map((x) => x.year?.cost ?? x.cost))} currency={p.currency} rates={rates} country={country}
+                            per={tx(STICKS_PRICING.per.Year)} />
+                          {months !== null && <p className="plan-year">{fill(tx(STICKS_PRICING.yearFor), { months: String(months) })}</p>}
+                          {trial(p.year.trialDays)}
+                        </div>
+                      )}
+                      <ul className="plan-facts">
+                        {!p.free && <li>{tx(p.credits ? STICKS_PRICING.unlimited : STICKS_PRICING.shared)}</li>}
+                        {credits(p.credits, p.year ? "by-month" : "")}
+                        {p.year && credits(p.year.credits, "by-year")}
+                        {p.storageGb !== null && <li>{fill(tx(STICKS_PRICING.storage), { gb: String(p.storageGb) })}</li>}
+                        {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
+                      </ul>
+                      {button(p.name, p.year ? "by-month" : "")}
+                      {p.year && button(yearlyPlan(p.name), "by-year")}
+                    </li>
+                  );
+                })}
+              </ul>
+              {plans.some((p) => p.credits) && <p className="plans-note">{tx(STICKS_PRICING.whatCredits)}</p>}
+            </PlanPeriod>
           </Frame>
         )}
 
@@ -528,13 +559,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
         <div className="wrap">
           <SiteCredit as="span" siteName={STICKS_FOOTER.siteName} className="credit" />
           <FooterApps links={appLinks} />
-          <nav className="foot-links" aria-label={tx(STICKS_FOOTER.siteName)}>
-            {STICKS_FOOTER_LINKS.map((l) => (
-              <a key={l.href} href={l.href}>
-                {tx(l.label)}
-              </a>
-            ))}
-          </nav>
+          <FootLinks />
           <b>{tx(STICKS_FOOTER.site)}</b>
         </div>
       </footer>

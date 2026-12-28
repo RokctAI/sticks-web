@@ -24,6 +24,7 @@
 
 import "server-only";
 
+import { spokenEmails } from "@/components/custom/landing/hidden-email";
 import { platformCall } from "@/app/services/base/platform-gateway";
 
 const HOUR = 3600;
@@ -63,10 +64,10 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 function toPost(r: Record<string, unknown>): BlogPost {
   return {
     slug: str(r.name),
-    title: str(r.title),
+    title: spokenEmails(str(r.title)),
     date: str(r.published_at).slice(0, 10),
-    summary: str(r.short_description),
-    author: str(r.author),
+    summary: spokenEmails(str(r.short_description)),
+    author: spokenEmails(str(r.author)),
     image: imageUrl(r.img),
     shareImage: imageUrl(r.share_img) || imageUrl(r.img),
     html: str(r.description),

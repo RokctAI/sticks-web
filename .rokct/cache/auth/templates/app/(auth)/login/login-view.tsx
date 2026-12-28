@@ -27,16 +27,19 @@ import { withReturnPath } from "@/app/(auth)/return-to";
 import { AuthForm } from "@/components/custom/auth-form";
 import { SubmitButton } from "@/components/custom/submit-button";
 import { SiteShell, SiteShellLogo } from "@/components/custom/site-shell";
+import { TwoFactorStep, type TwoFactorPending } from "@/components/custom/two-factor-step";
 import React from "react";
 
 import t from "@/app/lib/i18n";
 /** `next`: the same-site path to land on once signed in (auth_sdk 1.9.0). */
-export function LoginView({ next = null }: { next?: string | null } = {}) {
+export function LoginView({ next = null, signup = true }: { next?: string | null; signup?: boolean } = {}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [state, formAction] = useActionState<ActionState, FormData>(login, {
     status: "idle",
   });
+  // Set while the site waits for the two-factor code (queue item 253).
+  const [twoFactor, setTwoFactor] = useState<TwoFactorPending | null>(null);
 
   const handleSubmit = (formData: FormData) => {
     setEmail(formData.get("email") as string);
@@ -47,15 +50,21 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
     router.push(path);
   };
 
+  const signedIn = React.useCallback(() => {
+    // Back to the page that sent them here, else let middleware redirect.
+    if (next) router.replace(next);
+    else router.refresh();
+  }, [next, router]);
+
   useEffect(() => {
     if (state.status === "success") {
-      // Back to the page that sent them here, else let middleware redirect.
-      if (next) router.replace(next);
-      else router.refresh();
+      signedIn();
+    } else if (state.status === "two_factor" && state.twoFactor) {
+      setTwoFactor(state.twoFactor);
     } else if (state.status === "failed") {
-      toast.error("Invalid credentials!");
+      toast.error((state.unanswered && state.error) || "Invalid credentials!");
     }
-  }, [state, next, router]);
+  }, [state, signedIn]);
 
   return (
     <SiteShell
@@ -86,29 +95,43 @@ export function LoginView({ next = null }: { next?: string | null } = {}) {
 
           {/* Login Card */}
           <div className="bg-card border border-border backdrop-blur-sm rounded-2xl shadow-xl p-8">
-            <AuthForm action={handleSubmit} defaultEmail={email} mode="login">
-              <SubmitButton className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-2.5 rounded-lg shadow-md transition-all duration-200 ease-in-out transform hover:scale-[1.02]">
-                {t("auth.sign_in")}
-              </SubmitButton>
-            </AuthForm>
+            {twoFactor ? (
+              <TwoFactorStep
+                email={email}
+                pending={twoFactor}
+                onSignedIn={signedIn}
+                onBack={(error) => {
+                  setTwoFactor(null);
+                  if (error) toast.error(error);
+                }}
+              />
+            ) : (
+              <AuthForm action={handleSubmit} defaultEmail={email} mode="login">
+                <SubmitButton className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-2.5 rounded-lg shadow-md transition-all duration-200 ease-in-out transform hover:scale-[1.02]">
+                  {t("auth.sign_in")}
+                </SubmitButton>
+              </AuthForm>
+            )}
 
             {/*
               No "Or continue with" divider: this form ships no OAuth/social
               provider buttons, so the divider labelled an empty list. Bring
               it back in the same commit that adds the first provider button.
             */}
-            <div className="mt-6">
-              <div className="text-center text-sm">
-                <Link
-                  href={withReturnPath("/register", next)}
-                  className="font-semibold text-primary hover:text-primary/80"
-                >
-                  {t("auth.create_an_account")}
-                </Link>
-              </div>
+            <div className={twoFactor ? "hidden" : "mt-6"}>
+              {signup && (
+                <div className="text-center text-sm">
+                  <Link
+                    href={withReturnPath("/register", next)}
+                    className="font-semibold text-primary hover:text-primary/80"
+                  >
+                    {t("auth.create_an_account")}
+                  </Link>
+                </div>
+              )}
               <div className="mt-2 text-center text-xs">
                 <Link
-                  href={"/forgot" + "-password"}
+                  href={withReturnPath("/forgot-password", next)}
                   className="text-muted-foreground hover:text-foreground"
                 >
                   {t("auth.forgot_password")}

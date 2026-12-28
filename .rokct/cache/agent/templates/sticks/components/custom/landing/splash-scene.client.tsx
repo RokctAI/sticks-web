@@ -15,29 +15,29 @@
  */
 "use client";
 
-// The splash coffee scene, ported line by line from the app's
-// login_hero.dart (Ray, 2026-12-08: "no realising push like in dart"). The
-// same timeline drives the same figures: the pusher walks in with real
-// steps, shoves the coffee Stick off the right edge, the cup flies from its
-// hand and spills, and a newcomer walks in from the crowd to the spot. The
-// app loops; the web page plays the first scene ONCE and rests where the
-// newcomer shines in the spot and the pusher stands to its right (Ray: "i
-// like the other stick standing there"). Reduced motion shows the resting
-// frame at once. Timing: the app's slow opening, then 20 s per loop round.
+// The splash coffee scene, ported line by line from the app's opening
+// (login_hero.dart): a v2 Stick (./splash-man.tsx) walks in with real steps,
+// puts one hand on the coffee Stick's back and walks her off the right edge,
+// her cup drops from her hand and spills, and a newcomer walks in from the
+// crowd to the spot. The app loops; the web page plays the first scene ONCE
+// and rests where the newcomer shines in the spot and the man who pushed
+// stands to its right (Ray: "i like the other stick standing there").
+// Reduced motion shows the resting frame at once. Times are seconds on the
+// app's clock; the web page comes in three seconds into its slow opening, as
+// he walks on.
 
 import { useEffect, useState } from "react";
-import { LOOKS, StickBody, type BodyMood, type StickLook, type StickPose } from "./sticks-art";
+import { pointOf, SplashMan, type Pushed } from "./splash-man";
+import { CoffeeCup, LOOKS, StickBody, type BodyMood, type StickLook, type StickPose } from "./sticks-art";
 
 const DW = 430;
 const GROUND = 260;
 const FIG = 118;
 const SPOT = 156;
 const STRIDE = 70;
-/** Where the web scene stops, as a point of the app's loop round. */
-export const SPLASH_END = 0.42;
-const INTRO_END = 0.11;
-const INTRO_MS = 3000; // the app's slow start, a little quicker for the web
-const ROUND_MS = 20000;
+/** Where the web scene starts and stops. */
+const SPLASH_START = 3;
+export const SPLASH_END = 12.2;
 
 // Flutter's curves, as cubic beziers.
 function bezier(x1: number, y1: number, x2: number, y2: number) {
@@ -62,9 +62,8 @@ const easeOut = bezier(0, 0, 0.58, 1);
 const seg = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const ph = (x: number) => (x / STRIDE) * 2 * Math.PI;
 
-const DEFENDER: StickLook = LOOKS.castA; // holds the coffee
-const PUSHER: StickLook = LOOKS.castB;
-const NEWCOMER: StickLook = LOOKS.castC;
+const DEFENDER: StickLook = LOOKS.coffee;
+const NEWCOMER: StickLook = LOOKS.newcomer;
 const noProp = (l: StickLook): StickLook => ({ ...l, prop: "none" });
 
 type Fig = {
@@ -73,41 +72,20 @@ type Fig = {
   mood: BodyMood;
   angle: number;
   pose?: StickPose;
-  turned?: boolean;
   walk?: number;
   facing?: -1 | 0 | 1;
-  hunch?: number;
   id: string;
+};
+
+/** The coffee Stick, pushed: where her box starts and how far the push has gone. */
+const her: Pushed = (t) => {
+  const push = seg(t, 0.11, 0.3);
+  return { x: SPOT + 14 + easeIn(push) * (DW - 98 - SPOT) + 260 * easeIn(seg(t, 0.26, 0.33)), push };
 };
 
 /** The whole frame at point `t` of the app's loop round (login_hero.dart). */
 function frame(t: number) {
-  const p1 = seg(t, 0.11, 0.3);
-  const pX0 = -70 + easeInOut(seg(t, 0, 0.09)) * (SPOT - 52 + 70);
-  const outX = SPOT - 52 + easeIn(p1) * (DW - 150 - SPOT + 52);
-  const defX = outX + 66 + 260 * easeIn(seg(t, 0.26, 0.33));
-
-  let pusherX = pX0;
-  let pusherWalk: number | undefined;
-  let pusherPose: StickPose = "stand";
-  let pusherAngle = 0;
-  let pusherFacing: -1 | 0 | 1 = 1;
-  let pusherMood: BodyMood = "focus";
-  if (t < 0.09) {
-    pusherWalk = ph(pX0);
-  } else if (t < 0.11) {
-    pusherX = pX0;
-  } else if (t < 0.3) {
-    pusherX = outX;
-    pusherWalk = ph(outX);
-    pusherPose = "push";
-    pusherAngle = 0.12;
-  } else {
-    pusherX = outX;
-    pusherFacing = t < 0.36 ? 0 : t < 0.4 ? 1 : 0;
-    pusherMood = "glad";
-  }
-
+  const { x: defX, push: p1 } = her(t);
   const nIn = -70 + easeInOut(seg(t, 0.24, 0.4)) * (SPOT + 70);
   const figs: Fig[] = [];
   if (t < 0.34)
@@ -131,16 +109,6 @@ function frame(t: number) {
       facing: t < 0.4 ? 1 : 0,
       id: "sx-new",
     });
-  figs.push({
-    x: pusherX,
-    look: PUSHER,
-    mood: pusherMood,
-    angle: pusherAngle,
-    pose: pusherPose,
-    walk: pusherWalk,
-    facing: pusherFacing,
-    id: "sx-push",
-  });
 
   // The waiting crowd: the middle one walks in from the left and waits.
   const walker = -30 + 108 * easeInOut(seg(t, 0, 0.14));
@@ -149,7 +117,7 @@ function frame(t: number) {
     return { x, s, sway: walking ? 0 : 0.035 * Math.sin(t * 2 * Math.PI * 6 + i * 2.1), walk: walking ? (x / 30) * Math.PI : undefined };
   });
 
-  return { figs, crowd, cup: seg(t, 0.11, 0.18), drip: seg(t, 0.18, SPLASH_END) };
+  return { figs, crowd };
 }
 
 const deg = (r: number) => ((r * 180) / Math.PI).toFixed(2);
@@ -163,8 +131,8 @@ function Figure({ f }: { f: Fig }) {
   return (
     <g transform={`rotate(${deg(f.angle)} ${cx.toFixed(1)} ${GROUND})`}>
       <g transform={`translate(${f.x.toFixed(1)} ${(GROUND - 267 * SY).toFixed(1)}) scale(${SX.toFixed(4)} ${SY.toFixed(4)})`}>
-        <g transform={f.turned ? "translate(200 0) scale(-1 1)" : undefined} className="sx-fig">
-          <StickBody look={f.look} mood={f.mood} pose={f.pose} walk={f.walk} facing={f.facing} hunch={f.hunch} id={f.id} />
+        <g className="sx-fig">
+          <StickBody look={f.look} mood={f.mood} pose={f.pose} walk={f.walk} facing={f.facing} id={f.id} />
         </g>
       </g>
     </g>
@@ -184,47 +152,55 @@ function Crowd({ x, s, sway, walk }: { x: number; s: number; sway: number; walk?
   );
 }
 
-function Cup({ u, drip }: { u: number; drip: number }) {
-  if (u <= 0) return null;
-  const x0 = 187,
-    y0 = 190,
-    x1 = 254;
-  const x = x0 + (x1 - x0) * u;
-  const y = y0 - 40 * Math.sin(u * Math.PI) + (GROUND - 5 - y0) * u;
+const mix = (a: number, b: number, u: number) => a + (b - a) * u;
+const smooth = (u: number) => u * u * (3 - 2 * u);
+
+/** Her own cup, drawn as it is in her hand: it drops from that hand, tips over, bounces once and spills where it lies. */
+function Cup({ T }: { T: number }) {
+  const FALL = 0.52, BOUNCE = 0.17, LANDS = 6 + FALL;
+  if (T < 6) return null;
+  const x0 = 170 + SX * 148, y0 = GROUND + (157.5 - 267) * SY, x1 = x0 + 10, low = GROUND - 6.2;
+  let x: number, y: number, r: number;
+  if (T < LANDS) {
+    const u = (T - 6) / FALL;
+    x = mix(x0, x1 - 3, u);
+    y = y0 - 36 * u * (1 - u) + (low - 3 - y0) * u * u;
+    r = 78 * smooth(Math.min(1, u * 1.05));
+  } else {
+    const u = Math.min(1, (T - LANDS) / BOUNCE);
+    x = mix(x1 - 3, x1, u);
+    y = mix(low - 3, low, u) - 3.5 * Math.sin(Math.PI * u);
+    r = mix(78, 96, u);
+  }
+  const pool = smooth(seg(T, LANDS, LANDS + 0.35)), drip = seg(T, LANDS + 0.12, SPLASH_END);
   return (
     <>
-      {u >= 1 && (
+      {T >= LANDS && (
         <g fill="#6B4226">
-          <ellipse cx={x1 + 12} cy={GROUND - 1} rx="14" ry="2" />
-          {([[4, 170, 4], [14, 110, 5], [24, 60, 3]] as const).map(([dx, len, w]) => {
-            const l = 8 + len * easeOut(drip);
-            return (
-              <g key={dx}>
-                <rect x={x1 + dx - w / 2} y={GROUND} width={w} height={l} rx={w / 2} />
-                <circle cx={x1 + dx} cy={GROUND + l} r={w * 0.9} />
-              </g>
-            );
-          })}
+          <ellipse cx={(x1 + 3 + 9 * pool).toFixed(1)} cy={GROUND - 1} rx={(4 + 10 * pool).toFixed(1)} ry="2" />
+          {drip > 0 &&
+            // Shorter than the app's: on a phone the next frame's headline starts just below.
+            ([[4, 118, 4], [14, 80, 5], [24, 48, 3]] as const).map(([dx, len, w]) => {
+              const l = Math.min(1, (T - LANDS - 0.12) / 0.3) * 8 + len * easeOut(drip);
+              return (
+                <g key={dx}>
+                  <rect x={x1 + dx - w / 2} y={GROUND} width={w} height={l} rx={w / 2} />
+                  <circle cx={x1 + dx} cy={GROUND + l} r={w * 0.9 * Math.min(1, l / 4)} />
+                </g>
+              );
+            })}
         </g>
       )}
-      <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(u * 90).toFixed(1)}) scale(.6)`}>
-        <path d="M-8 -10 L8 -10 L6 10 L-6 10 Z" fill="#F2EDE4" />
-        <rect x="-7.5" y="-3" width="15" height="6" fill="#B5764A" />
-        <path d="M-8 -10 L8 -10 L6 10 L-6 10 Z" fill="none" stroke="var(--stx-scene-ink)" strokeWidth="2.5" strokeLinejoin="round" />
+      <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(1)}) scale(${SX} ${SY.toFixed(5)}) translate(-148 -157.5)`}>
+        <CoffeeCup />
       </g>
     </>
   );
 }
 
-/** Point of the round at `ms` after the scene starts playing. */
-function at(ms: number): number {
-  if (ms < INTRO_MS) return INTRO_END * (ms / INTRO_MS);
-  return Math.min(SPLASH_END, INTRO_END + (ms - INTRO_MS) / ROUND_MS);
-}
-
 export function SplashScene({ label }: { label: string }) {
   // The server renders the opening frame; the browser plays it once.
-  const [t, setT] = useState(0);
+  const [T, setT] = useState(SPLASH_START);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setT(SPLASH_END);
@@ -233,7 +209,7 @@ export function SplashScene({ label }: { label: string }) {
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const v = at(now - start);
+      const v = Math.min(SPLASH_END, SPLASH_START + (now - start) / 1000);
       setT(v);
       if (v < SPLASH_END) raf = requestAnimationFrame(tick);
     };
@@ -241,7 +217,7 @@ export function SplashScene({ label }: { label: string }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const f = frame(t);
+  const f = frame(pointOf(T));
   return (
     <svg viewBox="0 0 430 320" className="splash" role="img" aria-label={label}>
       <g fill="none" stroke="var(--stx-city)" strokeWidth="1.4">
@@ -260,7 +236,10 @@ export function SplashScene({ label }: { label: string }) {
       {f.figs.map((g) => (
         <Figure key={g.id} f={g} />
       ))}
-      <Cup u={f.cup} drip={f.drip} />
+      <g className="sx-fig">
+        <SplashMan T={T} her={her} ground={GROUND} />
+      </g>
+      <Cup T={T} />
     </svg>
   );
 }

@@ -1,0 +1,478 @@
+{
+  "name": "hosting_sdk",
+  "version": "1.39.0",
+  "_comment_version_1_38_0": "1.34.2 -> 1.38.0 (built by Claude Duet, 2026-12-23; Ray: \"Cortex use it's sticks backend\"): a brief or an order is also kept as an enquiry in the studio's own business in Sticks, named by the new setting STUDIO_BACKEND_URL. Without the setting nothing changes. Needs the server's contact form with full_name, phone and reference (core pulsar contact_us_api_v16, crm_pulsar contact_us).",
+  "_comment_version_1_37_0": "1.34.2 -> 1.37.0 (built by Claude Duet, 2026-12-26; Ray: \"Give sticks legal docs too\" ... \"and cortex\"): the legal pages of corporate_sdk 1.8.2 in the CORTEX frame, from data/legal/terms.md and privacy.md, which this SDK installs (how-to: docs/legal.md); /terms leads to /legal/terms, the footer and the order form link both; the main points of the terms on the order form and in the customer's email say what the full terms say. The shell needs \"data\": \"hybrid\" in composer.json and base_sdk's generate.mjs in its prebuild. 1.35.0 and 1.36.0 are taken by drafts.",
+  "_comment_version_1_34_2": "1.34.1 -> 1.34.2 (agent queue item 816): real quote marks and a real apostrophe where the studio pages showed the letters of their codes.",
+  "_comment_version_1_34_0": "1.33.0 -> 1.34.0 (built by Claude Duet, 2026-12-23; Ray: \"Hide emails everywhere then so all sites have it hidden to bots\"): the orders address on /order, /startups and /terms is hidden from the programs that collect addresses, with base_sdk 1.82.0's EmailText. The emails we send are unchanged.",
+  "_comment_version_1_33_0": "1.32.0 -> 1.33.0 (built by Claude Duet, 2026-12-23; agent queue item 791): the studio's thank-you emails hold nothing a visitor typed but a plain name, one inbox gets three an hour at most, the orders address follows the Host header only, and the card link and PayFast's addresses name the site. Nothing to install by hand.",
+  "_comment_version_1_32_0": "1.31.0 -> 1.32.0 (built by Claude Duet, 2026-12-19; Ray: \"you can remove it\", on cortexagency.co/landing): /landing sold the Hosting Basic, Pro and Enterprise plans Ray dropped. It now sends visitors to the studio home page through base_sdk 1.75.0's landing-redirect registry (needs base_sdk >= 1.75.0). The storefront's landing sections and their copy are removed: hosting-features-section, hosting-pricing-section, landing/hosting-page-sections, hosting-hero-copy, hosting-hero-form and hosting-plans-query. The header menu, site metadata and back-to-top style stay (the studio uses them).",
+  "_comment_version_1_31_0": "1.31.0: the portfolio shows off our design and engineering (Ray 2026-12-08, \"everything here is intentional\"): each site is a landscape pair, the full site then its real elements taken apart with callouts, read from the shell's portfolio/elements.json (curated by us); shared capabilities get their own page; the PDF prints those pages in A4 landscape. Feature bullets are gone from site pages. Nothing to install by hand.",
+  "_comment_version_1_30_3": "1.30.3: the portfolio Download PDF link is our own /portfolio/download route (no raw.githubusercontent.com address; Ray 2026-12-08). Nothing to install by hand.",
+  "_comment_version_1_30_2": "1.30.2: built-in showcase cards use cortexagency.co and polaris.cortexagency.co (Ray 2026-12-08, domains moved). Nothing to install by hand.",
+  "_comment_version_1_30_1": "1.30.1: hero separators render as real dots (no literal &nbsp;), and the header currency pill (R ZAR / $ USD) is back (Ray 2026-12-08). Nothing to install by hand.",
+  "_comment_version_1_30_0": "1.30.0: showcase cards may add feature_shots (up to 3 main-branch pictures per feature line); the portfolio and its PDF draw them under the line and each version freezes them. Nothing to install by hand.",
+  "_comment_version_1_29_0": "1.29.0: CORTEX tender portfolio (Ray 2026-11-21): /portfolio and its A4 twin /portfolio/print, read from the shell's portfolio/ snapshot that shared-workflows portfolio-weekly.yml writes weekly and only on change, versioned, with a PDF; shared features shown once; websites, apps, brand and print in separate sections; showcase cards gain optional `features`. /work links to it. Nothing to install by hand.",
+  "_comment_version_1_25_1": "1.25.1: landing sections rise and fade in as they scroll into view (CSS scroll-driven, no JS, off under reduced motion; Ray 2026-11-20 motion pass). Nothing to install.",
+  "installs": [
+    {
+      "from": "templates/app/lib/i18n/sdk/hosting.json",
+      "to": "app/lib/i18n/sdk/hosting.json"
+    }
+  ],
+  "dependencies": {},
+  "devDependencies": {},
+  "app_type": {
+    "hosting": {
+      "installs": [
+        {
+          "from": "templates/app/page.tsx",
+          "to": "app/page.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-home.tsx",
+          "to": "components/custom/studio/studio-home.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-client.tsx",
+          "to": "components/custom/studio/studio-client.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-copy.ts",
+          "to": "components/custom/studio/studio-copy.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio.css",
+          "to": "components/custom/studio/studio.css"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-fonts.ts",
+          "to": "components/custom/studio/studio-fonts.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-shots.ts",
+          "to": "components/custom/studio/studio-shots.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-sketch.tsx",
+          "to": "components/custom/studio/studio-sketch.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-showcase.ts",
+          "to": "components/custom/studio/studio-showcase.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-showcase-load.ts",
+          "to": "components/custom/studio/studio-showcase-load.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-showcase-client.tsx",
+          "to": "components/custom/studio/studio-showcase-client.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-showcase-lift.tsx",
+          "to": "components/custom/studio/studio-showcase-lift.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-work.tsx",
+          "to": "components/custom/studio/studio-work.tsx"
+        },
+        {
+          "from": "templates/app/work/page.tsx",
+          "to": "app/work/page.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-order.ts",
+          "to": "components/custom/studio/studio-order.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-order-config.ts",
+          "to": "components/custom/studio/studio-order-config.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-order-mail.ts",
+          "to": "components/custom/studio/studio-order-mail.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-order-send.ts",
+          "to": "components/custom/studio/studio-order-send.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-enquiry.ts",
+          "to": "components/custom/studio/studio-enquiry.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-order-form.tsx",
+          "to": "components/custom/studio/studio-order-form.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-order-page.tsx",
+          "to": "components/custom/studio/studio-order-page.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-pay.ts",
+          "to": "components/custom/studio/studio-pay.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-pay-qr.ts",
+          "to": "components/custom/studio/studio-pay-qr.ts"
+        },
+        {
+          "from": "templates/app/order/page.tsx",
+          "to": "app/order/page.tsx"
+        },
+        {
+          "from": "templates/app/startups/page.tsx",
+          "to": "app/startups/page.tsx"
+        },
+        {
+          "from": "templates/app/api/studio/order/route.ts",
+          "to": "app/api/studio/order/route.ts"
+        },
+        {
+          "from": "templates/app/api/studio/domain/route.ts",
+          "to": "app/api/studio/domain/route.ts"
+        },
+        {
+          "from": "templates/app/api/studio/brief/route.ts",
+          "to": "app/api/studio/brief/route.ts"
+        },
+        {
+          "from": "templates/app/api/studio/currency/route.ts",
+          "to": "app/api/studio/currency/route.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-shades.ts",
+          "to": "components/custom/studio/studio-shades.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-colour-picker.tsx",
+          "to": "components/custom/studio/studio-colour-picker.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-payfast.ts",
+          "to": "components/custom/studio/studio-payfast.ts"
+        },
+        {
+          "from": "templates/app/api/studio/pay/route.ts",
+          "to": "app/api/studio/pay/route.ts"
+        },
+        {
+          "from": "templates/app/api/studio/payfast/notify/route.ts",
+          "to": "app/api/studio/payfast/notify/route.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-rates.ts",
+          "to": "components/custom/studio/studio-rates.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-domain-dns.ts",
+          "to": "components/custom/studio/studio-domain-dns.ts"
+        },
+        {
+          "from": "templates/app/studio/shots",
+          "to": "app/studio/shots"
+        },
+        {
+          "from": "templates/components/custom/studio/fonts",
+          "to": "components/custom/studio/fonts"
+        },
+        {
+          "from": "templates/public/studio/work",
+          "to": "public/studio/work"
+        },
+        {
+          "from": "templates/public/studio/process",
+          "to": "public/studio/process"
+        },
+        {
+          "from": "templates/public/studio/logo",
+          "to": "public/studio/logo"
+        },
+        {
+          "from": "templates/public/studio/brand",
+          "to": "public/studio/brand"
+        },
+        {
+          "from": "templates/public/studio/lift",
+          "to": "public/studio/lift"
+        },
+        {
+          "from": "templates/components/custom/landing/hosting-header-menu.ts",
+          "to": "components/custom/landing/hosting-header-menu.ts"
+        },
+        {
+          "from": "templates/components/custom/landing/hosting-site-metadata.ts",
+          "to": "components/custom/landing/hosting-site-metadata.ts"
+        },
+        {
+          "from": "templates/components/custom/landing/hosting-back-to-top.ts",
+          "to": "components/custom/landing/hosting-back-to-top.ts"
+        },
+        {
+          "from": "templates/rpanel/app/handson/control/rpanel",
+          "to": "app/handson/control/rpanel"
+        },
+        {
+          "from": "templates/rpanel/app/actions/handson/control/rpanel",
+          "to": "app/actions/handson/control/rpanel"
+        },
+        {
+          "from": "templates/rpanel/app/services/control/rpanel",
+          "to": "app/services/control/rpanel"
+        },
+        {
+          "from": "templates/rpanel/components/custom/rpanel",
+          "to": "components/custom/rpanel"
+        },
+        {
+          "from": "templates/rpanel/app/services/control/base.ts",
+          "to": "app/services/control/base.ts"
+        },
+        {
+          "from": "templates/rpanel/components/custom/nav/rpanel-nav.tsx",
+          "to": "components/custom/nav/rpanel-nav.tsx"
+        },
+        {
+          "from": "templates/rpanel/components/ui/toast.tsx",
+          "to": "components/ui/toast.tsx"
+        },
+        {
+          "from": "templates/rpanel/components/ui/use-toast.ts",
+          "to": "components/ui/use-toast.ts"
+        },
+        {
+          "from": "templates/data/legal/terms.md",
+          "to": "data/legal/terms.md"
+        },
+        {
+          "from": "templates/data/legal/privacy.md",
+          "to": "data/legal/privacy.md"
+        },
+        {
+          "from": "templates/components/custom/legal/legal-frame.tsx",
+          "to": "components/custom/legal/legal-frame.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-status.tsx",
+          "to": "components/custom/studio/studio-status.tsx"
+        },
+        {
+          "from": "templates/app/terms/page.tsx",
+          "to": "app/terms/page.tsx"
+        },
+        {
+          "from": "templates/app/status/page.tsx",
+          "to": "app/status/page.tsx"
+        },
+        {
+          "from": "templates/components/custom/site-shell.tsx",
+          "to": "components/custom/site-shell.tsx"
+        },
+        {
+          "from": "templates/components/custom/cortex-auth",
+          "to": "components/custom/cortex-auth"
+        },
+        {
+          "from": "templates/app/portfolio/page.tsx",
+          "to": "app/portfolio/page.tsx"
+        },
+        {
+          "from": "templates/app/portfolio/print/page.tsx",
+          "to": "app/portfolio/print/page.tsx"
+        },
+        {
+          "from": "templates/app/portfolio/download/route.ts",
+          "to": "app/portfolio/download/route.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio.ts",
+          "to": "components/custom/studio/studio-portfolio.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio-load.ts",
+          "to": "components/custom/studio/studio-portfolio-load.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio-page.tsx",
+          "to": "components/custom/studio/studio-portfolio-page.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio-elements.ts",
+          "to": "components/custom/studio/studio-portfolio-elements.ts"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio-spec.tsx",
+          "to": "components/custom/studio/studio-portfolio-spec.tsx"
+        },
+        {
+          "from": "templates/components/custom/studio/studio-portfolio.css",
+          "to": "components/custom/studio/studio-portfolio.css"
+        }
+      ],
+      "dependencies": {
+        "@remixicon/react": "^4.6.0",
+        "@radix-ui/react-toast": "^1.2.15",
+        "next-themes": "^0.4.6",
+        "nodemailer": "^10.3.1",
+        "qrcode": "^1.5.4"
+      },
+      "devDependencies": {
+        "@types/nodemailer": "^8.0.2",
+        "@types/qrcode": "^1.5.5"
+      },
+      "integrations": [
+        {
+          "target": "components/custom/landing/header-menu.ts",
+          "placeholder": "// @rokct-sdk-header-menu-start",
+          "replacement": "  { id: \"hosting-header-menu\", load: () => import(\"@/components/custom/landing/hosting-header-menu\") },"
+        },
+        {
+          "target": "components/custom/landing/site-metadata.ts",
+          "placeholder": "// @rokct-sdk-site-metadata-start",
+          "replacement": "  { id: \"hosting-site-metadata\", load: () => import(\"@/components/custom/landing/hosting-site-metadata\") },"
+        },
+        {
+          "target": "components/custom/landing/back-to-top-style.ts",
+          "placeholder": "// @rokct-sdk-back-to-top-style-start",
+          "replacement": "  { id: \"hosting-back-to-top\", load: () => import(\"@/components/custom/landing/hosting-back-to-top\") },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"Hosting Dashboard\",\n    href: \"/handson/control/rpanel\",\n    icon: RiHardDrive2Line,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"Websites\",\n    href: \"/handson/control/rpanel/websites\",\n    icon: RiGlobalLine,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"Databases\",\n    href: \"/handson/control/rpanel/databases\",\n    icon: RiDatabase2Line,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"Emails\",\n    href: \"/handson/control/rpanel/emails\",\n    icon: RiMailLine,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"FTP\",\n    href: \"/handson/control/rpanel/ftp\",\n    icon: RiFolderLine,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"Backups\",\n    href: \"/handson/control/rpanel/backups\",\n    icon: RiShieldCheckLine,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/nav/rpanel-nav.tsx",
+          "placeholder": "// @rokct-sdk-control-nav-start",
+          "replacement": "  {\n    title: \"Cron Jobs\",\n    href: \"/handson/control/rpanel/cron\",\n    icon: RiTimeLine,\n    roles: HOSTING_ROLES,\n  },"
+        },
+        {
+          "target": "components/custom/landing/landing-redirect.ts",
+          "placeholder": "// @rokct-sdk-landing-redirect-start",
+          "replacement": "  { id: \"hosting-landing-redirect\", to: \"/\" },"
+        }
+      ],
+      "requires": [
+        "app/actions/base/landing.ts",
+        "app/landing/page.tsx",
+        "app/lib/i18n/index.ts",
+        "app/lib/i18n/phrases.ts",
+        "app/lib/session.ts",
+        "app/services/base/platform-gateway.ts",
+        "components/custom/back-to-top.tsx",
+        "components/custom/email-text.tsx",
+        "components/custom/landing/back-to-top-style.ts",
+        "components/custom/landing/back-to-top.ts",
+        "components/custom/landing/legal-links.ts",
+        "components/custom/landing/header-menu.ts",
+        "components/custom/landing/hero-copy.ts",
+        "components/custom/landing/hero-form.ts",
+        "components/custom/landing/landing-config.ts",
+        "components/custom/landing/page-sections.ts",
+        "components/custom/landing/plans-query.ts",
+        "components/custom/landing/site-credit.ts",
+        "components/custom/landing/site-metadata.ts",
+        "components/custom/landing/site-shots.ts",
+        "components/custom/flip-card.tsx",
+        "components/custom/header-auth-slot.tsx",
+        "components/custom/site-credit.tsx",
+        "components/ui/breadcrumb.tsx",
+        "components/ui/button.tsx",
+        "components/ui/card.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/input.tsx",
+        "components/ui/label.tsx",
+        "components/ui/scroll-area.tsx",
+        "components/ui/select.tsx",
+        "components/ui/table.tsx",
+        "components/ui/tabs.tsx",
+        "components/custom/landing/landing-redirect.ts"
+      ]
+    },
+    "sticks": {
+      "_comment": "usesticks.com (RokctAI/sticks-web), work done by hand (Ray 2026-12-27: \"Yes\" to building the pages; agent queue items 896). \"common\": false leaves the top level out: those older pages ask the server for calls it doesn't have. They draw with agent_sdk's work pages (app/handson/work) and call api.hosting.sites.*, which decides who may see and do what.",
+      "common": false,
+      "installs": [
+        {
+          "from": "templates/sticks/app/handson/websites",
+          "to": "app/handson/websites"
+        },
+        {
+          "from": "templates/sticks/app/lib/i18n/sdk/hosting.json",
+          "to": "app/lib/i18n/sdk/hosting.json"
+        }
+      ],
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/websites\", label: \"My websites\" },"
+        }
+      ],
+      "requires": [
+        "app/handson/home-format.ts",
+        "app/handson/person.ts",
+        "app/handson/sidebar-client.tsx",
+        "app/handson/work/amounts.ts",
+        "app/handson/work/ask.tsx",
+        "app/handson/work/parts.tsx",
+        "app/handson/work/place.ts",
+        "app/handson/work/result.ts",
+        "app/handson/work/when.ts",
+        "app/lib/i18n/index.ts",
+        "app/lib/i18n/phrases.ts"
+      ]
+    }
+  },
+  "_comment": {
+    "about": "The Next.js half of the hosting product (hosting/frappe is the Frappe half since 1.3.0: the rPanel hosting backend, composed by the rPanel Frappe shell, plus the six Hosting Subscription Plan seed records and their Items). Ray, 2026-09-09: hosting is \"a seperate frontend for rokctapp, but it points to control site. just hosting focused and filter subscriptions to show only hosting related\" - and rokctapp's own storefront filters those same plans out (agent_sdk 1.10.0). hosting/docs/spec.md: rpanel stays a standalone product; for the hosting shell this SDK is a STOREFRONT on the control site plus, since 1.2.0, the signed-in rpanel control pages; there is still no signed-in home. Those control pages compose into the hosting shell, not rokctapp (Ray, 2026-09-26: \"rokctai_frontend loses hosting sdk. hosting web app shell gets it\"): app/handson/control/rpanel/** (with its own layout.tsx - role gate on HOSTING_ROLES, the nav, the toaster), their actions and services, components/custom/rpanel/**, and what the shell lacked for them - app/services/control/base.ts (ControlBaseService/routeControlCmd over base_sdk's platformCall, pinned to the control site), components/custom/nav/rpanel-nav.tsx (the seven entries injected at its // @rokct-sdk-control-nav-start marker) and the components/ui toast primitive + use-toast hook. There is no app_type.rokctapp block any more; rokctapp does not compose this SDK. It is the hosting shell's home SDK (core/utils/frappe/composer/hosting.json flags it home_sdk: true, beside telemetry_sdk, base_sdk and auth_sdk; no agent_sdk, whose integrations are unconditional and flip the shell AI-first), so it owns app/page.tsx (since 1.4.0 it renders the ROKCT studio home from components/custom/studio/** - every service with its price, two portfolio proofs, the price table in rand at a fixed R18.50 to the dollar with a ZAR/USD switch, the five phases and the WhatsApp line - with its portfolio images installed at public/studio/work/ and, since 1.5.0, the \"how we design\" section's option thumbnails (four projects - Polaris, South River, Supacharge and the studio itself - options A to C each in light and dark, every one a finished direction in that client's identity rendered from a working page's first screen, the picked one the built site) at public/studio/process/, and its three faces loaded through next/font by components/custom/studio/studio-fonts.ts: Newsreader and Hanken Grotesk from next/font/google, Big Shoulders Display from next/font/local with its four OFL woff2 weights (500-800) under components/custom/studio/fonts/, because next/font/google only carries the newer optical-size Big Shoulders family, whose widths differ; the control-site plans storefront stays at base_sdk's composed /landing; there is no signed-in home to send anyone to) and fills every seam base_sdk's landing host offers with ONE registered module each: components/custom/landing/hosting-hero-copy.ts at // @rokct-sdk-hero-copy-start (base_sdk >= 1.6.0's hero-copy.ts; the three things every plan is sized by cycle as the headline, the trust line states the two facts all six plans share), hosting-hero-form.tsx at // @rokct-sdk-hero-form-start (base_sdk >= 1.7.0's hero-form.ts; two calls to action and no input, as lms-hero-form.tsx: the sign-up and the pricing section - the base hero draws no call to action of its own without a registered body), hosting-features-section.tsx and hosting-pricing-section.tsx at // @rokct-sdk-page-sections-start (base_sdk >= 1.11.0's page-sections.ts; the pricing section declares meta.renders over the prefetched rows so the section and its Pricing nav stop drop together when the control site returns none), hosting-header-menu.ts at // @rokct-sdk-header-menu-start (base_sdk >= 1.14.0's header-menu.ts; two anchors, features and pricing, resolved against the page's live nav; no groups, and no actions because base's header already draws Log in and Sign up; since 1.0.1 brand: { logo: \"none\" }, base_sdk >= 1.21.0's HeaderMenu.brand - the home SDK declares whether the header shows a logo, Ray 2026-09-09 14:15Z, and hosting has no icon yet, so the header draws the wordmark alone), hosting-site-metadata.ts at // @rokct-sdk-site-metadata-start (base_sdk >= 1.15.0's site-metadata.ts; declares its own SiteMetadataCopy-shaped interface rather than importing base's, as lms and agent do; no icon, so base_sdk >= 1.17.0's generated letter favicon applies), and hosting-plans-query.ts at // @rokct-sdk-plans-query-start (base_sdk >= 1.9.0's plans-query.ts; LANDING_CONFIG.plansQuery with ONE filter laid over its payload, [\"plan_category\", \"=\", \"Hosting\"], the inclusive mirror of agent-plans-query.ts; no plan id or name anywhere in the filter). Their copy is components/custom/landing/hosting-page-sections.ts and the hero and metadata modules; every claim is a fact from hosting/frappe/src/fixtures (plan tiers, website/database/storage sizes, the feature lines, the 14-day trial, USD, monthly and yearly billing) or hosting/frappe/README.md, and nothing a source does not carry is said. Colours route through the shell's theme tokens (bg-primary, text-primary-foreground, the zinc surfaces), never a literal brand colour. The base_sdk floor is 1.21.0 (since 1.0.1): hosting-header-menu.ts declares HeaderMenu.brand, which base_sdk 1.21.0 added, and against an older base the field is unknown to the registry's type and the compose fails to type-check. 1.0.0's floor was 1.19.0: the home_sdk composer (protocol #390) injects only the home SDK's line at the single-answer markers (header-menu, hero-form, plans-query, site-metadata) and base 1.19.0 is the version that shipped with it on the rokctai_frontend refresh; every other registry this SDK targets exists from 1.15.0 (1.17.0 for the generated favicon this SDK relies on by shipping no icon). base_sdk composes first, auth_sdk before this SDK because the landing's sign-up and login links are its routes.",
+    "app/actions/base/landing.ts": "installed by base_sdk >= 1.5.0 (LandingPlan, the plan row type hosting-pricing-section.tsx reads)",
+    "components/custom/landing/landing-config.ts": "installed by base_sdk >= 1.9.0 (LANDING_CONFIG.plansQuery and LandingPlansQuery for hosting-plans-query.ts; planSignupUrl for hosting-pricing-section.tsx)",
+    "components/custom/landing/hero-copy.ts": "installed by base_sdk >= 1.6.0 (the hero copy registry the hosting-hero-copy integration targets; HeroCopy for hosting-hero-copy.ts)",
+    "components/custom/landing/hero-form.ts": "installed by base_sdk >= 1.7.0 (the hero body registry the hosting-hero-form integration targets; HeroFormProps for hosting-hero-form.tsx)",
+    "components/custom/landing/page-sections.ts": "installed by base_sdk >= 1.11.0 (the registry the two section integrations target; PageSectionMeta/PageSectionProps for the section templates; >= 1.11.0 because hosting-pricing-section.tsx declares PageSectionMeta.renders)",
+    "components/custom/landing/header-menu.ts": "installed by base_sdk >= 1.21.0 (HeaderMenu and its brand declaration, the shape hosting-header-menu.ts fills, and the registry its integrations line targets; the registry and the header that renders it exist from 1.14.0, HeaderMenu.brand from 1.21.0)",
+    "components/custom/landing/site-metadata.ts": "installed by base_sdk >= 1.15.0 (the site-metadata registry the hosting-site-metadata integration targets; hosting-site-metadata.ts imports nothing from it, so against an older base the installer only skips the line)",
+    "components/custom/landing/plans-query.ts": "installed by base_sdk >= 1.9.0 (the plans-query registry the hosting-plans integration targets)",
+    "app/landing/page.tsx": "installed by base_sdk >= 1.5.0 (the composed plans storefront; until 1.3.1 app/page.tsx redirected every visitor here, since 1.4.0 app/page.tsx is the studio home)",
+    "app_type": "Since 1.2.0 the manifest carries ONE app_type block, 'hosting' (1.1.0 had a second, 'rokctapp', which installed the rpanel pages into RokctAI_frontend; Ray, 2026-09-26: \"rokctai_frontend loses hosting sdk. hosting web app shell gets it\", so that block is gone and its installs moved here). 'hosting' is the storefront exactly as 1.0.x shipped it (templates/app, templates/components) plus the rpanel control panel under templates/rpanel/ at their host paths: app/handson/control/rpanel/** (pages and a layout.tsx that gates on HOSTING_ROLES and renders the nav and toaster), app/actions/handson/control/rpanel/**, app/services/control/rpanel/**, app/services/control/base.ts, components/custom/rpanel/**, components/custom/nav/rpanel-nav.tsx and components/ui/toast.tsx + use-toast.ts. The seven Hosting nav entries are injected at the // @rokct-sdk-control-nav-start marker in rpanel-nav.tsx, which this SDK installs itself (the shell has no /handson layout to host it); HOSTING_ROLES and the Remixicon icons are imported there. A rokctapp host is not a persona here, so this SDK installs nothing top-level into one.",
+    "components/custom/email-text.tsx": "installed by base_sdk >= 1.82.0 (EmailText: words with every email address in them hidden from bots; the order and terms pages draw the orders address with it).",
+    "components/custom/back-to-top.tsx": "installed by base_sdk >= 1.56.0 (BackToTop with the framed scope and the --back-to-top-* variables; the studio home mounts it inside .st since hosting_sdk 1.7.0). Its look is the studio's own: components/custom/landing/hosting-back-to-top.ts, registered at base's back-to-top-style.ts registry (base_sdk >= 1.56.0), names the studio tokens; studio.css keeps its .st button reset off the button.",
+    "components/custom/landing/back-to-top-style.ts": "installed by base_sdk >= 1.56.0: the Back to top style registry; hosting_sdk registers the studio's style there (hosting-back-to-top.ts) since 1.7.0.",
+    "components/custom/site-credit.tsx": "installed by base_sdk >= 1.54.0 (SiteCredit, which the studio footer draws since hosting_sdk 1.5.1)",
+    "components/custom/landing/site-credit.ts": "installed by base_sdk >= 1.54.0 (the site credit's rules, imported by site-credit.tsx)",
+    "components/custom/landing/site-shots.ts": "installed by base_sdk >= 1.55.0 (the site-shots manifest and image checks app/studio/shots/[site]/[file]/route.ts applies to each client site's /site-shots/). hosting_sdk 1.6.0 therefore needs base_sdk >= 1.55.0",
+    "components/custom/flip-card.tsx": "installed by base_sdk >= 1.58.0 (FlipCard, the tutor-card flip lms_sdk drew as LmsFlipCard, moved to base so every shell shares it; the studio portfolio card turns over to its logo process with it, layout=\"stack\"). hosting_sdk 1.8.0 therefore needs base_sdk >= 1.58.0",
+    "app/services/control/base.ts": "shipped by this SDK for the hosting shell (in rokctapp the file is host-owned). Same ControlBaseService / routeControlCmd surface as RokctAI_frontend's copy, but over base_sdk's platformCall pinned to the control site (NEXT_PUBLIC_FRAPPE_URL or ROKCT_BASE_URL), because the hosting shell has no app/lib/gateway-rpc.ts and its getControlClient() returns a { app, call } adapter rather than a FrappeApp.",
+    "components/custom/header-auth-slot.tsx": "installed by base_sdk >= 1.60.0 (HeaderAuthSlot: the header's Log in / Sign up slot, filled by the SDK that owns sign-in - auth_sdk >= 1.11.0 - and empty without one). StudioHeader renders it on the bar (.hd-r, before WhatsApp us) and at the end of the phone menu (.mnav) with the studio's own classes (Ray, 2026-11-01: sites that compose auth_sdk show Log in / Sign up in the header). hosting_sdk 1.16.0 therefore needs base_sdk >= 1.60.0",
+    "studio order flow": "Since 1.18.0: /order (app/order/page.tsx, components/custom/studio/studio-order-page.tsx and studio-order-form.tsx) posts the studio order form to app/api/studio/order/route.ts, which checks it on the server (studio-order.ts: fields, Terms, a simple per-instance rate limit), builds the order and the client acknowledgement (studio-order-mail.ts) and sends both over SMTP through our own mail VPS with nodemailer (studio-order-send.ts; no Rokct SDK carried a mail helper, so nodemailer and @types/nodemailer are this SDK's npm deps; no third-party mail API). Settings are environment variables only (studio-order-config.ts): SMTP_HOST (default mail.rokct.ai), SMTP_PORT (default 587), SMTP_USER, SMTP_PASS, STUDIO_MAIL_FROM and the optional STUDIO_ORDERS_EMAIL override. The orders address is orders@<the host the site is served on, without www.>, worked out per request; *.vercel.app, localhost and IP hosts fall back to orders@rokct.ai. Without SMTP_USER and SMTP_PASS the form answers 503 with a plain message and a WhatsApp button; it never crashes. Since 1.19.0 the form is a five-step stepper with a live price read only from studio-copy.ts (STUDIO_PRICE_ROWS, STUDIO_DEAL_ZAR, STUDIO_ADDONS); after the order email it can send the browser to PayFast with a plain form POST (studio-pay.ts, the only gateway code; NEXT_PUBLIC_PAYFAST_MERCHANT_ID, NEXT_PUBLIC_PAYFAST_MERCHANT_KEY, NEXT_PUBLIC_PAYFAST_SANDBOX; empty id or key hides the pay button). Since 1.22.0: /startups (app/startups/page.tsx) renders the same StudioOrder form with startup copy; the form posts source=order|startups, the email states the page, and PayFast returns the client to the page the order was placed on (STUDIO_PAY_RETURN_PATHS allowlist, /order otherwise).",
+    "components/custom/landing/landing-redirect.ts": "installed by base_sdk >= 1.75.0 (the landing-redirect registry the hosting-landing-redirect integration targets: /landing goes to the studio home)"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "name": "crm_sdk",
+  "version": "1.2.0",
+  "installs": [
+    {
+      "from": "templates/app/handson/all/crm",
+      "to": "app/handson/all/crm"
+    },
+    {
+      "from": "templates/app/actions/handson/all/crm",
+      "to": "app/actions/handson/all/crm"
+    },
+    {
+      "from": "templates/app/services/all/crm",
+      "to": "app/services/all/crm"
+    },
+    {
+      "from": "templates/components/handson/activity-timeline.tsx",
+      "to": "components/handson/activity-timeline.tsx"
+    },
+    {
+      "from": "templates/components/handson/generic-form.tsx",
+      "to": "components/handson/generic-form.tsx"
+    },
+    {
+      "from": "templates/components/handson/kanban-board.tsx",
+      "to": "components/handson/kanban-board.tsx"
+    },
+    {
+      "from": "templates/components/handson/view-toggle.tsx",
+      "to": "components/handson/view-toggle.tsx"
+    },
+    {
+      "from": "templates/components/handson/dashboard",
+      "to": "components/handson/dashboard"
+    },
+    {
+      "from": "templates/components/handson/leads",
+      "to": "components/handson/leads"
+    },
+    {
+      "from": "templates/components/handson/deals",
+      "to": "components/handson/deals"
+    },
+    {
+      "from": "templates/components/handson/contacts",
+      "to": "components/handson/contacts"
+    },
+    {
+      "from": "templates/components/handson/organizations",
+      "to": "components/handson/organizations"
+    },
+    {
+      "from": "templates/components/handson/contracts",
+      "to": "components/handson/contracts"
+    },
+    {
+      "from": "templates/components/handson/issue-form.tsx",
+      "to": "components/handson/issue-form.tsx"
+    },
+    {
+      "from": "templates/components/handson/issue-list.tsx",
+      "to": "components/handson/issue-list.tsx"
+    },
+    {
+      "from": "templates/components/handson/support-extras-components.tsx",
+      "to": "components/handson/support-extras-components.tsx"
+    },
+    {
+      "from": "templates/components/custom/CompetitorMap.tsx",
+      "to": "components/custom/CompetitorMap.tsx"
+    },
+    {
+      "from": "templates/app/lib/i18n/sdk/crm.json",
+      "to": "app/lib/i18n/sdk/crm.json"
+    }
+  ],
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@tanstack/react-table": "^8.21.3",
+    "date-fns": "^4.1.0",
+    "@remixicon/react": "^4.6.0",
+    "react-hook-form": "^7.68.0",
+    "recharts": "^2.15.4",
+    "sonner": "^2.0.7",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {},
+  "integrations": [
+    {
+      "target": "app/handson/sidebar-client.tsx",
+      "placeholder": "// @rokct-sdk-nav-start",
+      "replacement": "  { href: \"/handson/all/crm/dashboard\", label: \"CRM\" },"
+    }
+  ],
+  "requires": [
+    "app/actions/handson/all/accounting/inventory/item.ts",
+    "app/actions/handson/all/accounting/selling/sales_order.ts",
+    "app/actions/handson/all/workspace/communication.ts",
+    "app/lib/client.ts",
+    "app/lib/gateway-rpc.ts",
+    "app/lib/i18n/index.ts",
+    "app/lib/roles.ts",
+    "app/lib/role_constants.ts",
+    "app/services/common/base.ts",
+    "components/ui/avatar.tsx",
+    "components/ui/badge.tsx",
+    "components/ui/button.tsx",
+    "components/ui/card.tsx",
+    "components/ui/checkbox.tsx",
+    "components/ui/data-table.tsx",
+    "components/ui/dialog.tsx",
+    "components/ui/dropdown-menu.tsx",
+    "components/ui/form.tsx",
+    "components/ui/input.tsx",
+    "components/ui/label.tsx",
+    "components/ui/radio-group.tsx",
+    "components/ui/scroll-area.tsx",
+    "components/ui/select.tsx",
+    "components/ui/switch.tsx",
+    "components/ui/table.tsx",
+    "components/ui/tabs.tsx",
+    "components/ui/textarea.tsx",
+    "components/ui/loading-shapes.tsx",
+    "app/lib/stored-time.ts",
+    "components/ui/stored-time.tsx"
+  ],
+  "app_type": {
+    "sticks": {
+      "_comment": "usesticks.com (RokctAI/sticks-web), work done by hand (Ray 2026-12-27: \"Yes\" to building the pages; agent queue items 347, 860 and 861). \"common\": false leaves the top level out: those older pages ask the server for calls it doesn't have. They draw with agent_sdk's work pages (app/handson/work) and call api.crm.enquiries.* and api.crm.bookings.*, which decides who may see and do what.",
+      "common": false,
+      "installs": [
+        {
+          "from": "templates/sticks/app/handson/enquiries",
+          "to": "app/handson/enquiries"
+        },
+        {
+          "from": "templates/sticks/app/handson/bookings",
+          "to": "app/handson/bookings"
+        },
+        {
+          "from": "templates/sticks/app/lib/i18n/sdk/crm.json",
+          "to": "app/lib/i18n/sdk/crm.json"
+        }
+      ],
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/enquiries\", label: \"Enquiries\" },\n  { href: \"/handson/bookings\", label: \"Bookings\" },"
+        }
+      ],
+      "requires": [
+        "app/handson/home-format.ts",
+        "app/handson/person.ts",
+        "app/handson/sidebar-client.tsx",
+        "app/handson/work/amounts.ts",
+        "app/handson/work/ask.tsx",
+        "app/handson/work/parts.tsx",
+        "app/handson/work/place.ts",
+        "app/handson/work/result.ts",
+        "app/handson/work/when.ts",
+        "app/lib/i18n/index.ts",
+        "app/lib/i18n/phrases.ts"
+      ]
+    }
+  }
+}

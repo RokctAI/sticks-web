@@ -1,0 +1,71 @@
+{
+  "name": "subscriptions_sdk",
+  "version": "1.3.1",
+  "installs": [
+    { "from": "templates/app/handson/all/subscriptions", "to": "app/handson/all/subscriptions" },
+    { "from": "templates/app/actions/handson/all/subscriptions", "to": "app/actions/handson/all/subscriptions" },
+    { "from": "templates/app/services/all/subscriptions", "to": "app/services/all/subscriptions" },
+    { "from": "templates/app/admin/marketing/packages/page.tsx", "to": "app/admin/marketing/packages/page.tsx" },
+    { "from": "templates/app/manager/business/subscriptions/page.tsx", "to": "app/manager/business/subscriptions/page.tsx" },
+    { "from": "templates/app/lib/i18n/sdk/subscriptions.json", "to": "app/lib/i18n/sdk/subscriptions.json" }
+  ],
+  "app_type": {
+    "sticks": {
+      "_comment": "usesticks.com (RokctAI/sticks-web): a business's own plan, what it paid, and changing the plan (queue items 349 and 706). \"common\": false leaves the old shop pages of the top level out. They draw with agent_sdk's work pages (app/handson/work) and call tenant.api.my_plan, change_my_plan and keep_my_plan.",
+      "common": false,
+      "installs": [
+        { "from": "templates/sticks/app/handson/plan", "to": "app/handson/plan" },
+        { "from": "templates/sticks/app/lib/i18n/sdk/subscriptions.json", "to": "app/lib/i18n/sdk/subscriptions.json" }
+      ],
+      "integrations": [
+        {
+          "target": "app/handson/sidebar-client.tsx",
+          "placeholder": "// @rokct-sdk-nav-start",
+          "replacement": "  { href: \"/handson/plan\", label: \"Your plan\" },"
+        }
+      ],
+      "requires": [
+        "app/handson/home-format.ts",
+        "app/handson/person.ts",
+        "app/handson/sidebar-client.tsx",
+        "app/handson/work/amounts.ts",
+        "app/handson/work/parts.tsx",
+        "app/handson/work/result.ts",
+        "app/lib/i18n/index.ts",
+        "app/lib/i18n/phrases.ts",
+        "components/custom/post-to.ts"
+      ]
+    }
+  },
+  "dependencies": { "@remixicon/react": "^4.6.0", "sonner": "^2.0.7" },
+  "devDependencies": {},
+  "integrations": [
+    {
+      "target": "app/handson/sidebar-client.tsx",
+      "placeholder": "// @rokct-sdk-nav-start",
+      "replacement": "  { href: \"/handson/all/subscriptions\", label: \"Subscription\" },"
+    }
+  ],
+  "requires": [
+    "app/(auth)/auth.ts",
+    "app/actions/merchants/business.ts",
+    "app/actions/promotions/admin/marketing.ts",
+    "app/lib/client.ts",
+    "app/lib/i18n/index.ts",
+    "app/services/common/base.ts",
+    "components/ui/badge.tsx",
+    "components/ui/button.tsx",
+    "components/ui/card.tsx",
+    "components/ui/loading-shapes.tsx",
+    "components/ui/progress.tsx",
+    "lib/utils.ts"
+  ],
+  "_comment": {
+    "app/actions/promotions/admin/marketing.ts": "commerce/promotions SDK (commerce PR #116; was app/actions/paas/admin/marketing.ts in the shell)",
+    "app/actions/merchants/business.ts": "commerce/merchants SDK (commerce PR #116; was app/actions/paas/business.ts in the shell)",
+    "components/ui/badge.tsx": "host shell",
+    "components/ui/button.tsx": "host shell",
+    "components/ui/card.tsx": "host shell",
+    "lib/utils.ts": "host shell"
+  }
+}

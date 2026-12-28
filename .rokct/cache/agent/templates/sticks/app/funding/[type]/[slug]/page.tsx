@@ -23,6 +23,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import { EmailText } from "@/components/custom/email-text";
 import { FundingOffer } from "@/components/custom/landing/funding-offer.client";
 import { FundingFrame, FundingPitch, FundingStickHelp, FUNDING_WORDS } from "@/components/custom/landing/funding";
 import { STICKS_SIGN_UP } from "@/components/custom/landing/sticks-landing-config";
@@ -138,7 +139,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
             {lines.map((f) => (
               <div key={f.label}>
                 <dt>{tx(f.label)}</dt>
-                <dd>{f.href ? <a href={f.href} rel="noopener" target="_blank">{f.value}</a> : f.value}</dd>
+                <dd>{f.href ? <a href={f.href} rel="noopener" target="_blank">{f.value}</a> : <EmailText text={f.value} link={false} />}</dd>
               </div>
             ))}
           </dl>
@@ -148,7 +149,7 @@ export default async function FundingItemPage({ params }: { params: Promise<Para
               <ol className="fund-docs">
                 {docs.map((d) => (
                   <li key={d.url}>
-                    <a href={d.url} rel="noopener" target="_blank">{d.title}</a>
+                    <a href={d.url} rel="noopener" target="_blank"><EmailText text={d.title} link={false} /></a>
                   </li>
                 ))}
               </ol>

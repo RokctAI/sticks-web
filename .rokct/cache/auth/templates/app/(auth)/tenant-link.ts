@@ -83,6 +83,8 @@ export interface TenantLinkRecord {
    * are accepted. `null` when the record exists but names no site yet.
    */
   siteName: string | null;
+  /** The server already refused this email and password: no sign-in is tried. */
+  refused?: boolean;
 }
 
 /** What a successful login produced and wants remembered. */
@@ -113,8 +115,18 @@ export interface TenantLink {
    * is the site to sign in against when the form named none, and the
    * PRESENCE of a record is what decides whether [rememberLogin] is called
    * at all. The drizzle implementation answers `null` for "no row".
+   *
+   * `password` is what the form sent, for a link whose server tells the site
+   * only to someone who can sign in there (./tenant-link-one-site.ts).
    */
-  resolveLink(email: string): Promise<TenantLinkRecord | null>;
+  resolveLink(email: string, password?: string): Promise<TenantLinkRecord | null>;
+
+  /**
+   * Whether a sign-in may name `site` itself (the form's `site_name`). Unset:
+   * any site. A link that knows its sites answers false for the rest, so the
+   * password is never sent anywhere else.
+   */
+  allowsSite?(site: string): boolean;
 
   /**
    * Remember the keys and site a login produced, for an email that
@@ -159,7 +171,7 @@ export const TENANT_LINK: TenantLinkEntry[] = [
 ];
 
 /**
- * The built-ins, by the name `ROKCT_TENANT_LINK` selects them with. Both are
+ * The built-ins, by the name `ROKCT_TENANT_LINK` selects them with. All are
  * reached by dynamic import so that selecting one does not EVALUATE the
  * other: "single-tenant" must never pull `@/db` into the module graph it
  * runs, which is the whole point of the seam.
@@ -167,6 +179,7 @@ export const TENANT_LINK: TenantLinkEntry[] = [
 const BUILT_IN: Record<string, () => Promise<TenantLinkModule>> = {
   database: () => import("./tenant-link-database"),
   "single-tenant": () => import("./tenant-link-single"),
+  "one-site": () => import("./tenant-link-one-site"),
 };
 
 /**

@@ -60,8 +60,15 @@ export const STICKS_NAV = [
   { href: "/funding", label: "Funding" },
 ] as const;
 
+/** Where people write to us (Ray 2026-12-22: "Use help@", item 408). In two parts, drawn with base_sdk's HiddenEmail: never write it in one piece. */
+export const STICKS_HELP = { name: "help", site: "usesticks.com" } as const;
+
 /** Blog lives in the footer, not the header (Ray 2026-12-14, queue 55: more header buttons cut things off). */
-export const STICKS_FOOTER_LINKS = [{ href: "/blog", label: "Blog" }] as const;
+export const STICKS_FOOTER_LINKS = [
+  { href: "/blog", label: "Blog" },
+  { href: "/legal/terms", label: "Terms" },
+  { href: "/legal/privacy", label: "Privacy" },
+] as const;
 
 export const STICKS_HEADER = {
   home: "Sticks home",
@@ -70,8 +77,7 @@ export const STICKS_HEADER = {
   getApp: "Get the app",
   /** Phones (queue 64): the shorter label. */
   getAppShort: "Get app",
-  /** Phones (queue 64): the account button, and the hint shown by itself until it is used. */
-  account: "Account",
+  /** Phones: the hint beside Sign up in the menu. */
   startHere: "Start here",
   /** The Get the app menu (Ray, 2026-12-08 proposal render). */
   menu: [
@@ -133,7 +139,8 @@ export const STICKS_ASK_AD = {
       no: "Not now",
       yes: "Call",
       calling: "Calling Mokoena Supplies...",
-      done: "Price confirmed: R18 400 a month.",
+      // One piece: a hard space in the amount, and \u2060 (word joiner) so no line breaks after the slash.
+      done: "Price confirmed: R18\u00a0400/\u2060pm.",
     },
   },
 };
@@ -235,13 +242,32 @@ export const STICKS_UNDER = {
 export const STICKS_PRICING = {
   title: "Pricing.",
   body: "One plan for the whole team. As many Sticks as you need.",
-  per: { Month: "a month", Year: "a year", Week: "a week", Day: "a day" } as Record<string, string>,
+  /** Straight after the price. A month is "/pm" in both languages (Ray 2026-12-22: just use "/pm"). */
+  per: { Month: "/pm", Year: "/year", Week: "a week", Day: "a day" } as Record<string, string>,
+  /** The choice above the cards (Ray 2026-12-23: "i dont see annual prices"). */
+  choice: "How you pay",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  /** Under a yearly price, when the hub's own two prices make it cheaper than twelve months. */
+  yearFor: "12 months for the price of {months}",
+  /** A plan paid by the year, where only names show (the business sign-up). */
+  yearName: "{plan}, yearly",
   trial: "{days}-day free trial",
   cta: "Start free trial",
   ctaFree: "Start free",
   storage: "{gb} GB for photos and files",
   tenders: "Finds and drafts tenders",
   shared: "Unlimited Sticks, one shared credit pool",
+  /** Once credits are counted (queue item 772): how many, on the card and at the sign-up. */
+  unlimited: "Unlimited Sticks",
+  credits: "{n} credits a month, shared by all",
+  trialCredits: "{days}-day free trial, {n} credits",
+  whatCredits: "Credits are what your Sticks think with. New ones come every month, and you can top up any time.",
+  /** Under the sign-up's plan box (queue item 687): PayFast takes rand, whatever currency the page shows. */
+  payRand: "{price}, paid in rand.",
+  payRandTrial: "{days} days free, then {price}, paid in rand.",
+  signUpCredits: "{n} credits a month for your Sticks.",
+  signUpCreditsTrial: "{trial} credits for the free days, then {n} a month.",
 };
 
 export const STICKS_FEED = {
@@ -304,7 +330,7 @@ export const STICKS_ASK = {
     ],
     you: { name: "You", did: "decide" },
     why: "Tumi drafted an email to the municipality with the bid pack, as Kabelo asked. Send it?",
-    to: ["To", "bids@joburg.city"] as [string, string],
+    to: ["To", { name: "bids", site: "joburg.city" }] as [string, { name: string; site: string }],
     subject: ["Subject", "Johannesburg ICT bid pack"] as [string, string],
     body: "Good day, please find our bid pack attached. Regards, Acme",
     attachment: "bid-pack.pdf",
@@ -412,6 +438,42 @@ export const FEED_START_MINUTES = 9 * 60 + 12;
 export function feedTime(minutes: number): string {
   const m = ((Math.round(minutes) % 1440) + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+/**
+ * An amount in its currency, "R 1 800". The thousands' space is set here: servers and browsers don't agree on it
+ * ("R 1 800" and "R 1,800"), and a page that reads differently in the two is drawn a second time.
+ */
+export function moneyText(amount: number, currency: string, decimals = 0): string {
+  return new Intl.NumberFormat("en-ZA", { style: "currency", currency, minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false })
+    .format(amount)
+    .replace(/\d+/, (whole) => whole.replace(/\B(?=(\d{3})+$)/g, "\u00a0"))
+    .replace(/,(?=\d+$)/, ".");
+}
+
+/** 1,200 credits, as the signed-in pages write them. */
+export const creditCount = (n: number) => n.toLocaleString("en-US");
+
+/** What joins a price to its period: "$20/pm", but "$5 a week". */
+export function perGap(per: string): string {
+  return per.startsWith("/") ? "" : " ";
+}
+
+/** A price and its period in words: "$20/pm". Draw it where it can't wrap. */
+export function pricePer(money: string, per: string): string {
+  return `${money}${perGap(per)}${per}`;
+}
+
+/** How many months' money a year costs, part months counted whole; null when a year is no cheaper than twelve. */
+export function yearInMonths(month: number, year: number): number | null {
+  if (!(month > 0) || !(year > 0)) return null;
+  const months = Math.ceil(year / month - 1e-9);
+  return months < 12 ? months : null;
+}
+
+/** The hub's name of a plan paid by the year: what the sign-up's list and a yearly card's button carry. */
+export function yearlyPlan(plan: string): string {
+  return `${plan} (Yearly)`;
 }
 
 /** `{name}` placeholders filled from `values`; an unknown key is left as written. */

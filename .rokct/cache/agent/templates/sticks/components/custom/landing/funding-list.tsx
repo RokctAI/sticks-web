@@ -29,10 +29,13 @@
 // address in the browser stays /funding?... and every link below is
 // unchanged.
 
-import Link from "next/link";
+import { Fragment } from "react";
 
 import { FundingCard, FundingFrame, FundingPitch, FUNDING_WORDS } from "@/components/custom/landing/funding";
-import { FundingFilterForm } from "@/components/custom/landing/funding-filter.client";
+import { FundingFilterForm, FundingFilterOff } from "@/components/custom/landing/funding-filter.client";
+import { FundingMore } from "@/components/custom/landing/funding-more.client";
+import { FundingNew } from "@/components/custom/landing/funding-new.client";
+import { cardPart } from "@/components/custom/landing/funding-place";
 import { FundingShare } from "@/components/custom/landing/funding-share.client";
 import { tx } from "@/app/lib/i18n/phrases";
 import { OpportunityPublicService } from "@/app/services/public/opportunities";
@@ -123,7 +126,8 @@ export async function FundingList({ params }: { params: FundingParams }) {
   const moreHref = (kind: OpportunityKind) => {
     const q = keepFilters();
     for (const l of lists) if (counts[l.kind] > FIRST || l.kind === kind) q.set(l.kind, String(l.kind === kind ? counts[l.kind] + STEP : counts[l.kind]));
-    return `/funding?${q.toString()}#${kind}`;
+    // With no script this lands where the new cards start; with one, funding-more.client.tsx keeps the place.
+    return `/funding?${q.toString()}#${cardPart(kind, counts[kind])}`;
   };
   // Back to the first six of this list (Ray 2026-12-08: "more but not less").
   const lessHref = (kind: OpportunityKind) => {
@@ -184,9 +188,9 @@ export async function FundingList({ params }: { params: FundingParams }) {
                   {([["q", filters.q], ["place", filters.place], ["type", filters.type]] as const)
                     .filter(([, v]) => v)
                     .map(([key, v]) => (
-                      <Link key={key} className="fund-pick" href={dropHref(kind, key)} scroll={false} aria-label={`${tx("Remove")} ${v}`}>
+                      <FundingFilterOff key={key} kind={kind} className="fund-pick" href={dropHref(kind, key)} label={`${tx("Remove")} ${v}`}>
                         <b>{key === "q" ? `“${v}”` : v}</b> <span aria-hidden="true">×</span>
-                      </Link>
+                      </FundingFilterOff>
                     ))}
                   <label htmlFor={`fund-f-${kind}`} className="btn btn-line btn-sm" role="button">{tx("Filter")}</label>
                 </div>
@@ -204,30 +208,27 @@ export async function FundingList({ params }: { params: FundingParams }) {
                   </select>
                 ) : null}
                 <button className="btn btn-ink btn-sm" type="submit">{tx("Apply")}</button>
-                {filters.on ? <Link className="fund-clear" href={clearHref(kind)} scroll={false}>{tx("Clear")}</Link> : null}
+                {filters.on ? <FundingFilterOff kind={kind} className="fund-clear" href={clearHref(kind)}>{tx("Clear")}</FundingFilterOff> : null}
               </FundingFilterForm>
               {items.length === 0 ? (
                 <p className="fund-empty">{tx("Nothing open right now. A Stick would tell you the day one opens.")}</p>
               ) : (
                 <div className="fund-grid">
-                  {items.slice(0, n).map((item) => (
-                    <FundingCard key={item.slug} item={item} />
+                  {items.slice(0, n).map((item, i) => (
+                    <Fragment key={item.slug}>
+                      {n > FIRST && i >= FIRST && (n - i) % STEP === 0 ? <FundingNew list={kind} index={i} word={tx("New")} /> : null}
+                      <FundingCard item={item} id={n > FIRST && i === n - STEP ? cardPart(kind, i) : undefined} />
+                    </Fragment>
                   ))}
                 </div>
               )}
               {left > 0 || n > FIRST ? (
-                <div className="fund-more">
-                  {left > 0 ? (
-                    <Link className="btn btn-line btn-sm" href={moreHref(kind)} scroll={false}>
-                      {tx("Show")} {Math.min(STEP, left)} {tx("more")} · {left} {tx("left")}
-                    </Link>
-                  ) : null}
-                  {n > FIRST ? (
-                    <Link className="btn btn-line btn-sm" href={lessHref(kind)} scroll={false}>
-                      {tx("Show less")}
-                    </Link>
-                  ) : null}
-                </div>
+                <FundingMore
+                  list={kind}
+                  count={Math.min(n, items.length)}
+                  more={left > 0 ? { href: moreHref(kind), label: `${tx("Show")} ${Math.min(STEP, left)} ${tx("more")} · ${left} ${tx("left")}` } : null}
+                  less={n > FIRST ? { href: lessHref(kind), label: tx("Show less") } : null}
+                />
               ) : null}
             </div>
           </section>

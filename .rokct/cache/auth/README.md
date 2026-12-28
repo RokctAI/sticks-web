@@ -66,6 +66,17 @@ posts to `https://<site>` and nowhere else; the `login` action falls back
 to the header when the form named no site. An unknown host never renders a
 portal against the control site.
 
+## A sign-in at the platform address (one site)
+
+On the one site the hub's web panel signs in at the platform address
+(`ROKCT_BASE_URL`), which takes platform administrators only and answers no
+business's cmds (core `pulsar/platform_site.py`). The login reply there
+carries `user.platform_admin: true`. The session then gets
+`user.platformAdmin: true`, the role `System Manager` (what the hub counts
+them as, control `lib/hub_home.py`), the plan Ultra, every SDK and `/handson`
+as its home (`auth.config.ts` sends them there from `/`), and the business's
+plan and SDK list are never asked for. Any other sign-in is as before.
+
 ## The register registry (1.7.0)
 
 Ray, 2026-09-09: "register is not fitting for all, what rokct need is not
@@ -212,6 +223,26 @@ A second home SDK whose product has no self-service sign-up at all registers
 a config of `{ enabled: false }` and no provisioner: its `/register` sends
 visitors to `/login`, the same place a tenant host's `/register` goes.
 
+## The two-factor code at sign-in
+
+When the password is right but the site wants a code from an authenticator
+app (a role in the site's two-factor scope, and always at the platform
+address: core `pulsar/two_factor_login.py`, `pulsar/platform_site.py`),
+`api.user.login` answers with a challenge and no token. The login action
+then answers `status: "two_factor"` with `twoFactor { challenge, setupUri,
+siteName }`, and both sign-in pages (`login/login-view.tsx` and
+`components/custom/paas-login.tsx`) swap the email and password for
+`components/custom/two-factor-step.tsx`. The code goes to the
+`verifyTwoFactorCode` action, which signs in through the same credentials
+provider with `two_factor_challenge` and `two_factor_code` instead of a
+password (`api.user.verify_login_otp`, same site). A wrong code asks again on
+the same challenge; an expired challenge or too many wrong codes go back to
+the password with the site's line. On the first sign-in the step offers the
+set-up link, the key to type by hand and a copy button. It is the web twin
+of the Dart `TwoFactorCodeSheet` (same words, `auth.two_factor_*`). The
+token after the code is the usual `key:secret`, so the session and every
+call that rides it are unchanged. A sign-in with no code is as before.
+
 ## Tests
 
 ```bash
@@ -221,4 +252,7 @@ python3 -m unittest discover -s auth/nextjs/tests -v
 `tests/test_manifest.py` checks the manifest and the markers, and runs the
 three node suites (`node --experimental-strip-types --test`, node 22.6+)
 against staged copies of the pure modules: `tenant-host.test.mts`,
-`register-registry.test.mts` and `register-link.test.mts`.
+`register-registry.test.mts`, `register-link.test.mts` and the others in
+`NODE_SUITES`. `two-factor-sign-in.test.mts` runs the real `auth.ts` and
+`actions.ts` with their packages stubbed (`tests/two-factor-stubs/`,
+loaded with `--import`).

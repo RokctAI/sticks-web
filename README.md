@@ -57,10 +57,13 @@ bash scripts/compose.sh && npm run build
 ```
 
 `refresh` composes from the registry template named by
-`.rokct/config/app_type` (`sticks-web`, the slug of the name given in the
-factory issue form) when `RokctAI/The-Rokct-Protocol` has one
-(`core/utils/nextjs/composer/sticks-web.json`, else the frappe one). When
-it has none, the refresh logs one `[i]` line and composes from this shell's
+`.rokct/config/app_type` (`sticks`) when `RokctAI/The-Rokct-Protocol` has one:
+`core/utils/nextjs/composer/sticks_web.json`, the list of every SDK but
+BetAssist (a website's list ends in `_web`). An SDK on it joins the site once
+its manifest has an `app_type.sticks` block, and brings only the files that
+block names; the others stand under `waiting`, and
+`tools/check_sticks_web.py` there fails when a page is neither on the site nor
+waiting. When there is no template, the refresh logs one `[i]` line and composes from this shell's
 own committed `composer.json` (its `sdks[]`, `home_sdk` and `data` mode): a
 client website needs no protocol template. Start `composer.json` from the
 protocol's `nextjs_compose_example.json` (its `sdks[]` is the kernel this

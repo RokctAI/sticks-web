@@ -1,0 +1,118 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// /handson/business: what the papers know about the business itself. For now
+// that is its VAT number (Ray 2026-12-20: "Vat we need vat number"): without
+// one no quote or invoice has VAT on it. And where customers pay, which stands
+// on every invoice (agent queue item 1168). And the way to bring its lists over
+// from another system (1082).
+
+import { Suspense } from "react";
+import Link from "next/link";
+
+import { tx } from "@/app/lib/i18n/phrases";
+
+import { mayBringOver, readBusiness, readOwnBank } from "../books/books";
+import { PayFirst } from "../pay-again";
+import { getPanel } from "../person";
+import { getUnpaid } from "../unpaid";
+import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
+import { REFUSALS } from "../work/result";
+import { BankAccount } from "./bank-account";
+import { VatNumber } from "./vat-number";
+
+const DONE: Record<string, string> = {
+  on: "Saved. New quotes and invoices have VAT on them from now on.",
+  changed: "Saved. New quotes and invoices show the new number.",
+  off: "Saved. New quotes and invoices have no VAT on them from now on.",
+  bank: "Saved. Your invoices and reminders say to pay into this account from now on.",
+};
+
+async function Business({ done }: { done?: string }) {
+  const [b, unpaid, bank, bring] = await Promise.all([readBusiness(), getUnpaid(), readOwnBank(), mayBringOver()]);
+  if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
+  return (
+    <>
+      {done && DONE[done] && <WorkDone words={tx(DONE[done])} />}
+      <div className="work-record">
+        <section className="hub-card work-card">
+          <h2>{b.title}</h2>
+          <Facts
+            facts={[
+              { label: "VAT number", value: b.vat_number || tx("none yet") },
+              { label: "VAT you add", value: b.vat_rate ? `${b.vat_rate}%` : tx("none") },
+            ]}
+          />
+          <p className="hub-muted">
+            {tx(b.vat_number ? "VAT is added on top of your prices, and your invoices say Tax Invoice." : "Only a business that is registered for VAT may charge it. Your prices are what your customers pay.")}
+          </p>
+        </section>
+        {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />}
+      </div>
+      {bank && (
+        <div className="work-record">
+          <section className="hub-card work-card">
+            <h2>{tx("Where customers pay you")}</h2>
+            <Facts
+              facts={
+                bank.filled_in
+                  ? [
+                      { label: "Name on the account", value: bank.name },
+                      { label: "Bank", value: bank.bank },
+                      { label: "Account number", value: bank.number ?? tx("ends in {digits}").replace("{digits}", bank.ending) },
+                      ...(bank.branch ? [{ label: "Branch code", value: bank.branch }] : []),
+                    ]
+                  : [{ label: "Bank account", value: tx("none yet") }]
+              }
+            />
+            <p className="hub-muted">{tx(bank.filled_in ? "Your invoices and reminders say to pay into this account." : "Without it your invoices can't say how to pay.")}</p>
+          </section>
+          {bank.can_change ? (
+            <BankAccount bank={bank} />
+          ) : (
+            !unpaid && (
+              <section className="hub-card work-card">
+                <p>{tx("Only the owner of the business can change its bank account.")}</p>
+              </section>
+            )
+          )}
+        </div>
+      )}
+      {bring && (
+        <section className="hub-card work-card">
+          <h2>{tx("Did you run on another system before?")}</h2>
+          <p className="hub-muted">{tx("Bring your customers, suppliers, products and people over from an Excel or CSV file. You look it over before anything is added.")}</p>
+          <div className="work-quiet">
+            <Link href="/handson/bring">{tx("Bring your lists over")}</Link>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ done?: string }> }) {
+  await getPanel(); // signed in, or on to the sign-in page
+  const { done } = await searchParams;
+  return (
+    <div className="work">
+      <WorkHead title={tx("Your business")} />
+      <Suspense key={done} fallback={<WorkLoading />}>
+        <Business done={done} />
+      </Suspense>
+    </div>
+  );
+}

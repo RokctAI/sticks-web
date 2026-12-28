@@ -15,19 +15,25 @@
  */
 
 // Where PayFast sends the browser back after usesticks.com/card (the hub's return_url). The card is saved when
-// PayFast's own notice reaches the hub, which can take a moment, so this page thanks and says what comes next.
+// PayFast's own notice reaches the hub, which can take a moment, so this page thanks and says what comes next. With
+// ?paid=1 they paid for their plan again (queue item 498).
 
 import { SiteShell } from "@/components/custom/site-shell";
 import { tx } from "@/app/lib/i18n/phrases";
 
-export default function CardDonePage() {
+export default async function CardDonePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const paid = (await searchParams).paid === "1";
   return (
     <SiteShell>
       <div className="sx-card-page">
         <p className="sx-auth-kicker">{tx("Your plan")}</p>
         <h1 className="sx-auth-h">{tx("Thanks, that's done")}</h1>
         <p className="sx-auth-sub">
-          {tx("PayFast has your card. Your Sticks keep working, and the first charge comes on the day we showed you.")}
+          {tx(
+            paid
+              ? "Your business opens as soon as PayFast confirms your payment. PayFast also emails you that your old payment was cancelled: that is the card you replaced."
+              : "PayFast has your card. Your Sticks keep working, and the first charge comes on the day we showed you.",
+          )}
         </p>
       </div>
     </SiteShell>

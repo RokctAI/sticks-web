@@ -14,21 +14,15 @@ const nextConfig = {
   // composer.json is re-materialised from the registry template. next.config.mjs
   // is host-owned and installed by nobody, so it survives.
   env: {
-    // Seam for auth_sdk >= 1.6.0, left unset until auth_sdk is composed.
-    //
-    // ROKCT_TENANT_LINK picks which tenant link auth_sdk's credentials flow
-    // uses. Unset (the default) means "database": login looks the user's
-    // tenant site up in the local Postgres store auth_sdk installs, and
-    // register writes a row there - a MULTI-TENANCY feature for a deployment
-    // that serves many tenant backends (RokctAI/rokctai_frontend is one).
-    // A shell that serves exactly ONE backend, known from ROKCT_BASE_URL /
-    // NEXT_PUBLIC_ROKCT_BASE_URL, has nothing for a database to tell it:
-    // "single-tenant" selects app/(auth)/tenant-link-single.ts, which imports
-    // neither @/db nor drizzle nor postgres, so login and register open no
-    // database connection and POSTGRES_URL is not a variable the project
-    // needs. auth_sdk joined this shell's composition for sign-in and
-    // sign-up (queue item 54), so it is set:
-    ROKCT_TENANT_LINK: "single-tenant",
+    // ROKCT_TENANT_LINK picks how auth_sdk finds where a person signs in.
+    // "one-site": usesticks.com is the sign-in for the platform and for every
+    // business on it (Ray 2026-12-22), so the page asks the platform
+    // (ROKCT_BASE_URL) and signs in at the address it answers. Until the
+    // server is the one site it signs in at the platform address, as
+    // "single-tenant" did. No database either way.
+    ROKCT_TENANT_LINK: "one-site",
+    // Where a signed-in person starts. / stays the public front page.
+    ROKCT_SIGNED_IN_HOME: "/handson",
   },
 
   // usesticks.com /funding split (agent_sdk >= 1.46.0). /funding itself is
@@ -46,9 +40,15 @@ const nextConfig = {
       beforeFiles: [
         ...params.map((key) => ({ source: "/funding", has: [{ type: "query", key }], destination: to })),
         { source: "/funding", has: [{ type: "cookie", key: "rk-lang", value: "(?!en$).*" }], destination: to },
+        // Browsers ask for this one by themselves (a 404 in Ray's console, 2026-12-24).
+        { source: "/favicon.ico", destination: "/sticks-icon.svg" },
       ],
     };
   },
+
+  // A page opened again within half a minute shows at once and asks nothing (Ray 2026-12-24: "its use is not smooth").
+  // Something saved or answered throws these copies away, so nobody sees an old figure after their own change.
+  experimental: { staleTimes: { dynamic: 30, static: 30 } },
 
   // Do not advertise the framework in responses.
   poweredByHeader: false,
@@ -68,7 +68,7 @@ const nextConfig = {
         ],
       },
       {
-        // The screens route serves remote SVG. Render it as a picture only: no script, no external loads, no framing.
+        // The app screens are SVG from the app's repo. Render it as a picture only: no script, no external loads, no framing.
         source: "/screens/:file",
         headers: [
           {
@@ -76,6 +76,8 @@ const nextConfig = {
             value: "default-src 'none'; style-src 'unsafe-inline'; sandbox",
           },
           { key: "X-Content-Type-Options", value: "nosniff" },
+          // Plain files since agent_sdk 1.51.0's sticks-screens-fetch.mjs: browsers keep them an hour, as before.
+          { key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600" },
         ],
       },
     ];

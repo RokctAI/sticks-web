@@ -92,7 +92,7 @@ const defaultProvisioner: RegisterProvisioner = {
           // the field ignores it.
           ...(submission.source ? { signup_source: JSON.stringify(submission.source) } : {}),
         },
-        { baseUrl, session: null, requireAuth: false, throwOnError: true },
+        { baseUrl, session: null, requireAuth: false, throwOnError: true, visitor: true },
       );
       const message = typeof result?.message === "string" ? result.message : "";
       if (result && result.status === false) {

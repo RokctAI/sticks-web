@@ -16,7 +16,9 @@
 
 // usesticks.com/card?t=...: where a coupon owner who saved no card adds one before (or after) the free time ends. The
 // hub's reminder email links here 3 days before the end and on the last day. One button sends them to PayFast's own
-// checkout: nothing is charged now, the first charge is the day after the free time. Client half: card-view.tsx.
+// checkout: nothing is charged now, the first charge is the day after the free time. A link to pay again (queue item 498:
+// the card was refused, or the plan was cancelled) shows the plan and its price, which PayFast takes at once. The app's plan
+// row, the signed-in pages (app/handson/pay-again.tsx) and the hub's emails give that one. Client half: card-view.tsx.
 
 import { SiteShell } from "@/components/custom/site-shell";
 

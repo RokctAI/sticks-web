@@ -42,8 +42,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ type: s
   const pill = type === "equity" ? "Equity funder" : card.deadline ? `Closes ${card.deadline}` : type === "grants" ? "Grant" : "Tender";
   // Montserrat Black, the site's display face (OFL, OFL-Montserrat.txt beside it).
   const black = await readFile(new URL("./Montserrat-Black.ttf", import.meta.url));
-  // The tender Stick (sticks-art LOOKS.tendersOfficer, drawn once to SVG): the
-  // picture renderer cannot draw the React figure itself.
+  // The tender Stick (sticks-art LOOKS.tendersOfficer in v2, drawn once to SVG, its folder a third larger for the
+  // word on it): the picture renderer cannot draw the React figure itself.
   const officer = await readFile(new URL("./tenders-officer.svg", import.meta.url));
   const figure = `data:image/svg+xml;base64,${officer.toString("base64")}`;
   // Ray 2026-12-08: the folder says what is shared (Tender, Grant or Funding).
@@ -67,8 +67,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ type: s
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={figure} width={296} height={520} alt="" style={{ position: "absolute", right: 60, bottom: 40 }} />
-          <div style={{ position: "absolute", left: 795, top: 810, width: 90, height: 40, display: "flex", alignItems: "center", justifyContent: "center", color: "#C0392B", fontSize: folder.length > 6 ? 15 : 17, transform: "rotate(-4deg)" }}>
+          <img src={figure} width={315} height={580} alt="" style={{ position: "absolute", right: 40, bottom: 40 }} />
+          <div style={{ position: "absolute", left: 784, top: 722, width: 100, height: 40, display: "flex", alignItems: "center", justifyContent: "center", color: "#C0392B", fontSize: folder.length > 6 ? 14 : 17, transform: "rotate(-8deg)" }}>
             {folder}
           </div>
         </div>

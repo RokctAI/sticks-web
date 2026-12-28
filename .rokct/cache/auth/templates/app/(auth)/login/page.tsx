@@ -28,6 +28,7 @@ import { headers } from "next/headers";
 
 import { resolveTenantSite } from "@/app/(auth)/tenant-host";
 import { TENANT_SITE_HEADER } from "@/app/services/base/tenant-host-control";
+import { loadRegisterConfig } from "@/components/custom/auth/register-registry";
 import { PaaSLogin } from "@/components/custom/paas-login";
 
 import { RETURN_TO_PARAM, safeReturnPath } from "../return-to";
@@ -45,5 +46,7 @@ export default async function LoginPage({
     (await headers()).get(TENANT_SITE_HEADER),
   );
   if (tenantSite) return <PaaSLogin tenantSite={tenantSite} />;
-  return <LoginView next={safeReturnPath(params[RETURN_TO_PARAM])} />;
+  // A site that takes no new accounts has no "Sign up" here either: /register would only lead back.
+  const { enabled } = await loadRegisterConfig();
+  return <LoginView next={safeReturnPath(params[RETURN_TO_PARAM])} signup={enabled} />;
 }

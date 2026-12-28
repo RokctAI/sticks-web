@@ -23,20 +23,21 @@
 //
 // Motion respects prefers-reduced-motion: the feed stands still on the
 // lines it starts with, and the CSS drops every animation and transition.
-// The header logo links to "/". No Log in or Sign up: Sticks has nothing
-// to sign in to on the web, and this shell composes no auth_sdk.
+// The header logo links to "/". The signed-in pages (app/handson) wear the
+// same header without its buttons: they pass who is signed in, the logo opens
+// their home, and Sign out stands where Sign in and Sign up were.
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import {
   RiAndroidFill,
   RiArrowDownSLine,
-  RiUserLine,
   RiArrowLeftRightLine,
   RiChromeFill,
   RiArrowRightLine,
-  RiLoader4Line,
   RiPhoneFill,
   RiCheckboxBlankCircleLine,
   RiCheckboxCircleFill,
@@ -48,6 +49,7 @@ import {
   RiForbid2Fill,
   RiLockLine,
   RiMailLine,
+  RiMenuLine,
   RiQuestionLine,
   RiSendPlaneFill,
   RiTimeLine,
@@ -64,14 +66,19 @@ import {
   STICKS_FEED,
   STICKS_HEADER,
   STICKS_NAV,
+  STICKS_PRICING,
   STICKS_PRODUCT,
   STICKS_SIGN_IN,
   STICKS_SIGN_UP,
   STICKS_SITE_NAME,
   feedTime,
+  moneyText,
+  perGap,
 } from "./sticks-landing-config";
 
+import { HiddenEmail } from "@/components/custom/hidden-email.client";
 import { LanguageToggle } from "@/components/custom/language-toggle";
+import { ShimmerMark } from "@/components/ui/loading-shapes";
 
 import { tx } from "@/app/lib/i18n/phrases";
 /**
@@ -109,7 +116,7 @@ function ChromeLogo() {
 
 export const APP_ICONS = { android: AndroidLogo, windows: WindowsLogo, chrome: ChromeLogo } as const;
 
-/** The Get the app menu: Android, Windows and Teach a Stick, each through /download/<platform>. */
+/** The Get the app menu: Android and Windows, and Teach a Stick once the Chrome store has it, each through /download/<platform>. */
 function GetAppMenu({ links }: { links: AppLinks }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -137,7 +144,7 @@ function GetAppMenu({ links }: { links: AppLinks }) {
       </button>
       {open && (
         <div className="getapp-menu">
-          {STICKS_HEADER.menu.map((m) => {
+          {STICKS_HEADER.menu.filter((m) => m.key !== "chrome" || links.chrome).map((m) => {
             const key = m.key as keyof AppLinks;
             const Icon = APP_ICONS[key];
             const href = links[key];
@@ -218,52 +225,55 @@ function ProductMenu() {
 }
 
 /**
- * Phones (queue 64): one account button opens Sign in and Sign up, with a
- * "Start here" hint that shows by itself until the button is used.
+ * Phones: one line with the wordmark, Get app and this menu (Ray 2026-12-22:
+ * "Those don't need burger menu?"), the same button and sheet as the signed-in
+ * pages. It holds what the wide header shows in its row, and the language.
  */
-function AccountMenu() {
+function PhoneMenu({ person }: { person?: HeaderPerson }) {
   const [open, setOpen] = useState(false);
-  const [hint, setHint] = useState(true);
-  const box = useRef<HTMLDivElement>(null);
+  const path = usePathname() ?? "";
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: PointerEvent) => {
-      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
-    };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
+  const At = person ? Link : "a"; // signed in, a page opens without loading the whole site again
+  const entry = (href: string, label: string, hint?: string) => (
+    <At key={href} className="phone-item" href={href} aria-current={(person?.here ?? path) === href ? "page" : undefined} onClick={() => setOpen(false)}>
+      {tx(label)}
+      {hint && <span className="phone-hint">{tx(hint)}</span>}
+    </At>
+  );
   return (
-    <div className="menu-pop account narrow-only" ref={box}>
+    <div className="phone-only">
       <button
         type="button"
-        className="icon-btn account-btn"
-        aria-label={tx(STICKS_HEADER.account)}
+        className="burger"
+        aria-label={tx(open ? "Close menu" : "Open menu")}
         aria-expanded={open}
-        aria-haspopup="true"
-        onClick={() => {
-          setHint(false);
-          setOpen((o) => !o);
-        }}
+        aria-controls="phone-menu"
+        onClick={() => setOpen((o) => !o)}
       >
-        <i aria-hidden="true">
-          <RiUserLine />
-        </i>
+        <i aria-hidden="true">{open ? <RiCloseLine /> : <RiMenuLine />}</i>
       </button>
-      {hint && !open && <span className="account-hint">{tx(STICKS_HEADER.startHere)}</span>}
       {open && (
-        <div className="getapp-menu menu-list account-list">
-          <a className="menu-item" href={STICKS_SIGN_IN}>
-            {tx("Sign in")}
-          </a>
-          <a className="menu-item menu-cta" href={STICKS_SIGN_UP}>
-            {tx("Sign up")}
-          </a>
+        <div className="phone-menu" id="phone-menu">
+          {person?.name && <b className="phone-name">{person.name}</b>}
+          <nav aria-label={STICKS_HEADER.sections}>
+            {person?.pages.map((page) => entry(page.href, page.label))}
+            {!person && entry("/#pricing", "Pricing")}
+            {!person && entry("/funding", "Funding")}
+            {!person && entry(STICKS_SIGN_IN, "Sign in")}
+            {!person && entry(STICKS_SIGN_UP, "Sign up", STICKS_HEADER.startHere)}
+          </nav>
+          <LanguageToggle className="lang" />
+          {person && (
+            <div className="phone-person">
+              <span>{person.email}</span>{/* their own, only once signed in; house-rules: allow no-plain-email */}
+              <SignOut leave={person.leave} />
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -271,44 +281,41 @@ function AccountMenu() {
 }
 
 /**
- * Phones (queue 63): the EN | AF switch shows whole for a moment, then folds
- * to the current language; a tap on it changes to the other language. The
- * switch itself is shared, so this wraps it and clicks its other button.
+ * Who is signed in, for the header of their own pages: the same header without
+ * the public pages' buttons (Ray 2026-12-24: "When I said same header I didn't
+ * mean use same buttons").
  */
-function FoldingLanguage() {
-  const [folded, setFolded] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const t = window.setTimeout(() => setFolded(true), 2500);
-    return () => window.clearTimeout(t);
-  }, []);
+export interface HeaderPerson {
+  /** Their pages, for the phone's menu; a computer has them beside the page. */
+  pages: { href: string; label: string }[];
+  /** The address of the page that is open. */
+  here: string;
+  /** Whose pages these are: their business's own name; "" for the people who run the platform, whose name the wordmark is. */
+  name: ReactNode;
+  email: string;
+  leave: () => Promise<void>;
+}
+
+function SignOut({ leave }: { leave: () => Promise<void> }) {
   return (
-    <div
-      ref={box}
-      className={folded ? "lang-fold folded" : "lang-fold"}
-      onClickCapture={(e) => {
-        if (!folded || !window.matchMedia("(max-width:899px)").matches) return;
-        const other = box.current?.querySelector<HTMLButtonElement>('button[aria-pressed="false"]');
-        // The click we send to the other language passes through here again: let it through.
-        if (other && !other.contains(e.target as Node)) {
-          e.preventDefault();
-          e.stopPropagation();
-          other.click();
-        }
-      }}
-    >
-      <LanguageToggle className="lang" />
-    </div>
+    <form action={leave}>
+      <button type="submit" className="sign-out">
+        {tx("Sign out")}
+      </button>
+    </form>
   );
 }
 
-export function SticksHeader({ links, country = "" }: { links: AppLinks; country?: string }) {
+type HeaderProps = { country?: string } & ({ links: AppLinks; person?: undefined } | { links?: undefined; person: HeaderPerson });
+
+export function SticksHeader({ links, country = "", person }: HeaderProps) {
   // The country code sits right after the wordmark, small and raised, as
   // rokct.ai draws it (Ray, 2026-12-08). The edge's code first; else the
   // visitor's time zone; else nothing rather than a guess.
   const code = useVisitorCountry(country);
   const [scrolled, setScrolled] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
+  const At = person ? Link : "a";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -319,19 +326,21 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
 
   return (
     <header className={scrolled ? "top scrolled" : "top"}>
-      <div className="wrap bar">
-        <a className="brand" href="/" aria-label={STICKS_HEADER.home}>
+      <div className={person ? "wrap bar is-signed-in" : "wrap bar"}>
+        <At className="brand" href={person ? "/handson" : "/"} aria-label={STICKS_HEADER.home}>
           {tx(STICKS_SITE_NAME)}
           {code && <sup className="brand-cc">{code}</sup>}
-        </a>
-        <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
-          <ProductMenu />
-          {STICKS_NAV.map((item) => (
-            <a key={item.href} href={item.href}>
-              {tx(item.label)}
-            </a>
-          ))}
-        </nav>
+        </At>
+        {!person && (
+          <nav className="nav-links" aria-label={STICKS_HEADER.sections}>
+            <ProductMenu />
+            {STICKS_NAV.map((item) => (
+              <a key={item.href} href={item.href}>
+                {tx(item.label)}
+              </a>
+            ))}
+          </nav>
+        )}
         <div className="bar-end">
           <button
             type="button"
@@ -343,21 +352,25 @@ export function SticksHeader({ links, country = "" }: { links: AppLinks; country
               <RiContrast2Line />
             </i>
           </button>
-          <AccountMenu />
-          <FoldingLanguage />
-          <a className="sign-in" href={STICKS_SIGN_IN}>
-            {tx("Sign in")}
-          </a>
-          <a className="sign-in sign-up" href={STICKS_SIGN_UP}>
-            {tx("Sign up")}
-          </a>
-          <GetAppMenu links={links} />
+          <LanguageToggle className="lang wide-only" />
+          {person ? (
+            <div className="wide-only">
+              <SignOut leave={person.leave} />
+            </div>
+          ) : (
+            <>
+              <a className="sign-in" href={STICKS_SIGN_IN}>
+                {tx("Sign in")}
+              </a>
+              <a className="sign-in sign-up" href={STICKS_SIGN_UP}>
+                {tx("Sign up")}
+              </a>
+            </>
+          )}
+          {links && <GetAppMenu links={links} />}
+          <PhoneMenu person={person} />
         </div>
       </div>
-      <nav className="wrap mob-links" aria-label={STICKS_HEADER.sections}>
-        <a href="/#pricing">{tx("Pricing")}</a>
-        <a href="/funding">{tx("Funding")}</a>
-      </nav>
     </header>
   );
 }
@@ -420,7 +433,7 @@ export function SticksFeed() {
         const Pill = e.pill ? PILL_ICONS[e.pill] : null;
         return (
           <li key={line.key}>
-            <StickHead stick={e.stick} size={40} />
+            <StickHead stick={e.stick} size={40} id={`feed-${line.key}`} />
             <div>
               <div className="who">
                 {tx(e.name)}
@@ -471,13 +484,13 @@ export function SticksAsk() {
             {tx(card.due)}
           </div>
         </div>
-        <StickHead stick="tumi" size={72} />
+        <StickHead stick="tumi" size={72} id="ask" />
       </div>
       <div className="chain" aria-label={card.chainLabel}>
         {card.chain.map((c) => (
           <span className="n-wrap" key={c.name}>
             <span className="n">
-              <StickHead stick={c.stick} size={38} />
+              <StickHead stick={c.stick} size={38} id={`chain-${c.stick}`} />
               {tx(c.name)}
               <small>{tx(c.did)}</small>
             </span>
@@ -500,7 +513,7 @@ export function SticksAsk() {
       <div className="mail">
         <div className="row">
           <span>{tx(card.to[0])}</span>
-          <b>{tx(card.to[1])}</b>
+          <b><HiddenEmail {...card.to[1]} link={false} /></b>
         </div>
         <div className="row">
           <span>{tx(card.subject[0])}</span>
@@ -750,7 +763,7 @@ export function TenderAccept() {
               return (
                 <li key={step} className={state}>
                   <i aria-hidden="true">
-                    {state === "done" ? <RiCheckboxCircleFill /> : state === "now" ? <RiLoader4Line /> : <RiCheckboxBlankCircleLine />}
+                    {state === "done" ? <RiCheckboxCircleFill /> : state === "now" ? <ShimmerMark className="w-[1em]" /> : <RiCheckboxBlankCircleLine />}
                   </i>
                   {tx(step)}
                 </li>
@@ -830,17 +843,58 @@ export function useVisitorCountry(country = ""): string {
   return code;
 }
 
-/** One plan's price in the visitor's currency (hub rates per country; the plan's own amount when there is none). */
-export function PlanPrice({ cost, currency, per, rates, country = "" }: {
-  cost: number; currency: string; per: string; rates: PriceRates; country?: string;
+/**
+ * Monthly or Yearly, above the plan cards (Ray 2026-12-23: "i dont see annual prices"). Both prices are in the page and
+ * this only picks which one shows, so with no script the cards stay as they were, by the month.
+ */
+export function PlanPeriod({ choice, children }: { choice: boolean; children: ReactNode }) {
+  const [year, setYear] = useState(false);
+  if (!choice) return <>{children}</>;
+  return (
+    <div className="plans-by" data-per={year ? "year" : "month"}>
+      <div className="plan-choice" role="group" aria-label={tx(STICKS_PRICING.choice)}>
+        {([[STICKS_PRICING.monthly, false], [STICKS_PRICING.yearly, true]] as const).map(([word, yearly]) => (
+          <button key={word} type="button" aria-pressed={year === yearly} onClick={() => setYear(yearly)}>
+            {tx(word)}
+          </button>
+        ))}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Widths of the price's face (Montserrat Black) in hundredths of an em, measured in a browser. */
+const PRICE_WIDTHS: Readonly<Record<string, number>> = {
+  0: 70, 1: 43, 2: 61, 3: 61, 4: 72, 5: 62, 6: 66, 7: 65, 8: 68, 9: 66, $: 66, "£": 69, "€": 83, ",": 30, ".": 30, " ": 30, "\u00a0": 30,
+  A: 85, B: 78, C: 73, D: 83, E: 67, F: 65, G: 77, H: 81, I: 36, J: 57, K: 77, L: 62, M: 96,
+  N: 81, O: 85, P: 75, Q: 85, R: 75, S: 65, T: 68, U: 78, V: 79, W: 121, X: 76, Y: 72, Z: 68,
+};
+
+/** How wide a price is, in ems: .plan-price's letter-spacing takes .03 a letter, and .02 of it is kept as room, because browsers round letters up at small sizes. */
+export function priceEms(price: string): number {
+  return [...price].reduce((w, c) => w + (PRICE_WIDTHS[c] ?? 90) - 1, 0) / 100;
+}
+
+/**
+ * One plan's price in the visitor's currency (hub rates per country; the plan's own amount when there is none).
+ * The price and its period stay on one row at every width (Ray 2026-12-22). `top` is the dearest plan's cost: when
+ * that price doesn't fit its card, every card's price gets smaller by the same amount (.plan-price b).
+ */
+export function PlanPrice({ cost, top = cost, currency, per, rates, country = "" }: {
+  cost: number; top?: number; currency: string; per: string; rates: PriceRates; country?: string;
 }) {
   const code = useVisitorCountry(country);
   const local = currency === "USD" ? rates[code] : undefined;
-  const amount = local ? Math.round(cost * local.fromUsd) : cost;
   const shown = local ? local.currency : currency;
+  const money = (usd: number) => moneyText(local ? Math.round(usd * local.fromUsd) : usd, shown);
   return (
-    <p className="plan-price">
-      <b>{new Intl.NumberFormat("en-ZA", { style: "currency", currency: shown, maximumFractionDigits: 0 }).format(amount)}</b>{" "}
+    <p
+      className="plan-price"
+      style={{ "--price-ems": priceEms(money(Math.max(cost, top))).toFixed(2), "--per-room": `${per.length * 9 + 7}px` } as CSSProperties}
+    >
+      <b>{money(cost)}</b>
+      {perGap(per)}
       <span>{per}</span>
     </p>
   );

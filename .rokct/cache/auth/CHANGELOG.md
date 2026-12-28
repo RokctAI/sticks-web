@@ -1,3 +1,39 @@
+## 1.19.4
+
+* The sign-in no longer reads the server's refresh token out of its answer: nothing on a website kept or used it (agent queue item 586). Built by Claude Duet.
+
+## 1.19.3
+
+* A site that takes no new accounts shows no "Sign up" on its sign-in page: the link only led back to that page. Built by Claude Duet.
+
+## 1.19.2
+
+* Somebody who guesses at passwords, codes or sign-ups on a website is held up alone, and no longer everybody who signs in there (Ray 2026-12-23: "should block that person not everyone"). Signing in, registering and its code go with the visitor's own address. Needs base_sdk 1.78.0, so base goes first (agent queue item 697). Built by Claude Duet.
+
+## 1.19.1
+
+* The small spinners (pressed buttons, uploads, refresh and saving lines) shimmer instead, in the colour of the text beside them (Ray 2026-12-22: "no spinners, shimmers only"). Uses `ShimmerMark` from base. Built by Claude Duet.
+
+## Unreleased
+
+* feat(login): the page a new person's link opens, /join (agent queue item 514; Ray 2026-12-23: "Yes"). The owner of a business adds somebody by email; the link shows the business and the email, asks for a name and a password, and signs them in. It works once, for 7 days. The calls are in app/(auth)/invite.ts, the steps in app/(auth)/join/use-join.ts, and a home SDK may install its own join-view.tsx. New words auth.join_* (English, Afrikaans). Needs core's half (api.user.invite, api.user.accept_invite) first. Version left for the coordinator to set. Built by Claude Duet.
+
+* fix(session): a signed-in page no longer waits several times for the same answer (Ray 2026-12-23: "opening each page kinda slow"). From ten minutes after the sign-in every read of the session asked `api.system.my_sdks` again, because a page can't renew the cookie; the frame, the page and each call to the server read it. The list is now asked for once in ten minutes per sign-in, and one that doesn't come once a minute. Built by Claude Duet.
+
+* fix(login): the second, unused way to sign in is gone (agent queue item 512). It signed in at the old server's own address and asked for the plan (`control:get_my_subscription`) with a GET, which the server always refuses. Nothing reached it: every sign-in goes through the gateway and reads its plan with `tenant.api.get_subscription_details`, as before. Built by Claude Duet.
+
+* feat(login): "Forgot password?" works (queue item 446). The link opened a page that only said it was a placeholder. Now: type your email, get a 6-digit code, type it with a new password, sign in. The same platform calls the apps use (app/(auth)/password-reset.ts); the page says the same whether or not an email has an account, and the reset signs nobody in, so a two-factor code is still asked. The steps are in app/(auth)/forgot-password/use-password-reset.ts, and a home SDK may install its own forgot-password-view.tsx over them. The link carries the page the person was going to. New words auth.reset_* (English, Afrikaans); the placeholder's words are gone. For the reset to work for businesses after the one-site switch the server needs core's half of item 446. Version left for the coordinator to set. Built by Claude Duet.
+
+* fix(login): the sign-in says a password is wrong only when the server said so (agent queue item 569). Too many tries, or a server that doesn't answer, came back as a wrong password, also to a person with the right one: `login` now answers `unanswered` with what to do, and the code step stays open. A signed-out person who opens a page is brought back to that page after signing in (it was named in a way the sign-in page didn't read). A sign-up page that has just signed the person in still gets its answers, so it can ask for the emailed code instead of standing empty. Signing out ends that one sign-in at the server too (`api.user.logout`). Built by Claude Duet.
+
+* fix(login): capital and small letters count as the same in an email (queue item 341). The session carries the account's own email as the server gives it, not the letters typed, so pages that ask for "my" records find them; the local email-to-site row is kept and found in any letters. Built by Claude Duet.
+
+* feat(login): one sign-in page for the platform and every business on it (Ray 2026-12-22, on usesticks.com: "It's not only for me though it's for me and tenants"). `ROKCT_TENANT_LINK=one-site` (app/(auth)/tenant-link-one-site.ts): the page asks the platform address where the person signs in (core `api.platform.sign_in_at`, a right password only), then signs in there, so a business gets its own session and its plan's SDK list and a platform administrator gets the code step. While the server is not the one site yet it answers 404 and the sign-in goes to the platform address, as `single-tenant` does. A password is never sent to an address outside the platform's own domain, and only the platform address can call someone a platform administrator. `platform-staff.ts` says who the platform's pages are for. `ROKCT_SIGNED_IN_HOME` (for example /handson): where a signed-in person starts, with / left as the public front page. A page of an SDK the business's plan leaves out no longer opens by typing its address (base_sdk >= 1.74.0 sdk-access.ts). Other shells are unchanged. Built by Claude Duet.
+
+* feat(login): the two-factor code at sign-in (queue item 253). A right password whose sign-in needs a code from an authenticator app (core pulsar/two_factor_login.py; always at the platform address) now opens a code step in the sign-in card instead of failing, and the code finishes the sign-in through api.user.verify_login_otp at the same site. Both sign-in pages use it (components/custom/two-factor-step.tsx, new install). Wrong code asks again; an expired challenge or too many wrong codes go back to the password. First sign-in offers the set-up link and key. New words auth.two_factor_* (English, Afrikaans). A sign-in with no code is unchanged. Version left for the coordinator to set. Built by Claude Duet (why: the hub's web panel signs in at the platform address after the switch to one site).
+
+* fix(session): the session a page can read no longer holds the person's own keys to the backend (queue item 584). `auth()` from app/(auth)/auth.ts, /api/auth/session (read and `update()` alike) and the `getCurrentSession` server action leave them out; `app/lib/session.ts`, which the gateway signs calls with, still has them, but nothing that copies its session out (page props, JSON, a spread) takes them along. `refreshTokens` is gone: nothing called it, and it answered the browser with new keys. The /admin pages open for an administrator only (a site with `ROKCT_SIGNED_IN_HOME` decides itself). Update app/lib/session.ts and app/(auth) together, as the installer does. Built by Claude Duet.
+
 ## 1.19.0
 
 * feat(session): a tenant sign-in reads the business's SDK list from Pulsar (api.system.my_sdks) and keeps it as `session.user.sdks`, read again every 10 minutes, so base_sdk 1.74.0 menus leave out the links of SDKs its plan does not list (Ray 2026-12-19: "So in one site you will also hide buttons in nextjs?"). No answer leaves it unset and every link shows. Built by Claude Duet.

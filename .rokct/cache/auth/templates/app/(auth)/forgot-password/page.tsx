@@ -13,19 +13,20 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+//
+// "Forgot password?" (queue item 446). The steps are in
+// ./use-password-reset.ts, the calls in ../password-reset.ts, the look in
+// ./forgot-password-view.tsx, which a site's home SDK may install its own of.
 
-import t from "@/app/lib/i18n";
-import { SiteShell } from "@/components/custom/site-shell";
+import { RETURN_TO_PARAM, safeReturnPath } from "../return-to";
 
-export default function ForgotPasswordPage() {
-  return (
-    <SiteShell>
-      <div className="flex-1 flex flex-col items-center justify-center bg-background text-foreground p-4">
-        <h1 className="text-4xl font-bold mb-4">{t("auth.forgot_password")}</h1>
-        <p className="text-lg">
-          {t("auth.this_is_a_placeholder_page_for_the_forgot_passwo")}
-        </p>
-      </div>
-    </SiteShell>
-  );
+import { ForgotPasswordView } from "./forgot-password-view";
+
+export default async function ForgotPasswordPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  return <ForgotPasswordView next={safeReturnPath(params[RETURN_TO_PARAM])} />;
 }

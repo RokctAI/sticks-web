@@ -31,8 +31,6 @@ const subscriptionPlanSchema = z.object({
     .transform((v) => String(v)),
   // Standardized fields from Backend
   trial_period_days: z.number().optional().nullable(),
-  is_per_seat_plan: z.number().optional().nullable(),
-  base_user_count: z.number().optional().nullable(),
   currency: z.string().optional().nullable(),
   features: z.array(z.string()).optional().nullable().default([]),
   category: z.string().optional().nullable(),

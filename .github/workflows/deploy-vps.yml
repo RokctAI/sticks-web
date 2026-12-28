@@ -8,6 +8,10 @@ on:
     workflows: ["Build (Smart)"]
     types: [completed]
     branches: [main]
+  # Once a week whatever changed, so the app screens, which are fetched while the site is built, are never more than
+  # a week old (Ray 2026-12-26: "there is weekly builds"). The other rebuilds come only when this repo changes.
+  schedule:
+    - cron: '30 4 * * 1' # Mondays 06:30 in South Africa
   workflow_dispatch:
 
 permissions:
@@ -16,7 +20,7 @@ permissions:
 jobs:
   dispatch:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     steps:
