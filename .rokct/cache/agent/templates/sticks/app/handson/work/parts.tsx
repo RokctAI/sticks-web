@@ -88,6 +88,11 @@ export function WorkRows({ rows }: { rows: Row[] }) {
   );
 }
 
+/** A name over a part of a list: a day, or how those under it stand. */
+export function WorkPart({ words }: { words: string }) {
+  return <h2 className="work-day">{words}</h2>;
+}
+
 /** Nothing to show yet, or nothing that fits the search. */
 export function WorkNone({ words, children }: { words: string; children?: ReactNode }) {
   return (

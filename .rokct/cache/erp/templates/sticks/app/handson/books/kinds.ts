@@ -55,6 +55,8 @@ export interface Book extends Brief {
   company?: boolean;
   price?: number;
   customer?: string;
+  /** Who asked for this quote and is no customer yet (crm_sdk's enquiries). */
+  enquiry?: string | null;
   lines?: Line[];
   subtotal?: number;
   vat?: number;
@@ -84,6 +86,21 @@ export interface Business {
   vat_rate: number;
   can_change: boolean;
 }
+
+/** The bank account that customers pay into, as api.erp.own_bank.get gives it: the number and the branch only to who may change it. */
+export interface OwnBank {
+  filled_in: boolean;
+  can_change: boolean;
+  name: string;
+  bank: string;
+  ending: string;
+  country: string;
+  number?: string;
+  branch?: string;
+}
+
+/** What the owner types about it. */
+export type BankDetails = Record<"name" | "bank" | "number" | "branch", string>;
 
 /** What a business whose plan isn't paid reads where it can't go on (Ray 2026-12-23). */
 export const PAY_FIRST = {
@@ -162,13 +179,3 @@ export const stateOf = (state?: string): State | undefined => (state ? STATES[st
 /** A record's address. */
 export const hrefOf = (kind: Kind, name?: string, then?: string) =>
   `/handson/${kind}${name ? `/${encodeURIComponent(name)}` : ""}${then ? `/${then}` : ""}`;
-
-/** What the address asks for: the list, a new record, one record, or a change to it. */
-export function placeOf(at: string[] | undefined): { page: "list" | "new" | "record" | "edit"; name?: string } | null {
-  const [first, second, ...rest] = (at ?? []).map((part) => decodeURIComponent(part));
-  if (rest.length) return null;
-  if (!first) return { page: "list" };
-  if (first === "new" && !second) return { page: "new" };
-  if (!second) return { page: "record", name: first };
-  return second === "edit" ? { page: "edit", name: first } : null;
-}

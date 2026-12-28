@@ -16,28 +16,33 @@
 
 // /handson/business: what the papers know about the business itself. For now
 // that is its VAT number (Ray 2026-12-20: "Vat we need vat number"): without
-// one no quote or invoice has VAT on it.
+// one no quote or invoice has VAT on it. And where customers pay, which stands
+// on every invoice (agent queue item 1168). And the way to bring its lists over
+// from another system (1082).
 
 import { Suspense } from "react";
+import Link from "next/link";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
-import { readBusiness } from "../books/books";
+import { mayBringOver, readBusiness, readOwnBank } from "../books/books";
 import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
 import { getUnpaid } from "../unpaid";
 import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
 import { REFUSALS } from "../work/result";
+import { BankAccount } from "./bank-account";
 import { VatNumber } from "./vat-number";
 
 const DONE: Record<string, string> = {
   on: "Saved. New quotes and invoices have VAT on them from now on.",
   changed: "Saved. New quotes and invoices show the new number.",
   off: "Saved. New quotes and invoices have no VAT on them from now on.",
+  bank: "Saved. Your invoices and reminders say to pay into this account from now on.",
 };
 
 async function Business({ done }: { done?: string }) {
-  const [b, unpaid] = await Promise.all([readBusiness(), getUnpaid()]);
+  const [b, unpaid, bank, bring] = await Promise.all([readBusiness(), getUnpaid(), readOwnBank(), mayBringOver()]);
   if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
   return (
     <>
@@ -57,6 +62,44 @@ async function Business({ done }: { done?: string }) {
         </section>
         {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />}
       </div>
+      {bank && (
+        <div className="work-record">
+          <section className="hub-card work-card">
+            <h2>{tx("Where customers pay you")}</h2>
+            <Facts
+              facts={
+                bank.filled_in
+                  ? [
+                      { label: "Name on the account", value: bank.name },
+                      { label: "Bank", value: bank.bank },
+                      { label: "Account number", value: bank.number ?? tx("ends in {digits}").replace("{digits}", bank.ending) },
+                      ...(bank.branch ? [{ label: "Branch code", value: bank.branch }] : []),
+                    ]
+                  : [{ label: "Bank account", value: tx("none yet") }]
+              }
+            />
+            <p className="hub-muted">{tx(bank.filled_in ? "Your invoices and reminders say to pay into this account." : "Without it your invoices can't say how to pay.")}</p>
+          </section>
+          {bank.can_change ? (
+            <BankAccount bank={bank} />
+          ) : (
+            !unpaid && (
+              <section className="hub-card work-card">
+                <p>{tx("Only the owner of the business can change its bank account.")}</p>
+              </section>
+            )
+          )}
+        </div>
+      )}
+      {bring && (
+        <section className="hub-card work-card">
+          <h2>{tx("Did you run on another system before?")}</h2>
+          <p className="hub-muted">{tx("Bring your customers, suppliers, products and people over from an Excel or CSV file. You look it over before anything is added.")}</p>
+          <div className="work-quiet">
+            <Link href="/handson/bring">{tx("Bring your lists over")}</Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }

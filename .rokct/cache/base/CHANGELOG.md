@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.89.0
+
+* A chat on a site (Ray 2026-12-26: "Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge", "Yes, build it"; "It should not eat tokens when visitor open it and not send anything"; "you must take details from them", "Yes, use this form"). A home SDK registers one module in `components/custom/landing/site-chat.ts`; the theme seam draws the "Ask us" button, the sheet and the form. It shows only once the owner has switched the chat on in the Sticks app. Opening it sends nothing: the first thing that leaves the page is a question together with a name and an email address or phone number. What the Stick may know is `/website-chat.json`, the site's own public words. `docs/site-chat.md` says how. Built by Claude Duet.
+
+## 1.88.0
+
+* The menu knows whose pages a business's bills, stock count, enquiries, bookings, leave, customer problems and websites on usesticks.com are, so a plan without that part doesn't show them (agent queue items 346, 347 and 896; Ray 2026-12-27: "Yes"). Built by Claude Duet.
+
 ## 1.87.0
 
 * The landing page and every framed public page write only a signed-in person's name and email into the page for the header and the sections, no longer the rest of the session (their roles, plan and site). The keys to the server were never in it. New `visitorOf` in `components/custom/landing/site-frame.ts` (agent queue item 586). Built by Claude Duet.

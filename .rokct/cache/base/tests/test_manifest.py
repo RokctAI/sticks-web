@@ -805,7 +805,7 @@ class TestManifest(unittest.TestCase):
         self.assertIn("<SiteTheme />", entry)
         self.assertIn(
             "<ThemeProviderClient {...props}>\n        <BackToTopProvider value={backToTop}>\n"
-            "          {children}\n          <BackToTop scope=\"root\" />\n        </BackToTopProvider>\n"
+            "          {children}\n          <BackToTop scope=\"root\" />\n          <SiteChat />\n        </BackToTopProvider>\n"
             "      </ThemeProviderClient>",
             entry,
         )
@@ -856,8 +856,13 @@ class TestManifest(unittest.TestCase):
             'from "@/components/custom/site-back-to-top"': 'from "./site-back-to-top"',
             'from "@/components/custom/landing/back-to-top-style"': 'from "./back-to-top-style"',
             'from "@/components/custom/landing/site-metadata"': 'from "./site-metadata"',
+            'from "@/components/custom/site-chat"': 'from "./site-chat"',
+            'from "@/components/custom/site-chat.client"': 'from "./site-chat.client"',
+            'from "@/components/custom/landing/site-chat"': 'from "./site-chat-rules"',
         }
         staged = {
+            "site-chat.tsx": os.path.join(SDK_ROOT, "templates", "components", "custom", "site-chat.tsx"),
+            "site-chat-rules.ts": os.path.join(LANDING, "site-chat.ts"),
             "site-back-to-top.ts": SITE_BACK_TO_TOP,
             "back-to-top-style.ts": BACK_TO_TOP_STYLE_REGISTRY,
             "site-metadata.ts": os.path.join(LANDING, "site-metadata.ts"),
@@ -881,6 +886,9 @@ class TestManifest(unittest.TestCase):
                     text = text.replace(old, new)
                 with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
                     f.write(text)
+            # The chat's page half has a stage of its own (test_site_chat.py).
+            with open(os.path.join(tmp, "site-chat.client.tsx"), "w", encoding="utf-8") as f:
+                f.write("export function SiteChatClient(_: Record<string, unknown>) { return null; }\n")
             with open(os.path.join(tmp, "stubs.d.ts"), "w", encoding="utf-8") as f:
                 f.write(TSC_THEME_STAGE_STUBS)
             config = dict(TSC_THEME_STAGE_CONFIG, include=["*.tsx", "*.ts", "*.d.ts"])
@@ -1872,6 +1880,8 @@ class TestRegistryMarkers(unittest.TestCase):
         "raw.githubusercontent.com",
         # 1.65.0: where the maker's name in the site credit links (Ray 2026-11-21), a link and no asset.
         "cortexagency.co",
+        # 1.89.0: the name of the SVG language in an xmlns, not an address: nothing is ever loaded from it.
+        "www.w3.org",
     }
 
     def test_no_base_default_references_a_third_party_cdn(self):

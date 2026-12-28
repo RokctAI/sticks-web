@@ -1,6 +1,6 @@
 # Agreement on your customers' and staff's data
 
-Version of 26 December 2026.
+Version of 27 December 2026.
 
 This agreement is for every business that keeps details of other people in Sticks. It is part of the [terms](/legal/terms). The law asks for it: the Protection of Personal Information Act (POPIA), sections 19 to 21.
 
@@ -14,6 +14,8 @@ It is about your customers, suppliers, staff, people who apply for a job, and an
 ## 2. What we may do with it
 
 We use these details only to run Sticks as you and your people ask, to keep it safe and to mend faults, and when the law makes us. Your use of the app, and what you tell or allow a Stick, is what you ask of us. If we think that something you ask breaks the law on people's details, we tell you.
+
+When a Stick made a mistake, you can send us that chat so that we find out why, and so can your people if you switch that on. Such a chat can hold details of your customers and staff. We use it only for that, and erase it after 30 days.
 
 We don't sell the details, use them for adverts, or let anybody train AI models on them.
 

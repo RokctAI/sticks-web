@@ -34,19 +34,20 @@ const PAUSE_MS = 250;
 /** The box somebody is writing in. A list may draw its box anew for each search; the words and the cursor stay. */
 let writing: { path: string; words: string } | null = null;
 
-export function WorkFind({ path, search, tabs, show = "" }: { path: string; search: string; tabs?: { show: string; label: string }[]; show?: string }) {
+/** Without `search` only the ways to narrow it are there: the list can't be searched. */
+export function WorkFind({ path, search, tabs, show = "" }: { path: string; search?: string; tabs?: { show: string; label: string }[]; show?: string }) {
   const router = useRouter();
   const here = usePathname();
-  const [typed, setTyped] = useState(() => (writing?.path === path ? writing.words : search));
+  const [typed, setTyped] = useState(() => (writing?.path === path ? writing.words : search ?? ""));
   const box = useRef<HTMLInputElement>(null);
   const [busy, start] = useTransition();
-  const asked = useRef(search);
+  const asked = useRef(search ?? "");
   const at = (to: string, words: string) => {
     const q = new URLSearchParams({ ...(to ? { show: to } : {}), ...(words ? { search: words } : {}) }).toString();
     return q ? `${path}?${q}` : path;
   };
   const look = (words: string) => {
-    if (words === asked.current || here !== path) return;
+    if (search === undefined || words === asked.current || here !== path) return;
     asked.current = words;
     start(() => router.replace(at(show, words), { scroll: false }));
   };
@@ -68,7 +69,7 @@ export function WorkFind({ path, search, tabs, show = "" }: { path: string; sear
           ))}
         </nav>
       )}
-      <form
+      {search !== undefined && <form
         action={path}
         role="search"
         className={busy ? "work-search is-busy" : "work-search"}
@@ -99,7 +100,7 @@ export function WorkFind({ path, search, tabs, show = "" }: { path: string; sear
           className="hub-input"
         />
         {show && <input type="hidden" name="show" value={show} />}
-      </form>
+      </form>}
     </div>
   );
 }

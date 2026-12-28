@@ -53,11 +53,13 @@ function Field({ label, hint, children, id }: { label: string; hint?: string; ch
   );
 }
 
-export function BookForm({ kind, book, customer, customers, products, currency, vatRate, today, first = null }: {
+export function BookForm({ kind, book, customer, enquiry = null, customers, products, currency, vatRate, today, first = null }: {
   kind: Kind;
   book: Book | null;
   /** The customer whose page this was opened from. */
   customer?: string;
+  /** The quote is for somebody who only asked; they stay an enquiry. */
+  enquiry?: { name: string; title: string } | null;
   customers: Choice[];
   products: Choice[];
   currency: string;
@@ -86,12 +88,12 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
     let values: Record<string, unknown>;
     if (paper) {
       const used = lines.filter((l) => l.title.trim() || l.price.trim());
-      if (!who.name && !who.title.trim()) return setProblem(tx("Choose a customer first."));
+      if (!enquiry && !who.name && !who.title.trim()) return setProblem(tx("Choose a customer first."));
       if (!used.length) return setProblem(tx("Add at least one line."));
       if (used.some((l) => !l.title.trim())) return setProblem(tx("Say what each line is for."));
       if (used.some((l) => !(howMany(l.qty) > 0) || !(typed(l.price || "0") >= 0))) return setProblem(tx("Check the numbers on each line."));
       values = {
-        ...(who.name ? { customer: who.name } : { new_customer: who.title.trim() }),
+        ...(enquiry ? { enquiry: enquiry.name } : who.name ? { customer: who.name } : { new_customer: who.title.trim() }),
         date,
         [kind === "quotes" ? "until" : "due"]: until,
         lines: used.map((l) => ({ product: l.product, title: l.title.trim(), note: l.note, qty: howMany(l.qty), price: typed(l.price || "0") })),
@@ -162,7 +164,11 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
             </div>
           )}
           <div className="hub-card work-card work-fields">
-            <Field label="Customer">
+            {enquiry ? (
+              <Field label="For" hint="They become a customer when this quote becomes an invoice.">
+                <p className="work-note">{enquiry.title}</p>
+              </Field>
+            ) : <Field label="Customer">
               <Pick
                 kind="customers"
                 choices={customers}
@@ -174,7 +180,7 @@ export function BookForm({ kind, book, customer, customers, products, currency, 
                 onPick={(c) => setWho({ name: c.name, title: c.title })}
                 addNew={(title) => setWho({ name: null, title })}
               />
-            </Field>
+            </Field>}
             <div className="work-pair">
               <Field label="Date" id="date">
                 <input id="date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} className="hub-input" />

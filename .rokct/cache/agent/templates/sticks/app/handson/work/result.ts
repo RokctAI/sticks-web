@@ -23,6 +23,7 @@ import { PlatformGatewayError, platformCall } from "@/app/services/base/platform
 import { getPlatformSession } from "@/app/services/base/session";
 
 import { ownSpace, SPACE_HEADER } from "../own-space";
+import { getPanel } from "../person";
 
 /** "closed": this person may not open it. "gone": it isn't there (any more). "failed": the server could not be asked. */
 export type Refusal = "closed" | "gone" | "failed";
@@ -49,3 +50,18 @@ export const REFUSALS: Record<Refusal, string> = {
   gone: "It isn't there any more.",
   failed: "We couldn't reach your business just now. Open this page again in a minute.",
 };
+
+/** Why something wasn't saved, when the server gave no words of its own. */
+const NOT_DONE: Record<Refusal, string> = {
+  closed: "This wasn't done. You don't have the rights for it, or the business's plan has ended.",
+  gone: "It isn't there any more.",
+  // The server may have finished after we stopped waiting: a payment written down twice is worse than a look.
+  failed: "We got no answer, so it may have gone through. Open this page again and look before you try once more.",
+};
+
+/** One call that changes something: its answer, always with the problem in words when it wasn't done. */
+export async function tell<T extends object>(cmd: string, payload: Record<string, unknown>): Promise<Partial<T> & { problem?: string }> {
+  await getPanel(); // signed in, or on to the sign-in page
+  const out = await ask<Partial<T> & { problem?: string }>(cmd, payload);
+  return typeof out === "string" ? ({ problem: NOT_DONE[out] } as Partial<T> & { problem?: string }) : out;
+}

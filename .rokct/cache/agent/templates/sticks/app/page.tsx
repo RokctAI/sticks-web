@@ -18,9 +18,9 @@
 // app_type sticks (agent_sdk 1.25.0): the Sticks landing Ray approved
 // (components/custom/landing/sticks-landing.tsx). Sticks is app-only, so
 // the page explains it and links the app's downloads; it reads no session
-// and no backend. The release and the tour screens are re-read from GitHub
-// at most once an hour (`revalidate`), so a new release or a new tour
-// capture reaches the page without a redeploy.
+// and no backend. The release is re-read from GitHub at most once an hour
+// (`revalidate`). The app's screens come with the build
+// (scripts/sticks-screens-fetch.mjs), and new ones ask for a new build.
 
 import type { Metadata } from "next";
 

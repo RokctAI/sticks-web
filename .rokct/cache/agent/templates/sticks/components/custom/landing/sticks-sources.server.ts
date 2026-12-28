@@ -26,10 +26,14 @@
 
 import "server-only";
 
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
 import {
   STICKS_LATEST_RELEASE_API,
   STICKS_TOUR_DARK_LISTING_API,
   STICKS_TOUR_LISTING_API,
+  builtScreens,
   pickDownloads,
   tourScreenFiles,
   type Downloads,
@@ -69,8 +73,16 @@ export async function loadDownloads(): Promise<Downloads> {
   return pickDownloads(answer.body as ReleasePayload);
 }
 
-/** Step id -> today's screenshot file name, light and dark (empty when a listing could not be read or does not exist yet). */
+/**
+ * What the build fetched (public/screens/index.json), without asking GitHub: its answer could name pages this
+ * build has no picture of, and when it gave none the page showed pictures of screens the app no longer has.
+ * In a shell that fetches none: step id -> today's screenshot file name, light and dark (empty when a listing
+ * could not be read or does not exist yet).
+ */
 export async function loadTourScreens(): Promise<TourFiles> {
+  const index = await readFile(path.join(process.cwd(), "public/screens/index.json"), "utf8").then(JSON.parse).catch(() => null);
+  const built = builtScreens(index);
+  if (built) return { light: {}, dark: {}, built };
   const [light, dark] = await Promise.all([readJson(STICKS_TOUR_LISTING_API), readJson(STICKS_TOUR_DARK_LISTING_API)]);
   return {
     light: light && light.status !== 404 ? tourScreenFiles(light.body) : {},

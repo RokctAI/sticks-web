@@ -1,6 +1,6 @@
 # Privacy policy
 
-Version of 26 December 2026.
+Version of 27 December 2026.
 
 This page says what we know about you when you use Sticks, why, who else sees it, and how you get it corrected or erased. It counts for the app for Android and Windows and for usesticks.com.
 
@@ -12,7 +12,7 @@ Sticks is run by Sticks Platforms, a business of Rokct Intelligence (Pty) Ltd, a
 
 ## What we keep
 
-- **About your account:** your name, email, the name of your business, your password in a form that nobody can read back, your role, and your phone number and photo if you add them.
+- **About your account:** your name, email, the name of your business and its country, your password in a form that nobody can read back, your role, which version of our terms you accepted and when, and your phone number and photo if you add them.
 - **About your plan:** which plan, what was paid and when, your credits, and a code from PayFast that stands for your card. We never get the card number.
 - **What you and your people put into Sticks:** customers, suppliers, quotes, invoices, books, staff, leave and pay, projects, tasks, notes and files.
 - **Your chats with your Sticks,** what the Sticks made, what they did and what you said yes or no to, and what a Stick remembers for later. You can read, change and delete what it remembers.
@@ -96,6 +96,18 @@ These companies get what they need for their part:
 - **Search engines** get the words when a Stick searches the web, but not who asks.
 
 We also give details to somebody when a law or a court makes us.
+
+## When you tell us how a Stick did
+
+After a finished job the app may ask whoever gave it how the Stick did, at most once a week.
+
+- **Good** is only counted. We don't get the chat.
+- **Not good,** or **Send this chat** after a thumbs down, sends us your chat with that Stick: what was written in the last seven days, and the line you may add. That also holds what the Stick wrote there from your emails, calendar or files. By sending it you ask us to look at it.
+- **What we take out:** passwords, keys, codes, email addresses, phone numbers, and card, bank and identity numbers, as far as our system recognises them. Names and amounts stay. Files and pictures don't come along.
+- **Who reads it:** only the head of Sticks Platforms, to find the mistake and make Sticks better. We write down each time a chat is opened.
+- **How long:** we erase the chat after 30 days, or at once when you take it back or ask us to. Only the count stays.
+
+In a business only the owner is asked, unless the owner lets the other people be asked too, under More, People.
 
 ## The chat on our website
 
