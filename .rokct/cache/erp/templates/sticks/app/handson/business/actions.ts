@@ -73,3 +73,13 @@ export async function removeLogo(): Promise<{ problem?: string }> {
   if (out.problem) return { problem: out.problem };
   redirect(shown(out));
 }
+
+// The small line "Powered by Sticks" on the pictures of its quotes and invoices,
+// where the plan has a switch for it. The server says which plan has.
+export async function switchLine(on: boolean): Promise<{ problem?: string }> {
+  await getPanel();
+  const out = await ask<Kept>("api.erp.paper_line.save", { on: on ? 1 : 0 });
+  if (typeof out === "string") return { problem: NOT_DONE[out] };
+  if (out.problem) return { problem: out.problem };
+  redirect(`/handson/business?done=${on ? "line" : "line-off"}`);
+}

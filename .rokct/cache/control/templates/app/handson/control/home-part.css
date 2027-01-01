@@ -41,7 +41,8 @@
 @keyframes home-saving{to{opacity:.5}}
 .home-type [role=alert]{font-weight:800}
 .home-todo{margin-top:12px;font:800 13px/1.35 var(--display)}
-@media(min-width:1020px){
+/* Side by side where the card itself is wide enough: beside the home it is narrow. */
+@container(min-width:640px){
   .home-rows .home-suppliers:has(>:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
   .home-rows .home-suppliers li+li{border-top:0;position:relative}
   .home-rows .home-suppliers li+li::before{content:"";position:absolute;left:-20px;top:14px;bottom:16px;width:1px;background:var(--line)}

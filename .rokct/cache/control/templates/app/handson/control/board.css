@@ -23,7 +23,7 @@
 .board-none{padding:18px 14px;font-size:14px;color:var(--ink2)}
 .board .hub-error{font-weight:700}
 .board-two{display:grid;gap:16px;align-items:start}
-.board-list{padding:0;min-width:0;overflow:hidden}
+.board-list{container-type:inline-size;padding:0;min-width:0;overflow:hidden}
 .board-names{display:none}
 .board-list ul{list-style:none;margin:0;padding:0}
 .board-list li+li{border-top:1px solid var(--line)}
@@ -111,18 +111,26 @@
 
 @media(min-width:700px){
   .board{padding:16px 24px 40px}
+  .board-pick{padding:16px}
+}
+/* The list has its columns where it has the room for them, however wide the panes beside it are. */
+@container(min-width:560px){
   .board-list li button{grid-template-columns:minmax(0,1fr) 62px 86px 92px;grid-template-areas:"name times count when" "note times count when";padding-block:9px}
   .board-list li span:nth-of-type(2){grid-area:count;display:block;color:var(--ink);font-size:13.5px}
   .board-list li span:nth-of-type(1){font-size:13.5px}
   .board-list em{display:none}
   .board-names{display:grid;grid-template-columns:minmax(0,1fr) 62px 86px 92px;gap:0 12px;padding:10px 12px 8px 28px;border-bottom:1px solid var(--line);font:400 12px/1.2 var(--body);color:var(--soft)}
   .board-names span:first-child{text-align:left}
-  .board-pick{padding:16px}
 }
 @media(min-width:1080px){
   .board-two{grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr)}
   .board-side{position:sticky;top:calc(var(--panel-top,55px) + 16px);max-height:calc(100dvh - var(--panel-top,55px) - 32px)}
   .board-side .board-close,.board-veil{display:none}
   .board-scroll{overflow-y:auto;min-height:0;scrollbar-width:thin}
+}
+/* The open one is the page's third part (agent_sdk's panel.css); hidden, it stands beside the list as above. Its buttons stay in view. */
+@media(min-width:1100px){
+  html:not([data-pane-right="off"]) .panel main .board-two{grid-template-columns:minmax(0,1fr)}
+  html:not([data-pane-right="off"]) .panel main .board-side.pane-side{display:flex;gap:0;overflow:hidden;padding-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){.board-side.is-picked{animation:none}}

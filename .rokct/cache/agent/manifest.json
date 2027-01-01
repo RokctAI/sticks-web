@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.58.0",
+  "version": "1.59.0",
+  "_comment_version_1_59_0": "1.58.0 -> 1.59.0 (built by Claude Duet; Ray 2027-01-01: \"maybe intoduce adjustable planes like we have in duet app or our dart app\", \"with hide side bars?\"): usesticks.com after sign-in, on a computer, has the Sticks app's three panes: the menu with the person's Sticks by business, the page, and what belongs to it. Each is dragged to the width the person likes, either side hides, and the browser remembers it.",
   "_comment_version_1_57_0": "1.56.0 -> 1.57.0 (built by Claude Duet; Ray 2027-01-01: \"Both\", to the exact words): the terms and the privacy policy on usesticks.com name Google Maps, version of 1 January 2027.",
   "_comment_version_1_56_0": "1.55.0 -> 1.56.0 (built by Claude Duet; Ray 2027-01-01: \"Let's businesses add logo or wordmark in sticks\"): the signed-in pages' menu on a computer shows the business's own logo beside its name, from erp_sdk's /handson/business/logo; the shop icon stays without one.",
   "_comment_version_1_54_0": "1.53.0 -> 1.54.0 (built by Claude Duet; Ray 2026-12-26: \"Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge\", \"Yes, build it\"): app_type sticks registers usesticks.com's chat (components/custom/landing/sticks-site-chat.ts) with base_sdk 1.89.0: its greeting, colours, facts from the page itself and rules. Nobody sees it until the owner switches it on in the Sticks app.",
@@ -831,6 +832,18 @@
         {
           "from": "templates/sticks/app/handson/panel.css",
           "to": "app/handson/panel.css"
+        },
+        {
+          "from": "templates/sticks/app/handson/panes.ts",
+          "to": "app/handson/panes.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/pane-parts.tsx",
+          "to": "app/handson/pane-parts.tsx"
+        },
+        {
+          "from": "templates/sticks/app/handson/menu-parts.tsx",
+          "to": "app/handson/menu-parts.tsx"
         },
         {
           "from": "templates/sticks/app/handson/menu.ts",

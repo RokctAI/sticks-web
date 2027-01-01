@@ -174,6 +174,7 @@ next-env.d.ts
 /app/handson/business/logo.tsx
 /app/handson/business/logo/route.ts
 /app/handson/business/page.tsx
+/app/handson/business/paper-line.tsx
 /app/handson/business/vat-number.tsx
 /app/handson/control/balance-form.tsx
 /app/handson/control/board.css
@@ -211,15 +212,18 @@ next-env.d.ts
 /app/handson/layout.tsx
 /app/handson/leave/\[\[...at\]\]/page.tsx
 /app/handson/leave/actions.ts
+/app/handson/menu-parts.tsx
 /app/handson/menu.ts
 /app/handson/not-here.tsx
 /app/handson/own-space.ts
 /app/handson/page.tsx
+/app/handson/pane-parts.tsx
 /app/handson/panel-frame.tsx
 /app/handson/panel-loading.tsx
 /app/handson/panel-look.tsx
 /app/handson/panel-search.tsx
 /app/handson/panel.css
+/app/handson/panes.ts
 /app/handson/pay-again.tsx
 /app/handson/pay-words.ts
 /app/handson/people/actions.ts

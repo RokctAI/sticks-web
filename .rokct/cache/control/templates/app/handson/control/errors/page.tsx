@@ -226,7 +226,7 @@ export default function ErrorBoardPage() {
             </ul>
           </div>
           {picked && <div className="board-veil" onClick={() => setPicked(null)} />}
-          <aside className={picked ? "hub-card board-side is-picked" : "hub-card board-side"} aria-label={tx("The open error")}>
+          <aside className={picked ? "hub-card pane-side board-side is-picked" : "hub-card pane-side board-side"} aria-label={tx("The open error")}>
             <Details key={open.fingerprint} bug={open} total={data.tenants_total} close={() => setPicked(null)} next={next && (() => setPicked(next.fingerprint))} onSeen={() => onSeen(open)} />
           </aside>
         </div>

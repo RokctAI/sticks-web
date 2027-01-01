@@ -761,7 +761,18 @@
       "1 Stick": "1 Stick",
       "{n} Sticks": "{n} Sticks",
       "{a} of {b} busy": "{a} van {b} besig",
-      "Talk to your Sticks in the Sticks app.": "Praat met jou Sticks in die Sticks-toep."
+      "Talk to your Sticks in the Sticks app.": "Praat met jou Sticks in die Sticks-toep.",
+      "Hide the menu": "Versteek die kieslys",
+      "Show the menu": "Wys die kieslys",
+      "Hide the side": "Versteek die kant",
+      "Show the side": "Wys die kant",
+      "Width of the menu": "Breedte van die kieslys",
+      "Width of the side": "Breedte van die kant",
+      "Drag to make it wider or narrower. Double click puts it back.": "Sleep om dit wyer of smaller te maak. Dubbelklik sit dit terug.",
+      "Close": "Maak toe",
+      "At a glance": "In een oogopslag",
+      "Your Stick": "Jou Stick",
+      "Details": "Besonderhede"
     }
   }
 }

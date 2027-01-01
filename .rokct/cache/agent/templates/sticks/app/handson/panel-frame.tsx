@@ -24,10 +24,12 @@
 // Across the top stands the public pages' own header without its buttons (Ray
 // 2026-12-24). A page that is pressed is marked at once and shimmers when the
 // server takes its time (Ray 2026-12-23: "opening each page kinda slow",
-// 2026-12-24: "its use is not smooth").
+// 2026-12-24: "its use is not smooth"). On a computer the menu, the page and
+// what belongs to the page stand beside each other, each as wide as the person
+// drags it, and both sides can be hidden (./pane-parts.tsx).
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { RiAddLine, RiBriefcase4Fill, RiBriefcase4Line, RiHome5Fill, RiHome5Line, RiSearchLine, RiServerFill, RiServerLine, RiStore2Line } from "@remixicon/react";
 
 import { HubTheme } from "@/components/custom/hub/hub-theme";
@@ -39,6 +41,8 @@ import "@/components/custom/sticks-theme.css";
 import "./home.css";
 import "./panel.css";
 import { addsFor, currentPage, HOME, partsOf, PEOPLE, type PanelPage } from "./menu";
+import { MenuPart, MenuSticks, type MenuSpace } from "./menu-parts";
+import { PaneBar, PaneEdge, PaneToggle, usePaneKeys, usePanes } from "./pane-parts";
 import { PanelLoading } from "./panel-loading";
 import { Count, PageIcon, PanelLink, type Counts } from "./panel-look";
 import { Over, SearchAnything, useSearchKey } from "./panel-search";
@@ -86,6 +90,8 @@ export function PanelFrame({
   company,
   email,
   counts,
+  sticks,
+  paneKey,
   leave,
   children,
 }: {
@@ -100,6 +106,10 @@ export function PanelFrame({
   company: ReactNode;
   email: string;
   counts: Counts;
+  /** Their Sticks by business; none while the plan isn't paid or the Sticks server is away. */
+  sticks: Promise<MenuSpace[]>;
+  /** The name this person's panes are kept under in the browser (./panes.ts keyOf). */
+  paneKey: string;
   leave: () => Promise<void>;
   children: ReactNode;
 }) {
@@ -165,6 +175,16 @@ export function PanelFrame({
     went(link.href);
   };
 
+  const hold = usePanes(paneKey);
+  usePaneKeys(hold);
+  const { change } = hold;
+  const stick = path === HOME.href ? (query?.get("stick") ?? null) : null;
+  // A Stick that is pressed opens its side, as in the app.
+  useEffect(() => {
+    if (stick) change({ rightOpen: true });
+  }, [stick, change]);
+  const beside = stick ? "Your Stick" : here === HOME.href ? "At a glance" : "Details";
+
   // The menu starts under the header, whose height follows the width of the window.
   const top = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number>();
@@ -179,7 +199,7 @@ export function PanelFrame({
   const parts = partsOf(pages);
   const adds = addsFor(pages, left);
   const entry = (page: PanelPage) => (
-    <PanelLink key={page.href} href={page.href} aria-current={here === page.href ? "page" : undefined}>
+    <PanelLink key={page.href} href={page.href} aria-current={here === page.href && !(stick && page === HOME) ? "page" : undefined}>
       <PageIcon href={page.href} />
       <span>{tx(page.label)}</span>
       <Count counts={counts} hrefs={[page.href]} />
@@ -192,9 +212,11 @@ export function PanelFrame({
       <div className="contents" onClickCapture={go}>
         <div ref={top} className="stx panel-top">
           <SticksHeader person={{ pages: all, here, name, email, leave }} />
+          <PaneToggle side="left" hold={hold} />
+          <PaneToggle side="right" hold={hold} />
         </div>
         <div className="panel-body" style={height ? ({ "--panel-top": `${height}px` } as CSSProperties) : undefined}>
-          <aside>
+          <aside className="panel-menu">
             <button type="button" className="panel-find" onClick={() => setSheet("search")}>
               <RiSearchLine aria-hidden="true" />
               <span>{tx("Search anything")}</span>
@@ -202,11 +224,11 @@ export function PanelFrame({
             </button>
             <nav aria-label={tx("Pages")}>
               {entry(HOME)}
+              <MenuSticks spaces={sticks} at={stick} hold={hold} />
               {parts.map((part) => (
-                <Fragment key={part.key}>
-                  <p>{tx(part.label)}</p>
+                <MenuPart key={part.key} id={part.key} label={tx(part.label)} more={<Count counts={counts} hrefs={part.pages.map((p) => p.href)} />} hold={hold}>
                   {part.pages.map(entry)}
-                </Fragment>
+                </MenuPart>
               ))}
             </nav>
             <div className="panel-who">
@@ -221,6 +243,9 @@ export function PanelFrame({
             {onTheWay && slow && <PanelLoading />}
             <div hidden={!!onTheWay && slow}>{children}</div>
           </main>
+          <PaneEdge side="left" hold={hold} />
+          <PaneEdge side="right" hold={hold} />
+          <PaneBar title={beside} close={() => (stick ? router.push(HOME.href, { scroll: false }) : change({ rightOpen: false }))} />
         </div>
         <nav className="panel-bar" aria-label={tx("Pages")}>
           <div>

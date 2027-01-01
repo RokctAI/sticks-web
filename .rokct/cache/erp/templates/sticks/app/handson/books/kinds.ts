@@ -108,6 +108,8 @@ export interface OwnLogo {
   version: string;
   can_change: boolean;
   kind?: "png" | "jpeg";
+  /** Whether "Powered by Sticks" stands on the pictures of its papers; left out where its plan has no switch for it. */
+  line?: boolean;
   /** The picture in base64; left out when it is the one that was asked about. */
   data?: string;
 }

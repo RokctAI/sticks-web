@@ -58,9 +58,9 @@
 .page-head>div:first-child{min-width:0;display:grid;gap:3px}
 .page-head p{font-size:13.5px;line-height:1.4;color:var(--soft)}
 .page-note-loading{display:inline-block;width:150px;height:14px;vertical-align:middle}
-/* A page comes in softly, never with a jump. */
+/* A page comes in softly, never with a jump. Only its light changes: a page that moves would take its fixed side along. */
 .panel main :is(.home,.work,.board):not(.panel-loading){animation:panel-in .18s ease-out}
-@keyframes panel-in{from{opacity:0;transform:translateY(4px)}}
+@keyframes panel-in{from{opacity:0}}
 
 /* How something is doing: tone-go, tone-wait or tone-alert picks the colour, the next class says where it goes. */
 .panel .tone-go{--tone:var(--go)}
@@ -86,38 +86,93 @@
 /* A number of new things. */
 .panel-count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font:800 11px/1 var(--body);font-style:normal;background:var(--alert);color:var(--on)}
 
-/* A computer: the app's panes (sticks_workspace.dart). The menu is its left one: paper, rows of 13.5 px names, the open
-   one on the rule's colour, and a thin line before the page. On a phone the floating nav takes its place. */
-.panel aside{display:none}
+/* A computer: the app's panes (sticks_workspace.dart). On the left the menu, in the middle the page, on the right what
+   belongs to it. Each scrolls by itself. --pane-left, --pane-right and the two "off" marks stand on the document: what
+   this person chose (panes.ts). On a phone the floating nav takes the menu's place, and the side stands under the page. */
+.panel{--pl:var(--pane-left,248px);--pr:clamp(320px,var(--pane-right,340px),calc(100vw - var(--pl) - 420px))}
+html[data-pane-left="off"] .panel{--pl:0px}
+.panel-menu,.pane-toggle,.pane-edge,.pane-bar{display:none}
 .panel main{padding-bottom:104px}
 @media(min-width:900px){
   .panel .stx .top{box-shadow:0 1px 0 var(--line)}
-  .panel .stx .bar{padding:9px 20px 9px 18px}
+  .panel .stx .bar{padding:9px 20px 9px 56px}
   .panel .stx .is-signed-in .bar-end{min-height:36px}
   .panel .stx .sign-out{font-size:13.5px;padding:7px 13px}
-  .panel .panel-body{display:grid;grid-template-columns:236px minmax(0,1fr)}
-  .panel main{padding-bottom:0}
-  .panel aside{position:sticky;top:var(--panel-top,55px);height:calc(100dvh - var(--panel-top,55px));display:flex;flex-direction:column;
-    padding:11px 10px 14px;border-right:1px solid var(--line);overflow:hidden auto;scrollbar-width:thin}
-  .panel aside nav{flex:1 0 auto;display:flex;flex-direction:column;gap:2px}
-  .panel aside nav p{margin:0 0 4px;padding:14px 8px 2px;font:800 10.5px/1.2 var(--display);letter-spacing:1.3px;text-transform:uppercase;color:var(--soft)}
-  .panel aside nav a+p{margin-top:9px;border-top:1px solid var(--line)}
-  .panel-find,.panel aside nav a{display:flex;align-items:center;gap:10px;min-height:34px;padding:6px 8px;border-radius:10px;font:800 13.5px/1.2 var(--display);transition:background .12s}
-  .panel-find{flex:none;margin-bottom:2px;text-align:left}
-  :is(.panel-find,.panel aside nav a) svg{width:20px;height:20px;flex:none;color:var(--ink2)}
-  :is(.panel-find,.panel aside nav a) span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .panel .panel-body{display:grid;grid-template-columns:var(--pl) minmax(0,1fr)}
+  .panel main{grid-column:2;padding-bottom:0}
+  .panel main>div>:is(.home,.work,.board){width:100%;margin-inline:auto}
+  .panel :is(.page-head,.work-title)>.hub-btn,.panel .home-new>.hub-btn{min-height:38px;padding-block:7px;font-size:13.5px}
+
+  .pane-toggle{position:absolute;z-index:41;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:10px;color:var(--ink2);place-items:center;transition:background .12s}
+  .pane-toggle:hover{background:var(--up)}
+  .pane-toggle svg{width:20px;height:20px}
+  .pane-toggle.is-left{display:grid;left:12px}
+  .pane-toggle.is-right{right:14px}
+  .pane-toggle.is-right svg{transform:scaleX(-1)}
+
+  .panel-menu{position:sticky;top:var(--panel-top,55px);height:calc(100dvh - var(--panel-top,55px));display:flex;flex-direction:column;
+    padding:10px 10px 12px;border-right:1px solid var(--line);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin}
+  html[data-pane-left="off"] .panel-menu{display:none}
+  .panel-menu nav{flex:1 0 auto;display:flex;flex-direction:column;gap:1px}
+  .menu-part{display:flex;flex-direction:column;gap:1px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+  .menu-part>button{display:flex;align-items:center;gap:8px;min-height:28px;padding:4px 8px;border-radius:8px;text-align:left;font:800 10.5px/1.2 var(--display);letter-spacing:1.3px;text-transform:uppercase;color:var(--soft)}
+  .menu-part>button>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .menu-part>button:hover{background:var(--up)}
+  .menu-part>button>svg{width:16px;height:16px;flex:none;transition:transform .15s}
+  .menu-part>button[aria-expanded="false"]>svg{transform:rotate(-90deg)}
+  .panel-find,.panel-menu nav a{display:flex;align-items:center;gap:10px;min-height:31px;padding:4px 8px;border-radius:9px;font:800 13px/1.2 var(--display);transition:background .12s}
+  .panel-find{flex:none;margin-bottom:1px;text-align:left}
+  :is(.panel-find,.panel-menu nav a)>svg{width:18px;height:18px;flex:none;margin-inline:2px;color:var(--ink2)}
+  :is(.panel-find,.panel-menu nav a)>span:not(.stick-face){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .panel-find kbd{padding:3px 7px;border-radius:6px;border:1px solid var(--line);font:800 11px/1 var(--body);color:var(--soft)}
-  :is(.panel-find,.panel aside nav a):hover{background:var(--up)}
-  .panel aside nav a[aria-current="page"]{background:var(--line)}
-  .panel aside nav a[aria-current="page"] svg{color:var(--ink)}
-  .panel-who{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 8px 0;border-top:1px solid var(--line)}
+  :is(.panel-find,.panel-menu nav a):hover{background:var(--up)}
+  .panel-menu nav a[aria-current]{background:var(--line)}
+  .panel-menu nav a[aria-current]>svg{color:var(--ink)}
+  .panel-menu .stick-face{width:22px;height:22px;margin:0}
+  .panel-menu .stick-face>span{animation:none}
+  .panel-menu .stick-face>i{display:none}
+  .panel-menu .stick-unread,.menu-dot{flex:none;width:8px;height:8px;margin-right:5px;border-radius:50%}
+  .menu-dot.is-working{background:var(--go)}
+  .menu-dot.is-waiting{background:var(--wait)}
+  .menu-loading{display:grid;gap:7px;margin-top:6px;padding:12px 8px 4px;border-top:1px solid var(--line)}
+  .menu-loading i{height:22px;border-radius:8px}
+  .panel-who{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 8px 0;border-top:1px solid var(--line)}
   .panel-who>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper)}
   .panel-who svg{width:16px;height:16px}
   .panel-who>.has-logo{width:auto;min-width:30px;max-width:64px;padding:3px;border:1px solid var(--line);border-radius:8px;background:white}
   .panel-who img{max-width:100%;height:22px;object-fit:contain}
   .panel-who p{min-width:0;font:400 11.5px/1.35 var(--body);color:var(--soft);overflow-wrap:anywhere}
-  .panel-who b{display:block;font:800 13.5px/1.3 var(--display);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .panel-who b{display:block;font:800 13px/1.3 var(--display);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .panel-bar{display:none}
+
+  /* The edge: a thin line, and a wider place to take hold of it. */
+  .pane-edge{position:fixed;z-index:30;top:var(--panel-top,55px);bottom:0;width:11px;cursor:col-resize;touch-action:none}
+  .pane-edge::after{content:"";position:absolute;inset:0 4px;border-radius:2px;background:var(--ink);opacity:0;transition:opacity .12s}
+  .pane-edge:hover::after{opacity:.35}
+  .panel .pane-edge:focus-visible{outline:none}
+  .pane-edge:is(:active,:focus-visible)::after{opacity:.8}
+  .pane-edge.is-left{display:block;left:calc(var(--pl) - 6px)}
+  html[data-pane-left="off"] .pane-edge.is-left{display:none}
+}
+@media(min-width:900px) and (pointer:coarse){
+  .panel-find,.panel-menu nav a,.menu-part>button{min-height:40px}
+  .pane-edge{width:25px;margin-inline:-7px}
+  .pane-edge::after{inset:0 11px}
+}
+/* The side needs room beside the page. Hidden, or in a narrower window, its parts stand in the page again, so that no button is ever lost with it. */
+@media(min-width:1100px){
+  .panel:has(main :is(.pane-side,.work-side)) .stx .bar{padding-right:58px}
+  .panel:has(main :is(.pane-side,.work-side)) .pane-toggle.is-right{display:grid}
+  html:not([data-pane-right="off"]) .panel main:has(:is(.pane-side,.work-side)){padding-right:var(--pr)}
+  html:not([data-pane-right="off"]) .panel main :is(.pane-side,.work-side){position:fixed;z-index:1;top:calc(var(--panel-top,55px) + 40px);right:0;bottom:0;width:var(--pr);height:auto;max-height:none;margin:0;
+    padding:2px 16px 24px;border:0;border-left:1px solid var(--line);border-radius:0;background:var(--paper);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}
+  html:not([data-pane-right="off"]) .panel main .work-record{grid-template-columns:minmax(0,1fr)}
+  html:not([data-pane-right="off"]) .panel-body:has(main :is(.pane-side,.work-side)) .pane-bar{position:fixed;z-index:2;top:var(--panel-top,55px);right:0;width:var(--pr);height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;border-left:1px solid var(--line);background:var(--paper)}
+  .pane-bar p{font:800 13px/1.2 var(--display)}
+  .pane-bar button{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;color:var(--ink2)}
+  .pane-bar button:hover{background:var(--up)}
+  .pane-bar svg{width:18px;height:18px}
+  html:not([data-pane-right="off"]) .panel-body:has(main :is(.pane-side,.work-side)) .pane-edge.is-right{display:block;right:calc(var(--pr) - 6px)}
 }
 
 /* A phone: the app's floating nav (base_sdk floating_bottom_nav.dart). A dark pill that the page shows through, only the
