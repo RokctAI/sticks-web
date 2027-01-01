@@ -41,6 +41,9 @@ export interface Add {
 
 export const HOME: PanelPage = { href: "/handson", label: "Home" };
 
+/** Where a Stick opens: beside the home. */
+export const stickHref = (id: string) => `${HOME.href}?${new URLSearchParams({ stick: id })}`;
+
 /** Only for the owner of a business that can have people, which the server knows (./people/people.ts). */
 export const PEOPLE: PanelPage = { href: "/handson/people", label: "People" };
 

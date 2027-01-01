@@ -47,7 +47,7 @@
 .work-tabs :is([aria-current],[aria-pressed="true"]){background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 /* The list: on a phone two lines a row, on a computer one line with columns. */
-.work-rows{list-style:none;margin:0;padding:0;overflow:hidden}
+.work-rows{container-type:inline-size;list-style:none;margin:0;padding:0;overflow:hidden}
 .work-rows li+li{border-top:1px solid var(--line)}
 .work-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name sum" "note state";gap:2px 14px;padding:10px 12px;min-height:52px;align-items:center}
 .work-row:hover{background:var(--up)}
@@ -152,15 +152,18 @@ fieldset.work-field{border:0;margin:0;padding:0}
 @media(min-width:700px){
   .work{padding:16px 24px 48px}
   .work-tabs{margin:-6px 0;padding:6px 2px}
-  .work-find{display:flex;align-items:center;gap:16px}
+  .work-find{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
   .work-search{flex:0 1 300px;margin-left:auto}
   .work-search:first-child{margin-left:0;flex-basis:360px}
-  .work-row{grid-template-columns:minmax(0,1fr) 130px 130px;grid-template-areas:"name state sum" "note state sum";gap:1px 20px;padding:9px 14px}
-  .work-row span:not(.work-state){justify-self:start}
   .work-card{padding:16px}
   .work-save{display:flex;align-items:center;gap:16px}
   .work-save .hub-btn{min-width:150px}
   .work-line-row{grid-template-columns:110px 160px 1fr}
+}
+/* One line with columns where the list itself has the room, however wide the panes beside it are. */
+@container(min-width:560px){
+  .work-row:not(.work-tick){grid-template-columns:minmax(0,1fr) 130px 130px;grid-template-areas:"name state sum" "note state sum";gap:1px 20px;padding:9px 14px}
+  .work-row span:not(.work-state){justify-self:start}
 }
 @media(min-width:1080px){
   .work-record{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px}

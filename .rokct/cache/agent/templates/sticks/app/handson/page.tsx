@@ -38,8 +38,8 @@ import { findOf } from "./finds";
 import { count, dayInYear, endedAt, greetingAt, jobOf, money, monthOfSales, plainDays, weekday, type Sales } from "./home-format";
 import { NewButton, QuickAnswer } from "./home-new";
 import { from, loadParts, type Attention } from "./home-parts";
-import { Figures, FiguresLoading, InTheApp, PageHead, SpaceFold, StickFace, StickOpen, StickRow, TeamLoading, WaitingRow, type Figure } from "./home-view";
-import { addsFor, currentPage } from "./menu";
+import { Figures, FiguresLoading, InTheApp, PageHead, SpaceFold, StickFace, StickOpen, StickRow, StickSide, TeamLoading, WaitingRow, type Figure } from "./home-view";
+import { addsFor, currentPage, HOME, stickHref } from "./menu";
 import { PageIcon } from "./panel-look";
 import { getPanel, type Panel } from "./person";
 import { lookOf } from "./stick-look";
@@ -80,6 +80,7 @@ const asker = (card: AskCard, v2?: ReadonlySet<string>) => ({
   look: lookOf({ ...card.stick, v2: v2?.has(card.stick.id) || undefined }),
   id: `ask-${card.message}`,
   state: "waiting" as const,
+  opens: stickHref(card.stick.id),
 });
 
 function Question({ card, find, large, v2 }: { card: AskCard; find: Find | null; large: boolean; v2: ReadonlySet<string> }) {
@@ -208,7 +209,7 @@ const waiting = cache(async () => {
   };
 });
 
-const drawn = (s: TeamStick) => ({ name: s.name, role: s.role, look: lookOf(s), id: `stick-${s.id}`, state: s.state });
+const drawn = (s: TeamStick) => ({ name: s.name, role: s.role, look: lookOf(s), id: `stick-${s.id}`, state: s.state, opens: stickHref(s.id) });
 
 /** On top: the most senior Stick, open, and everything that waits for this person. */
 async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | null> }) {
@@ -320,18 +321,53 @@ async function AllFigures({ staff, stopped, sales }: { staff: boolean; stopped: 
   );
 }
 
+/** The Stick that was pressed, in place of the figures. One that is gone leaves them there. */
+async function OneStick({ id, children }: { id: string; children: ReactNode }) {
+  const { all, asks } = await waiting();
+  const stick = all.find((s) => s.id === id);
+  if (!stick) return children;
+  const now = new Date(), locale = currentLocale();
+  const mine = typeof asks === "string" ? [] : asks.filter((card) => card.stick.id === id);
+  return (
+    <StickSide {...drawn(stick)} id={`side-${id}`} line={stick.line} time={stick.at ? endedAt(stick.at, now, locale) : ""} close={HOME.href}>
+      {mine.map((card) => (
+        <div key={card.message} className="hub-card stick-asks">
+          <h3>{card.site ? tx("Can I open {site} to read it?").replace("{site}", card.site) : plainDays(card.question, now, locale)}</h3>
+          <Link href={`/handson/answer?ask=${encodeURIComponent(card.message)}`} className="hub-btn is-small">
+            {tx("Answer")}
+          </Link>
+        </div>
+      ))}
+    </StickSide>
+  );
+}
+
 async function Sections(): Promise<ReactNode> {
   const parts = await loadParts();
   return (await Promise.all(parts.map((part) => from(part, (p) => p.section?.())))).map((section, i) => <div key={i}>{section}</div>);
 }
 
-export default async function PanelHome({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
-  const [panel, { sent }] = await Promise.all([getPanel(), searchParams]);
+export default async function PanelHome({ searchParams }: { searchParams: Promise<{ sent?: string; stick?: string | string[] }> }) {
+  const [panel, { sent, stick }] = await Promise.all([getPanel(), searchParams]);
   const { staff, pages } = panel;
   const unpaid = staff ? null : await getUnpaid();
   const left = quotesLeft(unpaid);
   const adds = addsFor(pages, left).map((a) => ({ ...a, note: a.note && tx(a.note).replace("{n}", String(left)) }));
   const sales = staff ? Promise.resolve(null) : homeSales();
+  const glance = (
+    <div className="pane-side home-side">
+      <Suspense fallback={<FiguresLoading />}>
+        <AllFigures staff={staff} stopped={!!unpaid} sales={sales} />
+      </Suspense>
+      {staff ? (
+        <Suspense fallback={<div className="shimmer home-section-loading" aria-hidden="true" />}>
+          <Sections />
+        </Suspense>
+      ) : (
+        <InTheApp />
+      )}
+    </div>
+  );
   return (
     <div className="home is-dashboard">
       <PageHead
@@ -361,20 +397,18 @@ export default async function PanelHome({ searchParams }: { searchParams: Promis
           <Waiting panel={panel} sales={sales} />
         </Suspense>
       )}
-      <Suspense fallback={<FiguresLoading />}>
-        <AllFigures staff={staff} stopped={!!unpaid} sales={sales} />
-      </Suspense>
+      {/* On a computer these stand beside the page, in its third part; on a phone under it, in the app's order (./home.css). */}
+      {typeof stick === "string" && !unpaid ? (
+        <Suspense key={stick} fallback={<div className="pane-side home-side"><FiguresLoading /></div>}>
+          <OneStick id={stick}>{glance}</OneStick>
+        </Suspense>
+      ) : (
+        glance
+      )}
       {!unpaid && (
         <Suspense fallback={null}>
           <TheOthers />
         </Suspense>
-      )}
-      {staff ? (
-        <Suspense fallback={<div className="shimmer home-section-loading" aria-hidden="true" />}>
-          <Sections />
-        </Suspense>
-      ) : (
-        <InTheApp />
       )}
     </div>
   );

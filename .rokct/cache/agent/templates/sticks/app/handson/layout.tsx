@@ -27,14 +27,18 @@ import { Toaster } from "sonner";
 
 import { signOut } from "@/app/(auth)/auth";
 
-import { sticksHome } from "./engine";
+import { sticksHome, teams } from "./engine";
 import { from, loadParts } from "./home-parts";
+import { StickFace } from "./home-view";
 import { HOME, PEOPLE } from "./menu";
+import type { MenuSpace } from "./menu-parts";
 import { NotHere } from "./not-here";
 import { PanelFrame } from "./panel-frame";
+import { beforePaint, keyOf } from "./panes";
 import { PayAgain } from "./pay-again";
 import { hasPeople } from "./people/people";
 import { businessName, getPanel, PLATFORM_COMPANY } from "./person";
+import { lookOf } from "./stick-look";
 import { getUnpaid, quotesLeft } from "./unpaid";
 
 // A signed-in person's own pages: never kept by a search engine.
@@ -52,6 +56,17 @@ async function countsOf(staff: boolean): Promise<Record<string, number>> {
     ...(staff ? (await loadParts()).map((part) => from(part, (p) => p.counts?.())) : []),
   ]);
   return Object.assign({ [HOME.href]: typeof home === "string" ? 0 : home.waiting.count }, ...parts);
+}
+
+/** Their Sticks for the menu, by business; a stopped business has none at work. */
+async function sticksOf(stopped: Promise<boolean>): Promise<MenuSpace[]> {
+  const [got, none] = await Promise.all([teams(), stopped]);
+  if (!got || none) return [];
+  return got.teams.map(({ id, name, sticks }) => ({
+    id,
+    name,
+    sticks: sticks.map((s) => ({ id: s.id, name: s.name, role: s.role, state: s.state, unread: s.unread, face: <StickFace look={lookOf(s)} id={`menu-${s.id}`} state={s.state} /> })),
+  }));
 }
 
 /** Whose pages these are, by name; the address stands there until the name comes. */
@@ -74,9 +89,12 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   // Asked beside the page, so that it comes into the menu a moment later and holds nothing up.
   const later = staff ? Promise.resolve([]) : hasPeople().then((yes) => (yes ? [PEOPLE] : []), () => []);
   const left = staff ? Promise.resolve(null) : getUnpaid().then(quotesLeft);
+  const sticks = sticksOf(staff ? Promise.resolve(false) : getUnpaid().then((u) => !!u)).catch(() => []);
+  const paneKey = keyOf(email);
   return (
     <>
-      <PanelFrame pages={pages} later={later} quotesLeft={left} name={staff ? "" : company} company={company} email={email} counts={counts} leave={leave}>
+      <script dangerouslySetInnerHTML={{ __html: beforePaint(paneKey) }} />
+      <PanelFrame pages={pages} later={later} quotesLeft={left} name={staff ? "" : company} company={company} email={email} counts={counts} sticks={sticks} paneKey={paneKey} leave={leave}>
         {!staff && (
           <Suspense fallback={null}>
             <PayAgain />

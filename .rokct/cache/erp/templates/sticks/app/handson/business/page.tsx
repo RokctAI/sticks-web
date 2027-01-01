@@ -33,6 +33,7 @@ import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts"
 import { REFUSALS } from "../work/result";
 import { BankAccount } from "./bank-account";
 import { Logo, LogoPicture } from "./logo";
+import { PaperLine } from "./paper-line";
 import { VatNumber } from "./vat-number";
 
 const DONE: Record<string, string> = {
@@ -41,6 +42,8 @@ const DONE: Record<string, string> = {
   off: "Saved. New quotes and invoices have no VAT on them from now on.",
   bank: "Saved. Your invoices and reminders say to pay into this account from now on.",
   logo: "Saved. Your quotes, invoices and emails show your logo from now on.",
+  line: "Saved. Pictures of your quotes and invoices say Powered by Sticks.",
+  "line-off": "Saved. Pictures of your quotes and invoices no longer say Powered by Sticks.",
   "logo-off": "Done. Your quotes, invoices and emails show your business name.",
 };
 
@@ -75,6 +78,7 @@ async function Business({ done }: { done?: string }) {
           {logo.can_change && <Logo key={logo.version} has={!!logo.version} />}
         </div>
       )}
+      {typeof logo?.line === "boolean" && <PaperLine on={logo.line} />}
       {bank && (
         <div className="work-record">
           <section className="hub-card work-card">

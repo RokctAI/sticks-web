@@ -21,7 +21,7 @@
    widgets.dart, the small label _HubLabel, the figures HomeMoneyRow in
    home_money.dart. */
 .home{padding:6px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:1160px;align-content:start}
-.home-team{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.home-team{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .home-team.is-rest{gap:6px}
 .home-label{padding:2px 0 0 4px;font:800 11px/1.3 var(--display);letter-spacing:1.3px;text-transform:uppercase;color:var(--soft)}
 
@@ -54,6 +54,12 @@
 .stick-state.is-waiting{color:var(--late)}
 .stick-state.is-done svg{color:var(--go)}
 .stick-state.is-failed svg{color:var(--alert)}
+
+/* Pressing a Stick's name, or anywhere on its row, opens it beside the home. */
+.stick-name a:hover{text-decoration:underline;text-underline-offset:3px}
+.home-row:has(.is-whole a){position:relative}
+.is-whole a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.home-row:has(.is-whole a):hover{background:var(--up)}
 
 /* Open: the whole figure on a block in its own colour, and what it is doing or asking. */
 .stick-open{display:flex;align-items:center;gap:12px;padding:10px 12px 12px 8px}
@@ -118,7 +124,7 @@
 .home-lines i+i{height:10px;width:80%}
 
 /* A card with a list in it. */
-.home-rows{padding:12px 12px 4px}
+.home-rows{container-type:inline-size;padding:12px 12px 4px}
 .home-rows h2{font:800 14.5px/1.3 var(--display);letter-spacing:0}
 .home-rows h2 span{font:400 12.5px/1 var(--body);color:var(--soft);margin-left:4px}
 .home-rows ul{list-style:none;margin:4px 0 0;padding:0}
@@ -141,19 +147,62 @@
   .quick-answer .hub-btn{min-width:160px}
   .quick-answer p{flex-basis:100%}
 }
-@media(min-width:900px){.home-new{display:block}}
+@media(min-width:900px){
+  .home-new{display:block}
+  /* A mouse needs less room than a thumb: more of the day on one screen. */
+  .home{gap:10px;padding-top:12px}
+  .home h1{font-size:22px}
+  .stick-open{gap:14px;padding:8px 14px 8px 8px}
+  .stick-open .stick-figure{width:66px;padding:2px 0}
+  .stick-open :is(.stick-name,.stick-name+.stick-soft){display:inline}
+  .stick-open .stick-name+.stick-soft{margin-left:8px}
+  .stick-do{margin-top:8px}
+  .stick-do .hub-btn{min-height:38px;padding:7px 14px;font-size:13.5px}
+  .home-row{min-height:50px;padding-block:6px}
+  .home-app{padding-bottom:10px}
+}
+/* Where the card is wide enough the answers stand at its end, in one line with the question. */
+@container(min-width:660px){
+  .stick-open .stick-words{display:flex;align-items:center;gap:20px}
+  .stick-open .stick-words>div:first-child{flex:1;min-width:0}
+  .stick-open .stick-do{flex:none;max-width:60%;margin-top:0}
+  .stick-do .hub-btn,.quick-answer .hub-btn{min-width:110px}
+  .quick-answer{justify-content:flex-end}
+}
+/* What stands beside the home: its figures, and under them what each SDK adds. In the page itself the figures come before the other Sticks. */
+.home-side{display:contents}
+.home-side>*{order:3}
+.home-side>:is(.figures,.figures-loading){order:1}
+.home>.is-rest{order:2}
 @media(min-width:1020px){
   .figures{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .figures>:last-child:nth-child(odd){grid-column:auto}
 }
-/* A wide screen: the app's third pane, with the figures one under the other. */
 @media(min-width:1100px){
-  .home.is-dashboard{position:relative;max-width:none;min-height:calc(100dvh - var(--panel-top,55px));padding-right:344px}
-  .home.is-dashboard::after{content:"";position:absolute;inset:0 320px 0 auto;width:1px;background:var(--line)}
-  .is-dashboard>:is(.figures,.figures-loading){position:absolute;top:16px;right:20px;width:280px}
-  .is-dashboard>.figures{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto}
-  .is-dashboard>.figures>*{padding:11px 12px}
-  .is-dashboard>.figures-loading{min-height:260px}
+  html:not([data-pane-right="off"]) .home-side .figures{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto}
+  html:not([data-pane-right="off"]) .home-side .figures>:last-child:nth-child(odd){grid-column:1/-1}
+  html:not([data-pane-right="off"]) .home-side .home-app{flex-wrap:wrap}
+  html:not([data-pane-right="off"]) .home-side .home-app .home-row-do{flex-basis:100%;margin-left:50px}
+}
+
+/* One Stick. On a computer it stands beside the home; on a phone it comes up from the foot, over the page. */
+.stick-side{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.stick-side .stick-figure{width:100%;display:grid;justify-items:center;padding:8px 0}
+.stick-side .stick-figure svg{width:112px}
+.stick-side h2{font:900 20px/1.15 var(--display);letter-spacing:0}
+.stick-last,.stick-asks{padding:12px;display:grid;gap:6px;justify-items:start}
+.stick-last .stick-doing{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.stick-asks{gap:10px}
+.stick-asks h3{font:800 14px/1.35 var(--display);letter-spacing:0;overflow-wrap:anywhere}
+.stick-side .home-app{flex-wrap:wrap}
+.stick-side .home-row-do{flex-basis:100%;margin-left:50px}
+.stick-side-close{position:absolute;z-index:1;top:10px;right:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink2)}
+.stick-side-close svg{width:22px;height:22px}
+@media(max-width:1099px){
+  .stick-side{position:fixed;inset:auto 0 0;z-index:60;max-height:86dvh;overflow:hidden auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--card);box-shadow:0 0 0 100vmax var(--veil);animation:panel-up .2s ease-out}
+}
+@media(min-width:1100px){
+  .stick-side-close,html[data-pane-right="off"] .panel .stick-side{display:none}
 }
 
 /* The line over every page while the plan isn't paid. */
@@ -163,4 +212,5 @@
 .pay-again-do a:not(.hub-btn){font:800 13px/1.3 var(--display);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 .pay-again h2{font:800 14.5px/1.3 var(--display);letter-spacing:0}
 @media(min-width:700px){.pay-again{padding:16px 24px 0}}
+@media(prefers-reduced-motion:reduce){.stick-side{animation:none}}
 @media(prefers-reduced-motion:reduce){.stick-face>span,.stick-face i,.stick-figure svg{animation:none}.stick-face i{opacity:.7}.stick-face i+i{transform:translate(-4px,-9px)}}

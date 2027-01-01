@@ -21,7 +21,7 @@
 // and the number of new things beside it.
 
 import Link from "next/link";
-import { Suspense, use, useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import {
   RiArchiveLine,
   RiBillLine,
@@ -100,17 +100,25 @@ export function PanelLink(props: Omit<ComponentProps<typeof Link>, "prefetch">) 
 
 export type Counts = Promise<Record<string, number>>;
 
-function HowMany({ counts, hrefs }: { counts: Counts; hrefs: string[] }) {
-  const all = use(counts);
-  const n = hrefs.reduce((sum, href) => sum + (all[href] ?? 0), 0);
-  return n > 0 ? <i className="panel-count">{n > 99 ? "99+" : n}</i> : null;
+/**
+ * What comes after the page, once it is there; while newer is on its way the last one stays. Not React's `use`: after
+ * something is saved a whole page would wait for it, its buttons switched off (agent queue item 1255).
+ */
+export function useArrived<T>(coming: Promise<T>): T | null {
+  const [here, setHere] = useState<T | null>(null);
+  useEffect(() => {
+    let on = true;
+    coming.then((got) => on && setHere(got), () => {});
+    return () => {
+      on = false;
+    };
+  }, [coming]);
+  return here;
 }
 
 /** The new things on these pages, once they are counted; nothing until then, and nothing at none. */
-export function Count(props: { counts: Counts; hrefs: string[] }) {
-  return (
-    <Suspense fallback={null}>
-      <HowMany {...props} />
-    </Suspense>
-  );
+export function Count({ counts, hrefs }: { counts: Counts; hrefs: string[] }) {
+  const all = useArrived(counts);
+  const n = hrefs.reduce((sum, href) => sum + (all?.[href] ?? 0), 0);
+  return n > 0 ? <i className="panel-count">{n > 99 ? "99+" : n}</i> : null;
 }

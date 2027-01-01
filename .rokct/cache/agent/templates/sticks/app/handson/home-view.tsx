@@ -23,12 +23,13 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { RiArrowUpSLine, RiCheckLine, RiErrorWarningLine, RiSmartphoneLine } from "@remixicon/react";
+import { RiArrowUpSLine, RiCheckLine, RiCloseLine, RiErrorWarningLine, RiSmartphoneLine } from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 import { HeadV2 } from "@/components/custom/landing/stick-v2";
 import { StickFigure, type StickLook } from "@/components/custom/landing/sticks-art";
 
+import { PanelLink } from "./panel-look";
 import type { StickState } from "./team";
 
 import "./home.css";
@@ -89,26 +90,32 @@ export interface ShownStick {
   look: StickLook;
   id: string;
   state: StickState;
+  /** Where pressing it goes. */
+  opens?: string;
 }
 
+const Named = ({ name, opens }: { name: string; opens?: string }) => (opens ? <PanelLink href={opens}>{name}</PanelLink> : name);
+
 /** A Stick's open card: its whole figure, what it is doing or asking, and the answers under it. */
-export function StickOpen({ name, role, look, id, state, time, over, title, line, note, href, children }: ShownStick & { time?: string; over?: string; title?: string; line?: string; note?: string; href?: string; children?: ReactNode }) {
+export function StickOpen({ name, role, look, id, state, opens, time, over, title, line, note, href, children }: ShownStick & { time?: string; over?: string; title?: string; line?: string; note?: string; href?: string; children?: ReactNode }) {
   return (
     <article className="hub-card stick-open">
       <div className="stick-figure" style={accent(look)} aria-hidden="true">
         <StickFigure look={look} mood={state === "waiting" ? "worried" : "happy"} id={id} crop="sheet" />
       </div>
       <div className="stick-words">
-        <p className="stick-name">{name}</p>
-        <p className="stick-soft">{role}</p>
-        <p className="stick-doing">
-          <StateMark state={state} />
-          {time && <span className="stick-soft">{time}</span>}
-        </p>
-        {over && <p className="stick-line">{over}</p>}
-        {title && <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>}
-        {line && <p className="stick-line">{line}</p>}
-        {note && <p className="stick-soft">{note}</p>}
+        <div>
+          <p className="stick-name"><Named name={name} opens={opens} /></p>
+          <p className="stick-soft">{role}</p>
+          <p className="stick-doing">
+            <StateMark state={state} />
+            {time && <span className="stick-soft">{time}</span>}
+          </p>
+          {over && <p className="stick-line">{over}</p>}
+          {title && <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>}
+          {line && <p className="stick-line">{line}</p>}
+          {note && <p className="stick-soft">{note}</p>}
+        </div>
         {children && <div className="stick-do">{children}</div>}
       </div>
     </article>
@@ -116,14 +123,14 @@ export function StickOpen({ name, role, look, id, state, time, over, title, line
 }
 
 /** A Stick in one row: its name and job, and what it is doing or finished last. */
-export function StickRow({ name, role, look, id, state, line, time, unread }: ShownStick & { line: string; time: string; unread: boolean }) {
+export function StickRow({ name, role, look, id, state, opens, line, time, unread }: ShownStick & { line: string; time: string; unread: boolean }) {
   return (
     <article className={`hub-card home-row${state === "working" || state === "waiting" ? "" : " is-resting"}`}>
       <StickFace look={look} id={id} state={state} />
       <div className="stick-words">
         <p className="stick-top">
           <span>
-            <b className="stick-name">{name}</b> <span className="stick-soft">{role}</span>
+            <b className="stick-name is-whole"><Named name={name} opens={opens} /></b> <span className="stick-soft">{role}</span>
           </span>
           {time && <span className="stick-soft">{time}</span>}
         </p>
@@ -245,6 +252,33 @@ export function HomeRows({ title, note, children }: { title: string; note?: stri
         {title} {note && <span className="hub-muted">{note}</span>}
       </h2>
       {children}
+    </section>
+  );
+}
+
+/** One Stick, beside the home: who it is, what it does or did last, and what it asks. `children` are its questions. */
+export function StickSide({ name, role, look, id, state, line, time, close, children }: ShownStick & { line: string; time: string; close: string; children?: ReactNode }) {
+  return (
+    <section className="pane-side stick-side" aria-label={name}>
+      <PanelLink href={close} scroll={false} className="stick-side-close" aria-label={tx("Close")}>
+        <RiCloseLine aria-hidden="true" />
+      </PanelLink>
+      <div className="stick-figure" style={accent(look)} aria-hidden="true">
+        <StickFigure look={look} mood={state === "waiting" ? "worried" : "happy"} id={id} crop="sheet" />
+      </div>
+      <div>
+        <h2>{name}</h2>
+        <p className="stick-soft">{role}</p>
+      </div>
+      <div className="hub-card stick-last">
+        <p className="stick-doing">
+          <StateMark state={state} />
+          {time && <span className="stick-soft">{time}</span>}
+        </p>
+        {(line || state === "resting") && <p className="stick-line">{line || tx("Nothing finished yet")}</p>}
+      </div>
+      {children}
+      <InTheApp />
     </section>
   );
 }

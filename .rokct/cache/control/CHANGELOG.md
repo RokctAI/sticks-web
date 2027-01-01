@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Errors: on a computer the open one stands in the page's third part, as wide as the person drags it, and can be hidden
+  (Ray 2027-01-01: "maybe intoduce adjustable planes", "with hide side bars?"). Needs agent_sdk 1.59.0 of the web part;
+  with an older one it stands beside the list as before. What is left with each supplier stands beside the home.
 * The platform's pages in the Sticks app's own design (Ray 2027-01-01:
   "should use design language of sticks app"): the app's colours, type sizes,
   cards, tabs and pills. Errors' tabs show an icon and a count, the name only
