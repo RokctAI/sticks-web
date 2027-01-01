@@ -45,7 +45,7 @@ class TestPlatformAddressSession(unittest.TestCase):
                 capture_output=True, text=True, timeout=120, cwd=tmp,
             )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertRegex(run.stdout, re.compile(r"^# pass 6$", re.M), run.stdout)
+        self.assertRegex(run.stdout, re.compile(r"^# pass 7$", re.M), run.stdout)
 
 
 if __name__ == "__main__":

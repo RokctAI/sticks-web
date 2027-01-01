@@ -20,6 +20,7 @@ import { AI_FIRST } from "@/app/config/compose";
 import { routeAllowed } from "@/components/custom/nav/sdk-access";
 
 import { RETURN_TO_PARAM, safeReturnPath, withReturnPath } from "./return-to";
+import { isSignedOut } from "./signed-out";
 
 /**
  * Where a signed-in person starts, on a site whose own front page stays the
@@ -48,6 +49,11 @@ export const authConfig = {
     // while this file is also used in non-Node.js environments
   ],
   callbacks: {
+    // The middleware renews the sign-in cookie on every answer, so it is the
+    // one that must not renew a sign-in that was signed out (./signed-out.ts).
+    async jwt({ token }) {
+      return (await isSignedOut(token.signInId)) ? null : token;
+    },
     // The middleware reads the session through this config alone, not through
     // auth.ts, so what authorized() below needs is copied here. Only for a
     // platform administrator (queue item 273): anyone else's is as before.

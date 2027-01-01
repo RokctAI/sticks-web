@@ -29,7 +29,7 @@ const js = (code: string) => `data:text/javascript,${encodeURIComponent(code)}`;
 const nothing = js('export default {}; export const linkRegisteredAccount = 0, loadRegisterProvisioner = 0, resolveRegisterBaseUrl = 0, decodeSource = 0, SIGNUP_SOURCE_COOKIE = 0, TENANT_SITE_HEADER = 0;');
 const STAND_INS: Record<string, string> = {
   'server-only': js(''),
-  'next/headers': js('export const headers = async () => new Map(); export const cookies = headers;'),
+  'next/headers': js('export const headers = async () => new Map(); export const cookies = async () => globalThis.jar;'),
   'next-auth': js(`
     export class AuthError extends Error {}
     export class CredentialsSignin extends AuthError {}
@@ -38,6 +38,7 @@ const STAND_INS: Record<string, string> = {
       const read = async () => {
         if (!globalThis.cookie) return null;
         const token = await config.callbacks.jwt({ token: { ...globalThis.cookie } });
+        if (token === null) return (globalThis.cookie = null); // next-auth takes the cookie away
         const session = { user: { email: token.email }, expires: "2027-01-01T00:00:00.000Z" };
         return JSON.parse(JSON.stringify(await config.callbacks.session({ session, token })));
       };
@@ -86,6 +87,14 @@ const seam = await import('./session.ts');
 const route = await import('./route.ts');
 const { authConfig } = await import('./auth.config.ts');
 
+/** The visitor's other cookies, as next/headers hands them over. */
+class Jar {
+  kept = new Map<string, any>();
+  get = (name: string) => this.kept.get(name);
+  getAll = () => [...this.kept.values()];
+  set = (name: string, value: string, how: object = {}) => void this.kept.set(name, { name, value, ...how });
+}
+
 const KEY = 'key-of-ann';
 const SECRET = 'secret-of-ann';
 const REFRESH = 'refresh-of-ann';
@@ -95,8 +104,14 @@ const holdsNoKey = (text: string, from: string) => {
   }
 };
 
+const signIn = async () => {
+  const user = await g.config.providers[0].authorize({ email: 'ann@one-site.test', password: 'pw' });
+  g.cookie = await g.config.callbacks.jwt({ token: { email: user.email }, user });
+};
+
 beforeEach(async () => {
   g.cookie = null;
+  g.jar = new Jar();
   g.replies = {
     'api.user.login': {
       status_code: 200,
@@ -105,8 +120,7 @@ beforeEach(async () => {
     'tenant.api.get_subscription_details': { plan: 'Pro', status: 'Active', is_free_plan: 0 },
     'api.system.my_sdks': { sdks: ['crm'] },
   };
-  const user = await g.config.providers[0].authorize({ email: 'ann@one-site.test', password: 'pw' });
-  g.cookie = await g.config.callbacks.jwt({ token: { email: user.email }, user });
+  await signIn();
 });
 
 test('the sign-in keeps the keys in its cookie, and not the refresh token', () => {
@@ -178,4 +192,51 @@ test('the /admin pages open for an administrator and nobody else', async () => {
     for (const role of ['System Manager', 'Administrator']) assert.equal(await go(path, role), true);
   }
   assert.equal(await go('/administration', 'user'), true);
+});
+
+// Queue item 1245. Every answer to a signed-in request writes the sign-in
+// cookie again, so one that comes after "Sign out" puts it back.
+const signOut = async () => {
+  const late = g.cookie;
+  await g.config.events.signOut({ token: late });
+  g.cookie = null;
+  return late;
+};
+
+test('a late answer that brings the cookie back signs nobody in again', async () => {
+  const late = await signOut();
+  g.cookie = late;
+  assert.equal(await seam.auth(), null);
+  assert.equal(g.cookie, null, 'the cookie is taken away');
+  g.cookie = late;
+  assert.equal(await forTheBrowser(), null);
+  assert.equal(await (authConfig.callbacks as any).jwt({ token: { ...late } }), null, 'the middleware renews it no more');
+});
+
+test('whoever signs in again is in, also with the same keys', async () => {
+  const before = await signOut();
+  await signIn();
+  assert.equal(g.cookie.apiKey, before.apiKey);
+  assert.equal((await seam.auth())?.user?.email, 'ann@one-site.test');
+  assert.ok(await (authConfig.callbacks as any).jwt({ token: { ...g.cookie } }));
+});
+
+test('what signing out leaves behind opens nothing, and no page script reads it', async () => {
+  for (const [name, secure] of [['authjs.session-token', false], ['__Secure-authjs.session-token', true]] as const) {
+    g.jar = new Jar();
+    g.jar.set(name, 'sealed');
+    await signIn();
+    await signOut();
+    const left = g.jar.get('rokct-signed-out');
+    assert.equal(left.httpOnly, true);
+    assert.equal(left.secure, secure);
+    holdsNoKey(JSON.stringify(left), 'the cookie left behind');
+  }
+});
+
+test('a sign-in from before this has no number: it stays in, and signs out as it did', async () => {
+  delete g.cookie.signInId;
+  assert.equal((await seam.auth())?.user?.email, 'ann@one-site.test');
+  await signOut();
+  assert.equal(g.jar.get('rokct-signed-out'), undefined);
 });

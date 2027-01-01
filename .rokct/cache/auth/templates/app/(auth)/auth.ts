@@ -25,6 +25,7 @@ import { envBaseUrl, sameSite } from "@/app/services/base/tenant-hosts";
 
 import { accountEmail, cleanEmail } from "./account-email";
 import { authConfig } from "./auth.config";
+import { isSignedOut, newSignInId, rememberSignedOut } from "./signed-out";
 import { loadTenantLink, type TenantLinkRecord } from "./tenant-link";
 import {
   LOGIN_CMD,
@@ -46,14 +47,16 @@ const PLATFORM_HOME = "/handson";
 /**
  * The business's SDK list on the one site (Pulsar api.system.my_sdks): SDK
  * names, "*" for every SDK, or undefined when the backend gives no answer
- * (an older backend, a timeout). Never throws. session: null, because this
+ * (an older backend, a timeout). With it, whether the person works at the
+ * business: false for its customers, shops and drivers; left out by an older
+ * backend. Never throws. session: null, because this
  * also runs inside the session callback; the Authorization header is the
  * credential.
  */
 async function fetchSdks(
   baseUrl: string,
   authorization: string,
-): Promise<string[] | "*" | undefined> {
+): Promise<{ sdks: string[] | "*"; worksHere?: boolean } | undefined> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const r = await Promise.race([
@@ -71,8 +74,8 @@ async function fetchSdks(
       }),
     ]).finally(() => clearTimeout(timer));
     const v = r?.sdks;
-    if (v === "*") return "*";
-    if (Array.isArray(v) && v.every((x: unknown) => typeof x === "string")) return v;
+    if (v === "*" || (Array.isArray(v) && v.every((x: unknown) => typeof x === "string")))
+      return { sdks: v, worksHere: typeof r.works_here === "boolean" ? r.works_here : undefined };
   } catch (e) {
     console.warn("Could not read the business's SDK list", e);
   }
@@ -403,10 +406,13 @@ const options = {
           // in nextjs"). Unset when there is no answer: every link shows, and
           // the server refuses off-plan calls anyway.
           let sdks: string[] | "*" | undefined;
+          let worksHere: boolean | undefined;
           if (platformAdmin) {
             sdks = "*";
           } else {
-            sdks = await fetchSdks(baseUrl, `token ${apiKey}:${apiSecret}`);
+            const got = await fetchSdks(baseUrl, `token ${apiKey}:${apiSecret}`);
+            sdks = got?.sdks;
+            worksHere = got?.worksHere;
           }
 
           // Fallback / Admin Logic
@@ -466,6 +472,7 @@ const options = {
             is_ai: is_ai,
             modules: modules,
             sdks: sdks,
+            worksHere,
             allowed_models: allowed_models,
             subscriptionPending: subscriptionPending,
             platformAdmin: platformAdmin,
@@ -487,6 +494,7 @@ const options = {
     // apps have their own.
     async signOut(message) {
       const token = "token" in message ? message.token : null;
+      await rememberSignedOut(token?.signInId); // ./signed-out.ts
       if (!token?.apiKey || !token.apiSecret || !token.siteName) return;
       const site = String(token.siteName);
       const told = platformCall("api.user.logout", undefined, {
@@ -503,6 +511,9 @@ const options = {
   },
   callbacks: {
     async jwt({ token, user }) {
+      // Signed out already: a late answer brought the cookie back. No
+      // sign-in, and NextAuth takes the cookie away (./signed-out.ts).
+      if (!user && (await isSignedOut(token.signInId))) return null;
       // Sign-ins from before 2026-12-23 still carry one; nothing reads it.
       delete token.refreshToken;
       // A login whose subscription call failed carries the Free defaults
@@ -579,13 +590,17 @@ const options = {
           site.startsWith("http") ? site : `https://${site}`,
           `token ${token.apiKey}:${token.apiSecret}`,
         );
-        if (sdks !== undefined) token.sdks = sdks;
+        if (sdks !== undefined) {
+          token.sdks = sdks.sdks;
+          token.worksHere = sdks.worksHere;
+        }
       }
       if (user) {
         token.sdksCheckedAt = Date.now();
         token.subscriptionPending = (user as any).subscriptionPending ?? false;
         token.subscriptionCheckedAt = token.subscriptionPending ? Date.now() : 0;
         token.id = user.id;
+        token.signInId = newSignInId();
         token.apiKey = (user as any).apiKey;
         token.apiSecret = (user as any).apiSecret;
         token.roles = (user as any).roles;
@@ -598,6 +613,7 @@ const options = {
         token.is_ai = (user as any).is_ai;
         token.modules = (user as any).modules;
         token.sdks = (user as any).sdks;
+        token.worksHere = (user as any).worksHere;
         token.platformAdmin = (user as any).platformAdmin ?? false;
         token.allowed_models = (user as any).allowed_models;
       }
@@ -618,6 +634,7 @@ const options = {
         (session.user as any).is_ai = token.is_ai;
         (session.user as any).modules = token.modules;
         (session.user as any).sdks = token.sdks;
+        (session.user as any).worksHere = token.worksHere;
         (session.user as any).platformAdmin = token.platformAdmin;
         (session.user as any).allowed_models = token.allowed_models;
       }

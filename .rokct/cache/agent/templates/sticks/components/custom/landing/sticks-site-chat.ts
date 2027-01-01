@@ -50,6 +50,7 @@ export function planLines(plans: readonly SticksPlan[], randToADollar?: number):
       ...(p.free ? [] : [STICKS_PRICING.shared]),
       ...(p.storageGb !== null ? [fill(STICKS_PRICING.storage, { gb: String(p.storageGb) })] : []),
       ...(p.tenders ? [STICKS_PRICING.tenders] : []),
+      ...(p.delivery ? [STICKS_PRICING.delivery] : []),
     ];
     return `${p.name}: ${p.free ? "free" : prices.join(" ")}. ${more.join(". ")}.`;
   });

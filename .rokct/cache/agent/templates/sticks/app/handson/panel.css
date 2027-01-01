@@ -155,3 +155,8 @@
 @keyframes panel-up{from{transform:translateY(40%)}}
 
 @media(prefers-reduced-motion:reduce){.panel .shimmer,.panel main :is(.home,.work,.board),.panel-sheet[open],.panel .hub-btn.is-busy{animation:none}}
+
+/* What a customer, a shop or a driver of a business sees in place of its pages (not-here.tsx). */
+.not-here{display:grid;justify-items:center;padding:clamp(28px,10dvh,110px) 16px 40px}
+.not-here .hub-card{width:min(460px,100%);padding:22px 20px;display:grid;gap:12px;justify-items:start}
+.not-here p{line-height:1.5;overflow-wrap:anywhere}

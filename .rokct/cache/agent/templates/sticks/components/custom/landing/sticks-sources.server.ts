@@ -100,6 +100,8 @@ export interface SticksPlan {
   trialDays: number;
   storageGb: number | null;
   tenders: boolean;
+  /** A delivery platform of the business's own comes with it; false while the hub doesn't say. */
+  delivery: boolean;
   /** AI credits a month; null while the hub doesn't count them (queue item 772). */
   credits: number | null;
   /** AI credits for the whole free trial. */
@@ -229,6 +231,7 @@ async function fetchSticksPlans(): Promise<SticksPlan[]> {
           trialDays: Number(r.trial_period_days ?? 0) || 0,
           storageGb: Number(r.storage_quota_gb) > 0 ? Number(r.storage_quota_gb) : null,
           tenders: Number(r.enable_tenders) === 1,
+          delivery: r.delivery === true,
           credits: credits(r),
           trialCredits: Number(r.trial_credits) > 0 ? Number(r.trial_credits) : null,
           free: Number(r.is_free_plan) === 1 || cost === 0,

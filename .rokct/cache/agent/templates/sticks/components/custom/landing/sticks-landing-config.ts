@@ -257,6 +257,8 @@ export const STICKS_PRICING = {
   ctaFree: "Start free",
   storage: "{gb} GB for photos and files",
   tenders: "Finds and drafts tenders",
+  /** Team and Ultra (Ray 2027-01-01: "Team and Ultra"); the hub says which plans hold it. */
+  delivery: "Your own delivery platform, with shops and drivers",
   shared: "Unlimited Sticks, one shared credit pool",
   /** Once credits are counted (queue item 772): how many, on the card and at the sign-up. */
   unlimited: "Unlimited Sticks",

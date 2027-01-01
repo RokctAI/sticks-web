@@ -534,6 +534,7 @@ export async function SticksLanding({ fontClassName }: { fontClassName: string }
                         {p.year && credits(p.year.credits, "by-year")}
                         {p.storageGb !== null && <li>{fill(tx(STICKS_PRICING.storage), { gb: String(p.storageGb) })}</li>}
                         {p.tenders && <li>{tx(STICKS_PRICING.tenders)}</li>}
+                        {p.delivery && <li>{tx(STICKS_PRICING.delivery)}</li>}
                       </ul>
                       {button(p.name, p.year ? "by-month" : "")}
                       {p.year && button(yearlyPlan(p.name), "by-year")}

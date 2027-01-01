@@ -43,7 +43,7 @@ async function offers(): Promise<MyPlan | string> {
   return p;
 }
 
-const inIt = (o: Offer) => [o.credits ? tx("{n} credits a month").replace("{n}", count(o.credits)) : "", roomOf(o.storage_gb), o.tenders ? tx("tenders") : ""].filter(Boolean).join(" · ");
+const inIt = (o: Offer) => [o.credits ? tx("{n} credits a month").replace("{n}", count(o.credits)) : "", roomOf(o.storage_gb), o.tenders ? tx("tenders") : "", o.delivery ? tx("delivery") : ""].filter(Boolean).join(" · ");
 
 function Price({ o, currency }: { o: Offer; currency: string }) {
   return (
@@ -144,6 +144,7 @@ async function Confirm({ to }: { to: string }) {
             ...(o.credits ? [{ label: "Credits", value: <Fewer now={p.credits} then={o.credits} /> }] : []),
             ...(o.storage_gb ? [{ label: "Photos and files", value: roomOf(o.storage_gb) }] : []),
             { label: "Finds and drafts tenders", value: tx(o.tenders ? "Yes" : "No") },
+            ...(o.delivery === undefined ? [] : [{ label: "Your own delivery platform", value: tx(o.delivery ? "Yes" : "No") }]),
           ]}
         />
         {!now && <p className="hub-muted">{tx("Nothing you have is deleted. Credits you bought stay yours.")}</p>}

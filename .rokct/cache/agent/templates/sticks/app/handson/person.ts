@@ -38,6 +38,8 @@ export interface Panel {
   /** The address they signed in at: their business's own, or the platform's. */
   site: string;
   pages: PanelPage[];
+  /** False for a customer, a shop or a driver of the business; true while the server doesn't say. */
+  worksHere: boolean;
 }
 
 /** The company that runs the platform (Ray 2026-12-24: "company that runs it must be known as sticks platforms"). */
@@ -65,5 +67,6 @@ export const getPanel = cache(async (): Promise<Panel> => {
       staff,
       sdks: user.sdks,
     }),
+    worksHere: user.worksHere !== false,
   };
 });

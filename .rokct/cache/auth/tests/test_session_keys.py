@@ -50,7 +50,7 @@ class TestKeysStayOnTheServer(unittest.TestCase):
                 capture_output=True, text=True, timeout=120, cwd=tmp,
             )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertRegex(run.stdout, re.compile(r"^# pass 8$", re.M), run.stdout)
+        self.assertRegex(run.stdout, re.compile(r"^# pass 12$", re.M), run.stdout)
 
     def test_only_the_server_side_seam_reads_the_keys(self):
         """app/lib/session.ts is "server-only"; no other file asks for the session that has them."""
