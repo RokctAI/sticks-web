@@ -76,3 +76,11 @@ export async function pdfOf(kind: Kind, name: string): Promise<{ file: string; p
   if (file && pdf) return { file, pdf };
   return { problem: !out.problem || out.problem === NOT_DONE.unsure ? NOT_DONE.failed : out.problem }; // a PDF changes nothing: just try again
 }
+
+/** The same as pictures for a chat, as wide as a phone: one, or a few for a long list. */
+export async function picturesOf(kind: Kind, name: string): Promise<{ pictures: string[] } | { problem: string }> {
+  const out = await tell("api.erp.by_hand.picture", { kind, name });
+  const { pictures } = out as { pictures?: string[] };
+  if (pictures?.length) return { pictures };
+  return { problem: !out.problem || out.problem === NOT_DONE.unsure ? NOT_DONE.failed : out.problem };
+}

@@ -52,3 +52,24 @@ export async function saveBankAccount(typed: BankDetails, code: string): Promise
   if (out.problem) return { problem: out.problem };
   redirect("/handson/business?done=bank");
 }
+
+// The business's own logo or wordmark (Ray 2027-01-01). The server checks the
+// picture and builds it anew; v is for the menu, which shows it too.
+type Kept = { problem?: string; version?: string };
+const shown = (out: Kept) => `/handson/business?done=${out.version ? "logo" : "logo-off"}&v=${encodeURIComponent(out.version || "none")}`;
+
+export async function saveLogo(picture: string): Promise<{ problem?: string }> {
+  await getPanel();
+  const out = await ask<Kept>("api.erp.own_logo.save", { file: String(picture) });
+  if (typeof out === "string") return { problem: NOT_DONE[out] };
+  if (out.problem) return { problem: out.problem };
+  redirect(shown(out));
+}
+
+export async function removeLogo(): Promise<{ problem?: string }> {
+  await getPanel();
+  const out = await ask<Kept>("api.erp.own_logo.remove", {});
+  if (typeof out === "string") return { problem: NOT_DONE[out] };
+  if (out.problem) return { problem: out.problem };
+  redirect(shown(out));
+}

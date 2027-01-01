@@ -20,7 +20,7 @@
 import "server-only";
 
 import { ask, type Refusal } from "../work/result";
-import type { Book, Business, Kind, Listed, OwnBank } from "./kinds";
+import type { Book, Business, Kind, Listed, OwnBank, OwnLogo } from "./kinds";
 
 export const listBooks = (kind: Kind, q: { search?: string; show?: string; start?: number; limit?: number } = {}): Promise<Listed | Refusal> =>
   ask<Listed>("api.erp.by_hand.list", { kind, ...q });
@@ -45,4 +45,10 @@ export async function readOwnBank(): Promise<OwnBank | null> {
 export async function mayBringOver(): Promise<boolean> {
   const out = await ask<{ can?: boolean }>("api.bring_over.state", {});
   return typeof out !== "string" && out.can === true;
+}
+
+/** The business's logo, without the picture when it is the one called have; null for who may not see it, and from a server that doesn't know it yet. */
+export async function readOwnLogo(have?: string): Promise<OwnLogo | null> {
+  const out = await ask<OwnLogo>("api.erp.own_logo.get", have ? { have } : {});
+  return typeof out === "string" ? null : out;
 }

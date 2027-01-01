@@ -20,13 +20,14 @@
 // the others are under it. A step that reaches a customer, moves money or
 // can't be taken back shows what it will do first.
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
 
 import { tx } from "@/app/lib/i18n/phrases";
+import { canShareFiles, downloadFiles, shareFiles } from "@/app/lib/share-files";
 
 import { cash, typed } from "../work/amounts";
-import { pdfOf, take } from "./actions";
+import { pdfOf, picturesOf, take } from "./actions";
 import { chosenNumber, FirstNumber } from "./first-number";
 import { hrefOf, type Kind, type Step } from "./kinds";
 
@@ -38,6 +39,7 @@ interface OnPage {
   owed: number;
   currency: string;
   sent: boolean;
+  picture?: boolean;
 }
 
 const NAMES: Record<Step, string> = {
@@ -53,21 +55,15 @@ const NAMES: Record<Step, string> = {
 
 /** What a step that needs a second look says, and its button. */
 const LOOK: Partial<Record<Step, { words: string; go: string }>> = {
-  confirm: { words: "It gets its place in your books and can't be changed afterwards. Nothing is sent.", go: "Confirm" },
+  confirm: { words: "It gets its place in your books and can't be changed afterwards. Nothing is sent: you can share it yourself then.", go: "Confirm" },
   remove: { words: "It leaves your lists. This can't be taken back.", go: "Remove" },
   cancel: { words: "It stays in your books as cancelled. This can't be taken back.", go: "Cancel it" },
 };
 const BIG: Step[] = ["send", "invoice", "paid"];
 
-function download(file: string, base64: string) {
-  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  const link = Object.assign(document.createElement("a"), { href: url, download: file });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}
+const fileOf = (name: string, type: string, base64 = "") => new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], name, { type });
+const PDF = "application/pdf";
+const PNG = "image/png";
 
 /** can: what may be made or downloaded; a business whose plan isn't paid makes few quotes and no invoices. */
 export function Steps({ kind, book, today, can, first = null }: { kind: Kind; book: OnPage; today: string; can: { quote: boolean; invoice: boolean }; first?: string | null }) {
@@ -95,14 +91,30 @@ export function Steps({ kind, book, today, can, first = null }: { kind: Kind; bo
     if (!(amount > 0)) return setProblem(tx("The amount is not a number we can use."));
     go("paid", { amount, date: form.get("date"), how: form.get("how") });
   };
-  const print = () => {
+  // Two ways to send it oneself, with the phone's own share menu (Ray 2027-01-01): the PDF, or a picture that is read in the
+  // chat. A browser without that menu downloads it. A draft can still change, so it is confirmed before it is shared.
+  const [menu, setMenu] = useState(false);
+  const [waiting, setWaiting] = useState<File[] | null>(null);
+  useEffect(() => setMenu(canShareFiles([fileOf("a.pdf", PDF), fileOf("a.png", PNG)])), []);
+  const shares = menu && book.state !== "draft" && book.state !== "cancelled";
+  const hand = async (files: File[]) => {
+    if (!shares) return downloadFiles(files);
+    // The files took longer than the browser lets a press count: the next press shares them.
+    setWaiting((await shareFiles(files, { title: book.name })) === "press again" ? files : null);
+  };
+  const give = (picture: boolean) => {
     setProblem("");
     start(async () => {
-      const out = await pdfOf(kind, book.name);
-      if ("problem" in out) setProblem(out.problem);
-      else download(out.file, out.pdf);
+      try {
+        const out = picture ? await picturesOf(kind, book.name) : await pdfOf(kind, book.name);
+        if ("problem" in out) return setProblem(out.problem);
+        await hand("pdf" in out ? [fileOf(out.file, PDF, out.pdf)] : out.pictures.map((p, i, all) => fileOf(`${book.name}${all.length > 1 ? `-${i + 1}` : ""}.png`, PNG, p)));
+      } catch {
+        setProblem("Couldn't share. Try again.");
+      }
     });
   };
+  const again = () => waiting && start(() => hand(waiting).catch(() => setProblem("Couldn't share. Try again.")));
 
   const big = book.steps.filter((s) => BIG.includes(s));
   const quiet = book.steps.filter((s) => !BIG.includes(s) && s !== "edit");
@@ -180,11 +192,21 @@ export function Steps({ kind, book, today, can, first = null }: { kind: Kind; bo
           {tx(problem)}
         </p>
       )}
+      {waiting && !busy && (
+        <button type="button" onClick={again} className="hub-btn">
+          {tx("It's ready: share it")}
+        </button>
+      )}
       {(paper || quiet.length > 0) && (
         <div className="work-quiet">
           {paper && (
-            <button type="button" disabled={busy} onClick={print}>
-              {tx("Download")}
+            <button type="button" disabled={busy} onClick={() => give(false)}>
+              {tx(shares ? "Share the PDF" : "Download the PDF")}
+            </button>
+          )}
+          {paper && book.picture && (
+            <button type="button" disabled={busy} onClick={() => give(true)}>
+              {tx(shares ? "Share a picture" : "Download a picture")}
             </button>
           )}
           {quiet.map((s) => (
