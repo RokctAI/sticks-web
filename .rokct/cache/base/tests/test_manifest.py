@@ -591,6 +591,13 @@ class TestManifest(unittest.TestCase):
                 self.assertEqual(run.returncode, 0, zone + run.stdout + run.stderr)
                 self.assertRegex(run.stdout, re.compile(r"^# pass 5$", re.M), zone + run.stdout)
 
+    def test_files_go_to_the_persons_own_share_menu(self):
+        """app/lib/share-files.ts under node, in a browser with that menu and in one without."""
+        run = subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--test", os.path.join(HERE, "share-files.test.mts")],
+                             capture_output=True, text=True, timeout=120)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertRegex(run.stdout, re.compile(r"^# pass 3$", re.M), run.stdout)
+
     def test_tenant_host_control_behaviour_under_node(self):
         # Executed for real: the kernel's services are staged into a temp
         # dir with their relative imports given the `.ts` node's loader

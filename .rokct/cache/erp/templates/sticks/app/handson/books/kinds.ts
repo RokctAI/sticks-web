@@ -66,6 +66,8 @@ export interface Book extends Brief {
   vat_change?: "add" | "remove" | "number" | null;
   sent?: { to: string; at: string } | null;
   payments?: { name: string; date: string; amount: number; how: "bank" | "cash" }[];
+  /** The server makes a picture of it too. One from before that says nothing of it. */
+  picture?: boolean;
   /** What a customer still owes from before the business came to Sticks. */
   before?: { owed: number; date: string };
   documents?: (Brief & { kind: Kind })[];
@@ -99,6 +101,15 @@ export interface OwnBank {
   country: string;
   number?: string;
   branch?: string;
+}
+
+/** The business's own logo or wordmark, as api.erp.own_logo.get gives it: version names the picture and is empty without one. */
+export interface OwnLogo {
+  version: string;
+  can_change: boolean;
+  kind?: "png" | "jpeg";
+  /** The picture in base64; left out when it is the one that was asked about. */
+  data?: string;
 }
 
 /** What the owner types about it. */

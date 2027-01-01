@@ -170,6 +170,8 @@ next-env.d.ts
 /app/handson/bring/parts.tsx
 /app/handson/business/actions.ts
 /app/handson/business/bank-account.tsx
+/app/handson/business/logo.tsx
+/app/handson/business/logo/route.ts
 /app/handson/business/page.tsx
 /app/handson/business/vat-number.tsx
 /app/handson/control/balance-form.tsx
@@ -281,6 +283,7 @@ next-env.d.ts
 /app/lib/i18n/sdk/subscriptions.json
 /app/lib/i18n/sdk/support.json
 /app/lib/i18n/sdk/telemetry.json
+/app/lib/share-files.ts
 /app/lib/site-metadata.ts
 /app/lib/stored-time.ts
 /app/link-workspace/page.tsx

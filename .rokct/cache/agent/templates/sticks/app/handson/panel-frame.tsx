@@ -53,6 +53,29 @@ const PART_ICONS = { business: [RiBriefcase4Fill, RiBriefcase4Line], platform: [
 /** The name of a part in the floating nav: seen on the open one, always said. */
 const Name = ({ open, children }: { open: boolean; children: string }) => <span className={open ? undefined : "sr-only"}>{children}</span>;
 
+/** The business's own logo in the menu's foot (Ray 2027-01-01), as erp_sdk's page gives it; the shop until it is there, and without one. */
+function Mark({ fresh }: { fresh: string | null }) {
+  // The logo that was just saved has an address of its own, so the browser doesn't show the one before it.
+  const [v, setV] = useState(fresh);
+  if (fresh && fresh !== v) setV(fresh);
+  const src = `/handson/business/logo${v ? `?v=${encodeURIComponent(v)}` : ""}`;
+  const [seen, setSeen] = useState("");
+  const picture = useRef<HTMLImageElement>(null);
+  // It may have come before the page could listen.
+  useEffect(() => {
+    if (picture.current?.complete && picture.current.naturalWidth) setSeen(src);
+  }, [src]);
+  const there = seen === src;
+  return (
+    <i aria-hidden="true" className={there ? "has-logo" : undefined}>
+      {!there && <RiStore2Line />}
+      {/* Lazy, so a phone, which doesn't show this menu, never asks for it. Unseen and not cut away until it is there: the browser doesn't fetch what is cut away. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img ref={picture} src={src} alt="" loading="lazy" className={there ? undefined : "absolute w-px opacity-0"} onLoad={() => setSeen(src)} />
+    </i>
+  );
+}
+
 type Sheet = "search" | "business" | "platform" | "new" | null;
 
 export function PanelFrame({
@@ -112,7 +135,9 @@ export function PanelFrame({
 
   // Something was saved, sent or taken away: the pages kept for half a minute are thrown away, so that none shows it as it was.
   const router = useRouter();
-  const done = useSearchParams()?.get("done");
+  const query = useSearchParams();
+  const done = query?.get("done");
+  const logo = done?.startsWith("logo") ? query!.get("v") : null;
   useEffect(() => {
     if (done) router.refresh();
   }, [done, path, router]);
@@ -185,9 +210,7 @@ export function PanelFrame({
               ))}
             </nav>
             <div className="panel-who">
-              <i aria-hidden="true">
-                <RiStore2Line />
-              </i>
+              <Mark fresh={logo} />
               <p>
                 <b>{company}</b>
                 {email}

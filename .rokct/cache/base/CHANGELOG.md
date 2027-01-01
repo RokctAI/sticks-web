@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.90.0
+
+* `app/lib/share-files.ts`: files go to the person's own share menu, and a browser that can't do that downloads them. Polaris had it for its decision picture; quotes and invoices on usesticks.com are sent the same way now (Ray 2027-01-01: "that screenshot share we have in apps like polaris and sticks web"). Built by Claude Duet.
+
 ## 1.89.1
 
 * A site's build no longer stops when git still tidies the temporary clone of the site's own pictures while it is being taken away: git is told not to tidy, and a folder that won't go is only said (seen with usesticks.com's own script on 28 December 2026). Built by Claude Duet.

@@ -249,7 +249,7 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
           )}
         </div>
         <div className="work-side">
-          <Steps kind={kind} book={{ name: b.name, steps: b.steps, state: b.state, email: b.email, owed: b.before?.owed ?? b.owed ?? 0, currency: b.currency, sent: !!b.sent }} today={today()} can={{ quote: quotesLeft(unpaid) > 0, invoice: !unpaid }} first={first} />
+          <Steps kind={kind} book={{ name: b.name, steps: b.steps, state: b.state, email: b.email, owed: b.before?.owed ?? b.owed ?? 0, currency: b.currency, sent: !!b.sent, picture: b.picture }} today={today()} can={{ quote: quotesLeft(unpaid) > 0, invoice: !unpaid }} first={first} />
           {payFirst && <PayFirst unpaid={unpaid} words={payFirst} />}
         </div>
       </div>

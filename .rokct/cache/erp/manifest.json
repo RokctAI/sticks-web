@@ -1,6 +1,7 @@
 {
   "name": "erp_sdk",
-  "version": "1.10.1",
+  "version": "1.12.0",
+  "_comment_version_1_11_0": "1.10.1 -> 1.11.0 (built by Claude Duet; Ray 2027-01-01: \"Let's businesses add logo or wordmark in sticks\"): usesticks.com's Your business adds, changes and takes off the business's logo (business/logo.tsx), and /handson/business/logo gives it as a picture, for the panel's menu too. Over api.erp.own_logo.*; with an older server nothing of it shows.",
   "installs": [
     {
       "from": "templates/app/handson/all/accounting",
@@ -576,7 +577,8 @@
         "app/handson/work/when.ts",
         "app/handson/work/work.css",
         "app/lib/i18n/index.ts",
-        "app/lib/i18n/phrases.ts"
+        "app/lib/i18n/phrases.ts",
+        "app/lib/share-files.ts"
       ]
     }
   }

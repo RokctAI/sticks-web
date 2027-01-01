@@ -18,20 +18,21 @@
 // that is its VAT number (Ray 2026-12-20: "Vat we need vat number"): without
 // one no quote or invoice has VAT on it. And where customers pay, which stands
 // on every invoice (agent queue item 1168). And the way to bring its lists over
-// from another system (1082).
+// from another system (1082). And its logo (Ray 2027-01-01).
 
 import { Suspense } from "react";
 import Link from "next/link";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
-import { mayBringOver, readBusiness, readOwnBank } from "../books/books";
+import { mayBringOver, readBusiness, readOwnBank, readOwnLogo } from "../books/books";
 import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
 import { getUnpaid } from "../unpaid";
 import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
 import { REFUSALS } from "../work/result";
 import { BankAccount } from "./bank-account";
+import { Logo, LogoPicture } from "./logo";
 import { VatNumber } from "./vat-number";
 
 const DONE: Record<string, string> = {
@@ -39,10 +40,12 @@ const DONE: Record<string, string> = {
   changed: "Saved. New quotes and invoices show the new number.",
   off: "Saved. New quotes and invoices have no VAT on them from now on.",
   bank: "Saved. Your invoices and reminders say to pay into this account from now on.",
+  logo: "Saved. Your quotes, invoices and emails show your logo from now on.",
+  "logo-off": "Done. Your quotes, invoices and emails show your business name.",
 };
 
 async function Business({ done }: { done?: string }) {
-  const [b, unpaid, bank, bring] = await Promise.all([readBusiness(), getUnpaid(), readOwnBank(), mayBringOver()]);
+  const [b, unpaid, logo, bank, bring] = await Promise.all([readBusiness(), getUnpaid(), readOwnLogo(), readOwnBank(), mayBringOver()]);
   if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
   return (
     <>
@@ -62,6 +65,16 @@ async function Business({ done }: { done?: string }) {
         </section>
         {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />}
       </div>
+      {logo && (logo.version || logo.can_change) && (
+        <div className="work-record">
+          <section className="hub-card work-card">
+            <h2>{tx("Your logo")}</h2>
+            {logo.version && <LogoPicture src={`/handson/business/logo?v=${encodeURIComponent(logo.version)}`} />}
+            <p className="hub-muted">{tx(logo.version ? "Customers see it on your quotes, invoices and emails." : "Customers see your business name on your quotes, invoices and emails. Add a logo and they see that.")}</p>
+          </section>
+          {logo.can_change && <Logo key={logo.version} has={!!logo.version} />}
+        </div>
+      )}
       {bank && (
         <div className="work-record">
           <section className="hub-card work-card">

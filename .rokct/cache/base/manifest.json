@@ -1,6 +1,6 @@
 {
   "name": "base_sdk",
-  "version": "1.89.1",
+  "version": "1.90.0",
   "_comment_version_1_89_0": "1.88.0 -> 1.89.0 (built by Claude Duet, 2026-12-26; Ray: \"Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge\", \"Yes, build it\"): the chat on a site. New registry components/custom/landing/site-chat.ts (// @rokct-sdk-site-chat-start): a home SDK registers one module (whose chat, its look, its fixed words, what the site says of itself) and the theme seam draws the button and the sheet. Nothing registered: nothing drawn, no call. Registered: the button shows only once the owner switched the chat on in the Sticks app. Routes: /site-chat (the page's way to pulsar api.website_chat.*), /site-chat/head/<key>.svg and /website-chat.json (what the Stick may know, public). SITE_CHAT_URL names the platform for a site whose ROKCT_BASE_URL is another server.",
   "_comment_version_1_83_0": "1.82.0 -> 1.83.0 (built by Claude Duet, 2026-12-26; Ray: \"Why don't those pictures not fetch during build and keep as files not in memory?\", \"Do them all\"): new scripts/site-shots-fetch.mjs. A shell that runs `node scripts/site-shots-fetch.mjs RokctAI/<shell>` in its npm prebuild, after scripts/compose.sh, gets its own first-screen pictures as plain files in public/site-shots/ (add /public/site-shots/ to its .gitignore). Same addresses, bytes and manifest as app/site-shots/[file]/route.ts, which stays and answers for a shell that doesn't run it. Nothing to install.",
   "_comment_version_1_82_0": "1.81.0 -> 1.82.0 (built by Claude Duet, 2026-12-23; Ray: \"Hide emails everywhere then so all sites have it hidden to bots\", \"add it as rule in SDK ecosystem\"): no public page carries an email address in one piece. HiddenEmail (components/custom/hidden-email.client.tsx) draws one address, EmailText and EmailHtml (components/custom/email-text.tsx) draw words and HTML that may hold some; the rules are components/custom/landing/hidden-email.ts. How to use them: docs/hidden-email.md.",
@@ -633,6 +633,10 @@
     {
       "from": "templates/app/lib/i18n/phrases.ts",
       "to": "app/lib/i18n/phrases.ts"
+    },
+    {
+      "from": "templates/app/lib/share-files.ts",
+      "to": "app/lib/share-files.ts"
     },
     {
       "from": "templates/app/lib/stored-time.ts",
