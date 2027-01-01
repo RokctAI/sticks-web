@@ -75,7 +75,7 @@ async function List() {
 
 function Open({ b, show, start }: { b: Brought; show: string; start: number }) {
   const counts = b.counts!, bring = b.bring ?? 0, missing = b.columns!.some((c) => c.needed && c.column === null);
-  const tabs = [{ show: "", label: "All" }, ...TABS.filter((t) => counts[t.show]).map((t) => ({ show: t.show as string, label: `${tx(t.label)} ${counts[t.show]}` }))];
+  const tabs = [{ show: "", label: "All" }, ...TABS.filter((t) => counts[t.show]).map((t) => ({ show: t.show as string, label: t.label, count: counts[t.show] }))];
   const link = (to: number) => `${listHref(b.name)}?${new URLSearchParams({ ...(show ? { show } : {}), ...(to ? { start: String(to) } : {}) })}`;
   const steps: Step[] = [
     ...(!missing && bring

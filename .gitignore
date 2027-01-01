@@ -246,6 +246,7 @@ next-env.d.ts
 /app/handson/tasks/task-parts.tsx
 /app/handson/tasks/tasks.css
 /app/handson/tasks/tasks.ts
+/app/handson/team.ts
 /app/handson/tender-find.ts
 /app/handson/tender-words.ts
 /app/handson/unpaid.ts

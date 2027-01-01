@@ -22,11 +22,46 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { RiSearchLine } from "@remixicon/react";
+import {
+  RiAlarmWarningLine, RiCalculatorLine, RiChat3Line, RiCheckboxCircleLine, RiDraftLine, RiEyeLine, RiFileDamageLine, RiFileCopyLine, RiListUnordered, RiMoneyDollarCircleLine, RiSearchLine, RiSparkling2Line,
+  RiTimeLine, RiZzzLine, type RemixiconComponentType,
+} from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
 import { PanelLink } from "../panel-look";
+
+/** The picture of each way to narrow a list, by the word it has in the address. One without a picture keeps its name on every screen. */
+const ICONS: Record<string, RemixiconComponentType> = {
+  "": RiListUnordered,
+  all: RiListUnordered,
+  seen: RiEyeLine,
+  draft: RiDraftLine,
+  open: RiTimeLine,
+  unpaid: RiMoneyDollarCircleLine,
+  late: RiAlarmWarningLine,
+  paid: RiCheckboxCircleLine,
+  done: RiCheckboxCircleLine,
+  solved: RiCheckboxCircleLine,
+  new: RiSparkling2Line,
+  talking: RiChat3Line,
+  later: RiZzzLine,
+  double: RiFileCopyLine,
+  wrong: RiFileDamageLine,
+  total: RiCalculatorLine,
+};
+
+/** The name of a tab: on a phone it shows on the open one only. */
+export function TabName({ show, label, count }: { show: string; label: string; count?: number }) {
+  const Icon = ICONS[show];
+  return (
+    <>
+      {Icon && <Icon aria-hidden="true" />}
+      <span className="work-tab-name">{tx(label)}</span>
+      {!!count && <em>{count > 99 ? "99+" : count}</em>}
+    </>
+  );
+}
 
 /** A list is asked for once a person stops typing this long. */
 const PAUSE_MS = 250;
@@ -35,7 +70,7 @@ const PAUSE_MS = 250;
 let writing: { path: string; words: string } | null = null;
 
 /** Without `search` only the ways to narrow it are there: the list can't be searched. */
-export function WorkFind({ path, search, tabs, show = "" }: { path: string; search?: string; tabs?: { show: string; label: string }[]; show?: string }) {
+export function WorkFind({ path, search, tabs, show = "" }: { path: string; search?: string; tabs?: { show: string; label: string; count?: number }[]; show?: string }) {
   const router = useRouter();
   const here = usePathname();
   const [typed, setTyped] = useState(() => (writing?.path === path ? writing.words : search ?? ""));
@@ -64,7 +99,7 @@ export function WorkFind({ path, search, tabs, show = "" }: { path: string; sear
         <nav className="work-tabs" aria-label={tx("Show")}>
           {tabs.map((t) => (
             <PanelLink key={t.show} href={at(t.show, typed.trim())} scroll={false} aria-current={t.show === show ? "true" : undefined}>
-              {tx(t.label)}
+              <TabName {...t} />
             </PanelLink>
           ))}
         </nav>

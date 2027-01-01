@@ -27,7 +27,7 @@ import { tx } from "@/app/lib/i18n/phrases";
 
 import "./work.css";
 
-export { WorkFind } from "./find";
+export { TabName, WorkFind } from "./find";
 
 export type Tone = "go" | "wait" | "alert" | "";
 export interface State {

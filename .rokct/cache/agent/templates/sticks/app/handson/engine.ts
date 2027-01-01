@@ -38,6 +38,7 @@ import { normalizeSiteUrl } from "@/app/services/base/tenant-hosts";
 
 import { ZONE } from "./home-format";
 import { ownSpace } from "./own-space";
+import { mostSenior, teamOf, type Bot, type LastResult, type Team } from "./team";
 
 export interface WaitingQuestion {
   question: string;
@@ -89,10 +90,13 @@ const kept = new Map<string, { bearer: string; until: number }>();
 
 class Refused extends Error {}
 
-async function send(url: string, bearer: string, body?: unknown): Promise<Response> {
+/** The Sticks server takes its lists only from the app: this is the app's own origin, which a call from our server doesn't send. */
+const APP = { origin: "rakazo://" };
+
+async function send(url: string, bearer: string, body?: unknown, more?: Record<string, string>): Promise<Response> {
   const res = await fetch(url, {
     method: body === undefined ? "GET" : "POST",
-    headers: { authorization: `Bearer ${bearer}`, "content-type": "application/json" },
+    headers: { authorization: `Bearer ${bearer}`, "content-type": "application/json", ...more },
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -120,7 +124,7 @@ async function newSession(engine: string, space: string | undefined) {
   return { bearer: String(made.token), until: Date.parse(made.expiresAt) - EARLY_MS };
 }
 
-async function call(path: string, body?: unknown): Promise<Response> {
+async function call(path: string, body?: unknown, more?: Record<string, string>): Promise<Response> {
   const session = await getPlatformSession();
   const user = session?.user;
   const site = normalizeSiteUrl(user?.siteName);
@@ -132,7 +136,7 @@ async function call(path: string, body?: unknown): Promise<Response> {
   const held = kept.get(key);
   if (held && held.until > Date.now()) {
     try {
-      return await send(engine + path, held.bearer, body);
+      return await send(engine + path, held.bearer, body, more);
     } catch (e) {
       if (!(e instanceof Refused)) throw e;
       kept.delete(key); // ended early, by a new password for instance: sign in once more below
@@ -141,7 +145,7 @@ async function call(path: string, body?: unknown): Promise<Response> {
   const fresh = await newSession(engine, await ownSpace(session));
   if (kept.size >= MOST_KEPT) kept.delete(kept.keys().next().value!);
   kept.set(key, fresh);
-  return send(engine + path, fresh.bearer, body);
+  return send(engine + path, fresh.bearer, body, more);
 }
 
 async function read<T>(path: string): Promise<T | Missing> {
@@ -158,6 +162,45 @@ async function read<T>(path: string): Promise<T | Missing> {
 export const sticksHome = cache((since?: string) =>
   read<SticksHome>(`/internal/home?${new URLSearchParams({ tz: ZONE, ...(since ? { since } : {}) })}`),
 );
+
+/** One of the lists that the app reads, in one space or in the person's own first one. */
+async function list<T>(what: string, space?: string): Promise<T> {
+  const got = await answerOf(await call(`/rpc/${what}`, {}, { ...APP, ...(space ? { "x-rakazo-space-id": space } : {}) }));
+  return got?.json as T;
+}
+
+/**
+ * The person's Sticks, by space, the hub's own first, as the app's home has them. Read once per page. Null when they
+ * can't be read: the home then shows what waits and the figures alone.
+ */
+export const teams = cache(async (): Promise<{ teams: Team[]; senior: string | null } | null> => {
+  try {
+    const [spaces, hub, results, looks] = await Promise.all([
+      list<{ spaces?: { id: string; name?: string }[] }>("spaces/list"),
+      read<{ space?: string | null }>("/internal/hub-space"),
+      read<{ results?: LastResult[] }>("/internal/last-results"),
+      read<{ sticks?: { id: string; v2?: boolean }[] }>("/internal/stick-looks"),
+    ]);
+    const own = typeof hub === "string" ? null : hub.space;
+    const ended = typeof results === "string" ? null : (results.results ?? null);
+    const v2 = typeof looks === "string" ? null : new Set((looks.sticks ?? []).filter((s) => s.v2).map((s) => s.id));
+    // A space that can't be read leaves only its own Sticks out.
+    const all = await Promise.all(
+      (spaces.spaces ?? []).map(async ({ id, name = "" }) => {
+        const bots = await list<Bot[]>("bots/list", id).catch((e) => void console.error("a space's Sticks were not read", e));
+        return bots ? { id, name, hub: id === own, bots } : null;
+      }),
+    );
+    const found = all.filter((t) => t !== null).sort((a, b) => Number(b.hub) - Number(a.hub));
+    return {
+      teams: found.map(({ bots, ...t }) => ({ ...t, sticks: teamOf(bots, ended, v2) })).filter((t) => t.sticks.length > 0),
+      senior: found.map((t) => mostSenior(t.bots)).find((id) => id !== null) ?? null,
+    };
+  } catch (e) {
+    if (!(e instanceof Refused)) console.error("the person's Sticks were not read", e);
+    return null;
+  }
+});
 
 /** The Sticks each person of the business works with, by the person's sign-in name. Null when they can't be read, or the Sticks server is too old to name them. */
 export async function sticksOfPeople(): Promise<Map<string, string[]> | null> {

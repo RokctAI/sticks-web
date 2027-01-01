@@ -14,17 +14,22 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The pieces of the signed-in home, in the look Ray saw on 2026-12-24
-// ("Renders are fine"): what waits for this person on top, one figure beside
-// the other under it, and cards. They draw what they are given; ./page.tsx
-// reads it.
+// The pieces of the signed-in home, drawn as the Sticks app draws its own home
+// (Ray 2027-01-01: "I think it should use design language of sticks app"): a
+// card for each Stick, the open one with its whole figure, and the figures in
+// one card. Their measures are the app's (agent/dart team_screen.dart,
+// widgets.dart); ./home.css names each. They draw what they are given;
+// ./page.tsx reads it.
 
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
+import { RiArrowUpSLine, RiCheckLine, RiErrorWarningLine, RiSmartphoneLine } from "@remixicon/react";
 
 import { tx } from "@/app/lib/i18n/phrases";
 import { HeadV2 } from "@/components/custom/landing/stick-v2";
 import { StickFigure, type StickLook } from "@/components/custom/landing/sticks-art";
+
+import type { StickState } from "./team";
 
 import "./home.css";
 
@@ -41,12 +46,122 @@ export function PageHead({ title, note, children }: { title: string; note?: Reac
   );
 }
 
-/** A Stick's face in a round frame: the same drawing as in the app, seen from the shoulders up. */
-export function StickFace({ look, id }: { look: StickLook; id: string }) {
+const accent = (look: StickLook) => ({ "--accent": look.clothes }) as CSSProperties;
+
+/** A Stick's head on a disc in its own colour. At work it has a ring round it; asleep its eyes are closed and a z drifts up. */
+export function StickFace({ look, id, state }: { look: StickLook; id: string; state?: StickState }) {
+  const asleep = state === "done" || state === "failed" || state === "resting";
+  const mood = asleep ? "asleep" : state === "waiting" ? "worried" : "happy";
   return (
-    <span className={look.v2 ? "stick-face is-v2" : "stick-face"} aria-hidden="true">
-      {look.v2 ? <HeadV2 look={look} mood="happy" id={id} /> : <StickFigure look={look} id={id} />}
+    <span className={`stick-face${state === "working" ? " is-live" : ""}${asleep ? " is-asleep" : ""}`} style={accent(look)} aria-hidden="true">
+      <span>{look.v2 ? <HeadV2 look={look} mood={mood} id={id} /> : <StickFigure look={look} mood={mood} id={id} crop="head" />}</span>
+      {asleep && (
+        <>
+          <i>z</i>
+          <i>z</i>
+        </>
+      )}
     </span>
+  );
+}
+
+const WORDS: Record<StickState, () => string> = {
+  working: () => tx("Working"),
+  waiting: () => tx("Waiting on you"),
+  done: () => tx("Done"),
+  failed: () => tx("Not finished"),
+  resting: () => tx("Resting"),
+};
+
+/** How a Stick is doing: its dot, or how its last job ended. */
+function StateMark({ state }: { state: StickState }) {
+  return (
+    <b className={`stick-state is-${state}`}>
+      {state === "done" ? <RiCheckLine aria-hidden="true" /> : state === "failed" ? <RiErrorWarningLine aria-hidden="true" /> : <i aria-hidden="true" />}
+      {WORDS[state]()}
+    </b>
+  );
+}
+
+export interface ShownStick {
+  name: string;
+  role: string;
+  look: StickLook;
+  id: string;
+  state: StickState;
+}
+
+/** A Stick's open card: its whole figure, what it is doing or asking, and the answers under it. */
+export function StickOpen({ name, role, look, id, state, time, over, title, line, note, href, children }: ShownStick & { time?: string; over?: string; title?: string; line?: string; note?: string; href?: string; children?: ReactNode }) {
+  return (
+    <article className="hub-card stick-open">
+      <div className="stick-figure" style={accent(look)} aria-hidden="true">
+        <StickFigure look={look} mood={state === "waiting" ? "worried" : "happy"} id={id} crop="sheet" />
+      </div>
+      <div className="stick-words">
+        <p className="stick-name">{name}</p>
+        <p className="stick-soft">{role}</p>
+        <p className="stick-doing">
+          <StateMark state={state} />
+          {time && <span className="stick-soft">{time}</span>}
+        </p>
+        {over && <p className="stick-line">{over}</p>}
+        {title && <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>}
+        {line && <p className="stick-line">{line}</p>}
+        {note && <p className="stick-soft">{note}</p>}
+        {children && <div className="stick-do">{children}</div>}
+      </div>
+    </article>
+  );
+}
+
+/** A Stick in one row: its name and job, and what it is doing or finished last. */
+export function StickRow({ name, role, look, id, state, line, time, unread }: ShownStick & { line: string; time: string; unread: boolean }) {
+  return (
+    <article className={`hub-card home-row${state === "working" || state === "waiting" ? "" : " is-resting"}`}>
+      <StickFace look={look} id={id} state={state} />
+      <div className="stick-words">
+        <p className="stick-top">
+          <span>
+            <b className="stick-name">{name}</b> <span className="stick-soft">{role}</span>
+          </span>
+          {time && <span className="stick-soft">{time}</span>}
+        </p>
+        <p className="stick-one">
+          <StateMark state={state} /> {line || (state === "resting" && tx("Nothing finished yet"))}
+        </p>
+      </div>
+      {unread && <i className="stick-unread" role="img" aria-label={tx("New message")} />}
+    </article>
+  );
+}
+
+/** One thing that waits, in one row. `face` is a Stick, or the picture of a page; `children` is the button. */
+export function WaitingRow({ face, over, title, note, href, children }: { face: ReactNode; over?: string; title: string; note?: string; href?: string; children?: ReactNode }) {
+  return (
+    <article className="hub-card home-row">
+      {face}
+      <div className="stick-words">
+        {over && <p className="stick-soft">{over}</p>}
+        <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>
+        {note && <p className="stick-soft">{note}</p>}
+      </div>
+      {children && <div className="home-row-do">{children}</div>}
+    </article>
+  );
+}
+
+/** A space of the business that folds, with its Sticks under it, as on the app's home. */
+export function SpaceFold({ name, sticks, children }: { name: string; sticks: number; children: ReactNode }) {
+  return (
+    <details className="space-fold" open>
+      <summary className="hub-card">
+        <b>{name}</b>
+        <span className="stick-soft">{sticks === 1 ? tx("1 Stick") : tx("{n} Sticks").replace("{n}", String(sticks))}</span>
+        <RiArrowUpSLine aria-hidden="true" />
+      </summary>
+      <div>{children}</div>
+    </details>
   );
 }
 
@@ -59,6 +174,8 @@ export interface Figure {
   line?: number[];
   /** A light instead of a line: go when all is well, alert when somebody has to look. */
   light?: "go" | "alert";
+  /** The note is something to look at: an invoice that is late. */
+  warn?: boolean;
 }
 
 /** A small line: ink on the card, a dot on the newest point. */
@@ -79,12 +196,12 @@ export function Figures({ figures }: { figures: Figure[] }) {
   if (!figures.length) return null;
   return (
     <section className="hub-card figures" data-count={figures.length}>
-      {figures.map(({ label, value, note, href, line, light }) => {
+      {figures.map(({ label, value, note, href, line, light, warn }) => {
         const inside = (
           <>
             <h2>{label}</h2>
             <b style={{ "--n": Math.max(value.length, 5) } as CSSProperties}>{value}</b>
-            <small>{note}</small>
+            <small className={warn ? "is-warn" : undefined}>{note}</small>
             {line && line.length > 1 ? <Line points={line} /> : light && <i className={`figure-light tone-${light}`} aria-hidden="true" />}
           </>
         );
@@ -100,28 +217,24 @@ export function Figures({ figures }: { figures: Figure[] }) {
   );
 }
 
-/** What waits for this person: the first one large, the others one row each. */
-export function WaitingCard({ children }: { children: ReactNode }) {
-  return <section className="hub-card waiting">{children}</section>;
-}
-
-/** One row of it. `face` is a Stick, or the picture of a page; `children` are the buttons. */
-export function WaitingRow({ face, over, title, note, href, large = false, children }: { face: ReactNode; over?: string; title: string; note?: string; href?: string; large?: boolean; children?: ReactNode }) {
-  return (
-    <article className={large ? "waiting-row is-large" : "waiting-row"}>
-      {face}
-      <div className="waiting-words">
-        {over && <p>{over}</p>}
-        <h2>{href ? <Link href={href}>{title}</Link> : title}</h2>
-        {note && <p>{note}</p>}
-      </div>
-      {children && <div className="waiting-do">{children}</div>}
-    </article>
-  );
-}
-
 /** What the home shows while it loads: its shape, never a spinner. */
-export const WaitingLoading = () => <div className="shimmer waiting-loading" aria-hidden="true" />;
+const Lines = ({ open = false }: { open?: boolean }) => (
+  <div className={open ? "hub-card stick-open" : "hub-card home-row"}>
+    <i className={open ? "shimmer stick-figure" : "shimmer stick-face"} />
+    <div className="home-lines">
+      <i className="shimmer" />
+      <i className="shimmer" />
+    </div>
+  </div>
+);
+export const TeamLoading = () => (
+  <div className="home-team" aria-hidden="true">
+    <Lines open />
+    <Lines />
+    <Lines />
+    <Lines />
+  </div>
+);
 export const FiguresLoading = () => <div className="shimmer figures-loading" aria-hidden="true" />;
 
 /** A card with a list in it. */
@@ -136,16 +249,19 @@ export function HomeRows({ title, note, children }: { title: string; note?: stri
   );
 }
 
-/** Where the rest of the business's work is until it has more web pages. */
+/** Where a person talks to their Sticks until the website has chats. */
 export function InTheApp() {
   return (
-    <section className="hub-card home-app">
-      <p>{tx("Your Sticks and the rest of your work are in the Sticks app.")}</p>
-      <div>
-        <a href="/download/android" className="hub-btn hub-btn-quiet">
+    <section className="hub-card home-row home-app">
+      <span className="page-face">
+        <RiSmartphoneLine aria-hidden="true" />
+      </span>
+      <p>{tx("Talk to your Sticks in the Sticks app.")}</p>
+      <div className="home-row-do">
+        <a href="/download/android" className="hub-btn hub-btn-quiet is-small">
           Android
         </a>
-        <a href="/download/windows" className="hub-btn hub-btn-quiet">
+        <a href="/download/windows" className="hub-btn hub-btn-quiet is-small">
           Windows
         </a>
       </div>

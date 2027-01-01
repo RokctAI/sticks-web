@@ -16,17 +16,19 @@
 
 "use client";
 
-// The panel's frame (see ./layout.tsx), in the look Ray saw on 2026-12-24
-// ("Renders are fine"): the public pages' own header across the top without
-// its buttons, the menu beside the page with its search, pictures and
-// numbers, and on a phone a bar at the foot. A page that is pressed is marked
-// in the menu at once and shimmers when the server takes its time (Ray
-// 2026-12-23: "opening each page kinda slow", 2026-12-24: "its use is not
-// smooth").
+// The panel's frame (see ./layout.tsx), in the Sticks app's own design (Ray
+// 2027-01-01): on a computer the app's left pane beside the page, on a phone
+// its floating nav, with a name only on the part that is open and a number
+// only where something is new (Ray 2027-01-01, on the app's tabs: "let them be
+// icon and number if not empty and only show name if you are on that tab").
+// Across the top stands the public pages' own header without its buttons (Ray
+// 2026-12-24). A page that is pressed is marked at once and shimmers when the
+// server takes its time (Ray 2026-12-23: "opening each page kinda slow",
+// 2026-12-24: "its use is not smooth").
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
-import { RiAddLine, RiGroupLine, RiSearchLine, RiServerLine, RiStore2Line } from "@remixicon/react";
+import { RiAddLine, RiBriefcase4Fill, RiBriefcase4Line, RiHome5Fill, RiHome5Line, RiSearchLine, RiServerFill, RiServerLine, RiStore2Line } from "@remixicon/react";
 
 import { HubTheme } from "@/components/custom/hub/hub-theme";
 import { SticksHeader } from "@/components/custom/landing/sticks-landing.client";
@@ -45,6 +47,11 @@ import { Over, SearchAnything, useSearchKey } from "./panel-search";
 const SHIMMER_MS = 90;
 /** A page that never came, or that sent the person back here: the page they were on is shown again. */
 const GIVE_UP_MS = 12_000;
+
+const PART_ICONS = { business: [RiBriefcase4Fill, RiBriefcase4Line], platform: [RiServerFill, RiServerLine] } as const;
+
+/** The name of a part in the floating nav: seen on the open one, always said. */
+const Name = ({ open, children }: { open: boolean; children: string }) => <span className={open ? undefined : "sr-only"}>{children}</span>;
 
 type Sheet = "search" | "business" | "platform" | "new" | null;
 
@@ -178,7 +185,9 @@ export function PanelFrame({
               ))}
             </nav>
             <div className="panel-who">
-              <RiStore2Line aria-hidden="true" />
+              <i aria-hidden="true">
+                <RiStore2Line />
+              </i>
               <p>
                 <b>{company}</b>
                 {email}
@@ -191,36 +200,37 @@ export function PanelFrame({
           </main>
         </div>
         <nav className="panel-bar" aria-label={tx("Pages")}>
-          <PanelLink href={HOME.href} aria-current={here === HOME.href ? "page" : undefined}>
-            <i>
-              <PageIcon href={HOME.href} />
-              <Count counts={counts} hrefs={[HOME.href]} />
-            </i>
-            {tx("Home")}
-          </PanelLink>
-          {parts.map((part) => (
-            <button key={part.key} type="button" aria-current={inPart === part.key ? "page" : undefined} onClick={() => setSheet(part.key)}>
+          <div>
+            <PanelLink href={HOME.href} aria-current={here === HOME.href ? "page" : undefined}>
               <i>
-                {part.key === "platform" ? <RiServerLine aria-hidden="true" /> : <RiGroupLine aria-hidden="true" />}
-                <Count counts={counts} hrefs={part.pages.map((p) => p.href)} />
+                {here === HOME.href ? <RiHome5Fill aria-hidden="true" /> : <RiHome5Line aria-hidden="true" />}
+                <Count counts={counts} hrefs={[HOME.href]} />
               </i>
-              {tx(part.label)}
-            </button>
-          ))}
-          <button type="button" onClick={() => setSheet("search")}>
-            <i>
+              <Name open={here === HOME.href}>{tx("Home")}</Name>
+            </PanelLink>
+            {parts.map((part) => {
+              const open = inPart === part.key;
+              const [Full, Empty] = PART_ICONS[part.key];
+              return (
+                <button key={part.key} type="button" aria-current={open ? "page" : undefined} onClick={() => setSheet(part.key)}>
+                  <i>
+                    {open ? <Full aria-hidden="true" /> : <Empty aria-hidden="true" />}
+                    <Count counts={counts} hrefs={part.pages.map((p) => p.href)} />
+                  </i>
+                  <Name open={open}>{tx(part.label)}</Name>
+                </button>
+              );
+            })}
+            {/* The round button adds something, as the app's plus does; who can add nothing has the search there. */}
+            <button type="button" className={adds.length ? undefined : "is-round"} aria-label={tx("Search")} onClick={() => setSheet("search")}>
               <RiSearchLine aria-hidden="true" />
-            </i>
-            {tx("Search")}
-          </button>
-          {adds.length > 0 && (
-            <button type="button" onClick={() => setSheet("new")}>
-              <i>
-                <RiAddLine aria-hidden="true" />
-              </i>
-              {tx("New")}
             </button>
-          )}
+            {adds.length > 0 && (
+              <button type="button" className="is-round" aria-label={tx("New")} onClick={() => setSheet("new")}>
+                <RiAddLine aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </nav>
         <SearchAnything pages={all} open={sheet === "search"} close={shut} went={went} />
         {parts.map((part) => (

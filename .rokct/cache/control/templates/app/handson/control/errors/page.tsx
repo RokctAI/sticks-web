@@ -29,6 +29,7 @@ import { RiArrowRightSLine, RiCloseLine, RiSearchLine } from "@remixicon/react";
 
 import { getErrorBoard, markErrorSeen } from "@/app/actions/handson/control/errors/errors";
 import { PageHead } from "@/app/handson/home-view";
+import { TabName } from "@/app/handson/work/parts";
 import { tx } from "@/app/lib/i18n/phrases";
 import type { ErrorBoard, ErrorBug } from "@/app/services/control/errors";
 import { storedMoment } from "@/app/lib/stored-time";
@@ -183,7 +184,7 @@ export default function ErrorBoardPage() {
         <div className="work-tabs">
           {([["all", "All"], ["new", "New"], ["seen", "Seen"]] as const).map(([key, label]) => (
             <button key={key} type="button" aria-pressed={show === key} onClick={() => { setShow(key); setPicked(null); }}>
-              {tx(label)} {data ? all.filter(FITS[key]).length : ""}
+              <TabName show={key} label={label} count={data ? all.filter(FITS[key]).length : 0} />
             </button>
           ))}
         </div>

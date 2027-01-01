@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* The platform's pages in the Sticks app's own design (Ray 2027-01-01:
+  "should use design language of sticks app"): the app's colours, type sizes,
+  cards, tabs and pills. Errors' tabs show an icon and a count, the name only
+  on the open one on a phone, no 0. Needs agent_sdk 1.55.0 of the web part.
 * The platform's pages in the new look (Ray 2026-12-23: "do moden ui ux";
   2026-12-24: "Renders are fine", "Start now"). Errors: each one is named in
   plain words ("Payments: no answer in time"), and opens beside the list, on

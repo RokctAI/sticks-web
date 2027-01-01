@@ -237,7 +237,7 @@ export default function FleetBoardPage() {
               <header className="flex items-center justify-between border-b px-5 py-3.5">
                 <div className="flex items-center gap-2.5">
                   <RiServerLine className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-[15.5px] font-extrabold">
+                  <span className="font-[family-name:var(--display)] text-sm font-extrabold">
                     {server}
                   </span>
                 </div>
@@ -249,7 +249,7 @@ export default function FleetBoardPage() {
                   )}
                 </span>
               </header>
-              <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.6fr)_1.5rem] gap-4 px-5 py-2 text-[13.5px] font-extrabold text-muted-foreground md:grid">
+              <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1.4fr)_minmax(0,0.6fr)_1.5rem] gap-4 px-5 py-2 text-xs text-muted-foreground md:grid">
                 <span>Docker</span>
                 <span>State</span>
                 <span>Last beat</span>
@@ -270,7 +270,7 @@ export default function FleetBoardPage() {
                       >
                         <span className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
                           <HealthDot health={d.health} />
-                          <span className="truncate text-[15.5px] font-extrabold">
+                          <span className="truncate font-[family-name:var(--display)] text-sm font-extrabold">
                             {d.docker_id || d.name}
                           </span>
                           <TypeTag type={d.docker_type} />
