@@ -295,8 +295,11 @@ class TestTenantHostSwitch(unittest.TestCase):
         src = read(os.path.join(TEMPLATES, "middleware.ts"))
         self.assertIn("resolveTenantSiteForRequest(request.headers)", src)
         self.assertIn("headers.set(TENANT_SITE_HEADER, site);", src)
-        # Nothing resolved: today's behaviour, verbatim.
-        self.assertLess(src.index("if (!site) {"), src.index("return withAuth(request, event);"))
+        # Nothing resolved: the gate's own answer; only a renewed sign-in is handed on to the page.
+        self.assertLess(src.index("if (!site) {"), src.index("const gated = await withAuth(request, event);"))
+        self.assertIn("if (!takeNewSignIn(headers, gated)) return gated;", src)
+        # One memory of renewals for the guard and the pages (keep-signed-in.ts).
+        self.assertIn('runtime: "nodejs",', src)
         # The gate runs first on a tenant host; only its pass-through is reshaped.
         self.assertIn("if (!gated || !isPassThrough(gated)) return gated;", src)
         self.assertIn("NextResponse.rewrite(url, { request: { headers } })", src)
@@ -508,7 +511,7 @@ class TestTwoFactorSignIn(unittest.TestCase):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) is needed to run the sign-in")
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "signed-out.ts", "password-reset.ts", "invite.ts",
+            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "signed-out.ts", "keep-signed-in.ts", "password-reset.ts", "invite.ts",
                          "tenant-link-one-site.ts", "tenant-link-single.ts", "platform-staff.ts"):
                 shutil.copy(os.path.join(AUTH_GROUP, name), os.path.join(tmp, name))
             shutil.copy(os.path.join(HERE, suite), os.path.join(tmp, suite))

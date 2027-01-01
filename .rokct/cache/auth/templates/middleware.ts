@@ -43,6 +43,7 @@ import { NextRequest, NextResponse } from "next/server";
 import type { NextFetchEvent, NextMiddleware } from "next/server";
 
 import { authConfig } from "@/app/(auth)/auth.config";
+import { cookiesAfter } from "@/app/(auth)/keep-signed-in";
 import {
   isPassThrough,
   tenantHostDecision,
@@ -70,7 +71,11 @@ async function route(request: NextRequest, event: NextFetchEvent) {
   if (!site) {
     // Unknown host, a preview, the configured site itself: the storefront,
     // gated exactly as before.
-    return withAuth(request, event);
+    const gated = await withAuth(request, event);
+    if (!gated || !isPassThrough(gated)) return gated;
+    const headers = new Headers(request.headers);
+    if (!takeNewSignIn(headers, gated)) return gated;
+    return withCookies(NextResponse.next({ request: { headers } }), gated);
   }
 
   const headers = new Headers(request.headers);
@@ -81,6 +86,7 @@ async function route(request: NextRequest, event: NextFetchEvent) {
   );
   if (!gated || !isPassThrough(gated)) return gated;
 
+  takeNewSignIn(headers, gated);
   const decision = tenantHostDecision(request.nextUrl.pathname);
   let response: NextResponse;
   if (decision.kind === "redirect") {
@@ -92,8 +98,20 @@ async function route(request: NextRequest, event: NextFetchEvent) {
   } else {
     response = NextResponse.next({ request: { headers } });
   }
-  // Whatever the gate set on its pass-through (a refreshed session cookie)
-  // travels on the answer that replaces it.
+  return withCookies(response, gated);
+}
+
+/** The page being opened gets the sign-in as the gate just renewed it (or ended it). */
+function takeNewSignIn(headers: Headers, gated: Response): boolean {
+  const cookie = cookiesAfter(headers.get("cookie"), gated.headers.getSetCookie());
+  if (cookie === null) return false;
+  if (cookie) headers.set("cookie", cookie);
+  else headers.delete("cookie");
+  return true;
+}
+
+/** Whatever the gate set on its pass-through (a refreshed session cookie) travels on the answer that replaces it. */
+function withCookies(response: NextResponse, gated: Response): NextResponse {
   for (const cookie of gated.headers.getSetCookie()) {
     response.headers.append("set-cookie", cookie);
   }
@@ -101,6 +119,9 @@ async function route(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
+  // The site's own server and not the edge sandbox: one memory of renewals
+  // (app/(auth)/keep-signed-in.ts) for the guard and the pages.
+  runtime: "nodejs",
   matcher: [
     "/",
     "/:id",

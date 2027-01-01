@@ -45,6 +45,7 @@ const STAND_INS: Record<string, string> = {
       if (!reply) throw new PlatformGatewayError(cmd + ": not found at the platform address");
       return reply;
     }`),
+  '@/app/services/base/gateway-constants': js('export const PLATFORM_GATEWAY_PATH = "/api/v1/method/rokct.platform.api";'),
   '@/app/services/base/tenant-hosts': js(`
     export const envBaseUrl = () => process.env.ROKCT_BASE_URL;
     export const sameSite = (a, b) => a === b;`),
