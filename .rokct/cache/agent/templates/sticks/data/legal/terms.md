@@ -1,6 +1,6 @@
 # Terms
 
-Version of 26 December 2026.
+Version of 1 January 2027.
 
 ## 1. What Sticks is
 
@@ -92,6 +92,7 @@ The companies whose AI we use have rules of their own about what it may not be u
 - **Tenders and funding.** We collect them from public sources. They can be late, incomplete or wrong. Check the closing date, the conditions and the documents with whoever published them. You are the bidder, and we don't promise that you win.
 - **Apps you connect,** like your email or calendar, belong to other companies. Their terms count for them, and they can change or stop them.
 - **What a Stick finds on the web** can be wrong or belong to somebody else.
+- **Maps and places** come from Google Maps. When you use them, [Google's terms for Google Maps](https://maps.google.com/help/terms_maps/) and [Google's privacy policy](https://policies.google.com/privacy) count too. They are there to look at in the chat, not to copy into lists or files, and they can be wrong or out of date.
 
 ## 12. If something goes wrong
 

@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.56.0",
+  "version": "1.57.0",
+  "_comment_version_1_57_0": "1.56.0 -> 1.57.0 (built by Claude Duet; Ray 2027-01-01: \"Both\", to the exact words): the terms and the privacy policy on usesticks.com name Google Maps, version of 1 January 2027.",
   "_comment_version_1_56_0": "1.55.0 -> 1.56.0 (built by Claude Duet; Ray 2027-01-01: \"Let's businesses add logo or wordmark in sticks\"): the signed-in pages' menu on a computer shows the business's own logo beside its name, from erp_sdk's /handson/business/logo; the shop icon stays without one.",
   "_comment_version_1_54_0": "1.53.0 -> 1.54.0 (built by Claude Duet; Ray 2026-12-26: \"Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge\", \"Yes, build it\"): app_type sticks registers usesticks.com's chat (components/custom/landing/sticks-site-chat.ts) with base_sdk 1.89.0: its greeting, colours, facts from the page itself and rules. Nobody sees it until the owner switches it on in the Sticks app.",
   "_comment_version_1_51_1": "1.51.0 -> 1.51.1 (agent queue item 556): the chips, Clear and Apply on usesticks.com/funding ask for the route that draws the page, as Show more does, so they work at the first press.",

@@ -1,6 +1,6 @@
 # Privacy policy
 
-Version of 27 December 2026.
+Version of 1 January 2027.
 
 This page says what we know about you when you use Sticks, why, who else sees it, and how you get it corrected or erased. It counts for the app for Android and Windows and for usesticks.com.
 
@@ -94,6 +94,7 @@ These companies get what they need for their part:
 - **Google** (United States) runs the mailbox where we read what you write to us.
 - **GitHub** (United States) holds the app's download files. It may also hold backup copies, encrypted so that only we can open them.
 - **Search engines** get the words when a Stick searches the web, but not who asks.
+- **Google Maps** gets the words and your business's country when a Stick looks for a place, but not who asks. The map comes from Google straight to your phone or computer, so Google sees your internet address then. [Google's privacy policy](https://policies.google.com/privacy) counts for that.
 
 We also give details to somebody when a law or a court makes us.
 
