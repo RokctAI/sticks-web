@@ -30,6 +30,7 @@ import { signOut } from "@/app/(auth)/auth";
 import { sticksHome } from "./engine";
 import { from, loadParts } from "./home-parts";
 import { HOME, PEOPLE } from "./menu";
+import { NotHere } from "./not-here";
 import { PanelFrame } from "./panel-frame";
 import { PayAgain } from "./pay-again";
 import { hasPeople } from "./people/people";
@@ -60,7 +61,7 @@ async function Business({ site }: { site: string }) {
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   const panel = await getPanel();
-  const { staff, email, site, pages } = panel;
+  const { staff, email, site, pages, worksHere } = panel;
   const company = staff ? (
     PLATFORM_COMPANY
   ) : (
@@ -68,6 +69,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       <Business site={site} />
     </Suspense>
   );
+  if (!staff && !worksHere) return <NotHere business={company} email={email} leave={leave} />;
   const counts = countsOf(staff).catch(() => ({}));
   // Asked beside the page, so that it comes into the menu a moment later and holds nothing up.
   const later = staff ? Promise.resolve([]) : hasPeople().then((yes) => (yes ? [PEOPLE] : []), () => []);

@@ -1,3 +1,11 @@
+## 1.20.1
+
+* Signing out holds, whatever page is still on its way (agent queue items 1245, 1178 and 1257). NextAuth writes the sign-in cookie again on every answer, so a page that was asked for before "Sign out" and answered after it put the cookie back: the person saw their panel once more. Its keys were dead by then, so it held nothing of the business. Each sign-in now has a number of its own in its sealed cookie, signing out leaves that number in a second cookie (`app/(auth)/signed-out.ts`), and a sign-in cookie with that number counts as signed out and is taken away. Somebody who is signed in already gets this with their next sign-in. Built by Claude Duet.
+
+## 1.20.0
+
+* The session says whether the signed-in person works at the business (`session.user.worksHere`, from `works_here` of `api.system.my_sdks`): false for a customer, a shop or a driver of a delivery business, missing with an older server. usesticks.com shows them no menu and no figures of that business (agent's web part 1.58.0; Ray 2027-01-01: "Tenant would just have access to sticks but it's merchant wont"). Built by Claude Duet.
+
 ## 1.19.4
 
 * The sign-in no longer reads the server's refresh token out of its answer: nothing on a website kept or used it (agent queue item 586). Built by Claude Duet.

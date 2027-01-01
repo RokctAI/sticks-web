@@ -43,6 +43,8 @@ declare module "next-auth" {
       modules?: string[];
       /** The business's SDK list on the one site (Pulsar api.system.my_sdks); "*" for every SDK. */
       sdks?: string[] | "*";
+      /** False for a customer, a shop or a driver of the business; missing with an older server. */
+      worksHere?: boolean;
       /** Signed in at the platform address (one site): the platform's own staff, in no business. */
       platformAdmin?: boolean;
       allowed_models?: string[];
@@ -65,6 +67,8 @@ declare module "next-auth" {
     modules?: string[];
     /** The business's SDK list on the one site (Pulsar api.system.my_sdks); "*" for every SDK. */
     sdks?: string[] | "*";
+    /** False for a customer, a shop or a driver of the business; missing with an older server. */
+    worksHere?: boolean;
     /** Signed in at the platform address (one site): the platform's own staff, in no business. */
     platformAdmin?: boolean;
     allowed_models?: string[];
@@ -91,6 +95,8 @@ declare module "next-auth/jwt" {
     modules?: string[];
     /** The business's SDK list on the one site (Pulsar api.system.my_sdks); "*" for every SDK. */
     sdks?: string[] | "*";
+    /** False for a customer, a shop or a driver of the business; missing with an older server. */
+    worksHere?: boolean;
     /** Signed in at the platform address (one site): the platform's own staff, in no business. */
     platformAdmin?: boolean;
     allowed_models?: string[];

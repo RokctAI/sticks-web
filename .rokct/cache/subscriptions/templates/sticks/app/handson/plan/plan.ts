@@ -33,6 +33,8 @@ export interface Offer {
   credits: number | null;
   storage_gb: number | null;
   tenders: boolean;
+  /** A delivery platform of the business's own comes with it; missing from a server that doesn't say. */
+  delivery?: boolean;
   /** "current": it is this plan. "now": it starts on payment. "later": when the paid days end. */
   starts: "current" | "now" | "later";
   starts_on: string;

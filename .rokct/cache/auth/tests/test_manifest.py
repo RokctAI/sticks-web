@@ -336,10 +336,10 @@ class TestTenantHostSwitch(unittest.TestCase):
         unset."""
         auth = read(os.path.join(AUTH_GROUP, "auth.ts"))
         self.assertIn('platformCall<any>("api.system.my_sdks", undefined, {', auth)
-        self.assertIn("sdks = await fetchSdks(baseUrl, `token ${apiKey}:${apiSecret}`);", auth)
+        self.assertIn("const got = await fetchSdks(baseUrl, `token ${apiKey}:${apiSecret}`);", auth)
         self.assertIn("token.sdks = (user as any).sdks;", auth)
         self.assertIn("(session.user as any).sdks = token.sdks;", auth)
-        self.assertIn("if (sdks !== undefined) token.sdks = sdks;", auth)
+        self.assertIn("token.sdks = sdks.sdks;", auth)
 
     def test_portal_login_footer_is_the_site_credit(self):
         """auth_sdk 1.10.2 (Ray, 2026-10-31: "all site will be copyright
@@ -508,7 +508,7 @@ class TestTwoFactorSignIn(unittest.TestCase):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) is needed to run the sign-in")
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "password-reset.ts", "invite.ts",
+            for name in ("auth.ts", "auth.config.ts", "account-email.ts", "actions.ts", "two-factor.ts", "return-to.ts", "signed-out.ts", "password-reset.ts", "invite.ts",
                          "tenant-link-one-site.ts", "tenant-link-single.ts", "platform-staff.ts"):
                 shutil.copy(os.path.join(AUTH_GROUP, name), os.path.join(tmp, name))
             shutil.copy(os.path.join(HERE, suite), os.path.join(tmp, suite))
