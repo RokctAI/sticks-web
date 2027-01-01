@@ -69,7 +69,7 @@ const GEAR = "#2C2C2C";
 const TROUSERS = ["#3B3F47", "#2E3A55", "#B59E74"] as const;
 
 export type StickProp = "none" | "folder" | "phone" | "laptop" | "notebook" | "clipboard" | "coffee" | "headset";
-export type BodyMood = "neutral" | "happy" | "worried" | "focus" | "glad" | "surprised";
+export type BodyMood = "neutral" | "happy" | "worried" | "focus" | "glad" | "surprised" | "asleep";
 export type StickPose = "stand" | "pushed";
 
 export interface StickLook {
@@ -346,6 +346,7 @@ const FACES: Record<BodyMood, [string, string]> = {
   focus: ["M80 66 Q86 64 92 66 M108 66 Q114 64 120 66", "M94 103 Q100 106.5 106 103"],
   glad: ["M80 66 Q86 62 92 66 M108 66 Q114 62 120 66", "M90 99 Q100 112 110 99 Z"],
   surprised: ["M79 64 Q86 57 93 63 M107 63 Q114 57 121 64", "M96 104 Q100 97 104 104 Q100 111 96 104 Z"],
+  asleep: ["", "M96 104 Q100 106 104 104"],
 };
 
 function Head({ look, mood, side, id }: { look: StickLook; mood: BodyMood; side: -1 | 0 | 1; id: string }) {
@@ -403,6 +404,8 @@ function Head({ look, mood, side, id }: { look: StickLook; mood: BodyMood; side:
       )}
       {mood === "glad" ? (
         <Line d="M81 81 Q87 74 93 81 M107 81 Q113 74 119 81" />
+      ) : mood === "asleep" ? (
+        <Line d="M81 80 Q87 85 93 80 M107 80 Q113 85 119 80" w={3.4} />
       ) : (
         <>
           <Dot x={87} y={80} r={mood === "surprised" ? 6.4 : 5.2} />
@@ -449,24 +452,27 @@ export function StickFigure({
   id,
   className,
   gesture = false,
+  crop,
 }: {
   look: StickLook;
   mood?: BodyMood;
   id: string;
   className?: string;
+  /** The app's own cuts of the sheet: the round head of a row (v1; v2 has HeadV2), or the whole of it as on an open card. */
+  crop?: "head" | "sheet";
   /** Role cards: a free arm waves, a desk Stick works, and every head nods (landing CSS .sx-*). */
   gesture?: boolean;
 }) {
   if (look.v2)
     return (
-      <svg viewBox={gesture ? "24 8 552 818" : "108 8 444 818"} className={className} aria-hidden="true" focusable="false" {...ROUND}>
+      <svg viewBox={crop ? "0 0 600 840" : gesture ? "24 8 552 818" : "108 8 444 818"} className={className} aria-hidden="true" focusable="false" {...ROUND}>
         <ellipse cx="300" cy="807" rx={look.dress ? 100 : 106} ry="13" fill="#000" opacity=".13" />
         <StickV2 look={look} mood={mood} id={id} gesture={gesture} />
       </svg>
     );
   return (
-    <svg viewBox="36 14 148 260" className={className} aria-hidden="true" focusable="false">
-      <ellipse cx="100" cy="267" rx="40" ry="6" fill="#000" opacity=".12" />
+    <svg viewBox={crop === "head" ? "40 16 120 120" : crop ? "0 0 200 280" : "36 14 148 260"} className={className} aria-hidden="true" focusable="false">
+      {crop !== "head" && <ellipse cx="100" cy="267" rx="40" ry="6" fill="#000" opacity=".12" />}
       <StickBody look={look} mood={mood} id={id} />
     </svg>
   );

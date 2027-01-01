@@ -15,12 +15,14 @@
  */
 
 /* The pages where a person does the business's own work: a list, one record,
-   a form. No colours of their own, like home.css: ink, paper, card and line. */
-.work{padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1160px;align-content:start}
-.work-head{display:grid;gap:8px}
-.work-back{display:inline-flex;align-items:center;gap:6px;justify-self:start;font:700 14.5px/1.2 var(--body);color:var(--ink2)}
-.work-back:hover{color:var(--ink)}
-.work-back svg{width:18px;height:18px}
+   a form. No colours of their own, like home.css: ink, paper, card and line;
+   the measures are the Sticks app's (agent/dart widgets.dart, business_screens.dart). */
+.work{padding:6px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:1160px;align-content:start}
+.work-head{display:grid;gap:10px}
+/* SticksBack: a round arrow and the place it goes back to. */
+.work-back{display:inline-flex;align-items:center;gap:10px;justify-self:start;font:800 14.5px/1.2 var(--display)}
+.work-back svg{width:36px;height:36px;padding:7px;border:1px solid var(--line);border-radius:50%;background:var(--card)}
+.work-back:hover svg{background:var(--up)}
 .work-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:40px}
 .work-title h1{flex:0 1 auto;min-width:0}
 .work-title .hub-btn{margin-left:auto}
@@ -29,80 +31,88 @@
 .work-find{display:grid;gap:10px}
 .work-search{position:relative}
 .work-search svg{position:absolute;left:13px;top:50%;margin-top:-9px;width:18px;height:18px;color:var(--ink2);pointer-events:none}
-.panel .work-search input{padding:0 14px 0 40px;min-height:40px;border-width:1px;border-radius:12px;background:var(--card)}
+.panel .work-search input{padding:0 14px 0 40px;min-height:42px;border-width:1px;border-radius:12px;background:var(--card)}
 .work-search.is-busy svg{animation:panel-busy .5s ease-in-out infinite alternate}
-.work-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
-.work-tabs :is(a,button){flex:none;display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--edge);border-radius:999px;padding:0 15px;font:800 14.5px/1 var(--body);white-space:nowrap}
+.work-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-6px -16px;padding:6px 16px}
+/* SticksTabChip: a picture and a name. Where the screen has one pane or two, only the open one is named; the others are
+   their picture, and a number when there is something in them (Ray 2027-01-01). */
+.work-tabs :is(a,button){position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;border:1px solid var(--line);border-radius:999px;padding:0 11px 0 9px;font:800 12px/1 var(--display);background:var(--card);white-space:nowrap;transition:background .2s,color .2s}
+.work-tabs :is(a,button):not(:has(svg)){padding:0 12px}
+.work-tabs :is(a,button)::after{content:"";position:absolute;inset:-6px -2px}
+.work-tabs svg{width:16px;height:16px;flex:none}
+@media(max-width:1099px){.work-tabs :is(a,button):has(svg):not([aria-current],[aria-pressed="true"]) .work-tab-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .work-tabs :is(a,button):has(svg):not([aria-current],[aria-pressed="true"],:has(em)){padding:0 9px}}
+.work-tabs em{font-style:normal}
 .work-tabs :is(a,button):not([aria-current],[aria-pressed="true"]):hover{background:var(--up)}
 .work-tabs :is([aria-current],[aria-pressed="true"]){background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 /* The list: on a phone two lines a row, on a computer one line with columns. */
-.work-rows{list-style:none;margin:0;padding:6px 8px}
+.work-rows{list-style:none;margin:0;padding:0;overflow:hidden}
 .work-rows li+li{border-top:1px solid var(--line)}
-.work-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name sum" "note state";gap:2px 14px;padding:11px 10px;align-items:center;border-radius:12px}
+.work-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name sum" "note state";gap:2px 14px;padding:10px 12px;min-height:52px;align-items:center}
 .work-row:hover{background:var(--up)}
-.work-row b{grid-area:name;font:800 15.5px/1.35 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.work-row strong{grid-area:sum;font:800 15.5px/1.35 var(--body);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.work-row small{grid-area:note;font-size:14px;line-height:1.35;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-row b{grid-area:name;font:800 14px/1.35 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work-row strong{grid-area:sum;font:800 14px/1.35 var(--display);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.work-row small{grid-area:note;font:400 12.5px/1.35 var(--body);color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .work-row span:not(.work-state){grid-area:state;justify-self:end}
-.work-state{display:inline-flex;align-items:center;gap:7px;font:700 13.5px/1.2 var(--body);white-space:nowrap;color:var(--ink2)}
-.work-state i{width:8px;height:8px;border-radius:50%;background:var(--ink2);flex:none}
+.work-state{display:inline-flex;align-items:center;gap:6px;font:400 12.5px/1.3 var(--body);white-space:nowrap;color:var(--ink2)}
+.work-state i{width:7px;height:7px;border-radius:50%;background:var(--ink2);flex:none}
 .work-state[class*="tone-"]{color:color-mix(in srgb,var(--tone) 65%,var(--ink))}
 .work-state[class*="tone-"] i{background:var(--tone)}
-.work-none{padding:26px 20px;display:grid;gap:14px;justify-items:start}
-.work-none p{font-weight:700;font-size:16px}
+.work-none{padding:18px 14px;display:grid;gap:14px;justify-items:start}
+.work-none p{font:400 14px/1.4 var(--body);color:var(--ink2)}
 .work-more-note{text-align:center}
-.work-more{justify-self:center;font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:10px}
+.work-more{justify-self:center;font:800 13px/1.3 var(--display);text-decoration:underline;text-underline-offset:4px;padding:10px}
 
 /* One record. */
-.work-record{display:grid;gap:14px;align-items:start}
-.work-main,.work-side{display:grid;gap:14px;min-width:0;align-content:start}
-.work-card{padding:18px 16px;display:grid;gap:14px;min-width:0}
-.work .work-card h2{font:800 17px/1.2 var(--display);letter-spacing:-.01em}
-.work-figure{font:800 30px/1.1 var(--display);letter-spacing:-.035em;overflow-wrap:anywhere}
+.work-record{display:grid;gap:12px;align-items:start}
+.work-main,.work-side{display:grid;gap:12px;min-width:0;align-content:start}
+.work-card{padding:12px;display:grid;gap:12px;min-width:0;font-size:14px}
+.work .work-card h2{font:800 14.5px/1.3 var(--display);letter-spacing:0}
+.work-figure{font:900 25px/1.1 var(--display);overflow-wrap:anywhere}
 .work-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
 .work-facts{margin:0;display:grid}
 .work-facts div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
-.work-facts dt{color:var(--ink2);flex:none}
-.work-facts dd{margin:0;font-weight:700;text-align:right;min-width:0;overflow-wrap:anywhere}
+.work-facts dt{color:var(--soft);flex:none}
+.work-facts dd{margin:0;font:800 13.5px/1.4 var(--display);text-align:right;min-width:0;overflow-wrap:anywhere}
 .work-bare .work-facts div:first-child{border-top:0}
 .work-facts a{text-decoration:underline;text-underline-offset:3px}
 .work-lines{list-style:none;margin:0;padding:0;display:grid}
 .work-lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .work-lines li:first-child{border-top:0;padding-top:0}
-.work-lines b{overflow-wrap:anywhere}
-.work-lines strong{text-align:right;white-space:nowrap}
-.work-lines small{font-size:14px;color:var(--ink2);grid-column:1/-1;overflow-wrap:anywhere;white-space:pre-line}
+.work-lines b{font:800 13.5px/1.35 var(--display);overflow-wrap:anywhere}
+.work-lines strong{font:800 13.5px/1.35 var(--display);text-align:right;white-space:nowrap}
+.work-lines small{font:400 12.5px/1.4 var(--body);color:var(--soft);grid-column:1/-1;overflow-wrap:anywhere;white-space:pre-line}
 .work-sum{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:6px}
 .work-sum div{display:flex;justify-content:space-between;gap:16px;color:var(--ink2)}
-.work-sum .is-total{color:var(--ink);font:800 19px/1.2 var(--display)}
+.work-sum .is-total{color:var(--ink);font:900 17px/1.2 var(--display)}
 .work-words{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5}
 .work-steps{display:grid;gap:10px}
 .work-steps .hub-btn{width:100%}
 .work-quiet{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center}
-.work-quiet button,.work-quiet a{font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:10px 4px;min-height:44px}
+.work-quiet button,.work-quiet a{font:800 13px/1.3 var(--display);text-decoration:underline;text-underline-offset:4px;padding:10px 4px;min-height:44px}
 .work-ask{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:16px}
-.work-ask p{font-weight:700}
+.work-ask p{font:800 14px/1.35 var(--display)}
 
 .work-points{margin:0;padding:0 0 0 20px;display:grid;gap:8px;line-height:1.5;list-style:disc}
-.work-note{font-weight:700}
+.work-note{font:400 13.5px/1.45 var(--body);color:var(--ink2)}
 
 /* A form. */
 .work-form{display:grid;gap:18px;max-width:760px}
 .work-fields{display:grid;gap:16px}
 .work-field{display:grid;gap:7px;min-width:0}
-.work-field>label,.work-field>legend{font-weight:800;font-size:15px;padding:0}
-.work-field small{color:var(--ink2);font-size:14px}
+.work-field>label,.work-field>legend{font:800 13px/1.3 var(--display);padding:0}
+.work-field small{color:var(--soft);font-size:12.5px}
 fieldset.work-field{border:0;margin:0;padding:0}
-.work .hub-input{padding:9px 14px;font:600 16px/1.35 var(--body);border-width:1px;border-radius:12px;min-height:44px;min-width:0;background:var(--paper)}
+.work .hub-input{padding:9px 14px;font:400 16px/1.35 var(--body);border-width:1px;border-radius:14px;min-height:46px;min-width:0;background:var(--paper)}
 .work .hub-input:focus{outline:none;border-color:var(--ink)}
 .work textarea.hub-input{min-height:96px;resize:vertical}
-.work select.hub-input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 21px) 19px,calc(100% - 16px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.work select.hub-input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 21px) 20px,calc(100% - 16px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
 .work-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .work-choice{display:flex;gap:8px;flex-wrap:wrap}
 .work-choice label{cursor:pointer}
 .work-choice input{position:absolute;opacity:0;pointer-events:none}
-.work-choice span{display:inline-block;border:1px solid var(--edge);border-radius:999px;padding:11px 17px;font-weight:700;line-height:1}
+.work-choice span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:11px 14px;font:800 12.5px/1 var(--display);background:var(--card)}
 .work-choice input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .work-choice input:focus-visible+span{border-color:var(--ink)}
 .work-line{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
@@ -111,17 +121,17 @@ fieldset.work-field{border:0;margin:0;padding:0}
 .work-line-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:end}
 .work-line-row output{font:800 16px/44px var(--display);text-align:right;white-space:nowrap;min-width:72px}
 .work-line-end{display:flex;justify-content:flex-end}
-.work-line-end button,.work-add{font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:40px}
+.work-line-end button,.work-add{font:800 13px/1.3 var(--display);text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:40px}
 .work-add{justify-self:start}
 .work-pick{position:relative;min-width:0}
-.work-pick ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--lift);max-height:300px;overflow-y:auto}
-.work-pick li button{width:100%;display:flex;justify-content:space-between;gap:14px;text-align:left;padding:12px;border-radius:11px;font-weight:700}
+.work-pick ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);max-height:300px;overflow-y:auto}
+.work-pick li button{width:100%;display:flex;justify-content:space-between;gap:14px;text-align:left;padding:12px;border-radius:10px;font:800 13.5px/1.3 var(--display)}
 .work-pick li button span:first-child,.work-pick li b{min-width:0;overflow-wrap:anywhere}
 .work-pick li[aria-selected="true"] button,.work-pick li button:hover{background:var(--line)}
 .work-save{display:grid;gap:10px}
-.work-problem{font-weight:800;color:color-mix(in srgb,var(--alert) 70%,var(--ink))}
-.work-done{display:flex;align-items:center;gap:8px;font-weight:800}
-.work-done svg{flex:none;width:20px;height:20px}
+.work-problem{font-weight:800;font-size:13.5px;color:color-mix(in srgb,var(--alert) 70%,var(--ink))}
+.work-done{display:flex;align-items:center;gap:8px;font:800 13.5px/1.35 var(--display)}
+.work-done svg{flex:none;width:20px;height:20px;color:var(--go)}
 .work .is-busy{animation:work-busy 1.1s ease-in-out infinite alternate}
 @keyframes work-busy{to{opacity:.55}}
 
@@ -129,24 +139,25 @@ fieldset.work-field{border:0;margin:0;padding:0}
 .work-photo .hub-btn{justify-self:start;cursor:pointer}
 .work-photo .hub-btn:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .work-slip{width:100%;max-width:420px;border:1px solid var(--line);border-radius:14px}
-.work-day{font:800 17px/1.2 var(--display);letter-spacing:-.01em;padding:8px 2px 0}
+/* SticksSectionLabel. */
+.work .work-day{font:800 11.5px/1.3 var(--display);letter-spacing:1.4px;text-transform:uppercase;color:var(--soft);padding:6px 2px 0}
 
 /* While it loads. */
 .work-loading{min-height:420px}
-.work-row-loading{display:grid;align-content:center;gap:8px;height:62px;padding:0 10px}
+.work-row-loading{display:grid;align-content:center;gap:8px;height:56px;padding:0 12px}
 .work-row-loading+.work-row-loading{border-top:1px solid var(--line)}
 .work-row-loading i{height:12px;border-radius:6px;width:42%}
 .work-row-loading i+i{width:26%;height:10px}
 
 @media(min-width:700px){
-  .work{padding:28px 32px 56px;gap:16px}
-  .work-tabs{margin:0;padding:0}
+  .work{padding:16px 24px 48px}
+  .work-tabs{margin:-6px 0;padding:6px 2px}
   .work-find{display:flex;align-items:center;gap:16px}
   .work-search{flex:0 1 300px;margin-left:auto}
   .work-search:first-child{margin-left:0;flex-basis:360px}
-  .work-row{grid-template-columns:minmax(0,1fr) 130px 130px;grid-template-areas:"name state sum" "note state sum";gap:1px 20px;padding:10px 12px}
+  .work-row{grid-template-columns:minmax(0,1fr) 130px 130px;grid-template-areas:"name state sum" "note state sum";gap:1px 20px;padding:9px 14px}
   .work-row span:not(.work-state){justify-self:start}
-  .work-card{padding:20px}
+  .work-card{padding:16px}
   .work-save{display:flex;align-items:center;gap:16px}
   .work-save .hub-btn{min-width:150px}
   .work-line-row{grid-template-columns:110px 160px 1fr}

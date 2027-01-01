@@ -84,6 +84,21 @@ export function askedAt(iso: string, now: Date, locale = "en"): { time: string; 
   return { time, day: dayMonth(at, locale) };
 }
 
+/** The day's name, in the person's language: Friday. */
+export const weekday = (at: Date, locale = "en") => {
+  const name = new Intl.DateTimeFormat(locale === "af" ? "af" : "en-US", { timeZone: ZONE, weekday: "long" }).format(at);
+  return name[0].toUpperCase() + name.slice(1);
+};
+
+/** When a Stick's job ended, as the app writes it: the time today, the day this week, the date before that. */
+export function endedAt(iso: string, now: Date, locale = "en"): string {
+  const at = new Date(iso);
+  if (Number.isNaN(at.getTime())) return "";
+  const days = (Date.parse(dayOf(now)) - Date.parse(dayOf(at))) / 86_400_000;
+  if (days <= 0) return new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", minute: "2-digit" }).format(at);
+  return days > 6 ? dayMonth(at, locale) : weekday(at, locale);
+}
+
 /** Good morning until 12, good afternoon until 18, then good evening. */
 export function greetingAt(now: Date): "Good morning" | "Good afternoon" | "Good evening" {
   const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", hourCycle: "h23" }).format(now));

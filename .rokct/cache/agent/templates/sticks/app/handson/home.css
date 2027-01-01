@@ -14,101 +14,153 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/* The signed-in home. No colours of its own: everything is the Sticks theme's
-   ink, paper, card and line. */
-.home{padding:20px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1160px;align-content:start}
-.stick-face,.page-face{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden}
-.stick-face{background:var(--ink)}
-html:not(.dark) .stick-face{background:var(--up)}
-.stick-face svg{display:block;width:118%;height:auto;margin:0 -9%}
-.stick-face.is-v2 svg{width:100%;margin:0}
-.page-face{display:grid;place-items:center;border-radius:12px;background:var(--up)}
+/* The signed-in home, drawn as the Sticks app draws its home. No colours of
+   its own: everything is the Sticks theme's ink, paper, card and line, and a
+   Stick's own colour (--accent). The measures are the app's: the open card is
+   _AttentionCard in team_screen.dart, a row _TeamRow, the head StickRing in
+   widgets.dart, the small label _HubLabel, the figures HomeMoneyRow in
+   home_money.dart. */
+.home{padding:6px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:1160px;align-content:start}
+.home-team{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.home-team.is-rest{gap:6px}
+.home-label{padding:2px 0 0 4px;font:800 11px/1.3 var(--display);letter-spacing:1.3px;text-transform:uppercase;color:var(--soft)}
+
+/* A Stick's head. */
+.stick-face,.page-face{position:relative;flex:none;width:40px;height:40px;border-radius:50%}
+.stick-face>span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--accent) 22%,var(--card))}
+.stick-face svg{display:block;width:100%;height:100%}
+.stick-face.is-live>span{box-shadow:0 0 0 2.5px var(--accent)}
+.stick-face.is-asleep{margin-right:8px}
+.stick-face.is-asleep>span{animation:stick-breath 3.2s ease-in-out infinite}
+.stick-face i{position:absolute;right:-6px;top:11px;font:800 11px/1 var(--display);color:var(--soft);opacity:0;animation:stick-z 3.2s linear infinite}
+.stick-face i+i{font-size:9px;animation-delay:-1.6s}
+@keyframes stick-breath{50%{transform:scale(1.025)}}
+@keyframes stick-z{0%{opacity:0;transform:none}20%{opacity:1}to{opacity:0;transform:translate(-6px,-15px)}}
+.page-face{display:grid;place-items:center;background:var(--up);color:var(--ink2)}
 .page-face svg{width:20px;height:20px}
 
-/* What waits. */
-.waiting{padding:0 16px}
-.waiting-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;padding:13px 0}
-.waiting-row+*,.waiting-more+*{border-top:1px solid var(--line)}
-.waiting-words p{font-size:14.5px;line-height:1.35;color:var(--ink2)}
-.waiting-words h2{font:800 16px/1.3 var(--body);letter-spacing:0;overflow-wrap:anywhere;margin:1px 0}
-.waiting-words h2 a:hover{text-decoration:underline;text-underline-offset:3px}
-.waiting-do{grid-column:2;margin-top:10px;justify-self:start}
-.waiting-row.is-large{padding:18px 0}
-.waiting-row.is-large .stick-face{width:48px;height:48px;align-self:start}
-.waiting-row.is-large h2{font:800 17.5px/1.28 var(--display);letter-spacing:-.015em;margin:3px 0 4px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.waiting-row.is-large .waiting-do{grid-column:1/-1;justify-self:stretch;margin-top:14px;display:grid}
-.waiting-more{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-weight:800}
-.waiting-more svg{width:20px;height:20px}
-.quick-answer{display:flex;flex-direction:row;gap:8px}
-.quick-answer .hub-btn:not(.hub-btn-quiet){flex:1.6}
-.quick-answer .hub-btn-quiet{flex:1}
-.quick-answer{flex-wrap:wrap}
-.quick-answer p{flex-basis:100%;font-weight:800;color:color-mix(in srgb,var(--alert) 70%,var(--ink))}
-.waiting-loading{min-height:214px}
+/* What stands beside it. */
+.stick-words{flex:1;min-width:0}
+.stick-words h2,.stick-words h2 a{font:800 14.5px/1.3 var(--display);letter-spacing:0;overflow-wrap:anywhere}
+.stick-words h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.stick-name{font:800 14.5px/1.3 var(--display)}
+.stick-soft{font:400 12.5px/1.35 var(--body);color:var(--soft)}
+.stick-line{font:400 13px/1.3 var(--body);color:var(--ink2);overflow-wrap:anywhere}
+.stick-state{display:inline-flex;align-items:center;gap:6px;font:800 12.5px/1.3 var(--body)}
+.stick-state i{width:8px;height:8px;border-radius:50%;background:var(--off)}
+.stick-state svg{width:15px;height:15px;flex:none}
+.stick-state.is-working i{background:var(--go)}
+.stick-state.is-waiting i{background:var(--wait)}
+.stick-state.is-waiting{color:var(--late)}
+.stick-state.is-done svg{color:var(--go)}
+.stick-state.is-failed svg{color:var(--alert)}
 
-/* The figures, one beside the other, with a line between them. */
+/* Open: the whole figure on a block in its own colour, and what it is doing or asking. */
+.stick-open{display:flex;align-items:center;gap:12px;padding:10px 12px 12px 8px}
+.stick-figure{flex:none;width:104px;padding:4px 0;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,var(--card));align-self:center}
+.stick-figure svg{display:block;width:100%;height:auto;transform-origin:50% 96%;animation:stick-live 2.6s ease-in-out infinite alternate}
+.dark :is(.stick-figure,.stick-face) svg{filter:drop-shadow(0 0 1px color-mix(in srgb,var(--ink) 80%,transparent))}
+@keyframes stick-live{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg) scaleY(1.008)}}
+.stick-open .stick-name{font-size:16px}
+.stick-open .stick-doing{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:4px 0 2px}
+.stick-open .stick-line{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.stick-open h2{margin:2px 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.stick-do{margin-top:10px}
+.stick-do>.hub-btn{width:100%}
+.quick-answer{display:grid;gap:8px}
+.quick-answer p{font:800 13px/1.35 var(--body);color:color-mix(in srgb,var(--alert) 70%,var(--ink))}
+
+/* One row: a Stick, something that waits, or a place to go. */
+.home-row{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;min-height:56px}
+.home-row.is-resting{opacity:.85}
+.stick-top{display:flex;align-items:baseline;gap:10px}
+.stick-top>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stick-top .stick-soft:first-of-type{margin-left:4px}
+.stick-one{margin-top:2px;font:400 12.5px/1.4 var(--body);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stick-one .stick-state{color:var(--ink);margin-right:4px;vertical-align:bottom}
+.stick-one .stick-state.is-waiting{color:var(--late)}
+.stick-unread{flex:none;width:10px;height:10px;border-radius:50%;background:var(--alert)}
+.home-row-do{flex:none;display:flex;gap:6px}
+.home-app p{flex:1;min-width:0;font:400 13px/1.35 var(--body);color:var(--ink2)}
+/* On the narrowest phones the two apps stand under the words. */
+@media(max-width:359px){.home-app{flex-wrap:wrap}.home-app p{flex:1 1 150px}.home-app .home-row-do{margin-left:50px}}
+.home-more{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;font:800 13.5px/1.2 var(--display)}
+.home-more svg{width:20px;height:20px;color:var(--ink2)}
+
+/* A space that folds. */
+.space-fold summary{display:flex;align-items:center;gap:6px;padding:11px 12px;cursor:pointer;list-style:none}
+.space-fold summary::-webkit-details-marker{display:none}
+.space-fold summary b{flex:1;min-width:0;font:800 14.5px/1.3 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.space-fold summary svg{width:20px;height:20px;color:var(--ink2);transition:transform .15s}
+.space-fold:not([open]) summary svg{transform:rotate(180deg)}
+.space-fold>div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:6px 0 0 12px}
+
+/* The figures: one card, a thin line between them. */
 .figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}
-.figures>*{container-type:inline-size;position:relative;display:grid;align-content:start;gap:3px;padding:14px 16px;min-width:0;box-shadow:1px 0 var(--line),0 1px var(--line)}
+.figures>*{container-type:inline-size;position:relative;display:grid;align-content:start;gap:1px;padding:9px 12px;min-width:0;box-shadow:1px 0 var(--line),0 1px var(--line)}
 .figures>:last-child:nth-child(odd){grid-column:1/-1}
 .figures>a:hover{background:var(--up)}
-.figures h2{font:700 14px/1.3 var(--body);letter-spacing:0;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.figures h2{font:400 12px/1.35 var(--body);letter-spacing:0;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* A long amount gets smaller rather than leave its place: --n is how many signs it has. */
-.figures b{font:800 23px/1.2 var(--display);font-size:min(23px,calc(100cqi/(var(--n)*.68)));letter-spacing:-.03em;white-space:nowrap}
-.figures small{font-size:13.5px;line-height:1.35;color:var(--ink2)}
-.figures :has(>.figure-line) b{max-width:calc(100% - 66px);font-size:min(23px,calc((100cqi - 66px)/(var(--n)*.62)))}
-.figure-line{position:absolute;top:36px;right:14px;width:56px;height:24px;overflow:visible}
+.figures b{font:800 17px/1.25 var(--display);font-size:min(17px,calc(100cqi/(var(--n)*.68)));white-space:nowrap}
+.figures small{font:400 12px/1.35 var(--body);color:var(--soft)}
+.figures small.is-warn{font-weight:700;color:var(--late)}
+.figures :has(>.figure-line) b{max-width:calc(100% - 60px);font-size:min(17px,calc((100cqi - 60px)/(var(--n)*.62)))}
+.figure-line{position:absolute;top:24px;right:12px;width:50px;height:22px;overflow:visible}
 .figure-line path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .figure-line circle{fill:var(--ink)}
-.figure-light{position:absolute;top:19px;right:18px;width:8px;height:8px;border-radius:50%;background:var(--tone)}
-.figures-loading{min-height:112px}
+.figure-light{position:absolute;top:13px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.figures-loading{min-height:118px}
+
+/* Coming in: the rows that are on their way. */
+.home-lines{flex:1;display:grid;gap:8px}
+.home-lines i{height:12px;border-radius:8px;width:50%}
+.home-lines i+i{height:10px;width:80%}
 
 /* A card with a list in it. */
-.home-rows{padding:18px 16px 6px}
-.home-rows h2{font:800 17px/1.25 var(--display);letter-spacing:-.02em}
-.home-rows h2 span{font:700 14px/1 var(--body);letter-spacing:0;margin-left:4px}
-.home-rows ul{list-style:none;margin:6px 0 0;padding:0}
+.home-rows{padding:12px 12px 4px}
+.home-rows h2{font:800 14.5px/1.3 var(--display);letter-spacing:0}
+.home-rows h2 span{font:400 12.5px/1 var(--body);color:var(--soft);margin-left:4px}
+.home-rows ul{list-style:none;margin:4px 0 0;padding:0}
 .home-rows li+li{border-top:1px solid var(--line)}
-.home-rows li>a{display:flex;align-items:center;gap:12px;padding:13px 0;font-weight:700}
-.home-section-loading{min-height:220px}
-
-.home-app{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px}
-.home-app p{flex:1 1 240px}
-.home-app div{display:flex;flex-wrap:wrap;gap:8px}
+.home-rows li>a{display:flex;align-items:center;gap:12px;padding:11px 0;font:400 13px/1.35 var(--body)}
+.home-section-loading{min-height:180px}
 
 /* New: what a person can make by hand. On a phone it is in the bar at the foot. */
 .home-new{display:none;position:relative}
-.home-new-list{position:absolute;z-index:20;right:0;top:calc(100% + 8px);min-width:200px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift)}
-.home-new-list a{display:block;padding:11px 12px;border-radius:11px;font:700 15px/1.2 var(--body);white-space:nowrap}
-.home-new-list small{display:block;margin-top:3px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.home-new-list{position:absolute;z-index:20;right:0;top:calc(100% + 6px);min-width:200px;padding:6px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);overflow:hidden}
+.home-new-list a{display:block;padding:12px 16px;font:800 14.5px/1.2 var(--display);white-space:nowrap}
+.home-new-list small{display:block;margin-top:3px;font:400 12.5px/1.3 var(--body);color:var(--soft)}
 .home-new-list a:hover{background:var(--up)}
 
 @media(min-width:700px){
-  .home{padding:28px 32px 48px;gap:16px}
-  .waiting{padding:0 20px}
-  .waiting-row{grid-template-columns:48px minmax(0,1fr) auto;gap:0 20px}
-  .waiting-row>:first-child{justify-self:center}
-  .waiting-row .waiting-do,.waiting-row.is-large .waiting-do{grid-column:3;margin:0;display:block;justify-self:end}
-  .waiting-row.is-large{padding:20px 0}
-  .quick-answer{flex-direction:row-reverse;justify-content:flex-start;flex-wrap:nowrap}
-  .quick-answer .hub-btn:not(.hub-btn-quiet),.quick-answer .hub-btn-quiet{flex:none}
-  .home-rows{padding:20px 20px 8px}
-  .home-app{padding:16px 20px}
+  .home{padding:16px 24px 40px}
+  .stick-open{gap:16px}
+  .stick-do>.hub-btn{width:auto;min-width:160px}
+  .quick-answer{display:flex;flex-wrap:wrap}
+  .quick-answer .hub-btn{min-width:160px}
+  .quick-answer p{flex-basis:100%}
 }
 @media(min-width:900px){.home-new{display:block}}
 @media(min-width:1020px){
-  .figures{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:18px 0}
-  .figures>*{padding:0 20px;box-shadow:1px 0 var(--line)}
+  .figures{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .figures>:last-child:nth-child(odd){grid-column:auto}
-  .figures>a:hover{background:none}
-  .figures>a:hover h2{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-  .figure-line{top:22px;right:20px}
-  .figure-light{top:4px;right:20px}
+}
+/* A wide screen: the app's third pane, with the figures one under the other. */
+@media(min-width:1100px){
+  .home.is-dashboard{position:relative;max-width:none;min-height:calc(100dvh - var(--panel-top,55px));padding-right:344px}
+  .home.is-dashboard::after{content:"";position:absolute;inset:0 320px 0 auto;width:1px;background:var(--line)}
+  .is-dashboard>:is(.figures,.figures-loading){position:absolute;top:16px;right:20px;width:280px}
+  .is-dashboard>.figures{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto}
+  .is-dashboard>.figures>*{padding:11px 12px}
+  .is-dashboard>.figures-loading{min-height:260px}
 }
 
 /* The line over every page while the plan isn't paid. */
-.pay-again{padding:16px 16px 0;max-width:1160px}
-.pay-again .hub-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 18px;border-color:color-mix(in srgb,var(--wait) 45%,var(--line))}
+.pay-again{padding:6px 16px 0;max-width:1160px}
+.pay-again .hub-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px;border-color:color-mix(in srgb,var(--wait) 45%,var(--line))}
 .pay-again-do{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-.pay-again-do a:not(.hub-btn){font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
-.pay-again h2{font:800 16px/1.3 var(--body);letter-spacing:0}
-@media(min-width:700px){.pay-again{padding:20px 32px 0}}
+.pay-again-do a:not(.hub-btn){font:800 13px/1.3 var(--display);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.pay-again h2{font:800 14.5px/1.3 var(--display);letter-spacing:0}
+@media(min-width:700px){.pay-again{padding:16px 24px 0}}
+@media(prefers-reduced-motion:reduce){.stick-face>span,.stick-face i,.stick-figure svg{animation:none}.stick-face i{opacity:.7}.stick-face i+i{transform:translate(-4px,-9px)}}

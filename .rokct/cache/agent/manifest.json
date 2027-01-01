@@ -1,6 +1,6 @@
 {
   "name": "agent_sdk",
-  "version": "1.54.1",
+  "version": "1.55.0",
   "_comment_version_1_54_0": "1.53.0 -> 1.54.0 (built by Claude Duet; Ray 2026-12-26: \"Chat is needed for my businesses. Sticks, cortex, Polaris and supacharge\", \"Yes, build it\"): app_type sticks registers usesticks.com's chat (components/custom/landing/sticks-site-chat.ts) with base_sdk 1.89.0: its greeting, colours, facts from the page itself and rules. Nobody sees it until the owner switches it on in the Sticks app.",
   "_comment_version_1_51_1": "1.51.0 -> 1.51.1 (agent queue item 556): the chips, Clear and Apply on usesticks.com/funding ask for the route that draws the page, as Show more does, so they work at the first press.",
   "_comment_version_1_51_0": "1.50.2 -> 1.51.0 (Ray 2026-12-26: \"Why don't those pictures not fetch during build and keep as files not in memory?\", \"Do them all\"): app_type sticks gains scripts/sticks-screens-fetch.mjs. sticks-web runs `node scripts/sticks-screens-fetch.mjs` in its npm prebuild, after scripts/compose.sh, and gets the landing's app screens as plain files in public/screens/ (add /public/screens/ to its .gitignore). app/screens/[file]/route.ts stays and answers for a screen that has no file. Built by Claude Duet.",
@@ -901,6 +901,10 @@
         {
           "from": "templates/sticks/app/handson/stick-look.ts",
           "to": "app/handson/stick-look.ts"
+        },
+        {
+          "from": "templates/sticks/app/handson/team.ts",
+          "to": "app/handson/team.ts"
         },
         {
           "from": "templates/sticks/app/handson/work/ask.tsx",

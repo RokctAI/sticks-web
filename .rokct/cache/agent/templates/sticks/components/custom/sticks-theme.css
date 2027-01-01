@@ -26,6 +26,18 @@
   --display:var(--font-stx-display),'Montserrat',ui-sans-serif,system-ui,sans-serif;
   --body:var(--font-stx-body),'Nunito',ui-sans-serif,system-ui,sans-serif;
 }
-.dark .stx,.dark .hub.sticks-theme,.dark .sticks-theme .hub{
+.dark .stx{
   --paper:#141414; --card:#232220; --ink:#F3F1EC; --ink2:#C2BDB3; --line:#34322E;
+}
+
+/* Signed in, every page wears the Sticks app's own palette, its header too
+   (Ray 2027-01-01: "I think it should use design language of sticks app"):
+   StickPalette in the app's sticks_scope.dart, and the floating nav's fill in
+   base_sdk's app_style.dart. tests/test_sticks_panel.py holds them against it.
+   --soft is the app's quiet grey, --off the dot of a Stick at rest. */
+.hub.sticks-theme,.sticks-theme .hub,.sticks-theme .stx{
+  --line:#E2DED6; --soft:#7A766E; --off:#B7B2A8; --late:#9A6B00; --nav:#191919;
+}
+.dark .hub.sticks-theme,.dark .sticks-theme .hub,.dark .sticks-theme .stx{
+  --paper:#161615; --card:#1F1F1D; --ink:#F2F0EA; --ink2:#CFCBC2; --line:#2C2B28; --soft:#9A968E; --late:#E0A21B;
 }

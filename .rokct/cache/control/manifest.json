@@ -1,6 +1,6 @@
 {
   "name": "control_sdk",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "installs": [],
   "dependencies": {},
   "devDependencies": {},
@@ -124,6 +124,7 @@
         "app/handson/home-format.ts",
         "app/handson/home-parts.ts",
         "app/handson/home-view.tsx",
+        "app/handson/work/parts.tsx",
         "app/lib/i18n/index.ts",
         "app/services/base/platform-gateway.ts",
         "app/services/base/tenant-hosts.ts",

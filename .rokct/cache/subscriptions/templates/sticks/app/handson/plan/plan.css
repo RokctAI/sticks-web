@@ -16,21 +16,21 @@
 
 
 /* The business's own plan. No colours of its own, like work.css. */
-.plan-figure small{font:700 17px/1 var(--body);letter-spacing:0;color:var(--ink2);margin-left:3px}
-.plan-next{display:grid;gap:4px;border:1.5px solid var(--ink);border-radius:16px;padding:14px 16px}
+.plan-figure small{font:400 14px/1 var(--body);color:var(--soft);margin-left:3px}
+.plan-next{display:grid;gap:4px;border:1px solid var(--ink);border-radius:14px;padding:10px 12px}
 .plan-next p{color:var(--ink2)}
 .work .plan-offers{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.plan-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:18px 20px;align-items:baseline}
+.plan-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px;align-items:baseline}
 a.plan-offer:hover{border-color:var(--ink)}
-.plan-offer b{font:800 19px/1.2 var(--display);letter-spacing:-.02em}
-.plan-offer strong{font:800 19px/1.2 var(--display);letter-spacing:-.02em;white-space:nowrap}
-.plan-offer strong small{font:700 14px/1 var(--body);letter-spacing:0;color:var(--ink2);margin-left:2px}
-.plan-offer p{grid-column:1/-1;color:var(--ink2);font-size:15px}
-.plan-offer em{grid-column:1/-1;font:700 14px/1.3 var(--body);font-style:normal}
+.plan-offer b{font:800 16px/1.2 var(--display)}
+.plan-offer strong{font:800 16px/1.2 var(--display);white-space:nowrap}
+.plan-offer strong small{font:400 12.5px/1 var(--body);color:var(--soft);margin-left:2px}
+.plan-offer p{grid-column:1/-1;color:var(--ink2);font-size:13px;line-height:1.4}
+.plan-offer em{grid-column:1/-1;font:800 12.5px/1.3 var(--body);font-style:normal}
 .plan-offer.is-now{border-color:var(--ink)}
-.plan-now{display:block;font:600 14px/1.4 var(--body);letter-spacing:0;color:var(--ink2)}
+.plan-now{display:block;font:400 12.5px/1.4 var(--body);color:var(--soft)}
 .plan-ways{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
-.plan-stop{color:var(--ink2);font:700 15px/1 var(--body);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.plan-stop{color:var(--ink2);font:800 13px/1 var(--display);text-decoration:underline;text-underline-offset:3px;padding:10px 0}
 .plan-stop:hover{color:var(--ink)}
 .plan-form{max-width:640px}
 @media(min-width:768px){.work .plan-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
