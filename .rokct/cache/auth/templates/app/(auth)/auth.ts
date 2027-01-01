@@ -25,6 +25,7 @@ import { envBaseUrl, sameSite } from "@/app/services/base/tenant-hosts";
 
 import { accountEmail, cleanEmail } from "./account-email";
 import { authConfig } from "./auth.config";
+import { keysEndOf } from "./keep-signed-in";
 import { isSignedOut, newSignInId, rememberSignedOut } from "./signed-out";
 import { loadTenantLink, type TenantLinkRecord } from "./tenant-link";
 import {
@@ -462,6 +463,11 @@ const options = {
             name: name,
             apiKey: apiKey,
             apiSecret: apiSecret,
+            // What renews the keys (./keep-signed-in.ts). A platform
+            // administrator's sign-in here lasts 24 hours and no longer: Ray's
+            // "Yes, 30 days" (2027-01-01) was asked about the app.
+            refreshToken: platformAdmin ? undefined : authData.refresh_token || undefined,
+            keysEnd: keysEndOf(authData.expires_at),
             homePage: homePage,
             siteName: siteName || new URL(baseUrl).hostname,
             roles: roles,
@@ -514,8 +520,8 @@ const options = {
       // Signed out already: a late answer brought the cookie back. No
       // sign-in, and NextAuth takes the cookie away (./signed-out.ts).
       if (!user && (await isSignedOut(token.signInId))) return null;
-      // Sign-ins from before 2026-12-23 still carry one; nothing reads it.
-      delete token.refreshToken;
+      // Sign-ins from before 2026-12-23 may still carry an old one.
+      if (!token.keysEnd) delete token.refreshToken;
       // A login whose subscription call failed carries the Free defaults
       // (see authorize). Re-ask the backend here, at most once a minute, so
       // a transient outage does not leave the paid plan withheld for the
@@ -603,6 +609,8 @@ const options = {
         token.signInId = newSignInId();
         token.apiKey = (user as any).apiKey;
         token.apiSecret = (user as any).apiSecret;
+        token.keysEnd = (user as any).keysEnd;
+        token.refreshToken = token.keysEnd ? (user as any).refreshToken : undefined;
         token.roles = (user as any).roles;
         token.siteName = (user as any).siteName;
         token.isPaaS = (user as any).isPaaS;

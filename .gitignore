@@ -65,6 +65,7 @@ next-env.d.ts
 /app/(auth)/join/join-view.tsx
 /app/(auth)/join/page.tsx
 /app/(auth)/join/use-join.ts
+/app/(auth)/keep-signed-in.ts
 /app/(auth)/login/brand-heading.ts
 /app/(auth)/login/login-view.tsx
 /app/(auth)/login/page.tsx

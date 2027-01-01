@@ -35,9 +35,15 @@ def read(*parts):
 
 class TestKeysStayOnTheServer(unittest.TestCase):
     def test_the_session_under_node(self):
+        self.under_node("session-keys.test.mts", 14)
+
+    def test_a_sign_in_lasts_from_its_last_use(self):
+        """Agent queue item 1265: keep-signed-in.ts against a made-up server."""
+        self.under_node("keep-signed-in.test.mts", 9)
+
+    def under_node(self, suite, tests):
         node = shutil.which("node")
         self.assertIsNotNone(node, "node (22.6+) is needed to run the session")
-        suite = "session-keys.test.mts"
         with tempfile.TemporaryDirectory() as tmp:
             for name in os.listdir(AUTH_GROUP):
                 if name.endswith(".ts"):
@@ -50,7 +56,7 @@ class TestKeysStayOnTheServer(unittest.TestCase):
                 capture_output=True, text=True, timeout=120, cwd=tmp,
             )
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertRegex(run.stdout, re.compile(r"^# pass 12$", re.M), run.stdout)
+        self.assertRegex(run.stdout, re.compile(rf"^# pass {tests}$", re.M), run.stdout)
 
     def test_only_the_server_side_seam_reads_the_keys(self):
         """app/lib/session.ts is "server-only"; no other file asks for the session that has them."""

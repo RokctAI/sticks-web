@@ -55,6 +55,7 @@ const STAND_INS: Record<string, string> = {
       if (!reply) throw new PlatformGatewayError(cmd);
       return reply;
     }`),
+  '@/app/services/base/gateway-constants': js('export const PLATFORM_GATEWAY_PATH = "/api/v1/method/rokct.platform.api";'),
   '@/app/services/base/tenant-hosts': js(`
     export const envBaseUrl = () => process.env.ROKCT_BASE_URL;
     export const sameSite = (a, b) => a === b;`),
@@ -115,7 +116,7 @@ beforeEach(async () => {
   g.replies = {
     'api.user.login': {
       status_code: 200,
-      data: { access_token: `${KEY}:${SECRET}`, refresh_token: REFRESH, user: { firstname: 'Ann', role: 'user' } },
+      data: { access_token: `${KEY}:${SECRET}`, refresh_token: REFRESH, expires_at: 4102444800, user: { firstname: 'Ann', role: 'user' } },
     },
     'tenant.api.get_subscription_details': { plan: 'Pro', status: 'Active', is_free_plan: 0 },
     'api.system.my_sdks': { sdks: ['crm'] },
@@ -123,9 +124,25 @@ beforeEach(async () => {
   await signIn();
 });
 
-test('the sign-in keeps the keys in its cookie, and not the refresh token', () => {
+test('the sign-in keeps the keys in its cookie, and what renews them', () => {
   assert.equal(g.cookie.apiKey, KEY);
   assert.equal(g.cookie.apiSecret, SECRET);
+  assert.equal(g.cookie.refreshToken, REFRESH);
+  assert.equal(g.cookie.keysEnd, 4102444800000);
+});
+
+test('a platform administrator\'s cookie holds nothing that renews it', async () => {
+  const { data } = g.replies['api.user.login'];
+  data.user.platform_admin = true;
+  await signIn();
+  assert.equal(g.cookie.platformAdmin, true);
+  assert.equal(g.cookie.keysEnd, 4102444800000);
+  assert.ok(!JSON.stringify(g.cookie).includes(REFRESH));
+});
+
+test('a server that does not say when the keys end: no refresh token is kept', async () => {
+  delete g.replies['api.user.login'].data.expires_at;
+  await signIn();
   assert.ok(!JSON.stringify(g.cookie).includes(REFRESH));
 });
 
@@ -165,7 +182,7 @@ test('that same session handed to a page\'s header carries no key', async () => 
 });
 
 test('a sign-in from before keeps working and loses its old refresh token', async () => {
-  g.cookie = { ...g.cookie, refreshToken: REFRESH };
+  g.cookie = { ...g.cookie, refreshToken: REFRESH, keysEnd: undefined };
   assert.equal((await seam.getCurrentSession()).user.apiSecret, SECRET);
   assert.equal((await g.config.callbacks.jwt({ token: { ...g.cookie } })).refreshToken, undefined);
 });

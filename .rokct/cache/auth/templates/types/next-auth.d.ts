@@ -56,6 +56,9 @@ declare module "next-auth" {
   interface User {
     apiKey?: string;
     apiSecret?: string;
+    /** When the two keys above stop (epoch ms), and what renews them (app/(auth)/keep-signed-in.ts). */
+    keysEnd?: number;
+    refreshToken?: string;
     roles?: string[];
     siteName?: string;
     isPaaS?: boolean;
@@ -84,6 +87,9 @@ declare module "next-auth/jwt" {
     id?: string;
     apiKey?: string;
     apiSecret?: string;
+    /** When the two keys above stop (epoch ms), and what renews them (app/(auth)/keep-signed-in.ts). */
+    keysEnd?: number;
+    refreshToken?: string;
     roles?: string[];
     siteName?: string;
     isPaaS?: boolean;
