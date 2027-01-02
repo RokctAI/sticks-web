@@ -30,7 +30,7 @@ import { signOut } from "@/app/(auth)/auth";
 import { sticksHome, teams } from "./engine";
 import { from, loadParts } from "./home-parts";
 import { StickFace } from "./home-view";
-import { HOME, PEOPLE } from "./menu";
+import { HOME, PEOPLE, SETUP, type PanelPage } from "./menu";
 import type { MenuSpace } from "./menu-parts";
 import { NotHere } from "./not-here";
 import { PanelFrame } from "./panel-frame";
@@ -38,6 +38,8 @@ import { beforePaint, keyOf } from "./panes";
 import { PayAgain } from "./pay-again";
 import { hasPeople } from "./people/people";
 import { businessName, getPanel, PLATFORM_COMPANY } from "./person";
+import { inMenu } from "./setup/questions";
+import { setupWaits } from "./setup/setup";
 import { lookOf } from "./stick-look";
 import { getUnpaid, quotesLeft } from "./unpaid";
 
@@ -69,6 +71,15 @@ async function sticksOf(stopped: Promise<boolean>): Promise<MenuSpace[]> {
   }));
 }
 
+/** The pages that only the server knows this person has. A stopped business changes nothing, so it isn't set up either. */
+async function laterPages(staff: boolean): Promise<PanelPage[]> {
+  const [setup, people] = await Promise.all([
+    Promise.all([setupWaits(), staff ? null : getUnpaid()]).then(([w, unpaid]) => !unpaid && inMenu(w), () => false),
+    staff ? false : hasPeople().catch(() => false),
+  ]);
+  return [...(setup ? [SETUP] : []), ...(people ? [PEOPLE] : [])];
+}
+
 /** Whose pages these are, by name; the address stands there until the name comes. */
 async function Business({ site }: { site: string }) {
   return <>{await businessName(site)}</>;
@@ -87,7 +98,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   if (!staff && !worksHere) return <NotHere business={company} email={email} leave={leave} />;
   const counts = countsOf(staff).catch(() => ({}));
   // Asked beside the page, so that it comes into the menu a moment later and holds nothing up.
-  const later = staff ? Promise.resolve([]) : hasPeople().then((yes) => (yes ? [PEOPLE] : []), () => []);
+  const later = laterPages(staff);
   const left = staff ? Promise.resolve(null) : getUnpaid().then(quotesLeft);
   const sticks = sticksOf(staff ? Promise.resolve(false) : getUnpaid().then((u) => !!u)).catch(() => []);
   const paneKey = keyOf(email);

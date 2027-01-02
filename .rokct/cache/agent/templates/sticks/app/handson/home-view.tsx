@@ -284,13 +284,13 @@ export function StickSide({ name, role, look, id, state, line, time, close, chil
 }
 
 /** Where a person talks to their Sticks until the website has chats. */
-export function InTheApp() {
+export function InTheApp({ words = "Talk to your Sticks in the Sticks app." }: { words?: string }) {
   return (
     <section className="hub-card home-row home-app">
       <span className="page-face">
         <RiSmartphoneLine aria-hidden="true" />
       </span>
-      <p>{tx("Talk to your Sticks in the Sticks app.")}</p>
+      <p>{tx(words)}</p>
       <div className="home-row-do">
         <a href="/download/android" className="hub-btn hub-btn-quiet is-small">
           Android

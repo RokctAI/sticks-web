@@ -93,13 +93,13 @@ class Refused extends Error {}
 /** The Sticks server takes its lists only from the app: this is the app's own origin, which a call from our server doesn't send. */
 const APP = { origin: "rakazo://" };
 
-async function send(url: string, bearer: string, body?: unknown, more?: Record<string, string>): Promise<Response> {
+async function send(url: string, bearer: string, body?: unknown, more?: Record<string, string>, wait = TIMEOUT_MS): Promise<Response> {
   const res = await fetch(url, {
     method: body === undefined ? "GET" : "POST",
     headers: { authorization: `Bearer ${bearer}`, "content-type": "application/json", ...more },
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(wait),
   });
   if (res.status === 401 || res.status === 403) throw new Refused(String(res.status));
   return res;
@@ -124,7 +124,7 @@ async function newSession(engine: string, space: string | undefined) {
   return { bearer: String(made.token), until: Date.parse(made.expiresAt) - EARLY_MS };
 }
 
-async function call(path: string, body?: unknown, more?: Record<string, string>): Promise<Response> {
+async function call(path: string, body?: unknown, more?: Record<string, string>, wait?: number): Promise<Response> {
   const session = await getPlatformSession();
   const user = session?.user;
   const site = normalizeSiteUrl(user?.siteName);
@@ -136,7 +136,7 @@ async function call(path: string, body?: unknown, more?: Record<string, string>)
   const held = kept.get(key);
   if (held && held.until > Date.now()) {
     try {
-      return await send(engine + path, held.bearer, body, more);
+      return await send(engine + path, held.bearer, body, more, wait);
     } catch (e) {
       if (!(e instanceof Refused)) throw e;
       kept.delete(key); // ended early, by a new password for instance: sign in once more below
@@ -145,7 +145,7 @@ async function call(path: string, body?: unknown, more?: Record<string, string>)
   const fresh = await newSession(engine, await ownSpace(session));
   if (kept.size >= MOST_KEPT) kept.delete(kept.keys().next().value!);
   kept.set(key, fresh);
-  return send(engine + path, fresh.bearer, body, more);
+  return send(engine + path, fresh.bearer, body, more, wait);
 }
 
 async function read<T>(path: string): Promise<T | Missing> {
@@ -289,4 +289,21 @@ export async function packArrived(product: string, order: string): Promise<boole
     console.error("a paid pack was not asked for", e);
     return false;
   }
+}
+
+/** An AI model writes them, and the Sticks server gives it 45 seconds. */
+const SUGGESTING_MS = 52_000;
+
+/** Suggested answers for "Set up this business", by question (./setup/setup.ts). enough: no more for this business today. off: that server has no model to ask. Only the owner gets any. */
+export async function planSuggestions(about: { open: object[]; known: Record<string, string> }): Promise<Record<string, unknown> | "enough" | "off" | "failed"> {
+  try {
+    const res = await call("/internal/plan-suggestions", about, undefined, SUGGESTING_MS);
+    if (res.status === 429) return "enough";
+    if (res.status === 404) return "off";
+    const got = (await answerOf(res))?.suggestions;
+    if (got && typeof got === "object") return got;
+  } catch (e) {
+    console.error("no suggestions for a business's plan", e);
+  }
+  return "failed";
 }
