@@ -39,9 +39,11 @@ import { count, dayInYear, endedAt, greetingAt, jobOf, money, monthOfSales, plai
 import { NewButton, QuickAnswer } from "./home-new";
 import { from, loadParts, type Attention } from "./home-parts";
 import { Figures, FiguresLoading, InTheApp, PageHead, SpaceFold, StickFace, StickOpen, StickRow, StickSide, TeamLoading, WaitingRow, type Figure } from "./home-view";
-import { addsFor, currentPage, HOME, stickHref } from "./menu";
+import { addsFor, currentPage, HOME, SETUP, stickHref } from "./menu";
 import { PageIcon } from "./panel-look";
 import { getPanel, type Panel } from "./person";
+import { onHome } from "./setup/questions";
+import { setupWaits } from "./setup/setup";
 import { lookOf } from "./stick-look";
 import type { TeamStick } from "./team";
 import type { Find } from "./tender-find";
@@ -62,15 +64,27 @@ const SHOWN = 3;
 
 const lateWords = (late: number) => (late === 1 ? tx("1 invoice is late") : tx("{n} invoices are late").replace("{n}", count(late)));
 
-/** What waits that no Stick asks: a server that is down, a new error, a late invoice. */
+/** The questions of the owner's plan, until it stands. A new owner who never opened the app meets them here (agent queue item 1269). */
+async function setUp(): Promise<Attention[]> {
+  const w = await setupWaits().catch(() => null);
+  if (!w || !onHome(w)) return [];
+  const note = w.toConfirm
+    ? w.toConfirm === 1 ? tx("1 answer to confirm") : tx("{n} answers to confirm").replace("{n}", count(w.toConfirm))
+    : w.stillNeeded
+      ? w.stillNeeded === 1 ? tx("1 needed answer is left") : tx("{n} needed answers are left").replace("{n}", count(w.stillNeeded))
+      : tx("Press Finish and your Sticks work from it");
+  return [{ title: tx(SETUP.label), note, href: SETUP.href, go: tx("Set up") }];
+}
+
+/** What waits that no Stick asks: the questions of a new business, a server that is down, a new error, a late invoice. */
 async function otherThings(panel: Panel, sales: Promise<Sales | null>): Promise<Attention[]> {
   if (panel.staff) {
-    const parts = await loadParts();
-    return (await Promise.all(parts.map((part) => from(part, (p) => p.attention?.())))).filter((a) => a !== null);
+    const [setup, parts] = await Promise.all([setUp(), loadParts().then((all) => Promise.all(all.map((part) => from(part, (p) => p.attention?.()))))]);
+    return [...parts.filter((a) => a !== null), ...setup];
   }
-  const books = await sales;
-  if (!books?.late || !panel.pages.some((p) => p.href === "/handson/invoices")) return [];
-  return [{ title: lateWords(books.late), note: tx("{money} owed to you").replace("{money}", money(books.owed, books.currency)), href: "/handson/invoices?show=late", go: tx("Look at them") }];
+  const [setup, books] = await Promise.all([setUp(), sales]);
+  if (!books?.late || !panel.pages.some((p) => p.href === "/handson/invoices")) return setup;
+  return [...setup, { title: lateWords(books.late), note: tx("{money} owed to you").replace("{money}", money(books.owed, books.currency)), href: "/handson/invoices?show=late", go: tx("Look at them") }];
 }
 
 /** Who asks, as the open card and the short row both draw them. */
@@ -216,7 +230,7 @@ async function Waiting({ panel, sales }: { panel: Panel; sales: Promise<Sales | 
   const [now, others, credits] = await Promise.all([waiting(), otherThings(panel, sales), shortOfCredits(panel)]);
   const { asks, shown, found, several, lead, more, v2, teams } = now;
   const locale = currentLocale();
-  const pageOf = (href: string) => currentPage(panel.pages, href.split("?")[0]) ?? "";
+  const pageOf = (href: string) => currentPage([...panel.pages, SETUP], href.split("?")[0]) ?? "";
   const hub = teams.find((t) => t.hub);
   return (
     <div className="home-team">

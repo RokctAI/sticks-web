@@ -252,6 +252,13 @@ next-env.d.ts
 /app/handson/problems/actions.ts
 /app/handson/products/\[\[...at\]\]/page.tsx
 /app/handson/quotes/\[\[...at\]\]/page.tsx
+/app/handson/setup/actions.ts
+/app/handson/setup/page.tsx
+/app/handson/setup/questions.ts
+/app/handson/setup/setup-view.tsx
+/app/handson/setup/setup.css
+/app/handson/setup/setup.ts
+/app/handson/setup/suggestions/route.ts
 /app/handson/sidebar-client.tsx
 /app/handson/stick-look.ts
 /app/handson/stock/\[\[...at\]\]/page.tsx

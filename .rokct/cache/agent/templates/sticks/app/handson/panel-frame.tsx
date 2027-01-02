@@ -40,7 +40,7 @@ import "@/components/custom/landing/sticks-landing.css";
 import "@/components/custom/sticks-theme.css";
 import "./home.css";
 import "./panel.css";
-import { addsFor, currentPage, HOME, partsOf, PEOPLE, type PanelPage } from "./menu";
+import { addsFor, currentPage, HOME, partsOf, PEOPLE, SETUP, type PanelPage } from "./menu";
 import { MenuPart, MenuSticks, type MenuSpace } from "./menu-parts";
 import { PaneBar, PaneEdge, PaneToggle, usePaneKeys, usePanes } from "./pane-parts";
 import { PanelLoading } from "./panel-loading";
@@ -138,7 +138,7 @@ export function PanelFrame({
   if (going && going.from !== path) setGoing(null);
   const onTheWay = going && going.from === path && going.to !== path ? going.to : null;
   const all = [HOME, ...pages];
-  const here = currentPage([...all, PEOPLE], onTheWay ?? path) ?? HOME.href;
+  const here = currentPage([...all, PEOPLE, SETUP], onTheWay ?? path) ?? HOME.href;
   const [sheet, setSheet] = useState<Sheet>(null);
   const shut = useCallback(() => setSheet(null), []);
   useSearchKey(() => setSheet("search"));

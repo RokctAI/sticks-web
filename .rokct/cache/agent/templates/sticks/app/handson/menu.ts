@@ -47,6 +47,9 @@ export const stickHref = (id: string) => `${HOME.href}?${new URLSearchParams({ s
 /** Only for the owner of a business that can have people, which the server knows (./people/people.ts). */
 export const PEOPLE: PanelPage = { href: "/handson/people", label: "People" };
 
+/** Only for the owner, until their plan has every answer (./setup/setup.ts). */
+export const SETUP: PanelPage = { href: "/handson/setup", label: "Set up this business" };
+
 export interface PanelPerson {
   /** They run the platform (auth_sdk platform-staff.ts), and work in its own business too (./own-space.ts). */
   staff: boolean;

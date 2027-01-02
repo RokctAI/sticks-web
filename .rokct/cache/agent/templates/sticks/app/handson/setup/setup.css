@@ -1,0 +1,62 @@
+/*
+ * Copyright (c) 2026 ROKCT INTELLIGENCE (PTY) LTD
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, version 3.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/* Set up this business: the cards and lists of ../work/work.css, with an
+   answer and what can be done with it in each. No colours of its own; the
+   measures are the Sticks app's (agent/dart plan_setup_screen.dart). */
+.panel .setup-sub{margin-top:-10px;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.setup>*{max-width:760px}
+.setup-intro p{font:400 14px/1.5 var(--body)}
+.setup-part{display:grid;gap:10px;padding-top:8px}
+.work .setup-part>h2{font:800 17px/1.3 var(--display);letter-spacing:0}
+.setup-part>p{margin-top:-7px;font-size:13px;color:var(--soft)}
+.setup-answer{display:grid;gap:9px;min-width:0}
+.work .setup-answer h3{font:400 12.5px/1.4 var(--body);letter-spacing:0;color:var(--soft)}
+.setup-words{font:400 14.5px/1.5 var(--body);white-space:pre-line;overflow-wrap:anywhere}
+.setup-words.is-cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.setup-more{justify-self:start;font:800 12.5px/1.3 var(--display);text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.setup-from{display:flex;gap:6px;font-size:12.5px;line-height:1.4;color:var(--soft)}
+.setup-from svg{flex:none;width:15px;height:15px;margin-top:1px}
+.setup-look{display:flex;gap:8px;padding:9px 11px;border:1px solid var(--wait);border-radius:12px;background:var(--paper);font-size:13px;line-height:1.4}
+.setup-look svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--wait)}
+.setup-choice{display:flex;flex-wrap:wrap;gap:10px 8px;padding-top:3px}
+.setup-form label{line-height:1.4}
+.setup-all{display:grid;gap:8px;justify-items:start}
+/* The parts that open at a press. */
+.setup-fold:not([open]){gap:0}
+.setup-fold>summary{min-height:32px}
+.setup-fold>summary h2{flex:1}
+.setup-in{display:grid;gap:14px}
+.setup-in>.setup-answer{border-top:1px solid var(--line);padding-top:14px}
+.setup-said{display:flex;align-items:center;gap:6px;font:400 12.5px/1.3 var(--body);color:var(--ink2);white-space:nowrap}
+.setup-said.has-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wait)}
+.setup-inside{margin:0 -12px -12px;border-top:1px solid var(--line)}
+.setup-line{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px;text-align:left}
+.setup-line:hover{background:var(--up)}
+.setup-line span{flex:1;min-width:0;display:grid;gap:2px}
+.setup-line b{font:800 14px/1.35 var(--display);overflow-wrap:anywhere}
+.setup-line small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 12.5px/1.4 var(--body);color:var(--soft);overflow-wrap:anywhere}
+.setup-line i{font:800 20px/1 var(--display);color:var(--ink2);transition:transform .2s}
+.setup-line[aria-expanded="true"] i{transform:rotate(90deg)}
+.work-rows .setup-form{padding:4px 12px 14px}
+.setup-suggest,.setup-finish{display:grid;gap:8px;justify-items:start;padding-top:8px}
+.setup-suggest p,.setup-finish p{font-size:12.5px;line-height:1.4;color:var(--soft)}
+.setup-suggest .shimmer{width:100%;height:84px}
+.setup-finish .hub-btn{min-width:180px}
+/* The longer words beside the way to the app: its buttons go under them on a phone. */
+@media(max-width:699px){.setup .home-app{flex-wrap:wrap}.setup .home-app .home-row-do{margin-left:50px}.setup .home-app p{flex:1 1 200px}}
+@media(max-width:699px){.setup-suggest,.setup-finish{justify-items:stretch;text-align:center}}
+@media(min-width:700px){.setup-inside{margin:0 -16px -16px}.setup-line,.setup-inside .setup-form{padding-inline:16px}}
