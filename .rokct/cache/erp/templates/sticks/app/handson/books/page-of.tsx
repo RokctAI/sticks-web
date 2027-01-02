@@ -61,7 +61,7 @@ const DONE: Record<string, string> = {
 /** A draft from before the VAT number came or went. */
 const VAT_CHANGE = {
   add: "This was written before you added your VAT number. Press Change and save it again to put VAT on it.",
-  remove: "This still has VAT on it, and your business has no VAT number now. Press Change and save it again to take the VAT off.",
+  remove: "This still has VAT on it, but your business isn't registered for VAT for that day. Press Change and save it again to take the VAT off.",
 };
 
 /** Above R5,000 the law wants the address of both on a tax invoice. */
@@ -308,6 +308,7 @@ async function Form({ kind, name, customer, enquiry }: { kind: Kind; name?: stri
       customers={(people?.rows ?? []).map((c) => ({ name: c.name, title: c.title }))}
       products={products.map((p) => ({ name: p.name, title: p.title, price: p.amount }))}
       vatRate={business && typeof business !== "string" ? business.vat_rate : 0}
+      vatFrom={(business && typeof business !== "string" && business.vat_from) || ""}
       currency={book?.currency ?? people?.currency ?? "ZAR"}
       today={today()}
       first={first}

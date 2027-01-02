@@ -29,6 +29,7 @@ import { mayBringOver, readBusiness, readOwnAddress, readOwnBank, readOwnLogo } 
 import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
 import { getUnpaid } from "../unpaid";
+import { dayOf } from "../work/when";
 import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
 import { REFUSALS } from "../work/result";
 import { Address } from "./address";
@@ -39,7 +40,7 @@ import { VatNumber } from "./vat-number";
 
 const DONE: Record<string, string> = {
   on: "Saved. New quotes and invoices have VAT on them from now on.",
-  changed: "Saved. New quotes and invoices show the new number.",
+  changed: "Saved. New quotes and invoices go by it from now on.",
   off: "Saved. New quotes and invoices have no VAT on them from now on.",
   bank: "Saved. Your invoices and reminders say to pay into this account from now on.",
   address: "Saved. Your quotes and invoices show your address from now on.",
@@ -63,13 +64,14 @@ async function Business({ done }: { done?: string }) {
             facts={[
               { label: "VAT number", value: b.vat_number || tx("none yet") },
               { label: "VAT you add", value: b.vat_rate ? `${b.vat_rate}%` : tx("none") },
+              ...(b.vat_from ? [{ label: "Registered for VAT since", value: dayOf(b.vat_from) }] : []),
             ]}
           />
           <p className="hub-muted">
             {tx(b.vat_number ? "VAT is added on top of your prices, and your invoices say Tax Invoice." : "Only a business that is registered for VAT may charge it. Your prices are what your customers pay.")}
           </p>
         </section>
-        {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />}
+        {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} from={b.vat_from} />}
       </div>
       {own && (own.address || own.can_change) && (
         <div className="work-record">
