@@ -186,7 +186,8 @@ export const teams = cache(async (): Promise<{ teams: Team[]; senior: string | n
     const v2 = typeof looks === "string" ? null : new Set((looks.sticks ?? []).filter((s) => s.v2).map((s) => s.id));
     // A space that can't be read leaves only its own Sticks out.
     const all = await Promise.all(
-      (spaces.spaces ?? []).map(async ({ id, name = "" }) => {
+      // A private chat of the app has a space of its own (sticks-server private-stick.ts): it is no business's Stick.
+      (spaces.spaces ?? []).filter(({ id }) => !id.startsWith("sticks-private-")).map(async ({ id, name = "" }) => {
         const bots = await list<Bot[]>("bots/list", id).catch((e) => void console.error("a space's Sticks were not read", e));
         return bots ? { id, name, hub: id === own, bots } : null;
       }),
