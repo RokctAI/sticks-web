@@ -27,6 +27,7 @@ import { getPanel } from "../person";
 import { cash } from "../work/amounts";
 import { Facts, StateTag, WorkDone, WorkHead, WorkLoading, WorkNone, type State } from "../work/parts";
 import { REFUSALS } from "../work/result";
+import { readDelivery, type Delivery } from "./delivery/delivery";
 import { KeepPlan } from "./plan-press";
 import { readPlan, type MyPlan } from "./plan";
 import { creditsOf, fullDay, planName, priceOf, roomOf } from "./words";
@@ -48,7 +49,7 @@ const DONE: Record<string, string> = {
   left: "You left PayFast before paying. Nothing was taken and your plan is the same.",
 };
 
-function PlanCard({ p, locale }: { p: MyPlan; locale: string }) {
+function PlanCard({ p, delivery, locale }: { p: MyPlan; delivery: Delivery | null; locale: string }) {
   const next = p.next_plan;
   const pays = p.pays_with === "payfast" ? tx("Card, by PayFast") : p.pays_with === "google_play" ? tx("Google Play") : "";
   return (
@@ -68,6 +69,7 @@ function PlanCard({ p, locale }: { p: MyPlan; locale: string }) {
           ...(pays ? [{ label: "You pay with", value: pays }] : []),
           ...(p.credits ? [{ label: "Credits", value: <Link href="/handson/credits">{creditsOf(p.credits)}</Link> }] : []),
           ...(p.storage_gb ? [{ label: "Photos and files", value: roomOf(p.storage_gb) }] : []),
+          ...(delivery ? [{ label: "Delivery platform", value: <Link href="/handson/plan/delivery">{tx(delivery.on ? "On" : "Off")}</Link> }] : []),
         ]}
       />
       {next && (
@@ -133,7 +135,7 @@ function Paid({ p, locale }: { p: MyPlan; locale: string }) {
 }
 
 async function Plan({ done }: { done?: string }) {
-  const p = await readPlan();
+  const [p, delivery] = await Promise.all([readPlan(), readDelivery()]);
   if (typeof p === "string") return <WorkNone words={REFUSALS[p]} />;
   const locale = currentLocale();
   return (
@@ -141,7 +143,7 @@ async function Plan({ done }: { done?: string }) {
       {done && DONE[done] && <WorkDone words={tx(DONE[done])} />}
       <div className="work-record">
         <div className="work-main">
-          <PlanCard p={p} locale={locale} />
+          <PlanCard p={p} delivery={delivery} locale={locale} />
         </div>
         <div className="work-side">
           <Paid p={p} locale={locale} />

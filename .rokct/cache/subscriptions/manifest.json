@@ -1,6 +1,6 @@
 {
   "name": "subscriptions_sdk",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "installs": [
     { "from": "templates/app/handson/all/subscriptions", "to": "app/handson/all/subscriptions" },
     { "from": "templates/app/actions/handson/all/subscriptions", "to": "app/actions/handson/all/subscriptions" },
@@ -11,7 +11,7 @@
   ],
   "app_type": {
     "sticks": {
-      "_comment": "usesticks.com (RokctAI/sticks-web): a business's own plan, what it paid, and changing the plan (queue items 349 and 706). \"common\": false leaves the old shop pages of the top level out. They draw with agent_sdk's work pages (app/handson/work) and call tenant.api.my_plan, change_my_plan and keep_my_plan.",
+      "_comment": "usesticks.com (RokctAI/sticks-web): a business's own plan, what it paid, and changing the plan (queue items 349 and 706). \"common\": false leaves the old shop pages of the top level out. They draw with agent_sdk's work pages (app/handson/work) and call tenant.api.my_plan, change_my_plan and keep_my_plan. Since 1.4.0 plan/delivery: the business's own delivery platform (tenant.api.my_delivery_platform, switch_my_delivery_platform) and how its apps look (api.builder.app_look.get and save, RokctAI/corporate builder/pulsar); hidden from a server without them.",
       "common": false,
       "installs": [
         { "from": "templates/sticks/app/handson/plan", "to": "app/handson/plan" },
