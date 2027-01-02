@@ -237,6 +237,11 @@ next-env.d.ts
 /app/handson/plan/actions.ts
 /app/handson/plan/change/change-button.tsx
 /app/handson/plan/change/page.tsx
+/app/handson/plan/delivery/actions.ts
+/app/handson/plan/delivery/delivery-switch.tsx
+/app/handson/plan/delivery/delivery.ts
+/app/handson/plan/delivery/look-form.tsx
+/app/handson/plan/delivery/page.tsx
 /app/handson/plan/page.tsx
 /app/handson/plan/plan-press.tsx
 /app/handson/plan/plan.css
