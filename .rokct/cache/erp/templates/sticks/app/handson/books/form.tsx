@@ -53,7 +53,7 @@ function Field({ label, hint, children, id }: { label: string; hint?: string; ch
   );
 }
 
-export function BookForm({ kind, book, customer, enquiry = null, customers, products, currency, vatRate, today, first = null }: {
+export function BookForm({ kind, book, customer, enquiry = null, customers, products, currency, vatRate, today, first = null, asksAddress = false }: {
   kind: Kind;
   book: Book | null;
   /** The customer whose page this was opened from. */
@@ -68,6 +68,8 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
   today: string;
   /** The number to offer when this is the first one and this person is asked. */
   first?: string | null;
+  /** The server keeps a customer's address. */
+  asksAddress?: boolean;
 }) {
   const from = book?.customer ?? customers.find((c) => c.name === customer)?.name ?? null;
   const [who, setWho] = useState({ name: from, title: book?.title ?? customers.find((c) => c.name === from)?.title ?? "" });
@@ -100,7 +102,7 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
         note: text("note"),
       };
     } else if (kind === "customers") {
-      values = { title: text("title"), company: form.get("company") === "1", email: text("email"), phone: text("phone"), vat_number: text("vat_number") };
+      values = { title: text("title"), company: form.get("company") === "1", email: text("email"), phone: text("phone"), vat_number: text("vat_number"), ...(asksAddress ? { address: text("address") } : {}) };
     } else {
       const price = typed(text("price") || "0");
       if (Number.isNaN(price)) return setProblem(tx("The price is not a number we can use."));
@@ -141,6 +143,11 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
           <Field label="Phone" id="phone">
             <input id="phone" name="phone" type="tel" maxLength={40} defaultValue={book?.phone} className="hub-input" autoComplete="off" />
           </Field>
+          {asksAddress && (
+            <Field label="Address" id="address" hint="Street, town and postal code, a line each. It goes on their quotes and invoices.">
+              <textarea id="address" name="address" rows={4} maxLength={500} defaultValue={book?.address} className="hub-input" autoComplete="off" />
+            </Field>
+          )}
           <Field label="VAT number" id="vat_number" hint="If they are registered for VAT. It goes on their invoices.">
             <input id="vat_number" name="vat_number" maxLength={40} defaultValue={book?.vat_number} className="hub-input" autoComplete="off" />
           </Field>

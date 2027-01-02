@@ -29,11 +29,13 @@ import { canShareFiles, downloadFiles, shareFiles } from "@/app/lib/share-files"
 import { cash, typed } from "../work/amounts";
 import { pdfOf, picturesOf, take } from "./actions";
 import { chosenNumber, FirstNumber } from "./first-number";
-import { hrefOf, type Kind, type Step } from "./kinds";
+import { hrefOf, type Kind, type Payment, type Step } from "./kinds";
 
 interface OnPage {
   name: string;
   steps: Step[];
+  /** The payment that "payment_back" takes off. */
+  last?: Payment | null;
   state?: string;
   email?: string;
   owed: number;
@@ -51,6 +53,8 @@ const NAMES: Record<Step, string> = {
   decline: "They said no",
   cancel: "Cancel it",
   paid: "Mark as paid",
+  payment_back: "Take off the payment",
+  take_back: "Take it back",
 };
 
 /** What a step that needs a second look says, and its button. */
@@ -58,6 +62,8 @@ const LOOK: Partial<Record<Step, { words: string; go: string }>> = {
   confirm: { words: "It gets its place in your books and can't be changed afterwards. Nothing is sent: you can share it yourself then.", go: "Confirm" },
   remove: { words: "It leaves your lists. This can't be taken back.", go: "Remove" },
   cancel: { words: "It stays in your books as cancelled. This can't be taken back.", go: "Cancel it" },
+  payment_back: { words: "The payment of {amount} comes off and the invoice is owed again. Do this when it was marked as paid by mistake.", go: "Take it off" },
+  take_back: { words: "The invoice and what was paid on it stay in your books as cancelled. No money moves: pay your customer back yourself if they paid.", go: "Take it back" },
 };
 const BIG: Step[] = ["send", "invoice", "paid"];
 
@@ -86,6 +92,7 @@ export function Steps({ kind, book, today, can, first = null }: { kind: Kind; bo
     const form = new FormData(e.currentTarget);
     if (open === "send") return go("send", { email: String(form.get("email") ?? "").trim() });
     if (open === "invoice") return go("invoice", {}, chosenNumber(form));
+    if (open === "payment_back") return go(open, { payment: book.last?.name });
     if (open !== "paid") return go(open);
     const amount = typed(String(form.get("amount") ?? ""));
     if (!(amount > 0)) return setProblem(tx("The amount is not a number we can use."));
@@ -181,7 +188,7 @@ export function Steps({ kind, book, today, can, first = null }: { kind: Kind; bo
               <small className="hub-muted">{tx("{amount} is still owed. Type less if they paid a part.").replace("{amount}", cash(book.owed, book.currency))}</small>
             </>
           )}
-          {LOOK[open] && <p>{tx(LOOK[open]!.words)}</p>}
+          {LOOK[open] && <p>{tx(LOOK[open]!.words).replace("{amount}", cash(book.last?.amount ?? 0, book.currency))}</p>}
           <button type="submit" disabled={busy} className={`hub-btn${busy ? " is-busy" : ""}`}>
             {tx(open === "send" ? "Send it now" : open === "paid" ? "Save the payment" : open === "invoice" ? NAMES.invoice : LOOK[open]!.go)}
           </button>

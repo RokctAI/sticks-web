@@ -35,7 +35,7 @@ import { placeOf } from "../work/place";
 import { ask, REFUSALS } from "../work/result";
 import { firstNumber, listBooks, readBook, readBusiness } from "./books";
 import { BookForm } from "./form";
-import { hrefOf, KINDS, PAY_FIRST, quotesLeftWords, stateOf, type Book, type Brief, type Kind } from "./kinds";
+import { hrefOf, KINDS, PAY_FIRST, quotesLeftWords, stateOf, stepsOf, type Book, type Brief, type Kind } from "./kinds";
 import { Steps } from "./steps";
 
 export interface At {
@@ -54,12 +54,21 @@ const DONE: Record<string, string> = {
   cancel: "Cancelled.",
   decline: "Marked as declined.",
   paid: "The payment is in your books.",
+  payment_back: "The payment is off. It is owed again.",
+  take_back: "Taken back. It stays in your books as cancelled.",
 };
 
 /** A draft from before the VAT number came or went. */
 const VAT_CHANGE = {
   add: "This was written before you added your VAT number. Press Change and save it again to put VAT on it.",
   remove: "This still has VAT on it, and your business has no VAT number now. Press Change and save it again to take the VAT off.",
+};
+
+/** Above R5,000 the law wants the address of both on a tax invoice. */
+const ADDRESS_MISSING = {
+  own: "A tax invoice above R5,000 has to show your address. Add it before you send this.",
+  customer: "A tax invoice above R5,000 has to show your customer's address. Add it before you send this.",
+  both: "A tax invoice above R5,000 has to show your address and your customer's. Add them before you send this.",
 };
 
 function rowOf(kind: Kind, r: Brief, currency: string): Row {
@@ -194,6 +203,7 @@ function Person({ b }: { b: Book }) {
             ...(b.before ? [{ label: "From before Sticks", value: cash(b.before.owed, b.currency) }] : []),
             { label: "Email", value: b.email ? <a href={`mailto:${b.email}`}>{b.email}</a> : tx("none yet") },
             { label: "Phone", value: b.phone ? <a href={`tel:${b.phone.replace(/\s/g, "")}`}>{b.phone}</a> : tx("none yet") },
+            ...(b.address ? [{ label: "Address", value: <span className="whitespace-pre-line">{b.address}</span> }] : []),
             ...(b.vat_number ? [{ label: "VAT number", value: b.vat_number }] : []),
           ]}
         />
@@ -235,6 +245,14 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
       {words && <WorkDone words={words} />}
       {done === "unsent" && <p role="alert" className="work-problem">{tx("It is confirmed, but the email didn't go. Try Send again, or download it and send it yourself.")}</p>}
       {(b.vat_change === "add" || b.vat_change === "remove") && <p role="alert" className="work-problem">{tx(VAT_CHANGE[b.vat_change])}</p>}
+      {b.address_missing && ADDRESS_MISSING[b.address_missing] && (
+        <p role="alert" className="work-problem">
+          {tx(ADDRESS_MISSING[b.address_missing])}{" "}
+          {b.address_missing !== "customer" && <Link href="/handson/business" className="underline underline-offset-4">{tx("Your address")}</Link>}
+          {b.address_missing === "both" && " · "}
+          {b.address_missing !== "own" && b.customer && <Link href={hrefOf("customers", b.customer, "edit")} className="underline underline-offset-4">{tx("Their address")}</Link>}
+        </p>
+      )}
       <div className="work-record">
         <div className="work-main">
           {paper ? (
@@ -249,7 +267,7 @@ async function Record({ kind, name, done }: { kind: Kind; name: string; done?: s
           )}
         </div>
         <div className="work-side">
-          <Steps kind={kind} book={{ name: b.name, steps: b.steps, state: b.state, email: b.email, owed: b.before?.owed ?? b.owed ?? 0, currency: b.currency, sent: !!b.sent, picture: b.picture }} today={today()} can={{ quote: quotesLeft(unpaid) > 0, invoice: !unpaid }} first={first} />
+          <Steps kind={kind} book={{ name: b.name, steps: stepsOf(b), last: b.undo?.payment, state: b.state, email: b.email, owed: b.before?.owed ?? b.owed ?? 0, currency: b.currency, sent: !!b.sent, picture: b.picture }} today={today()} can={{ quote: quotesLeft(unpaid) > 0, invoice: !unpaid }} first={first} />
           {payFirst && <PayFirst unpaid={unpaid} words={payFirst} />}
         </div>
       </div>
@@ -267,12 +285,13 @@ async function Form({ kind, name, customer, enquiry }: { kind: Kind; name?: stri
   const unpaid = await getUnpaid();
   if (unpaid && !name && !(kind === "quotes" && quotesLeft(unpaid) > 0)) return <PayFirst unpaid={unpaid} words={PAY_FIRST[kind]} />;
   const paper = kind === "quotes" || kind === "invoices";
-  const [book, people, goods, business, first] = await Promise.all([
+  const [book, people, goods, business, first, known] = await Promise.all([
     name ? readBook(kind, name) : null,
     paper ? listBooks("customers", { limit: 100 }) : null,
     paper ? listBooks("products", { limit: 100 }) : null,
     paper ? readBusiness() : null,
     paper && !name ? firstNumber(kind) : null,
+    kind === "customers" && !name ? listBooks("customers", { limit: 1 }) : null,
   ]);
   if (typeof book === "string") return <WorkNone words={REFUSALS[book]} />;
   if (typeof people === "string") return <WorkNone words={REFUSALS[people]} />;
@@ -292,6 +311,7 @@ async function Form({ kind, name, customer, enquiry }: { kind: Kind; name?: stri
       currency={book?.currency ?? people?.currency ?? "ZAR"}
       today={today()}
       first={first}
+      asksAddress={book ? book.address !== undefined : !!known && typeof known !== "string" && known.addresses === true}
     />
   );
 }

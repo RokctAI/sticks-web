@@ -342,7 +342,28 @@
       "Price without VAT": "Prys sonder BTW",
       "Price with VAT": "Prys met BTW",
       "Unit": "Eenheid",
-      "Note": "Nota"
+      "Note": "Nota",
+      "Take off the payment": "Haal die betaling af",
+      "Take it back": "Trek dit terug",
+      "The payment of {amount} comes off and the invoice is owed again. Do this when it was marked as paid by mistake.": "Die betaling van {amount} gaan af en die faktuur word weer geskuld. Doen dit as dit per ongeluk as betaal gemerk is.",
+      "The invoice and what was paid on it stay in your books as cancelled. No money moves: pay your customer back yourself if they paid.": "Die faktuur en wat daarop betaal is, bly as gekanselleer in jou boeke. Geen geld word geskuif nie: betaal self jou kliënt terug as hulle betaal het.",
+      "The payment is off. It is owed again.": "Die betaling is af. Dit word weer geskuld.",
+      "Taken back. It stays in your books as cancelled.": "Teruggetrek. Dit bly as gekanselleer in jou boeke.",
+      "Address": "Adres",
+      "Their address": "Hulle adres",
+      "Your address": "Jou adres",
+      "Save the address": "Stoor die adres",
+      "Street, town and postal code, a line each.": "Straat, dorp en poskode, elk op sy eie reël.",
+      "Street, town and postal code, a line each. It goes on their quotes and invoices.": "Straat, dorp en poskode, elk op sy eie reël. Dit kom op hul kwotasies en fakture.",
+      "It stands on your quotes and invoices. One that you sent already stays as it is.": "Dit staan op jou kwotasies en fakture. Een wat jy reeds gestuur het, bly soos dit is.",
+      "Customers see it on your quotes and invoices. A tax invoice above R5,000 has to show it.": "Kliënte sien dit op jou kwotasies en fakture. 'n Belastingfaktuur bo R5,000 moet dit wys.",
+      "Saved. Your quotes and invoices show your address from now on.": "Gestoor. Jou kwotasies en fakture wys van nou af jou adres.",
+      "Done. Your new quotes and invoices show no address.": "Klaar. Jou nuwe kwotasies en fakture wys geen adres nie.",
+      "A tax invoice above R5,000 has to show your address. Add it before you send this.": "'n Belastingfaktuur bo R5,000 moet jou adres wys. Voeg dit by voor jy hierdie een stuur.",
+      "A tax invoice above R5,000 has to show your customer's address. Add it before you send this.": "'n Belastingfaktuur bo R5,000 moet jou kliënt se adres wys. Voeg dit by voor jy hierdie een stuur.",
+      "A tax invoice above R5,000 has to show your address and your customer's. Add them before you send this.": "'n Belastingfaktuur bo R5,000 moet jou adres en jou kliënt s'n wys. Voeg dit by voor jy hierdie een stuur.",
+      "That is too long for an address.": "Dit is te lank vir 'n adres.",
+      "Write the country on the last line.": "Skryf die land op die laaste reël."
     }
   }
 }

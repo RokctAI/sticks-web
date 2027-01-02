@@ -24,6 +24,7 @@ import { revalidatePath } from "next/cache";
 import { getPanel } from "../person";
 import { ask } from "../work/result";
 import { setupOf, type Setup } from "./questions";
+import { shows } from "./setup";
 
 export type Told = { setup: Setup } | { problem: string };
 
@@ -31,7 +32,7 @@ const NOT_DONE = "That didn't go through. Try again.";
 
 async function tell(cmd: string, payload: Record<string, unknown>): Promise<Told> {
   await getPanel(); // signed in, or on to the sign-in page
-  const got = await ask<{ message?: string }>(cmd, { ...payload, suggestions: 1 });
+  const got = await ask<{ message?: string }>(cmd, { ...payload, ...(await shows()) });
   if (got === "closed") return { problem: "Only the owner of the business can do this, and only while its plan is open." };
   const setup = typeof got === "string" ? null : setupOf(got);
   if (!setup) return { problem: (typeof got !== "string" && got.message) || NOT_DONE };

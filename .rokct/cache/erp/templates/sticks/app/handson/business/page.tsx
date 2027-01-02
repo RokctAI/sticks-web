@@ -18,19 +18,20 @@
 // that is its VAT number (Ray 2026-12-20: "Vat we need vat number"): without
 // one no quote or invoice has VAT on it. And where customers pay, which stands
 // on every invoice (agent queue item 1168). And the way to bring its lists over
-// from another system (1082). And its logo (Ray 2027-01-01).
+// from another system (1082). And its logo (Ray 2027-01-01) and address (1218).
 
 import { Suspense } from "react";
 import Link from "next/link";
 
 import { tx } from "@/app/lib/i18n/phrases";
 
-import { mayBringOver, readBusiness, readOwnBank, readOwnLogo } from "../books/books";
+import { mayBringOver, readBusiness, readOwnAddress, readOwnBank, readOwnLogo } from "../books/books";
 import { PayFirst } from "../pay-again";
 import { getPanel } from "../person";
 import { getUnpaid } from "../unpaid";
 import { Facts, WorkDone, WorkHead, WorkLoading, WorkNone } from "../work/parts";
 import { REFUSALS } from "../work/result";
+import { Address } from "./address";
 import { BankAccount } from "./bank-account";
 import { Logo, LogoPicture } from "./logo";
 import { PaperLine } from "./paper-line";
@@ -41,6 +42,8 @@ const DONE: Record<string, string> = {
   changed: "Saved. New quotes and invoices show the new number.",
   off: "Saved. New quotes and invoices have no VAT on them from now on.",
   bank: "Saved. Your invoices and reminders say to pay into this account from now on.",
+  address: "Saved. Your quotes and invoices show your address from now on.",
+  "address-off": "Done. Your new quotes and invoices show no address.",
   logo: "Saved. Your quotes, invoices and emails show your logo from now on.",
   line: "Saved. Pictures of your quotes and invoices say Powered by Sticks.",
   "line-off": "Saved. Pictures of your quotes and invoices no longer say Powered by Sticks.",
@@ -48,7 +51,7 @@ const DONE: Record<string, string> = {
 };
 
 async function Business({ done }: { done?: string }) {
-  const [b, unpaid, logo, bank, bring] = await Promise.all([readBusiness(), getUnpaid(), readOwnLogo(), readOwnBank(), mayBringOver()]);
+  const [b, unpaid, logo, bank, bring, own] = await Promise.all([readBusiness(), getUnpaid(), readOwnLogo(), readOwnBank(), mayBringOver(), readOwnAddress()]);
   if (typeof b === "string") return <WorkNone words={REFUSALS[b]} />;
   return (
     <>
@@ -68,6 +71,16 @@ async function Business({ done }: { done?: string }) {
         </section>
         {unpaid ? <PayFirst unpaid={unpaid} words="Pay again to change this." /> : <VatNumber number={b.vat_number} country={b.country} mayChange={b.can_change} />}
       </div>
+      {own && (own.address || own.can_change) && (
+        <div className="work-record">
+          <section className="hub-card work-card">
+            <h2>{tx("Your address")}</h2>
+            <p className={own.address ? "whitespace-pre-line" : undefined}>{own.address || tx("none yet")}</p>
+            <p className="hub-muted">{tx(own.address ? "It stands on your quotes and invoices. One that you sent already stays as it is." : "Customers see it on your quotes and invoices. A tax invoice above R5,000 has to show it.")}</p>
+          </section>
+          {own.can_change && <Address key={own.address} address={own.address} />}
+        </div>
+      )}
       {logo && (logo.version || logo.can_change) && (
         <div className="work-record">
           <section className="hub-card work-card">
