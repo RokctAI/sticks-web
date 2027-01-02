@@ -53,7 +53,7 @@ function Field({ label, hint, children, id }: { label: string; hint?: string; ch
   );
 }
 
-export function BookForm({ kind, book, customer, enquiry = null, customers, products, currency, vatRate, today, first = null, asksAddress = false }: {
+export function BookForm({ kind, book, customer, enquiry = null, customers, products, currency, vatRate, vatFrom = "", today, first = null, asksAddress = false }: {
   kind: Kind;
   book: Book | null;
   /** The customer whose page this was opened from. */
@@ -65,6 +65,8 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
   currency: string;
   /** What VAT adds, as a percentage; 0 for a business without a VAT number. */
   vatRate: number;
+  /** The day from which it does; "" for every day. */
+  vatFrom?: string;
   today: string;
   /** The number to offer when this is the first one and this person is asked. */
   first?: string | null;
@@ -116,7 +118,8 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
   };
 
   const total = lines.reduce((sum, l) => sum + lineTotal(l.qty, l.price), 0);
-  const vat = Math.round(total * vatRate) / 100;
+  const rate = date < vatFrom ? 0 : vatRate;
+  const vat = Math.round(total * rate) / 100;
   return (
     <form onSubmit={submit} onChange={() => setProblem("")} className="work-form" noValidate={paper}>
       {kind === "customers" && (
@@ -237,7 +240,7 @@ export function BookForm({ kind, book, customer, enquiry = null, customers, prod
               {tx("Add a line")}
             </button>
             <div className="work-sum">
-              {vatRate > 0 && (
+              {rate > 0 && (
                 <>
                   <div>
                     <span>{tx("Before VAT")}</span>

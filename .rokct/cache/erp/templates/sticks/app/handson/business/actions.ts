@@ -26,9 +26,9 @@ import { NOT_DONE, type BankDetails } from "../books/kinds";
 import { getPanel } from "../person";
 import { ask } from "../work/result";
 
-export async function saveVatNumber(number: string, before: string): Promise<{ problem?: string }> {
+export async function saveVatNumber(number: string, before: string, from?: string): Promise<{ problem?: string }> {
   await getPanel();
-  const out = await ask<{ status?: string; message?: string; vat_number?: string | null }>("api.sticks.set_vat_number", { vat_number: String(number).slice(0, 40) });
+  const out = await ask<{ status?: string; message?: string; vat_number?: string | null }>("api.sticks.set_vat_number", { vat_number: String(number).slice(0, 40), ...(from === undefined ? {} : { vat_from: String(from).slice(0, 10) }) });
   if (typeof out === "string") return { problem: NOT_DONE[out] };
   if (out.status !== "success") return { problem: out.message ?? NOT_DONE.failed };
   redirect(`/handson/business?done=${!out.vat_number ? "off" : before ? "changed" : "on"}`);

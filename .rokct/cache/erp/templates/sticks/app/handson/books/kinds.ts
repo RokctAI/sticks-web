@@ -103,6 +103,8 @@ export interface Business {
   vat_number: string;
   /** The percentage a new quote or invoice gets. */
   vat_rate: number;
+  /** The day from which the number counts, "" for every day. An older server doesn't know it. */
+  vat_from?: string;
   can_change: boolean;
 }
 

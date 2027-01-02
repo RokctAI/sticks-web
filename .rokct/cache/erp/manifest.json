@@ -1,6 +1,7 @@
 {
   "name": "erp_sdk",
-  "version": "1.15.0",
+  "version": "1.16.0",
+  "_comment_version_1_16_0": "1.15.0 -> 1.16.0 (built by Claude Duet, agent queue item 1292): usesticks.com's Your business has a box for the day from which the VAT number counts (business/vat-number.tsx), over api.sticks.set_vat_number's vat_from, and the form of a quote or invoice adds no VAT for a day before it. Shown only when by_hand.business knows the day.",
   "_comment_version_1_15_0": "1.14.0 -> 1.15.0 (built by Claude Duet, agent queue item 1283): usesticks.com's page of an invoice takes the last payment off, or the whole invoice back with what was paid on it, each after a question; by_hand.get says in undo what this person can. With an older server nothing of it shows.",
   "_comment_version_1_14_0": "1.13.0 -> 1.14.0 (built by Claude Duet, agent queue item 1218): usesticks.com keeps the address of a customer (their form and page) and of the business (Your business, business/address.tsx), over api.erp.by_hand.* and api.erp.own_address.get and save; a draft tax invoice above R5,000 that misses one says so. With an older server nothing of it shows.",
   "_comment_version_1_13_0": "1.12.0 -> 1.13.0 (built by Claude Duet; Ray 2027-01-01: \"give big plan option to disable\"): usesticks.com's Your business has a switch for the line Powered by Sticks on the pictures of quotes and invoices (business/paper-line.tsx), over api.erp.paper_line.save, shown only when own_logo.get says that the plan has one.",
