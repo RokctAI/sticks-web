@@ -4,7 +4,7 @@
   "app_type": "sticks",
   "protocol": {
     "git": "https://github.com/RokctAI/The-Rokct-Protocol",
-    "ref": "41c1d39741c043b0386f9bd6b5a19af2942be705",
+    "ref": "f22cbcbe26ffcb32a7634ebec65c3c59661b1e34",
     "vendored": ".rokct/cache/_composer",
     "files": {
       "sdk_composer.py": "731b5d975b9e2b9d5614558287e9ffae9090343e544e02886ab9829ba29fb2e8",
@@ -19,7 +19,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/telemetry/nextjs",
       "ref": "main",
-      "commit": "e4c8ca1fb9d32639c41e63ab8100f4f4ac387c48",
+      "commit": "a0fa188be04b9c1c3ab73ef60debdce7c23a98de",
       "version": "1.3.1",
       "install_py_sha256": "318d20eb7123ffaa549618d06b4530dfce5df9ba0b07df2328c0c6e1738e36c4",
       "content_sha256": "d8be1a47927d5fd456d38829642297a3024cae9174dd83bc8d133da13e320f91"
@@ -31,7 +31,7 @@
       "git": "https://github.com/RokctAI/core",
       "path": "../core/base/nextjs",
       "ref": "main",
-      "commit": "e4c8ca1fb9d32639c41e63ab8100f4f4ac387c48",
+      "commit": "a0fa188be04b9c1c3ab73ef60debdce7c23a98de",
       "version": "1.90.0",
       "install_py_sha256": "b6c434a1c05611d29f1018f68b9423383f7ecfbf9cc1efe74825ba6c4df98fff",
       "content_sha256": "7fb721338c794bce8f5e9cf958113d8a1bfa87a7642a97d1a3564558e924897f"
@@ -55,10 +55,10 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/agent/nextjs",
       "ref": "main",
-      "commit": "0a8fe615a19be4e601435e592c233ef8b2458c00",
-      "version": "1.60.0",
+      "commit": "4bd8a5d6c8b7b656394237a3c060be1dc31b40ac",
+      "version": "1.61.0",
       "install_py_sha256": "c629e669d7aeba008b2e1c23a845eb65628f09e8538f738abbfa1385bf1088a3",
-      "content_sha256": "5936547e2662e454e984f7a849cf51f2609a1214376c8bf18a7f3aea003503cc"
+      "content_sha256": "9a4122993dfe5883c3f31215b7b9dda96267a87b558ac831f04f7088c07ee10f"
     },
     {
       "name": "control_sdk",
@@ -103,10 +103,10 @@
       "git": "https://github.com/RokctAI/pay",
       "path": "../pay/erp/nextjs",
       "ref": "main",
-      "commit": "2a2f40a3d2627d93e77e669e98de5131542c6f61",
-      "version": "1.13.0",
+      "commit": "ba70fcfa161be904c3d598a346f45b2194501e2a",
+      "version": "1.15.0",
       "install_py_sha256": "d16f26c4a6d6193c0d21d8cf6f7c50ffbc77bcab34195a787490c7af98b2134b",
-      "content_sha256": "38eef133c2f6550ae7b42ae27d70419a80232ef4369c1363b11057a838e2f471"
+      "content_sha256": "1ba9e540fedc203d3c2ea4204e3ab7369874c525addfa77307973ef7c036a337"
     },
     {
       "name": "hrms_sdk",
@@ -115,7 +115,7 @@
       "git": "https://github.com/RokctAI/pay",
       "path": "../pay/hrms/nextjs",
       "ref": "main",
-      "commit": "2a2f40a3d2627d93e77e669e98de5131542c6f61",
+      "commit": "ba70fcfa161be904c3d598a346f45b2194501e2a",
       "version": "1.0.0",
       "install_py_sha256": "e6341c96f074899780d75ab410b0837094179339d4a3a7edcadab322b69afaf9",
       "content_sha256": "028a438182861b678c6149166e729985c47d157109cb421ec9230911fa9cc0de"
@@ -151,7 +151,7 @@
       "git": "https://github.com/RokctAI/agent",
       "path": "../agent/subscriptions/nextjs",
       "ref": "main",
-      "commit": "0a8fe615a19be4e601435e592c233ef8b2458c00",
+      "commit": "4bd8a5d6c8b7b656394237a3c060be1dc31b40ac",
       "version": "1.4.0",
       "install_py_sha256": "647bd14c9759ea76ba826701ba2dcf17a19a96e660c540a64872340ea020599b",
       "content_sha256": "3460676cd3fa15e2c3ffb0841efd1dc47151b61a6541f13795b4a2747c6207c1"

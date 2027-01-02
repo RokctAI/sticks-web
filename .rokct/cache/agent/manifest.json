@@ -1,6 +1,7 @@
 {
   "name": "agent_sdk",
-  "version": "1.60.0",
+  "version": "1.61.0",
+  "_comment_version_1_61_0": "1.60.0 -> 1.61.0 (built by Claude Duet; agent queue item 1280): Set up this business tells the server in which language it is read, so that the questions of the plan come in Afrikaans too. The plain words themselves are the server's (core pulsar/plans/schemas.py and question_words.py). An older server takes no notice.",
   "_comment_version_1_60_0": "1.59.0 -> 1.60.0 (built by Claude Duet; Ray 2027-01-01: \"i registered helios and i didnt pass through onboarding\", 2027-01-02: \"suggest answers to others until user confirm them\"; agent queue item 1269): usesticks.com after sign-in has Set up this business, the Sticks app's page with the questions of the plan, the ready answers and the suggested ones. The home and the menu name it until the plan stands. Only the owner sees it, and nobody with an older server.",
   "_comment_version_1_59_0": "1.58.0 -> 1.59.0 (built by Claude Duet; Ray 2027-01-01: \"maybe intoduce adjustable planes like we have in duet app or our dart app\", \"with hide side bars?\"): usesticks.com after sign-in, on a computer, has the Sticks app's three panes: the menu with the person's Sticks by business, the page, and what belongs to it. Each is dragged to the width the person likes, either side hides, and the browser remembers it.",
   "_comment_version_1_57_0": "1.56.0 -> 1.57.0 (built by Claude Duet; Ray 2027-01-01: \"Both\", to the exact words): the terms and the privacy policy on usesticks.com name Google Maps, version of 1 January 2027.",
@@ -1119,6 +1120,7 @@
       ],
       "requires": [
         "app/lib/i18n/phrases.ts",
+        "app/lib/i18n/server.ts",
         "app/styles/rokct-marquee.css",
         "components/ui/loading-shapes.tsx",
         "app/lib/i18n/index.ts",

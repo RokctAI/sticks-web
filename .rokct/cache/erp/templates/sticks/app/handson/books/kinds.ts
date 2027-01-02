@@ -46,6 +46,13 @@ export interface Brief {
   owed?: number | null;
 }
 
+export interface Payment {
+  name: string;
+  date: string;
+  amount: number;
+  how: "bank" | "cash";
+}
+
 /** One record, as api.erp.by_hand.get gives it. */
 export interface Book extends Brief {
   currency: string;
@@ -54,6 +61,10 @@ export interface Book extends Brief {
   phone?: string;
   /** The customer's own VAT number, for their invoices. A server from before it says nothing of it. */
   vat_number?: string;
+  /** A customer's address as it was typed, a line each. A server from before it says nothing of it. */
+  address?: string;
+  /** Whose address a draft still needs to be a full tax invoice. */
+  address_missing?: "own" | "customer" | "both" | null;
   company?: boolean;
   price?: number;
   customer?: string;
@@ -65,7 +76,9 @@ export interface Book extends Brief {
   /** What a draft needs because of the VAT number: "add" or "remove" VAT, or a "number" the owner can still give. */
   vat_change?: "add" | "remove" | "number" | null;
   sent?: { to: string; at: string } | null;
-  payments?: { name: string; date: string; amount: number; how: "bank" | "cash" }[];
+  payments?: Payment[];
+  /** What was written down by mistake and this person can take back: the last payment, or the whole invoice. An older server says nothing of it. */
+  undo?: { payment: Payment | null; sale: boolean };
   /** The server makes a picture of it too. One from before that says nothing of it. */
   picture?: boolean;
   /** What a customer still owes from before the business came to Sticks. */
@@ -78,6 +91,8 @@ export interface Listed {
   more: boolean;
   currency: string;
   can_add: boolean;
+  /** The server keeps a customer's address. */
+  addresses?: boolean;
 }
 
 /** The business itself, as api.erp.by_hand.business gives it. */
@@ -101,6 +116,12 @@ export interface OwnBank {
   country: string;
   number?: string;
   branch?: string;
+}
+
+/** The business's own address, as api.erp.own_address.get gives it: a line each, empty without one. */
+export interface OwnAddress {
+  address: string;
+  can_change: boolean;
 }
 
 /** The business's own logo or wordmark, as api.erp.own_logo.get gives it: version names the picture and is empty without one. */
@@ -142,7 +163,10 @@ export const NOT_DONE = {
   unsure: "We got no answer, so it may have gone through. Open this page again and look before you try once more.",
 };
 
-export type Step = "send" | "confirm" | "edit" | "remove" | "invoice" | "decline" | "cancel" | "paid";
+export type Step = "send" | "confirm" | "edit" | "remove" | "invoice" | "decline" | "cancel" | "paid" | "payment_back" | "take_back";
+
+/** The steps of a record with what can be taken back on it, which the server names apart from them. */
+export const stepsOf = (b: Pick<Book, "steps" | "undo">): Step[] => [...b.steps, ...(b.undo?.payment ? (["payment_back"] as const) : []), ...(b.undo?.sale ? (["take_back"] as const) : [])];
 
 export const KINDS: Record<Kind, { many: string; one: string; add: string; none: string; tabs?: { show: string; label: string }[] }> = {
   customers: { many: "Customers", one: "Customer", add: "New customer", none: "You have no customers here yet." },

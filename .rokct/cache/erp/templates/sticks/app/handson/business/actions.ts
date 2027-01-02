@@ -74,6 +74,15 @@ export async function removeLogo(): Promise<{ problem?: string }> {
   redirect(shown(out));
 }
 
+// The business's own address, on its quotes and invoices (agent queue item 1218).
+export async function saveAddress(address: string): Promise<{ problem?: string }> {
+  await getPanel();
+  const out = await ask<{ problem?: string; address?: string }>("api.erp.own_address.save", { address: String(address).slice(0, 500) });
+  if (typeof out === "string") return { problem: NOT_DONE[out] };
+  if (out.problem) return { problem: out.problem };
+  redirect(`/handson/business?done=${out.address ? "address" : "address-off"}`);
+}
+
 // The small line "Powered by Sticks" on the pictures of its quotes and invoices,
 // where the plan has a switch for it. The server says which plan has.
 export async function switchLine(on: boolean): Promise<{ problem?: string }> {

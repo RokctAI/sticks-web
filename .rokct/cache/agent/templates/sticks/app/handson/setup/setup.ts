@@ -25,18 +25,21 @@ import "server-only";
 
 import { cache } from "react";
 
+import { getRequestLocale } from "@/app/lib/i18n/server";
+
 import { planSuggestions } from "../engine";
 import { ask, type Refusal } from "../work/result";
 import { canSuggest, setupOf, waitsOf, type Setup, type SetupWaits } from "./questions";
 
-const SHOWS = { suggestions: 1 };
+/** What every call of this page says: that it shows suggestions, and in which language it is read. */
+export const shows = async () => ({ suggestions: 1, lang: await getRequestLocale() });
 
 interface Answer {
   questions?: { key?: string; question?: string; may_suggest?: string }[];
   known?: Record<string, string>;
 }
 
-const readAll = () => ask<Answer>("api.sticks.ready_plan_answers", SHOWS);
+const readAll = async () => ask<Answer>("api.sticks.ready_plan_answers", await shows());
 
 export async function readSetup(): Promise<Setup | Refusal> {
   const got = await readAll();
@@ -62,7 +65,7 @@ export async function suggestAnswers(): Promise<Suggested> {
   if (typeof found === "string") return { none: found };
   const came = Object.keys(found).length;
   if (!came) return { setup, came };
-  const kept = await ask<object>("api.sticks.keep_suggested_answers", { answers: found });
+  const kept = await ask<object>("api.sticks.keep_suggested_answers", { answers: found, ...(await shows()) });
   const now = typeof kept === "string" ? null : setupOf(kept);
   return now ? { setup: now, came } : { none: "failed" };
 }

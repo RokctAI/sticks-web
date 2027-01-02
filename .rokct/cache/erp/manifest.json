@@ -1,6 +1,8 @@
 {
   "name": "erp_sdk",
-  "version": "1.13.0",
+  "version": "1.15.0",
+  "_comment_version_1_15_0": "1.14.0 -> 1.15.0 (built by Claude Duet, agent queue item 1283): usesticks.com's page of an invoice takes the last payment off, or the whole invoice back with what was paid on it, each after a question; by_hand.get says in undo what this person can. With an older server nothing of it shows.",
+  "_comment_version_1_14_0": "1.13.0 -> 1.14.0 (built by Claude Duet, agent queue item 1218): usesticks.com keeps the address of a customer (their form and page) and of the business (Your business, business/address.tsx), over api.erp.by_hand.* and api.erp.own_address.get and save; a draft tax invoice above R5,000 that misses one says so. With an older server nothing of it shows.",
   "_comment_version_1_13_0": "1.12.0 -> 1.13.0 (built by Claude Duet; Ray 2027-01-01: \"give big plan option to disable\"): usesticks.com's Your business has a switch for the line Powered by Sticks on the pictures of quotes and invoices (business/paper-line.tsx), over api.erp.paper_line.save, shown only when own_logo.get says that the plan has one.",
   "_comment_version_1_11_0": "1.10.1 -> 1.11.0 (built by Claude Duet; Ray 2027-01-01: \"Let's businesses add logo or wordmark in sticks\"): usesticks.com's Your business adds, changes and takes off the business's logo (business/logo.tsx), and /handson/business/logo gives it as a picture, for the panel's menu too. Over api.erp.own_logo.*; with an older server nothing of it shows.",
   "installs": [

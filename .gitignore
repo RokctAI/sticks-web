@@ -171,6 +171,7 @@ next-env.d.ts
 /app/handson/bring/lists.ts
 /app/handson/bring/parts.tsx
 /app/handson/business/actions.ts
+/app/handson/business/address.tsx
 /app/handson/business/bank-account.tsx
 /app/handson/business/logo.tsx
 /app/handson/business/logo/route.ts
